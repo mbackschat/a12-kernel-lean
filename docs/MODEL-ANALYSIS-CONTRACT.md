@@ -408,6 +408,22 @@ Q3 admits a model holding a `repeatable siblings` pair, which it now refuses as 
   - every shape FC3b's `refused` lists besides the untypeable default, and Q3 over any non-empty `sValue`.
 - `controls`: the forcing controls `FPadU` and `FNumU` with their single removals, of the [untypeable-default capture](sources/fc3b-index-default-probes.md#src-fc3d-untypeable-default), and `IPad` and `IPadRep` of the [index-default capture](sources/fc3c-index-key-probes.md#src-fc3-index-default) as answer controls, locked by [`IndexDefaultReaderLocks`](../A12Kernel/Reference/Dm/IndexDefaultReaderLocks.lean) and [`IndexSampleControlLocks`](../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean).
 
+<a id="fc3d-line-break-defaults"></a>
+## FC3d line-break index defaults: `test-data-v57`
+
+- `profile`: `test-data-v57` is `test-data-v56` with Q1 and Q2 admitting an Enumeration index whose `sValue` holds a CR or LF, wherever [FC3d untypeable index defaults](#fc3d-untypeable-defaults) admits a text that Java's `String.trim` turns into one of the Enumeration's declared values or into the empty text. A model is new when `test-data-v56` refuses it under `indexRoles` only for such a default. Every other refusal stays and Q3 keeps its refusal of every non-empty `sValue`. A model `test-data-v56` admits keeps its answer. Should another request take `test-data-v57` first, this profile takes the next free number and builds on that request's profile.
+- `readers`: as `test-data-v43`'s `readers`: the default is staged as written, the key reads filled and equal to no declared value, so `[K] == "A"` stays silent, and `[K] != "A"` and `FieldFilled(K)` fire. The index's generated checks read it as they read a padded default.
+- `measured`: the [line-break capture](sources/fc3b-index-default-probes.md#src-fc3d-line-break-default) (replayed) reads a lone LF, `A` followed by LF, and a lone CR, each nominated by a non-repeatable `N` and a two-slot repeatable `R`. Every one of `RPadL`'s six rows draws the same codes and pointers as `RPadL`'s, `mandatoryField` included and the starred-key count silent. The forcing model `FBreakU` and its five single removals draw the same codes as `FPadU`'s. The model check admits all three spellings. Other line-break spellings and other readers are assumed alike, **unverified**.
+  - `limit`: computing a String copy of the key over a line-break default returns the raw text marked errored, where a padded default computes without error; the cause is not isolated.
+- `refused`: these keep their refusal, and every refusal earlier in the order precedes them:
+  - a line break inside a value, which draws the model check's line-break class;
+  - a computation reading such a key, which keeps `indexRoles`;
+  - every other shape `test-data-v43` refuses.
+- `clean`, `pointers`, `wire`, `world`, `partial` and `constraints`: as `test-data-v43`'s.
+- `controls`: at default budgets:
+  - `model generate-test-data` and `model detect-contradictions` answer `verifiedSat` over `UBreakOnly` and `UBreakT`, as their twins with space defaults answered at `test-data-v50`;
+  - `FBreakU`, of the line-break capture, answers `solverReportedUnsatWithinBounds`, its explanation naming `NotA`, `NotB`, `NotOther`, `VFill` and `/P/N`'s index declaration. The Kernel's rows measure each removal silencing its row; the Q2 answer itself is **unverified** until run.
+
 <a id="fc3c-fixed-siblings"></a>
 ## FC3c keyed reads of a fixed-siblings pair's groups: `test-data-v47`
 
@@ -861,6 +877,63 @@ Q3 admits a model holding a `repeatable siblings` pair, which it now refuses as 
 - `measured`: String keys named `Dept` on siblings below `/Form`, every rule declared there and reporting on `Demand/Head`: presences of three and four groups, an `Or` of two pairs, the error side's absence beside two and three partner presences, and `AllGroupsFilled` over three groups and over the pair beside `Misc`, at runtime in `J3R_DM`, `J3O_DM`, `J3P_DM` and `J4K_DM`, locked by `ParallelPartnerJoinLocks`. Every other admitted rule, another leaf, key kind or error side among them, is assumed alike, **unverified**.
 - `controls`: `J3O_DM`, `J3R_DM`, `J3P_DM` and `J4K_DM` answer `verifiedSat` to `model generate-test-data` and `model detect-contradictions`, each holding no rule that fires on a document without rows. `J3PinU` is a contradiction control authored here as `J3R_DM` with its rules replaced: in each of `Demand`, `Supply` and `Extra`, `Pin…` (`[Dept] != "a"`) and `Head…` (`FieldFilled(Dept) And FieldNotFilled(Head)`); in `/Form`, `Need` requiring `Plan`, `NeedD`, `NeedS` and `NeedE` requiring a row of each group once `Plan` is filled, and `J3R_DM`'s `Three`. Its expected answer is `solverReportedUnsatWithinBounds` with the explanation of all eleven rules: every document needs one row keyed `a` with a filled `Head` in each group, where `Three` fires, and each rule's removal admits a document. The Kernel's model check admits it, noting only the instrument's model version; its answer rests on the measured join and is **unverified** by a capture.
 
+<a id="fc3c-remaining-keyed"></a>
+## FC3c computation joins, joined arithmetic and keyed reads at further placements, kinds and computations: `test-data-v55`
+
+- `profile`: `test-data-v55` is `test-data-v54` with Q1 and Q2 admitting the `members` below. A model is new when `test-data-v54` refuses it under `indexRoles` only for members. In other words, `test-data-v54` admits the model once each `computations` member is replaced by its `twin` and every rule or computation holding another member is removed. A new model answers as the model with each `computations` member replaced by its twin, and every rule and computation keeps its own identifier. Every other refusal stays and Q3 keeps its refusals. A model `test-data-v54` admits keeps its answer. Under a partial call a new model keeps a refusal, `partialOutsideFragment` where no other refusal precedes it. Should another request take `test-data-v55` first, this profile takes the next free number and builds on that request's profile.
+- `members`:
+  - `computations`: a computation declared in the group `P` that directly holds both sides of a `repeatable siblings` pair, computing a field directly in one side `S`, wherever `test-data-v54` admits its `twin`.
+  - `arithmetic`: in a rule of the [`joining`](#fc3c-index-joins) shape, authored or generated by a computation, a leaf `==` or `!=` between a Number field directly in either side and a sum by `+` of two or more operands, each operand a Number field directly in either side or a Number literal.
+  - `leaves`: a keyed String `F` under `==` or `!=` against a String literal, and `FieldFilled` or `FieldNotFilled` of a keyed String `F`. Each is admitted wherever `test-data-v54` admits the same leaf over a keyed Number `F`, at [FC3c keyed reads of a nomination below fixed groups](#fc3c-keyed-depth)' `depth` and at [FC3c keyed reads beside every admitted nomination](#fc3c-keyed-beside)' `root` placement.
+  - `extractors`: these keyed reads, at the placements and with the keys [FC3c keyed reads](#fc3c-keyed-reads) admits for a keyed Number `F`:
+    - a keyed DateTime `F` of format `yyyy-MM-dd'T'HH:mm:ss` inside `DateFromDateTime`, compared with `==` or `!=` to a Date field of `P` of format `yyyy-MM-dd`;
+    - a keyed Date Range `F` inside `StartOfDateRange`, compared with `==` or `!=` to a Date field of `P` of the range's date format;
+    - `FieldFilled` or `FieldNotFilled` of a keyed DateTime `F`.
+  - `kinds`: two widenings of [FC3c keyed reads over further key kinds](#fc3c-keyed-kinds) and [its leaves](#fc3c-keyed-kind-leaves):
+    - a field key of `P` of any Date, Time or DateTime type and format the model check admits, over a Date, Time or DateTime index;
+    - up to two nominations of these kinds directly below `P`, each read only as `test-data-v54` admits a sole nomination's reads.
+  - `generated`: keyed reads in a computation's preconditions or operation, in two kinds of position:
+    - wherever this profile admits the same read in an authored rule declared in the computation's group and reporting on its computed field, the `root` placement included;
+    - in three positions only a generated rule takes: a keyed Number `F` as an operand of `+` in an operation; a keyed Number `F` under `<`, `<=`, `>` or `>=` against a Number literal in a precondition at the `root` placement; and a keyed group `G For k` as the sole operand of `NumberOfFilledFields` in a precondition, the call against a Number literal.
+- `twin`: the computation moved into `S`, computing the same field spelled `../F`. In its preconditions and operations, each operand naming a field directly in `S` is read bare and every other operand is spelled absolutely. Its messages are unchanged. For example, `CjD`'s computation in `/Form` of `../Demand/Head` from `[Supply/Head]` has the twin in `/Form/Demand` of `../Head` from `[/Form/Supply/Head]`. A computation whose twin `test-data-v54` refuses keeps its refusal.
+- `reading`:
+  - `computations`: full validation runs no computation, so a computation acts as the ERROR rule it generates ([FC1](#fc1-computations)'s `validation`). That generated rule is declared in `P`, and a rule declared in `P` joins as its twin declared in its error side does ([FC3c joins declared in the pair's parent](#fc3c-parent-joins)'s `reading`, [spec/07 §2.1](../spec/07-repetition-and-iteration.md#21-frames)). The partner also joins the target path's keyed level whatever group declares the computation ([spec/09 §5.4](../spec/09-computations.md#54-parallel-joins)).
+  - `arithmetic`: each operand reads its side as a fixed group at the joined row, and an unmatched side reads as an empty row ([spec/07 §2.4](../spec/07-repetition-and-iteration.md#24-reading-the-joined-row)). The sum and the comparison then read as they would in a rule over fixed groups.
+  - `leaves`: the read selects as [FC3c keyed value reads](#fc3c-keyed-values)' String and `companions` leaves select for a nomination directly below `P`, and at either placement as `test-data-v54` reads its Number leaf there. A clean no-match keeps a comparison silent, and `FieldNotFilled` fires on it ([spec/08 §4.1](../spec/08-paths-and-references.md#41-what-a-semantic-index-read-yields)).
+  - `extractors`: a match reads the row's value. `DateFromDateTime` takes the stored label's own date ([spec/05 §3.3](../spec/05-dates-and-time.md#33-datetimedate-time-and-the-datetime-projections)), and `StartOfDateRange` takes the stored range's first bound ([spec/05 §8.3](../spec/05-dates-and-time.md#83-bound-extraction)). Over a clean column, a key no row carries reads empty, so only the presence negation fires. Over a compromised column it reads UNKNOWN, so nothing fires.
+  - `kinds`: a key selects by the exact stored text, as `test-data-v23`'s `text` states ([spec/08 §4](../spec/08-paths-and-references.md#key-identity-at-lookup)). A key whose spelling differs from every stored index spelling, another Date format or a DateTime key among them, selects nothing. A Date key declaring `HH:mm:ss` over an `HH:mm:ss` Time index selects the row with its own spelling. Each nomination arms its own generated checks.
+  - `generated`: the computation acts as its generated rule, as `computations` states. Each keyed read selects as in an authored rule. A key no row carries reads the matched row's cells empty, so a keyed Number operand reads as an empty field. A duplicated key draws the index's `uniqueIndex`, which rejects the document by itself. A keyed group count counts the selected row's filled fields, those of repeatable groups below it included ([spec/08 §4.1](../spec/08-paths-and-references.md#41-what-a-semantic-index-read-yields)). Whether the key field itself is counted is not measured, and this section states no reading for it.
+- `measured`:
+  - `computations`: the Kernel's model check admits `CjD`, `CpD` and `CpS`, and Lean judges each computation's message on the rule it generates ([joined computation message](sources/message-parameter-rendering-probes.md#src-joined-computation-message), `UnmatchedParallelMessageLocks`). No capture runs a computation declared in `P`. That every such computation answers as its twin rests on `reading` and is **unverified** model by model.
+  - `arithmetic`: the generated rules of `K22j_DM`'s `Cn1` and `Cj1` were measured at runtime over seeded targets, matched sides and unmatched sides ([K22 joined computations](sources/key-join-and-parallel-probes.md#src-k22-joined-computations)). They were re-run on 31.3.1 by the [31.3.1 re-capture](sources/kernel-31-calibration-probes.md#src-kernel-313-recapture), whose replay matched every admitted rule and computation instance. `K22j_DM` and `staffing_DM` are locked for acceptance by `IndexSampleAcceptanceLocks`. `QJoin`'s `JOpComp` is measured as a computation only ([table joins](sources/fc1b-computation-table-probes.md#src-fc1b-table-joins), `ComputationTableJoinLocks`). Authored arithmetic leaves, `==`, and sums of three or more operands are assumed alike, **unverified**.
+  - `leaves`: `SRoot`'s `[/P/V For "A"] == "x"` and `SRootMiss`'s `FieldNotFilled(/P/V For "C")` were measured at the `root` placement in full validation ([keyed remaining](sources/fc10b-partial-probes.md#src-fc10b-partial-keyed-remaining), `PartialKeyedControlLocks`). `KDDNotF`, `KDFNotF` and `KDRNotF` were measured at each `depth` placement ([depth capture](sources/fc3c-index-key-probes.md#src-fc3c-keyed-depth), `IndexKeyedDepthLocks`). A String comparison at `depth`, `!=`, `FieldFilled` and field keys are assumed alike, **unverified**.
+  - `extractors`: `KR`'s `dtR`, `sodrR` and `fnDT` were measured in seven `validateFull` rows: a match, a key no row carries over a clean column, and a compromised column ([keyed runtime](sources/fc3c-index-key-probes.md#src-fc3-keyed-runtime), `IndexSampleControlLocks`). `FieldFilled`, `!=` and other formats are assumed alike, **unverified**.
+  - `kinds`: `TK` reads a `dd.MM.yyyy` Date index and an `HH:mm:ss` Time index side by side below `P`. Its same-format key and its format-less Time key match, while its `yyyyMMdd` and DateTime keys read 0 ([index keys](sources/fc3c-index-key-probes.md#src-fc3-index-keys), `IndexSampleControlLocks`). `KLCoKind`'s `HH:mm:ss` Date key `10:00:00` selects the Time row `10:00:00` ([keyed kind leaves](sources/fc3c-index-key-probes.md#src-fc3c-keyed-kind-leaves), `IndexKeyedKindLeafLocks`). The twin `TK-RS` keeps both nominations and drops the other keys, and it stays refused at `test-data-v50`, so both bullets are needed. Other kinds, formats and nomination pairs are assumed alike, **unverified**.
+  - `generated`, `QKey`'s `KOpComp`: the generated rule fires exactly where the seeded target differs from the computed value; a key no row carries reads as an empty `Y`; and a duplicated key clears the target while the rule stays silent beside `uniqueIndex` on both rows ([generated keyed rules](sources/fc1b-computation-table-probes.md#src-fc1b-generated-keyed-rules), replayed).
+  - `generated`, `QKeyGroup`'s `GCntComp`: the same capture shows that `Items`' fields are counted and that a key no row carries counts 0.
+  - `generated`, `QKeyRoot`: its keyed reads at the root are measured as computations only, where a repeatable root's key selects as a group's ([keyed tables](sources/fc1b-computation-table-probes.md#src-fc1b-keyed-tables), `ComputationTableKeyedLocks`). Its generated rules' orderings at the root are assumed alike, **unverified**. The twins `QKeyRoot-rule` (admitted) and `QKeyRoot-alt1` (refused) at `test-data-v50` place its refusal in the generated rule at the `root` placement.
+- `refused`: these keep `indexRoles`, and every refusal earlier in the order precedes them:
+  - a parent-declared computation reading a third repeatable group, a keyed read beside the pair, or a comparison between two kinds across the pair, which `K22j_DM` and `SC8R_DM` hold;
+  - in a rule across a pair, arithmetic by an operator other than `+`, or an arithmetic operand that is a keyed, starred, filtered or function read;
+  - a keyed String read at a placement or in a position no member names, an ordering and `Length` among them;
+  - a keyed date fragment, Confirm or custom read;
+  - a third nomination, or a keyed read of one nomination keyed by a field read through another;
+  - a keyed read in a computation outside `generated`'s positions;
+  - every other shape `test-data-v54` refuses.
+- `clean`, `pointers`, `wire` and `world`: as `test-data-v54`'s.
+- `controls`: at default budgets:
+  - `model generate-test-data` and `model detect-contradictions` answer `verifiedSat` over `CjD`, `SRoot`, `SRootMiss`, `KDDNotF`, `KDFNotF`, `KDRNotF` and `KR`, as their twins or reduced models answered at `test-data-v50`;
+  - `model detect-contradictions` answers `verifiedSat` over `CpD` and `CpS`;
+  - `KLCoKind` and `TK` are expected to answer `verifiedSat` to both operations, since a filled `Z` or keys matching no row keeps every rule silent; this is derived from the rules and **unverified**.
+
+  Waived, because the admitted twins returned the generator's own `timeout` or have no answered twin:
+  - `CpD`'s and `CpS`'s `generate-test-data` runs;
+  - every default-budget answer over `QJoin`, `QJoinE`, `staffing_DM`, `QKey` and `QKeyRoot`.
+
+  Those seven models are gated by admission only: at zero budget they draw no `unsupported`.
+
+  `JArU`, attached as [`BATCH-E-JArU.json`](upstream/BATCH-E-JArU.json), is a contradiction control authored here, derived from [FC3c partner joins](#fc3c-partner-joins)' `J3PinU` with two-slot `Demand` and `Supply` sides keyed by `Dept` and holding a Number `Head`. Its rules are: in `/Form`, `Need`, `NeedD` and `NeedS` as `J3PinU`'s; in `Demand`, `PinD`, `HeadD`, `Gap` (`FieldFilled(Head) And [Head] != [/Form/Supply/Head] + 1`) and `CapD` (`[Head] > 5`); in `Supply`, `PinS` and `FloorS` (`FieldNotFilled(Head) Or [Head] < 5`). It is UNSAT because every document needs one matched row `a`, where `FloorS` forces Supply's `Head` to at least 5 and `Gap` then forces Demand's `Head` to at least 6, which `CapD` forbids. Its expected answer is `solverReportedUnsatWithinBounds`, with an explanation naming all nine rules, since each single removal admits a document; this is derived and **unverified**. The Kernel's model check admitting it is **unverified**.
+
 <a id="fc3c-keyed-values"></a>
 ## FC3c keyed value reads: `test-data-v38`
 
@@ -1132,6 +1205,45 @@ Q3 admits a model holding a `repeatable siblings` pair, which it now refuses as 
 - `clean`, `wire` and `world`: as `test-data-v47`'s; a new model's sample writes rows as FC4b nested topology's `rows` state.
 - `constraints`: each rule and computation is one removable constraint, and each parent-relative requiredness the removable `Required` member [FC5](#fc5-relative-requiredness) states; an index declaration a keyed read or a join names is fixed by admission, its removal drawing `modelCheck`, measured: `MVK_NO_INDEX_FIELD` for `NCxKeyU` without `I`'s, and `MVK_ERROR_FIELD_NO_INDEX` and `MVK_NO_WILDCARD` for `NCxJoinU` without `I`'s and `J`'s, as the capture's `model-check.json` records. Each rule's removal from either control passes the model check and leaves a model this profile admits.
 - `controls`: the contradiction controls `NCxKeyU` and `NCxJoinU` with their single removals, and the reader rows, locked by [`NestedCompositionLocks`](../A12Kernel/Reference/Dm/NestedCompositionLocks.lean).
+
+<a id="fc4b-keyed-lists"></a>
+## FC4b keyed lists below an outer key, selection below a key, and joins beside nesting: `test-data-v56`
+
+- `profile`: `test-data-v56` is `test-data-v55` with Q1 and Q2 admitting the `members` below. A model is new when `test-data-v55` refuses it under `nestedRepetition` or `indexRoles` only for members, that is, when it admits the model with every rule and computation holding one removed. Every other refusal stays and Q3 keeps its refusals. A model `test-data-v55` admits keeps its answer. Under a partial call a new model keeps a refusal, `partialOutsideFragment` where no other refusal precedes it. Should another request take `test-data-v56` first, this profile takes the next free number and builds on that request's profile.
+- `members`, with `P` a non-repeatable root, `R` a repeatable group directly in `P` that is the model's only nomination, `I` a repeatable group directly in `R`, and `k` a quoted literal the model check admits:
+  - `lists`: a keyed list below `R`'s key, standing as one leaf, in one of two places: a rule declared in `P` and reporting on a direct field of `P`, or a precondition of a computation declared in `P` that computes a direct field of `P`. The lists are:
+    - `AtLeastOneGroupFilled(R/I* For k)` or `NoGroupFilled(R/I* For k)`;
+    - `NoFieldFilled(R/I*/F For k)`;
+    - `Sum(R/I*/F For k)` as one whole side of a comparison whose other side is a Number literal.
+
+    `F` is a direct Number field of `I`, and the path is spelled as [FC3c relatively spelled keyed reads](#fc3c-keyed-spellings) or `test-data-v55` admits. The rule's other references are unstarred reads of direct fields of `P`.
+  - `below`: a rule declared in a repeatable group `L` directly in `R`, reporting on a direct field of `L`, holding `[F For k]`, `F` a direct Number field of `L`, as one whole side of a comparison whose other side is a Number literal. It holds no other keyed read, and every other reference in it is an unstarred read of a direct field of `L`. Groups below `L` may be declared beside it.
+  - `joins`: a rule of the [`joining`](#fc3c-index-joins) shape that `test-data-v55` admits, in a model whose error side `S` directly holds a repeatable group `L`. The rule may also hold `Sum(S/L*/F)`, `F` a direct Number field of `L`, as one whole side of a comparison whose other side is a Number literal.
+- `reading`:
+  - `lists`: the key selects `R`'s row, and the star spans that row's rows of `I` alone ([spec/08 §4.1](../spec/08-paths-and-references.md#41-what-a-semantic-index-read-yields)). A key no row carries reads every cell empty: `AtLeastOneGroupFilled` does not hold, `NoGroupFilled` and `NoFieldFilled` hold, and `Sum` reads the all-empty identity `0`. In a computation the list reads the same way inside the generated rule, as [FC3c](#fc3c-remaining-keyed)' `generated` states.
+  - `below`: selection replaces `R`'s coordinate only. The rule runs at each row of `L` below the selected row of `R` and reads that row's `F`, so it never fires below another row of `R` ([spec/08 §4.1](../spec/08-paths-and-references.md#41-what-a-semantic-index-read-yields), [spec/07 §1.4](../spec/07-repetition-and-iteration.md#14-the-reference-set)).
+  - `joins`: the nested group changes no joined row's outcome. The star spans the joined row's own row of `S`, so it reads only that row's rows of `L` ([spec/07 §2.4](../spec/07-repetition-and-iteration.md#24-reading-the-joined-row)).
+- `measured`:
+  - `lists`: the full-validation rows of `GAtl`, `GNo` and `GNoMiss` ([keyed groups](sources/fc10b-partial-probes.md#src-fc10b-partial-keyed-groups)), and of `SNone` and `SSum` ([keyed remaining](sources/fc10b-partial-probes.md#src-fc10b-partial-keyed-remaining)), all locked by `PartialKeyedControlLocks`. Their models have a String key, `R` named `Rows` of two, and `I` named `Items` of two. In a computation, `QKeyGroup`'s `GSumComp` fires only where the seed differs from a `Sum` over row `a`'s `Items` alone, beside a row `b` holding 9 ([generated keyed rules](sources/fc1b-computation-table-probes.md#src-fc1b-generated-keyed-rules), replayed).
+  - `below`: `BKPlain`'s rows `aThenB`, `bOnly` and `bZero` ([current repetition reference](sources/fc4b-nested-probes.md#src-current-repetition-reference), `CurrentRepetitionReferenceLocks`). The rule fires at each `Slots` row of the bin keyed `b` holding a positive `Qty`, and only there.
+  - `joins`: `rule-d2td` fires only at the joined `Demand` row whose own `Lines` sum is positive, staying silent where another row's `Lines` carry the quantity. Its twin without the `Sum` leaf fires at every `Demand` row with a `Supply` partner and is silent with `Supply` missing ([join beside nesting](sources/key-join-and-parallel-probes.md#src-fc4b-join-beside-nesting), replayed).
+  - `assumed`: these are assumed alike, **unverified**:
+    - every other key kind, operator, field key and deeper level;
+    - a `below` rule beside `Cells` rows;
+    - a `joins` nested group in the partner, or a `Sum` over the partner's nested group.
+- `refused`: these keep their refusal, and every refusal earlier in the order precedes them:
+  - `NumberOfFilledGroups` below a key, which the model check refuses with `MVK_SEMANTIC_INDEX_NOT_ALLOWED`;
+  - a keyed list or `below` read whose key group is fixed or a root, which `R28_DM`'s `IxFix` and `IxRoot` hold;
+  - a `below` read in a computation, or a keyed list in a computation declared elsewhere than `P`;
+  - a second keyed leaf in one rule;
+  - a `joins` star over the partner's nested group, and a one-sided frame join, which `R28_DM`'s `Join` holds;
+  - every other shape `test-data-v55` refuses.
+- `clean`, `pointers`, `wire` and `world`: as `test-data-v55`'s and [FC4b nested keyed reads](#fc4b-keyed-reads)' `pointers`.
+- `controls`: at default budgets, `model generate-test-data` and `model detect-contradictions` answer `verifiedSat` over `GAtl`, `GNo`, `GNoMiss`, `SNone` and `SSum`, as their twins answered at `test-data-v50`.
+  - `BKPlain` and `rule-d2td` are expected to answer `verifiedSat` to both, since a document without a `b` bin, or without a `Supply` partner, keeps their rules silent. That expectation is **unverified**: neither model has an answered twin that keeps its construct.
+  - `QKeyGroup`, which also needs FC3c's `generated`, is gated by admission only. Its default-budget answers are waived, since its admitted twin returned the generator's own `timeout`.
+
+  `NKListU`, attached as [`BATCH-E-NKListU.json`](upstream/BATCH-E-NKListU.json), is a contradiction control authored here as `GAtl`'s frame with its rules replaced. In `P` it has `VReq` (`FieldNotFilled(V)`), `Atl` (`FieldFilled(V) And NoGroupFilled(Rows/Items* For "A")`) and `SumZ` (`FieldFilled(V) And Sum(Rows/Items*/N For "A") > 0`), and in `Items` it has `Pos` (`FieldFilled(N) And [N] < 1`). It is UNSAT because `Atl` needs a filled `Items` row below row `A`, `Pos` makes its `N` at least 1, and `SumZ` then fires. Its expected answer is `solverReportedUnsatWithinBounds` with the explanation `VReq`, `Atl`, `SumZ` and `Pos`, each single removal admitting a document; this is derived and **unverified**. The Kernel's model check admitting it is **unverified**.
 
 <a id="fc1b-keyed-tables"></a>
 ## FC1b keyed, nominated and nested tables: `test-data-v49`
@@ -1448,6 +1560,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | index role | fragment admitted, `test-data-v4` | FC3 |
 | `indexRoles`: non-empty Enumeration `sValue` | refused | FC3b |
 | `indexRoles`: an `sValue` that is no typeable declared value | refused | FC3d |
+| `indexRoles`: an Enumeration default holding a line break | refused; [drafted](#fc3d-line-break-defaults), `test-data-v57` | FC3d `line breaks` |
 | `indexRoles`: FC3b's other `refused` shapes, and Q3's reading of a default | refused | FC3d |
 | `indexRoles`: the shapes FC3c lists | refused | FC3c |
 | a keyed read admitted when spelled absolutely, spelled relatively from its declaring group, in Q1 and Q2 | admitted, [`test-data-v51`](#fc3c-keyed-spellings) | FC3c `keyed spellings` |
@@ -1461,6 +1574,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `indexRoles`: group presence and field lists in a rule across a pair | refused; the leaves [FC3c keyed joins over group presence and field lists](#fc3c-index-joins-lists) lists admitted, `test-data-v37` | FC3c `joins` |
 | `indexRoles`: a rule across a pair declared in the pair's parent | refused; [drafted](#fc3c-parent-joins), `test-data-v52` | FC3c `parent joins` |
 | `indexRoles`: a rule joining a pair and one or two further keyed groups | refused; [drafted](#fc3c-partner-joins), `test-data-v54` | FC3c `partner joins` |
+| `indexRoles`: a computation declared in a pair's parent, `+` across a pair, and keyed reads at further placements, kinds and computation positions | refused; [drafted](#fc3c-remaining-keyed), `test-data-v55` | FC3c `remaining keyed` |
 | `indexRoles`: any other rule touching two unnested repeatable groups beside an FC3c `second` pair | refused | FC3c `joins` |
 | `indexRoles`: Q3 over an FC3c `second` `repeatable siblings` pair | refused | FC1b `joins` |
 | `indexRoles`: Q3 over an FC3c `second` `nested` or `fixed siblings` pair | refused | FC1b `joins` |
@@ -1479,6 +1593,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | a fillability call (`--field`, `--group`) over a newly admitted nested model, and a `--group` goal naming FC4's inner group or another group whose parent repeats directly below the root | answered, `test-data-v33` ([`goals`](#fc4b-goals)); a `--field` call with a relevant selection refused, the refusal `test-data-v32` writes, `nestedRepetition` or `relativeRequiredness`, and a selection-excluded goal keeping its usage error | FC4b; FC10b |
 | index nominations in a nested model, new as [FC4b nested index nominations](#fc4b-nominations) defines it | admitted, `test-data-v29` ([`nominations`](#fc4b-nominations)) | FC4b |
 | keyed reads in a nested model, `inner presence` and `outer count`, new as [FC4b nested keyed reads](#fc4b-keyed-reads) defines it | admitted, `test-data-v30` ([`keyed reads`](#fc4b-keyed-reads)) | FC4b |
+| `nestedRepetition` or `indexRoles`: a keyed list below an outer key, a read selected below a key, and a join beside a nested group | refused; [drafted](#fc4b-keyed-lists), `test-data-v56` | FC4b `keyed lists` |
 | computations in a nested model, new as [FC4b nested computations](#fc4b-computations) defines it | admitted, `test-data-v31` ([`computations`](#fc4b-computations)) | FC4b |
 | filters, correlation, `CurrentRepetition`, `@From` and parent-relative requiredness in a nested model, new as [FC4b nested filters](#fc4b-filters) defines it | admitted, `test-data-v32` ([`filters`](#fc4b-filters)) | FC4b |
 | `nestedRepetition`: filters, correlation, `CurrentRepetition` and `@From` beside a nomination or in a computation, keyed reads outside FC4b `keyed reads`' `reads`, a touching rule beside a nomination, a nomination outside FC4b `nominations`' `nomination` form, and computations beside a nomination in a nested model, and, in a nested model of an arrangement FC4's `fragment` refuses, parent-relative requiredness beside a nomination or a filtered computation and a `root-iteration` rule holding none of FC4b `filters`' constructs, which keep it | refused; a computation [admitted](#fc3c-beside-computations), `test-data-v45`; every item FC4b `compositions`' `admitted` admits [admitted](#fc4b-compositions), `test-data-v48`, a partial call and a `--field` call with a relevant selection over such a model staying refused; Q3 over a nested model [drafted](#fc1b-keyed-tables), `test-data-v49` | FC4b; FC10b; Q3 FC1b |
