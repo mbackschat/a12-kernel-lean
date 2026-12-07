@@ -2,6 +2,16 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-07c"></a>
+## Accepted the 2026-12-07 batch C handback: five requests land `test-data-v45` to `test-data-v49` as one profile
+
+- `source`: Peer handback `a12-dmkits-agent-20261207T114801Z-batch-c-v49-handback`, with its evidence archive, SHA-256 `5163883be643615bcfd28327f01062f68a6ab1472ad93a84e5171e6fe2e075c9`, its combined manifest 6,531 of 6,531 verified and every nested manifest verified, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: the members' clean revisions are FC3c `beside` computations `64299c43c48a4128bea1ea4994bfd665d51605a8`, keyed reads `43ee9a549fe5c2b9abf78e0919a5d511b7c22c7b`, fixed siblings `608badda0331b4ffe71357acc18596f456d93260`, FC4b `compositions` `b7697d52d78644c1489158a1734dfea4e0a83c4a` and FC1b `keyed tables` `f403bff1bb6cd3c9aea3c53122362ba6598d83fc`, each descending from the one before and the first from batch B's landing `3ba9722c`; the landing after exit recovery is `6fa7f03b2369c35cf4f386590027eaf6df085f3a`, its descendant, changing test fixtures, assertions and the gate reader only. The pins are a12-kernel-lean `21abb4c29cdafbf3d5a5930024165443cddaa612` and, for the keyed reads, `2a02509885b03d56bf53119c32153028deb52b01`.
+- `gates`: the exit suite at `f403bff1` passed 3,291 of 3,311 tests, with 17 failures and three skips, every failure an assertion or fixture still expecting a refusal the batch's contracts now lift; at `6fa7f03b` the six failed classes passed all 63 tests, and the full suite was not rerun. The handback tabulates each member's signed answers, explanation cores, witnesses and interpreter comparisons, none disagreeing, with no solver timeout; its copies of the six batch captures equal this repository's. Not re-run here.
+- `corrections`: the interpreter at `01c846bd06950cd96710171c91867168ca2e96e1`, an ancestor of the landing, reads the expanded computation operand inventory in its preliminary index checks, after three `LDepthFix` compute rows missed the kernel's `mandatoryField` on the retained fixed group's key. No ledger entry carries it, and it changes no account here.
+- `waived`: cumulative native qualification and physical mutation campaigns, waived at issue; no timeout waiver was needed.
+- `adopted`: the keyed reads' `KPsValU` core holds `Cn`, as [amended](fc3c-index-key-probes.md#src-fc3c-keyed-beside).
+
 <a id="src-inbound-2026-12-07b"></a>
 ## Accepted the 2026-12-07 batch B handback: five requests land `test-data-v41` to `test-data-v44` as one profile
 

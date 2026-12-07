@@ -52,38 +52,38 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-12-04-05"></a>
 ### SPEC-2026-12-04-05 — A fixed nomination at a declared slot without a row reads a clean no-match, measured on kernel 31.3.1
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/08 §4](../spec/08-paths-and-references.md#4-rows-are-addressed-by-semantic-key-never-by-position-), the paragraph on a key over a root or fixed-group index.
 - `delta`: Extends the single-instance selection to a declared slot the document does not hold: a rule walking it reads the fixed group's empty column there, so a keyed read is a clean no-match at that slot.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [fixed-siblings checkpoint](sources/fc3c-index-key-probes.md#src-fc3c-fixed-siblings), models `KFsRead` and `KFsReadB`.
-- `acceptance`: a12-dmkits' interpreter agrees with the capture's rows, under the [fixed-siblings request](upstream/FC3C-FIXED-SIBLINGS-UPSTREAM-PROPOSAL.md).
+- `acceptance`: a12-dmkits' interpreter agrees with the capture's rows, under the [fixed-siblings request](MODEL-ANALYSIS-CONTRACT.md#fc3c-fixed-siblings).
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `608badda0331b4ffe71357acc18596f456d93260`, its batch C member, landed at `6fa7f03b2369c35cf4f386590027eaf6df085f3a`.
+- `disposition`: accepted on 2026-12-07: the [batch C handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-07c) reports the interpreter agreeing on the member's captures; not re-run here.
 
 <a id="spec-2026-12-04-04"></a>
 ### SPEC-2026-12-04-04 — A root's keyed group presence ignores its index column's compromise, measured on kernel 31.3.1
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/08 §4.2](../spec/08-paths-and-references.md#42-per-lookup-validation-vs-per-column-compute) and the validation-read table of §4.1.
 - `delta`: Narrows the compromised no-match's UNKNOWN: a root's keyed group presence decides on whether some instance carries the key, a duplicated key holding and any other key not, while keyed field reads of the root and every keyed read below a root keep it.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [keyed-beside checkpoint](sources/fc3c-index-key-probes.md#src-fc3c-keyed-beside), models `KRr2`, `KRb2` and `KSf3`.
-- `acceptance`: a12-dmkits' interpreter agrees with the capture's rows, under the [keyed-beside request](upstream/FC3C-KEYED-BESIDE-UPSTREAM-PROPOSAL.md).
+- `acceptance`: a12-dmkits' interpreter agrees with the capture's rows, under the [keyed-beside request](MODEL-ANALYSIS-CONTRACT.md#fc3c-keyed-beside).
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `43ee9a549fe5c2b9abf78e0919a5d511b7c22c7b`, its batch C member, landed at `6fa7f03b2369c35cf4f386590027eaf6df085f3a`.
+- `disposition`: accepted on 2026-12-07: the [batch C handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-07c) reports the interpreter agreeing on the member's captures; not re-run here.
 
 <a id="spec-2026-12-04-03"></a>
 ### SPEC-2026-12-04-03 — A computation beside an index nomination reads the key as any field at every admitted placement, measured on kernel 31.3.1
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique)'s placement paragraph.
 - `delta`: Adds that a computation beside a nomination at each FC3c and FC4b placement reads the key in full validation and in the compute call as §B.4 and spec/09 state: a stored computed value in the nominating group is validation content, a stored copy of an empty key draws no generated finding, and a repeatable row's empty or duplicated key draws its finding in the compute call and clears the row's copy.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [computations-beside checkpoint](sources/fc3c-index-key-probes.md#src-fc3c-beside-computations) and its [controls](sources/fc3c-index-key-probes.md#src-fc3c-beside-computation-controls).
-- `acceptance`: a12-dmkits' interpreter agrees with both captures' rows, under the [computations-beside request](upstream/FC3C-BESIDE-COMPUTATIONS-UPSTREAM-PROPOSAL.md).
+- `acceptance`: a12-dmkits' interpreter agrees with both captures' rows, under the [computations-beside request](MODEL-ANALYSIS-CONTRACT.md#fc3c-beside-computations).
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `64299c43c48a4128bea1ea4994bfd665d51605a8`, its batch C member, landed at `6fa7f03b2369c35cf4f386590027eaf6df085f3a`.
+- `disposition`: accepted on 2026-12-07: the [batch C handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-07c) reports the interpreter agreeing on the member's captures; not re-run here.
 
 <a id="spec-2026-12-04-02"></a>
 ### SPEC-2026-12-04-02 — An untypeable index default is staged as written, `FieldValueAsNumber` raises on it, and a trimmed `sValue` holding a line break draws the line-break class, measured on kernel 31.3.1
