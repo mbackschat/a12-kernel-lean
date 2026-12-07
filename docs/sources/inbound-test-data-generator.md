@@ -2,6 +2,14 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-07d"></a>
+## Accepted the 2026-12-07 FC3c `pointers` handback: possibly-causing keys land at `test-data-v50`
+
+- `source`: Peer handback `a12-dmkits-agent-20261207T130512Z-fc3c-pointers-v50-handback`, with its evidence archive, SHA-256 `72ec436c282557d5a2ff80b74b4e1488aed1a9a0255940533ef81cbb1a15e8dd`, 483 of 483 members verified, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: the clean run is `a62d63e8e7977d004bcb35b51b5085b86b023b4b`, descending from batch C's landing `6fa7f03b` and from the interpreter's partial-Date count correction `c221c3e9`; the landing is `0286433d00cd7e58d4a2ed38b9120ab445f4b286`, its descendant, changing one admission test only. The pin is a12-kernel-lean `cd294fedf4f4aa248733bca881caaf091c94d8b0`.
+- `gates`: [FC3c pointers](../MODEL-ANALYSIS-CONTRACT.md#fc3c-pointers)' interpreter projection writes `IKey`'s key at `wNoMatch` on both possibly-causing members and omits it elsewhere; 36 schema specimens validate, and every other result byte equals the `test-data-v49` writer's. The exit suite at `a62d63e8` passed 3,307 of 3,312 tests, with two failures and three skips: a temporal timeout settled on its class's same-revision retry, and an assertion still expecting address-only cause members passed at `0286433d` after its update; the full suite was not rerun. Its copies of the [possibly-causing key](fc3c-index-key-probes.md#src-fc3c-pointers-ikey) and FC3 index-control captures' manifests equal this repository's. Not re-run here.
+- `waived`: physical mutation, native qualification and cumulative solver campaigns, waived at issue; no timeout waiver was needed.
+
 <a id="src-inbound-2026-12-07c"></a>
 ## Accepted the 2026-12-07 batch C handback: five requests land `test-data-v45` to `test-data-v49` as one profile
 
