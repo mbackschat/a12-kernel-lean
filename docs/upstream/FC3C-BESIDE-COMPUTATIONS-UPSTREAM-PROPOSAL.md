@@ -4,7 +4,7 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model holding a computation beside an index nomination, wherever FC3c or FC4b admits that nomination, when its computations' generated rules are rules the profile admits beside it. It does so under a new profile `test-data-v45`, defined by [FC3c and FC4b computations beside index nominations](../MODEL-ANALYSIS-CONTRACT.md#fc3c-beside-computations): `test-data-v44` with the `indexRoles` and `nestedRepetition` refusals of a computation beside a nomination lifted for exactly a model that `test-data-v45`'s `new` admits and its `refused` does not refuse. Q3 and a partial call keep their refusals.
+The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model holding a computation beside an index nomination, wherever FC3c or FC4b admits that nomination, when its computations' generated rules are rules the profile admits beside it. It does so under a new profile `test-data-v45`, defined by [FC3c and FC4b computations beside index nominations](../MODEL-ANALYSIS-CONTRACT.md#fc3c-beside-computations): `test-data-v44` with the `indexRoles` and `nestedRepetition` refusals of a computation beside a nomination lifted for exactly a model that `test-data-v45`'s `new` admits and its `refused` does not refuse. Q3 keeps its refusal, and a partial call draws the refusal the contract's `profile` gives it.
 
 The work builds on the newest profile the requests before it land, at least the FC10b merged request's `test-data-v44`; should another request take this number first, it takes the next free number, as the `Profile and bytes` paragraph states.
 
@@ -22,7 +22,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 In short, the contract deciding where this is shorter:
 - Admitted: a computation beside a nomination FC3c or FC4b admits, where replacing each computation by its generated rule leaves a model `test-data-v44` admits.
 - Each computation acts as its generated rule beside the nomination's checks. A stored computed value in the nominating group is content for its check, and a stored copy of an empty key draws no generated finding.
-- Measured: a bare copy of a String, Date or Boolean key at seven placements, as the contract's `measured` lists. Every other new model is assumed alike, **unverified**. A keyed read in a computation, Q3 and a partial call stay refused.
+- Measured: a bare copy of a String, Date or Boolean key at eight placements, as the contract's `measured` lists. Every other new model is assumed alike, **unverified**. A keyed read in a computation, Q3 and a partial call stay refused.
 
 ## Responsibilities
 
@@ -33,7 +33,7 @@ In short, the contract deciding where this is shorter:
     - the generator result's and Q2-P9's explanation's `contractRevision`, and Q2-P10's result's own `contractRevision`, each of which reads the a12-kernel-lean revision the sending message pins;
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
-    - every Q1 and Q2 result that `test-data-v44` answers with `indexRoles` or `nestedRepetition` for a model that `test-data-v45`'s `new` admits and its `refused` does not refuse, now an answer or the first refusal later in the order than the one it drew; a model a refusal earlier in the order answers keeps it.
+    - every Q1 and Q2 result, a partial call's included, that `test-data-v44` answers for a model holding a construct `test-data-v45`'s `profile` admits, now as `test-data-v45`'s `profile` states: the answer `test-data-v44`'s admission check gives when run in its existing order with this request's admissions applied, an answer, the first refusal later in that order, or the same refusal written as that check already writes it for the first construct it still refuses, its detail included; a model a refusal earlier in the order answers keeps it.
 
     Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as does Q3's `computationContractRevision`. Schema descriptions follow.
   - `unchanged`: for every other input `test-data-v44` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.

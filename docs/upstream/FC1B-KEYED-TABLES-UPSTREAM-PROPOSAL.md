@@ -35,7 +35,7 @@ In short, the contract deciding where this is shorter:
     - the generator result's and Q2-P9's explanation's `contractRevision`, Q2-P10's result's own `contractRevision`, and Q3's run-identity `contractRevision`, each of which reads the a12-kernel-lean revision the sending message pins;
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
-    - every Q1 and Q2 result that `test-data-v48` answers with a refusal for a model `new` admits, now an answer or the first refusal later in the order than the one it drew;
+    - every Q1 and Q2 result, a partial call's included, that `test-data-v48` answers for a model holding a construct `test-data-v49`'s `profile` admits, now as `test-data-v49`'s `profile` states: the answer `test-data-v48`'s admission check gives when run in its existing order with this request's admissions applied, an answer, the first refusal later in that order, or the same refusal written as that check already writes it for the first construct it still refuses, its detail included; a model a refusal earlier in the order answers keeps it;
     - every Q3 result that `test-data-v48` answers with `indexRoles` or `nestedRepetition` for a model `tables` admits, now its answers per target, a target neither arm admits drawing `computationConstruct` with its detail, or the first refusal later in the order.
 
     Q2-P11's own contract-revision field keeps its pin. Q3's `computationContractRevision`, and the schema constant naming it, read the a12-kernel-lean revision the sending message pins. Schema descriptions follow.
