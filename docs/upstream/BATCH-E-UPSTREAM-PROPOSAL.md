@@ -10,7 +10,7 @@ The owner, as a12-dmkits' owner, asks for three widenings, implemented as one ba
 - [`test-data-v56`, FC4b keyed lists below an outer key, selection below a key, and joins beside nesting](../MODEL-ANALYSIS-CONTRACT.md#fc4b-keyed-lists);
 - [`test-data-v57`, FC3d line-break index defaults](../MODEL-ANALYSIS-CONTRACT.md#fc3d-line-break-defaults).
 
-Together they admit 26 of the 31 refusals the [FC12 screen](../PLAN.md#q2-full-coverage-programme) leaves after batch D:
+Together they admit 28 of the 31 refusals the [FC12 screen](../PLAN.md#q2-full-coverage-programme) leaves after batch D:
 
 | Profile and member | Models it closes |
 |---|---|
@@ -20,6 +20,7 @@ Together they admit 26 of the 31 refusals the [FC12 screen](../PLAN.md#q2-full-c
 | v55 `extractors` | `KR` |
 | v55 `kinds` | `KLCoKind`, `TK` |
 | v55 `generated` | `QKey`, `QKeyRoot` |
+| v55 `group targets` | `KR1`, `KR3` |
 | v56 `lists` | `GAtl`, `GNo`, `GNoMiss`, `SNone`, `SSum`, and `QKeyGroup` with v55 `generated` |
 | v56 `below` | `BKPlain` |
 | v56 `joins` | `rule-d2td` |
@@ -39,7 +40,7 @@ Together they admit 26 of the 31 refusals the [FC12 screen](../PLAN.md#q2-full-c
   - resolves a parent-declared computation's generated rule as a join;
   - encodes `+` over joined rows and over keyed Number operands;
   - admits a keyed read in a generated rule wherever it admits one in an authored rule, plus the `generated` positions;
-  - extends its keyed positions, placements, key kinds and nested keyed lists to the members;
+  - extends its keyed positions, placements, key kinds and nested keyed lists to the members, and admits a keyed group presence's group target at its row-1 address;
   - reads a star inside a joined side at the joined row;
   - stages a line-break default as it stages a padded one.
 - **Profile and bytes.** `test-data-v57` replaces `test-data-v54`, which retires, and `test-data-v57-with-smt2` replaces `test-data-v54-with-smt2`. Should another request take any of these numbers first, this batch takes the next free numbers, as each `profile` states. A model `test-data-v54` admits keeps its bytes apart from the profile name.
@@ -47,10 +48,10 @@ Together they admit 26 of the 31 refusals the [FC12 screen](../PLAN.md#q2-full-c
 
 ## Acceptance gates
 
-1. **Admission and answers.** At zero budget none of the 26 models answers `unsupported`. At default budgets:
+1. **Admission and answers.** At zero budget none of the 28 models answers `unsupported`. At default budgets:
    - `model generate-test-data` and `model detect-contradictions` answer `verifiedSat` over `CjD`, `SRoot`, `SRootMiss`, `KDDNotF`, `KDFNotF`, `KDRNotF`, `KR`, `GAtl`, `GNo`, `GNoMiss`, `SNone`, `SSum`, `UBreakOnly` and `UBreakT`;
    - `model detect-contradictions` answers `verifiedSat` over `CpD` and `CpS`;
-   - `KLCoKind`, `TK`, `BKPlain` and `rule-d2td` answer as their sections expect. A different answer is reported, not failed, since those expectations are derived.
+   - `KLCoKind`, `TK`, `KR1`, `KR3`, `BKPlain` and `rule-d2td` answer as their sections expect. A different answer is reported, not failed, since those expectations are derived.
 2. **Contradiction.**
    - `JArU` answers `solverReportedUnsatWithinBounds`, its explanation naming exactly its nine rules.
    - `NKListU` answers `solverReportedUnsatWithinBounds`, its explanation naming exactly `VReq`, `Atl`, `SumZ` and `Pos`.
@@ -76,5 +77,4 @@ One message naming:
 
 - From FC3c: a joined computation reading a third repeatable group, a keyed read beside the pair, or two kinds across the pair (`K22j_DM`, `SC8R_DM`); arithmetic by operators other than `+`.
 - From FC4b: keyed lists or selection over a fixed or root key group, and one-sided frame joins (`R28_DM`).
-- From SG29: the bare group target (`KR1`, `KR3`).
 - Generally: partial calls over a new model, a computation reading a line-break key, and Q3.
