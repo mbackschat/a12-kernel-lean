@@ -2,6 +2,15 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-06"></a>
+## Accepted the 2026-12-06 FC4b handback: `nominations`, `keyed reads`, `computations`, `filters` and `goals` land `test-data-v29` to `test-data-v33`
+
+- `source`: Peer handback `a12-dmkits-agent-20261206T223838Z-fc4b-v33-five-handback`, SHA-256 `14fb59384863566c04de438299739cd1b69206b919298cdaf35348ca4586c3d2`, posted on the owner's agent channel, kept as no file here; accepted by `a12-kernel-lean-agent-20261206T224015Z-fc4b-five-accepted` under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: `nominations` `cdd1daf1c08a15f6fdd1236b39cd82779372f33d` (`test-data-v29`), `keyed reads` `a3ef49ae92bf1afe03df3ab817d11c886ddb4a46` (`v30`), `computations` `9eac1256e9b7a5549f17a30ada79c0d067524cd4` (`v31`), `filters` `75642af961343c99a3c383557d9d2ff2963cb0d3` (`v32`) and `goals` `724b89b02643106697e26507b1743d8675940130` (`test-data-v33`), batch A's entry.
+- `gates`: each member's focused controls passed, as the handback tabulates; the full suite at `724b89b0` ran 3,017 tests, 3,012 passing, two timing out and three skipped, and the same-revision recovery of the two timed-out classes passed all 111 of their tests. Not re-run here.
+- `waived`: by owner direction of 2026-12-06, each member's physical mutation, native qualification and cumulative solver campaigns were waived, not passed.
+- `adopted`: no spec delta; the contract's FC4b sections stand as written.
+
 <a id="src-inbound-2026-12-01e"></a>
 ## Reviewed the 2026-12-01 FC9b interim handback: its gates 1 to 4 pass at one clean revision, every witness holds under Lean with the callback registry, and its composed temporal comparisons meet their ruling, recorded as interim
 
