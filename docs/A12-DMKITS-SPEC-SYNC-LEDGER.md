@@ -112,26 +112,26 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-12-02-07"></a>
 ### SPEC-2026-12-02-07 — Group lists, group counts and side group operands read a keyed join's rows as fixed groups, measured on kernel 31.3.1
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/07 §2.4](../spec/07-repetition-and-iteration.md#24-reading-the-joined-row)'s group-presence paragraph.
 - `delta`: Adds that `GroupsNotCollectivelyFilled`, `NoGroupFilled`, `NotAllGroupsFilled` and `NumberOfFilledGroups` over the sides follow from the sides' presences at the joined row, the negative lists over both sides alone drawing `MVK_PARALLEL_ITERATION_INVALID`; that a side named in a field list or `NumberOfFilledFields` means its fields at the joined row, its key included; and that a starred operand of a side counts every row of that side, `AllGroupsFilled` over a starred side drawing `MVK_NO_WILDCARDS_G_ALLOWED`. Message references and types of these leaves are unmeasured.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [group-list checkpoint](sources/fc3c-index-key-probes.md#src-fc3c-join-group-lists).
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's 224 rows, or records why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `d4f1b8ca17149dd72f961b9621acd80e5345e6dc`, batch A's landing, its interpreter comparisons bound at `f944f6506bacfc9e4ccaf4fb565227bc4ef8f5c6`.
+- `disposition`: accepted on 2026-12-07: the [batch A handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-07) reports the interpreter agreeing on the capture's rows, none corrected; not re-run here.
 
 <a id="spec-2026-12-02-06"></a>
 ### SPEC-2026-12-02-06 — Group presence and field lists read a keyed join's rows as fixed groups, measured on kernel 31.3.1
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/07 §2.4](../spec/07-repetition-and-iteration.md#24-reading-the-joined-row)'s lead paragraph and its group-presence paragraph.
 - `delta`: Adds that `GroupNotFilled` of either side fires exactly where the join leaves that side unmatched, the error side's at its `-5` address, never beside a key-only partner row; and that the field lists over one field of each side follow the fixed-group reading on kernel 31.3.1, `AtLeastOneFieldFilled`, `FieldsNotCollectivelyFilled` and `NotAllFieldsFilled` beside the partner's presence firing at the error side's `-5` address for a key only the partner carries, and `NoFieldFilled` beside the error side's `GroupFilled` firing on key-only rows. Longer lists and starred or group operands are unmeasured.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [list-leaf checkpoint](sources/fc3c-index-key-probes.md#src-fc3c-join-list-leaves).
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's 542 rows, or records why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `d4f1b8ca17149dd72f961b9621acd80e5345e6dc`, batch A's landing, its interpreter comparisons bound at `f944f6506bacfc9e4ccaf4fb565227bc4ef8f5c6`.
+- `disposition`: accepted on 2026-12-07: the [batch A handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-07) reports the interpreter agreeing on the capture's rows, none corrected; not re-run here.
 
 <a id="spec-2026-12-02-05"></a>
 ### SPEC-2026-12-02-05 — A keyed join reads a field outside its pair once per visit
@@ -184,14 +184,14 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-12-02-01"></a>
 ### SPEC-2026-12-02-01 — Two join keys pair exactly when their kinds share a class, in either direction, Confirm and custom keys joining at runtime
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/07 §2.2](../spec/07-repetition-and-iteration.md#22-static-gates)'s key-kind paragraph and its runtime sentence.
 - `delta`: replaces the table measured in one direction, its reverses unmeasured, by a class rule measured over all 121 ordered pairs of eleven kinds: String with a String-based custom type, Number, Enumeration, Boolean, Confirm, the four temporal kinds together, and date range; every other pair draws `MVK_ERROR_FIELD_INVALID_INDEX_TYPE` in both directions. Adds that two equal Confirm keys and two equal custom keys join, and that a custom key its type rejects keys no row. a12-dmkits' KERNEL-FINDINGS already reads the pairing as a base-type match; this measures what its rows left to source reading.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [join-kind checkpoint](sources/fc3c-index-key-probes.md#src-fc3c-join-kinds).
 - `acceptance`: a12-dmkits' static checker agrees with the capture's `model-check.json` on every `JX` model, and its interpreter with `JKConf`'s and `JKCust`'s rows, or each records why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `d4f1b8ca17149dd72f961b9621acd80e5345e6dc`, batch A's landing, its interpreter comparisons bound at `f944f6506bacfc9e4ccaf4fb565227bc4ef8f5c6`.
+- `disposition`: accepted on 2026-12-07: the [batch A handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-07) reports the interpreter agreeing on the capture's rows, none corrected; not re-run here.
 
 <a id="spec-2026-12-01-03"></a>
 ### SPEC-2026-12-01-03 — A repeated group ends its loop at an iteration matching no text, even below its minimum
@@ -523,14 +523,14 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-11-19-04"></a>
 ### SPEC-2026-11-19-04 — Every index placement and spelling arms its own group kind's checks, and a repeatable root's index alone is admitted, measured
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique), [spec/07 §1.5](../spec/07-repetition-and-iteration.md#15-error-field-admission)'s root-group cascade bullets and [spec/01](../spec/01-data-model.md#index-and-sort-nomination-admission)'s runtime nomination bullet.
 - `delta`: Adds that a nomination arms its own group kind's checks wherever it lies, at any depth, the repeatable root and the non-repeatable root's own nomination included, independently of any other nominations, that a path-spelled nomination arms at runtime the checks of its group's own field its last segment names, wherever the path lands, as spec/01's admission account resolves it, and narrows spec/07's statement that a repeatable root carrying an index draws `MVK_MULTIPLE_INDEX_FIELDS` to the measured model, whose cross-reading chain then holds two indexed groups. A Number key at depth, a fixed key's content gate over content nested below its group and compositions not measured are assumed, **unverified**.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [placements](sources/fc3c-index-key-probes.md#src-fc3c-placements), [placement content](sources/fc3c-index-key-probes.md#src-fc3c-placement-content), [placement controls](sources/fc3c-index-key-probes.md#src-fc3c-placement-controls), [spellings](sources/fc3c-index-key-probes.md#src-fc3c-spellings), [second nominations](sources/fc3c-index-key-probes.md#src-fc3c-second), [root](sources/fc3c-index-key-probes.md#src-fc3c-root) and [depth](sources/fc3c-index-key-probes.md#src-fc3c-depth); the narrowed statement's Kernel 30.8.1 [checkpoint](sources/model-structure-and-declaration-probes.md#src-error-target-declaration).
 - `acceptance`: a12-dmkits' interpreter agrees with the seven captures' rows, each under the FC3c request owning its placement: `placements`, `second`, `spellings`, `root` and `depth`, the joins `PJoin0`'s and `PJoinDeep`'s rows under FC3c's `joins`.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: `2bc4ca6c53f26f0dc53f0d7a132950119504e5c8`, for the placement, placement-content, placement-control and spelling captures; `0a6111a5b4cf95fc37b03fffaf13129b75d696aa`, `626542d7d61126bca8c168a083f3183c78734e22` and `086e68b121bf5273a5723f8fc5a26114175552dc`, for the second-nomination, join and root captures; `e386ec1efacf3adf7796ec5896d1f2a13cbc0cd5` and `67a76aad05b6d7bf364b5cfaa24b104725f61594`, for the depth capture.
-- `disposition`: open; the `placements` and `spellings` portion is accepted by the [FC3c checkpoint review](sources/inbound-test-data-generator.md#src-inbound-2026-11-27), the interpreter corrected at `ce343e45f` and agreeing with `placements`' 84 rows and `spellings`' 94; the `second` and `root` portions and `PJoin0`'s rows under the first `joins` are accepted by the [`root` checkpoint review](sources/inbound-test-data-generator.md#src-inbound-2026-11-28), the interpreter agreeing uncorrected with `second`'s 101 rows, the first `joins`' 41 and `root`'s 40; the `depth` portion is accepted by the [FC3c final checkpoint review](sources/inbound-test-data-generator.md#src-inbound-2026-11-29d), the interpreter agreeing uncorrected with `depth`'s 57 rows. `PJoinDeep`'s rows remain: `depth` refuses its join beside a further nomination and both `joins` requests leave that join refused, so no landed request reads them.
+- `reviewed a12-dmkits revision`: `2bc4ca6c53f26f0dc53f0d7a132950119504e5c8`, for the placement, placement-content, placement-control and spelling captures; `0a6111a5b4cf95fc37b03fffaf13129b75d696aa`, `626542d7d61126bca8c168a083f3183c78734e22` and `086e68b121bf5273a5723f8fc5a26114175552dc`, for the second-nomination, join and root captures; `e386ec1efacf3adf7796ec5896d1f2a13cbc0cd5` and `67a76aad05b6d7bf364b5cfaa24b104725f61594`, for the depth capture; `d4f1b8ca17149dd72f961b9621acd80e5345e6dc`, batch A's landing, its interpreter comparisons bound at `f944f6506bacfc9e4ccaf4fb565227bc4ef8f5c6`, for `PJoinDeep`.
+- `disposition`: the `placements` and `spellings` portion is accepted by the [FC3c checkpoint review](sources/inbound-test-data-generator.md#src-inbound-2026-11-27), the interpreter corrected at `ce343e45f` and agreeing with `placements`' 84 rows and `spellings`' 94; the `second` and `root` portions and `PJoin0`'s rows under the first `joins` are accepted by the [`root` checkpoint review](sources/inbound-test-data-generator.md#src-inbound-2026-11-28), the interpreter agreeing uncorrected with `second`'s 101 rows, the first `joins`' 41 and `root`'s 40; the `depth` portion is accepted by the [FC3c final checkpoint review](sources/inbound-test-data-generator.md#src-inbound-2026-11-29d), the interpreter agreeing uncorrected with `depth`'s 57 rows. `PJoinDeep`'s rows, the last portion, are accepted with [FC3c joins other](upstream/FC3C-JOINS-OTHER-UPSTREAM-PROPOSAL.md)'s `further nominations` at batch A's landing `d4f1b8ca17149dd72f961b9621acd80e5345e6dc` on 2026-12-07, the [batch A handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-07) reporting the interpreter agreeing uncorrected; not re-run here.
 
 <a id="spec-2026-11-19-03"></a>
 ### SPEC-2026-11-19-03 — Keyed reads: an absent or empty fixed instance is a clean no-match, a keyed group presence may report on its group, and a keyed level is not iterated, measured
