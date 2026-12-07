@@ -66,8 +66,8 @@ private def scalar : Option (List Answers × Bool) := do
   let follows ← (tables.map (followsScanOver all ·)).mapM id
   pure (answers, follows.all id)
 
-/-- `QScalar.json` agrees with the Kernel on every row. Over the whole searched domain, not only the captured
-documents: `DownNo`'s first alternative never holds, since every `G` below −2 floors to −3 or lower; `UpNo`'s,
+/-- `QScalar.json` agrees with the Kernel on every row. Derived by hand over the whole searched domain, which this
+example does not check, **unverified**: `DownNo`'s first alternative never holds, since every `G` below −2 floors to −3 or lower; `UpNo`'s,
 since every `X` above 2 rounds up to 3 or more; `AccNo`'s, since every `G` above −2.5, an absent one reading 0, rounds to −2, −1 or 0;
 `DownDigNo`'s, since every `Y` below 2.6 floors to 2.5 or less at one place; those of `AbsPoi`, `AccPoi` and `FvnPoi`,
 since `Src` reads 0 wherever it is not poisoned and `EnP` holds at most 12. `AbsNone`'s second is never selected,

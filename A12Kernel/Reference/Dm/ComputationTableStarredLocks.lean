@@ -65,8 +65,8 @@ private def starred : Option (List Answers × Bool) := do
     (rowPlaces.map fun (t, row) => followsScanOver (rowOutcomes all row s!"{t}GuardS") t)).mapM id
   pure (root ++ perRow, follows.all id)
 
-/-- `QStarred.json` agrees with the Kernel on every row. Over the whole searched domain, not only the captured
-documents: no first alternative aborts or leaves a gap. `CatNotAllE`'s never holds, a row outside `High` being a
+/-- `QStarred.json` agrees with the Kernel on every row. Derived by hand over the whole searched domain, which this
+example does not check, **unverified**: no first alternative aborts or leaves a gap. `CatNotAllE`'s never holds, a row outside `High` being a
 row in `Low`; `CatFfvOrd`'s, the first filled row holding `X` 1 and so being no `c` row, whose `X` sum to 0;
 `RdCatOpE`'s, `CatOp` being filled only with a `G` filled; `AlogFE`'s and `AlogFU`'s, a selected row's `X`, or `Y`,
 filled while none is; `AlogU`'s, some row's `X` filled while none is. The row tables' first alternatives hold only

@@ -141,8 +141,8 @@ private def temporal : Option (List Answers × Bool) := do
     (["R", "R[2]"].map fun row => followsScanOver (rowOutcomes all row "RowVfGuardS") "RowVf")).mapM id
   pure (root ++ perRow, follows.all id)
 
-/-- `QTemporal.json` agrees with the Kernel on every row. Over the whole searched domain, not only the captured
-documents: `VfEmpty`'s, `DrNeRgEmpty`'s and `DrNeEmpty`'s first alternatives never hold, each requiring an unfilled
+/-- `QTemporal.json` agrees with the Kernel on every row. Derived by hand over the whole searched domain, which this
+example does not check, **unverified**: `VfEmpty`'s, `DrNeRgEmpty`'s and `DrNeEmpty`'s first alternatives never hold, each requiring an unfilled
 side to compare, nor does `DrRevEq`'s, a reversed pair never equal to a stored ordered one; only `CS`'s poison at `A` 3,
 through `DrCs` and `RdDrC`, and the reversed range rejected at `Dr`, through its readers `RdDr`, `RdDrNoE` and
 `RdDrNoS`, abort; and `RowVf` holds only at `R[2]`, by its `CurrentRepetition` conjunct. -/
@@ -294,9 +294,9 @@ private def positions : Capture :=
     request := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/request-QTempPos.json"
     artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/artifact-QTempPos.json" }
 
-/-- `QTempPos` agrees with the Kernel on every row, every target following its scan. Over the whole searched domain:
+/-- `QTempPos` agrees with the Kernel on every row, every target following its scan. Over the captured documents:
 `CtorEqCNo`'s first alternative never holds; only a reversed construction, rejected at `Dr` and `DrC`, and `CN`'s
-poison at `A` 3 through `DrC` abort. -/
+poison at `A` 3 through `DrC` abort. A shift past year 9999 or below the Gregorian floor is not captured. -/
 example : (do
     let all ← agreedOutcomes positions.model positions.request positions.artifact
     let answers ← positionTables.mapM (answersOver all ·)

@@ -125,8 +125,8 @@ private def aggregates : Option (List Answers × Bool) := do
     (["R", "R[2]"].flatMap fun row => rowTables.map (followsScanOver (rowOutcomes all row "RowSpGuardS") ·))).mapM id
   pure (root ++ perRow.flatten, follows.all id)
 
-/-- `QAggregates.json` agrees with the Kernel on every row. Over the whole searched domain, not only the captured
-documents: `SpNone`'s first alternative always holds, since `RN` never holds a value, so its second is never
+/-- `QAggregates.json` agrees with the Kernel on every row. Derived by hand over the whole searched domain, which this
+example does not check, **unverified**: `SpNone`'s first alternative always holds, since `RN` never holds a value, so its second is never
 selected; those of `SpPoi`, `SpPoiR` and `RdSpP` never hold, since two rows' products sum to at most 162 and
 none is negative; only the reads of `RC`, through `SpPoi`, `SpPoiR`, `SpRc` and `OpSpP`, and of `OpSpB`, past
 its bound of 5, abort; and `RowLater` holds only at `R`, `RowEarlier` and `RowStop` only at `R[2]`, by their

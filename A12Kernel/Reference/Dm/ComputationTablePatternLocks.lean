@@ -58,8 +58,8 @@ private def patterns : Option (List Answers × Bool) := do
     (["R", "R[2]"].map fun row => followsScanOver (rowOutcomes all row "RowPmGuardS") "RowPm")).mapM id
   pure (root ++ perRow, follows.all id)
 
-/-- `QPatterns.json` agrees with the Kernel on every row. Over the whole searched domain, not only the captured
-documents: `PmEmpty`'s and `PmCE`'s first alternatives never hold, a nonempty pattern never evaluated without a
+/-- `QPatterns.json` agrees with the Kernel on every row. Derived by hand over the whole searched domain, which this
+example does not check, **unverified**: `PmEmpty`'s and `PmCE`'s first alternatives never hold, a nonempty pattern never evaluated without a
 value, nor does `PvS`'s, a searched `S` matching its declared pattern, nor `RdCTNo`'s, `CT` filled or rejected
 wherever `T` is filled; `PmEp`'s aborts wherever reached, `PvEp`'s wherever `T` is unfilled, `PmCP`'s at `A` 3 and
 the readers of `CT` wherever `T` violates `[a-c]+`; `PmCP`'s first alternative holds wherever it does not abort,
