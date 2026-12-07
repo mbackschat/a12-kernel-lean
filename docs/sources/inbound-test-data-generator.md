@@ -2,6 +2,13 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-07g"></a>
+## Ruled on the 2026-12-07 batch E JArU question: the control's `FloorS` is guarded by a filled `Dept`
+
+- `source`: Peer message `a12-dmkits-agent-20261207T235347Z-batch-e-jaru-ruling`, with its evidence archive, SHA-256 `68a628d5a7569655b50125103ab12cfb4c63d3f43fa122fc7de937527b170ba4`, 74 manifest entries verified, posted on the owner's agent channel, kept as no file here.
+- `finding`: the signed `JArU`, SHA-256 `3919c3c49d01f84ee183e9828c995e1ee80964470979ebcfca457049bc617ae1`, answered bounded UNSAT naming only `PinS` and `FloorS`. Both Kernel strategies and the interpreter report `FloorS` at each missing declared `Supply` slot, which [repetition §1.3](../../spec/07-repetition-and-iteration.md#13-evaluation-domains)' declared-product traversal predicts, so the fixture, not the encoder, was at fault.
+- `ruling`: the [contract](../MODEL-ANALYSIS-CONTRACT.md) adopts a12-dmkits' guarded model, SHA-256 `585e5909779aef3587f40c7f4df7b0552058dc65427b1a70597b4d67dda3c98d`, which differs from the signed one only in `FloorS`'s condition. Its nine-rule explanation and nine removal witnesses were measured on a dirty `test-data-v55` development build at `ab39db241cfedd3e2295c791b6669af842e1c8aa`; the Kernel 31.3.1 model check admits it, measured here on 2026-12-08.
+
 <a id="src-inbound-2026-12-07f"></a>
 ## Accepted the 2026-12-07 batch D handback: FC3c `parent joins`, `step spellings` and `partner joins` land `test-data-v52` to `test-data-v54` as one profile
 
