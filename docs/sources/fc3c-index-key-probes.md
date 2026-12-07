@@ -13,6 +13,14 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `limits`: one index level; String and one-value Enumeration keys; a Number keyed target only.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3-index-controls-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3-index-controls-2026-11-14/MANIFEST.sha256) SHA-256 `bbf83368cbad7b35b66a7dcada63ae31d1065375fe7f22470fbc478040eca126`.
 
+<a id="src-fc3c-pointers-ikey"></a>
+#### On kernel 31.3.1 a keyed no-match's possibly-causing members carry the missed key, and the member it does not resolve carries none, measured 2026-12-07
+
+- `producer`: a12-dmkits `eb90df0d619faa089b0c9bbcb27d11533d9d3de2`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.16.0`, Kernel `31.3.1` built and runtime; the [IKey checkpoint](#src-fc3-index-controls)'s request, SHA-256 `6b32c401c98fe8d1e8095dfe87071cfcc14567cb17caa91f2536d585880fd382`, rerun through `:adapter:kernelProbe`, whose artifact v2 writes `possiblyCausing`; both engines agreeing on every row, `source.state: CLEAN`.
+- `runtime`: on `wNoMatch`, whose key `c` no row of `R` carries, each of the two messages groups `/P[1]/R[-5]/K` and `/P[1]/R[-5]/V` as one possibly-causing group, each member with repetition vector `[1,-5,1]` and `semanticIndexValueForUnknownIndexGroup` `c`, and `P/Q` as a second group whose member carries no key. The raw artifact's SHA-256 is `bb32bcc6dd4d4514bc50f081ce9b9f933496ebf8f0b9752eda6478d1dffd79d2`, the one a12-dmkits' handback of 2026-12-06 reports for its own run; it differs from the retained bytes only in the 12 redacted `message` values.
+- `limits`: one index level, a String key and a plain keyed read; a joined row's unmatched side is not measured.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-pointers-2026-12-07/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-pointers-2026-12-07/MANIFEST.sha256) SHA-256 `eaa3cee9384050a451b7613cd3fd25cc7d0723226af254e0e2efb2843e2a78b5`.
+
 <a id="src-fc3-keyed-read-gates"></a>
 #### On kernel 31.3.1 a keyed read admits every temporal declaration class and refuses a partial precision, as the plain read does, measured 2026-11-14
 

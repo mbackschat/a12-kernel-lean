@@ -1,0 +1,635 @@
+{
+  "schemaVersion": 2,
+  "producer": {
+    "dmtoolVersion": "0.16.0",
+    "kernel": {
+      "builtAgainst": "31.3.1",
+      "runtime": "31.3.1"
+    },
+    "source": {
+      "revision": "eb90df0d619faa089b0c9bbcb27d11533d9d3de2",
+      "state": "CLEAN"
+    }
+  },
+  "request": {
+    "model": "IKey.json",
+    "locale": "en_US",
+    "clock": "2026-11-14T23:30:00.700Z"
+  },
+  "rows": [
+    {
+      "name": "wOnly",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "ReadQ",
+              "field": "P/Q",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "fillToFix": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "/P[1]/R[-5]/K",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "/P[1]/R[-5]/V",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/Q",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                []
+              ]
+            },
+            {
+              "code": "ZeroQ",
+              "field": "P/Q",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "fillToFix": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "/P[1]/R[-5]/K",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "/P[1]/R[-5]/V",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/Q",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                []
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "ReadQ",
+              "field": "P/Q",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "fillToFix": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "/P[1]/R[-5]/K",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "/P[1]/R[-5]/V",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/Q",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                []
+              ]
+            },
+            {
+              "code": "ZeroQ",
+              "field": "P/Q",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "fillToFix": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "/P[1]/R[-5]/K",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "/P[1]/R[-5]/V",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/Q",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                []
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wRow",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "ReadQ",
+              "field": "P/Q",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "fillToFix": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "/P[1]/R[-5]/K",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "/P[1]/R[-5]/V",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/Q",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                []
+              ]
+            },
+            {
+              "code": "ZeroQ",
+              "field": "P/Q",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "fillToFix": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "/P[1]/R[-5]/K",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "/P[1]/R[-5]/V",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/Q",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                []
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "ReadQ",
+              "field": "P/Q",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "fillToFix": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "/P[1]/R[-5]/K",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "/P[1]/R[-5]/V",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/Q",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                []
+              ]
+            },
+            {
+              "code": "ZeroQ",
+              "field": "P/Q",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "fillToFix": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "/P[1]/R[-5]/K",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "/P[1]/R[-5]/V",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/Q",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                []
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wMatch",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": []
+        }
+      ]
+    },
+    {
+      "name": "wNoMatch",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "ReadQ",
+              "field": "P/Q",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "fillToFix": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "/P[1]/R[-5]/K",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup": "c"
+                  },
+                  {
+                    "path": "/P[1]/R[-5]/V",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup": "c"
+                  }
+                ],
+                [
+                  {
+                    "path": "P/Q",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "ZeroQ",
+              "field": "P/Q",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "fillToFix": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "/P[1]/R[-5]/K",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup": "c"
+                  },
+                  {
+                    "path": "/P[1]/R[-5]/V",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup": "c"
+                  }
+                ],
+                [
+                  {
+                    "path": "P/Q",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "ReadQ",
+              "field": "P/Q",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "fillToFix": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "/P[1]/R[-5]/K",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup": "c"
+                  },
+                  {
+                    "path": "/P[1]/R[-5]/V",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup": "c"
+                  }
+                ],
+                [
+                  {
+                    "path": "P/Q",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "ZeroQ",
+              "field": "P/Q",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "fillToFix": [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Q"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "/P[1]/R[-5]/K",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup": "c"
+                  },
+                  {
+                    "path": "/P[1]/R[-5]/V",
+                    "repetitionIndexes": [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup": "c"
+                  }
+                ],
+                [
+                  {
+                    "path": "P/Q",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
