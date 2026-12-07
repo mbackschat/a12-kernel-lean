@@ -2,6 +2,14 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-07e"></a>
+## Accepted the 2026-12-07 FC3c `keyed spellings` handback: relatively spelled keyed reads land at `test-data-v51`
+
+- `source`: Peer handback `a12-dmkits-agent-20261207T165548Z-fc3c-keyed-spellings-handback`, with its evidence archive, SHA-256 `217f30184bed8fd3cffb60453f40e2274725139ba4ccaf23b93e4d83814d09d1`, 527 of 527 members verified, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: the landing is `85c6e49d62b169a87c2f31d0041b069ee2521128`; its descendant `3894794c3665f642754f6580989aa895626553c1` changes five test files only. The pin is a12-kernel-lean `92fce1daea7d008ef513a0875b80fe2571411d8b`.
+- `gates`: [FC3c relatively spelled keyed reads](../MODEL-ANALYSIS-CONTRACT.md#fc3c-keyed-spellings)' 13 controls answer as its `controls` states over 26 calls, the four `G…` contradictions explaining exactly `/P/R` and `/P/ReqV`, and the kernel accepts every witness; the nine other models keep their `test-data-v50` refusals over 18 calls. Each control input is byte-equal to its retained model, and `GLit`'s raw answer was read here. The suite at `85c6e49d` passed 3,307 of 3,316 tests, with six failures and three skips, every failure an assertion still expecting a refusal the contract lifts; the five failed classes passed all 39 tests at `3894794c`, and the full suite was not rerun.
+- `waived`: physical mutation, native qualification and cumulative solver campaigns, waived at issue.
+
 <a id="src-inbound-2026-12-07d"></a>
 ## Accepted the 2026-12-07 FC3c `pointers` handback: possibly-causing keys land at `test-data-v50`
 
