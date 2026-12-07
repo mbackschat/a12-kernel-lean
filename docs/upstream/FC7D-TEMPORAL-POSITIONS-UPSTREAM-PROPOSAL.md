@@ -50,7 +50,8 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
 
    | Target | `guarded` | `selected(1)`, `selected(2)` | `overlap(1, 2)` | `gap` | `aborts` |
    |---|---|---|---|---|---|
-   | `AmFT`, `AmLT`, `AyLT`, `AyPyT`, `DmFT`, `DyLT`, `DmET`, `DyET`, `DtLT`, `DtEqT`, `RdAmT`, `RdAyT`, `RdAyET`, `RdDmT`, `RdDyET`, `RdDtT`, `RdDtEqT`, `RdSaT` | yes | yes, yes | yes | no | no |
+   | `AmFT`, `AmLT`, `AyLT`, `AyPyT`, `DmFT`, `DyLT`, `DmET`, `DyET`, `DtLT`, `DtEqT`, `RdDmT`, `RdDyET`, `RdDtT`, `RdDtEqT` | yes | yes, yes | yes | no | no |
+   | `RdAmT`, `RdAyT`, `RdAyET` | yes | yes, yes | yes | no | not gated |
    | `CtorEqCT`, `CEqCtorT`, `CtorNeCT` | yes | yes, yes | yes | no | yes |
    | `CtorEqCNoT` | yes | no, yes | no | no | yes |
 
@@ -63,19 +64,19 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
    - `DmET`, `DyET`: the month, then year, difference over an unfilled `PD` and a filled `Ref` equal to 0.
    - `DtLT`: `DateTime` of `PD`'s last day and `Tm` after that of its first day; `DtEqT`: the former equal to `DTf`, with `NF`.
    - `CtorEqCT`: `DateRange(S, E)` equal to `Dr`, `S` before `E`; `CEqCtorT`: `Dr` equal to the construction; `CtorNeCT`: the construction unequal to `DrC`; `CtorEqCNoT`: equal to `DrC`, which never holds, `DrC` starting a day after `S`.
-   - `RdAmT`: `Am` equal to `Ref`, with `NF` and `Ref` on a 29th; `RdAyT`: `Ay` filled and equal to `Ref`; `RdAyET`: `Ay` unfilled beside a filled `PY`; `RdDmT`: `Dm` equal to 1, with `NF` and `Ref` on a first; `RdDyET`: `Dy` equal to 0 beside an unfilled `PD` and a filled `Ref`; `RdDtT`: `Dt` after `DateTime` of `PD`'s first day and `Tm`; `RdDtEqT`: `Dt` equal to `DTf`, with `NF`; `RdSaT`: `Sa` equal to `Ref` shifted by a day, `PD` filled.
+   - `RdAmT`: `Am` equal to `Ref`, with `NF` and `Ref` on a 29th; `RdAyT`: `Ay` filled and equal to `Ref`; `RdAyET`: `Ay` unfilled beside a filled `PY`; `RdDmT`: `Dm` equal to 1, with `NF` and `Ref` on a first; `RdDyET`: `Dy` equal to 0 beside an unfilled `PD` and a filled `Ref`; `RdDtT`: `Dt` after `DateTime` of `PD`'s first day and `Tm`; `RdDtEqT`: `Dt` equal to `DTf`, with `NF`.
 
-   The computed operands: `CN`, poison at `A` 3; `CS`, `S` shifted by a day under `[CN] >= 0`; `Dr`, `DateRange(S, E)`; `DrC`, `DateRange(CS, E)`; `Am`, `AddMonths` of `PD`'s last day by 1; `Ay`, `AddYears` of `PY`'s first day by 1; `Dm`, the month difference from `PD`'s first day to `Ref`; `Dy`, the year difference from its last day to `Ref`; `Dt`, `DateTime` of its last day and `Tm`; `Sa`, `Ref` shifted by `AddDays` by `Dm`'s difference. They and each table's `…Guard`, `…Alt<i>` and their status probes `…S` are admitted targets too, and a refusal of one fails this gate; their answers are not gated, and gate 3 covers their rows.
+   The computed operands: `CN`, poison at `A` 3; `CS`, `S` shifted by a day under `[CN] >= 0`; `Dr`, `DateRange(S, E)`; `DrC`, `DateRange(CS, E)`; `Am`, `AddMonths` of `PD`'s last day by 1; `Ay`, `AddYears` of `PY`'s first day by 1; `Dm`, the month difference from `PD`'s first day to `Ref`; `Dy`, the year difference from its last day to `Ref`; `Dt`, `DateTime` of its last day and `Tm`. They and each table's `…Guard`, `…Alt<i>` and their status probes `…S` are admitted targets too, and a refusal of one fails this gate; their answers are not gated, and gate 3 covers their rows. `Sa`, `Ref` shifted by `AddDays` by `Dm`'s difference, keeps FC1b's `unstated forms` refusal of a nonconstant Date shift, and `RdSaT`, which reads it, falls with it; both refusals are expected. `RdAmT`'s, `RdAyT`'s and `RdAyET`'s `aborts` is not gated: a shift of `PD` or `PY` in year 9999 reaches year 10000, whose rejection this request does not measure.
 2. **Witness agreement.** Every witness of gate 1 shows its claim under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `compute` at the same clock, under kernel 31.3.1, both strategies agreeing.
 3. **Interpreter agreement.** The interpreter's computed outcomes, formal-error channel and validation codes equal the Kernel's on every one of the 15 rows of the [positions capture](../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04), read from this repository at the pinned revision, and a12-dmkits' static gate gives the capture's model-check class on each of its 19 one-computation models (`model-check.json`). Equality is required.
 4. **Seeded mutations.** Each mutant below is planted in the generator's admission or encoding, with the replay unchanged, and is killed by a control answer. A kill is any answer other than the expected one, a refusal and `replayRejected` included. The list is closed: it is this gate's whole denominator. Each kill was argued, not enumerated, against every value the table's other cells can take, since the solver chooses them.
    - The request's admission still refused: killed by every target reading a newly admitted position.
    - A month or year shift over `ValueAsDate` read as UNKNOWN: killed by the `selected(1)` of `AmFT`, `AmLT`, `AyLT` and `AyPyT`; in the operation only: by `RdAmT`'s and `RdAyT`'s.
-   - A month or year difference over it read as UNKNOWN: killed by `DmFT`'s and `DyLT`'s `selected(1)`; in the operation only: by `RdDmT`'s and `RdSaT`'s.
+   - A month or year difference over it read as UNKNOWN: killed by `DmFT`'s and `DyLT`'s `selected(1)`; in the operation only: by `RdDmT`'s.
    - `FirstDay` and `LastDay` swapped under a shift or difference: killed by the `selected(1)` of `AmFT`, `AmLT`, `AyLT`, `DmFT` and `DyLT`, no last day shifting to a first of the month and no first day to a February 29; in the operation only: by `RdAmT`'s.
-   - `AddMonths` carrying an overflow into the next month: killed by `AmLT`'s and `RdAmT`'s `selected(1)`.
+   - `AddMonths` carrying an overflow into the next month: killed by `AmLT`'s `selected(1)`.
    - `AddYears` keeping February 28 in a leap year: killed by `AyLT`'s `selected(1)`.
-   - An unfilled source's month or year difference read as UNKNOWN: killed by `DmET`'s and `DyET`'s `selected(1)`; computing nothing in the operation: by `RdDyET`'s.
+   - An unfilled source's month or year difference read as UNKNOWN: killed by `DmET`'s and `DyET`'s `selected(1)`. Computing nothing in the operation is unseparated: `RdDyET`'s `[Dy] == 0` reads an empty `Dy` as `0`.
    - An omitted year's year shift computing a value: killed by `RdAyET`'s `selected(1)`.
    - A known year-optional value read as UNKNOWN under a year shift: killed by `AyPyT`'s and `RdAyT`'s `selected(1)`.
    - `DateTime` over `ValueAsDate` taking its argument's earliest completion: killed by `DtLT`'s `selected(1)`; in the operation only: by `RdDtT`'s. Read as UNKNOWN: by those and `DtEqT`'s and `RdDtEqT`'s.

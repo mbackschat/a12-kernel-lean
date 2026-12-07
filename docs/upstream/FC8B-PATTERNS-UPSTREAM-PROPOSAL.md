@@ -4,7 +4,7 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a pattern holding the constructs FC8's fragment leaves to FC8b, in every carrier FC8 admits a pattern, and reads it as Java does. It does so under a new profile `test-data-v42`, defined by [FC8b patterns outside FC8's fragment](../MODEL-ANALYSIS-CONTRACT.md#fc8b-patterns): `test-data-v41` with the `patternOutsideFragment` refusal lifted for exactly a model that `test-data-v42`'s `profile` admits and its `refused` does not refuse. Q3 keeps refusing a pattern outside FC8's fragment.
+The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a pattern holding the constructs FC8's fragment leaves to FC8b, in every carrier FC8 admits a pattern, and reads it as Java does. A callback declaration's field-type pattern and Q3 keep FC8's fragment, although they share the pattern parser. It does so under a new profile `test-data-v42`, defined by [FC8b patterns outside FC8's fragment](../MODEL-ANALYSIS-CONTRACT.md#fc8b-patterns): `test-data-v41` with the `patternOutsideFragment` refusal lifted for exactly a model that `test-data-v42`'s `profile` admits and its `refused` does not refuse. Q3 keeps refusing a pattern outside FC8's fragment.
 
 The work builds on the newest profile the requests before it land, at least FC15's `test-data-v41`; should another request take this number first, it takes the next free number, as the `Profile and bytes` paragraph states.
 
@@ -22,8 +22,8 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 In short, the contract deciding where this is shorter:
 - A declared pattern or a pattern condition may hold `\h`, `\H`, `\v`, `\V`, `\R`, class intersections, the inline flags `i`, `s`, `d`, `m` and `x` with their scopes, lookahead and anchors inside a pattern, quantified or not, a repeated group whose body can match no text, and a backreference to a group outside every repetition and lookahead: exactly the fragment this repository's reader reads.
 - Each reads as Java's `Pattern` does, as the checkpoints measure: case folding ASCII only, `\R` an atomic line break, a quantified zero-width item holding as it holds once or freely under a zero minimum, a repeated group ending its loop at an iteration matching no text, and an unset group's backreference matching nothing.
-- Measured: declared patterns throughout, condition literals in one control only. For every other newly admitted model every claim is assumed alike, **unverified**. Unicode properties, `\b`, `\B`, the flags `c`, `u` and `U`, a backreference into a repetition or a lookahead, a named reference and Q3 stay refused.
-- Feasibility: a backreference is not a regular construct, and a lookahead needs the encoding to intersect languages at a position. Where the generator's encoding cannot represent one within its bounds, the handback says so per construct, rather than admitting it with a weaker reading, and this repository splits the request.
+- Measured: declared patterns throughout, condition literals in `PbCondU` and `PbClassU` only. For every other newly admitted model every claim is assumed alike, **unverified**. Unicode properties, `\b`, `\B`, the flags `c`, `u` and `U`, a backreference into a repetition or a lookahead, a named reference and Q3 stay refused.
+- Feasibility: a backreference is not a regular construct, and a lookahead needs the encoding to intersect languages at a position. Where the generator's encoding cannot represent one within its bounds, the handback says so per construct, rather than admitting it with a weaker reading, and this repository splits the request; such a construct keeps `patternOutsideFragment` with its `test-data-v41` detail, and the gates over it leave this request.
 
 ## Responsibilities
 
@@ -34,7 +34,8 @@ In short, the contract deciding where this is shorter:
     - the generator result's and Q2-P9's explanation's `contractRevision`, and Q2-P10's result's own `contractRevision`, each of which reads the a12-kernel-lean revision the sending message pins;
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
-    - every Q1 and Q2 result that `test-data-v41` answers with `patternOutsideFragment` for a model that `test-data-v42`'s `profile` admits and its `refused` does not refuse, now an answer or the first refusal later in the order than `patternOutsideFragment`; a model a refusal earlier in the order answers keeps it.
+    - every Q1 and Q2 result, a partial call's included, that `test-data-v41` answers with `patternOutsideFragment` for a model that `test-data-v42`'s `profile` admits and its `refused` does not refuse, now an answer or the first refusal later in the order than `patternOutsideFragment`; a model a refusal earlier in the order answers keeps it;
+    - a model still refused under `patternOutsideFragment` whose `test-data-v41` detail names a field or rule holding only newly admitted constructs, whose detail now names the first one still refused, in FC8's `carriers` order.
 
     Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as does Q3's `computationContractRevision`. Schema descriptions follow.
   - `unchanged`: for every other input `test-data-v41` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.

@@ -4,7 +4,7 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a rule iterating a repeatable root that reads a second root or puts a count on a comparison's small side, when the Kernel's negative-condition guard admits it, and runs it where the Kernel does. It does so under a new profile `test-data-v41`, defined by [FC15 root iteration](../MODEL-ANALYSIS-CONTRACT.md#fc15-root-iteration): `test-data-v40` with the `contentFreeRepeatableRoot` refusal lifted for exactly a model that `test-data-v41`'s `profile` admits and its `refused` does not refuse. Q3 keeps refusing such a rule in a computation.
+The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a rule iterating a repeatable root that reads a second root or puts a count on a comparison's small side, when the Kernel's negative-condition guard admits it, and runs it where the Kernel does. It does so under a new profile `test-data-v41`, defined by [FC15 root iteration](../MODEL-ANALYSIS-CONTRACT.md#fc15-root-iteration): `test-data-v40` with the `contentFreeRepeatableRoot` refusal lifted for exactly a model that `test-data-v41`'s `profile` admits and its `refused` does not refuse. A computation the refusal names keeps it in Q1, Q2 and Q3, and a rule it names for another reason keeps it too, as the contract's `refused` lists. The `nestedRepetition` profile and Q3's tables, which share the refusal's predicate, keep `test-data-v40`'s answers.
 
 The work builds on the newest profile the requests before it land, at least the keyed depth request's `test-data-v40`; should another request take this number first, it takes the next free number, as the `Profile and bytes` paragraph states.
 
@@ -33,7 +33,7 @@ In short, the contract deciding where this is shorter:
     - the generator result's and Q2-P9's explanation's `contractRevision`, and Q2-P10's result's own `contractRevision`, each of which reads the a12-kernel-lean revision the sending message pins;
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
-    - every Q1 and Q2 result that `test-data-v40` answers with `contentFreeRepeatableRoot` for a model that `test-data-v41`'s `profile` admits and its `refused` does not refuse, now an answer or the first refusal later in the order than `contentFreeRepeatableRoot`; a model a refusal earlier in the order answers keeps it.
+    - every Q1 and Q2 full-call result that `test-data-v40` answers with `contentFreeRepeatableRoot` for a model that `test-data-v41`'s `profile` admits and its `refused` does not refuse, now an answer or the first refusal later in the order than `contentFreeRepeatableRoot`; a model a refusal earlier in the order answers keeps it.
 
     Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as does Q3's `computationContractRevision`. Schema descriptions follow.
   - `unchanged`: for every other input `test-data-v40` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
@@ -60,12 +60,12 @@ In short, the contract deciding where this is shorter:
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's encoding or its admission and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a refusal, `replayRejected` and a failed run included. The interpreter's own seams are gate 3's.
    - Admission: a rule iterating a repeatable root and reading a second root still refused: killed by the five controls.
    - Encoding: such a rule run only at the instances the document creates: killed by `KRNumNU`, whose document holding no `P` then escapes every rule.
-   - Encoding: a missing instance's Number read as anything but empty: killed by `KRNumNU` likewise.
+   - Encoding: a missing instance's Number read as UNKNOWN or absent rather than empty: killed by `KRNumNU` likewise. Read as a filled value of 5 or more it is unseparated: `PinN` then fires at the missing slots in `J`'s place, leaving the same explanation.
 
    No gate-1 answer separates these generator seams, and gate 2 catches a generator mutant here only if it changes a witness:
    - the declared-product rule ignored for a `P` of more than five slots, which no control declares; gate 3's `RNumQ7` rows separate it;
    - a positive presence or value comparison read as holding over a missing instance, which only makes a control's rules fire more; gate 3's `RAnd3` and `RAnd7` rows separate it;
-   - every model the contract's `measured` leaves assumed, a `P` of four or five and a custom condition among them;
+   - every model the contract's `measured` leaves assumed, a `P` of four or five among them;
    - the refusals `refused` keeps, and of a partial call and Q3: the handback names each admission test with a refused and an admitted input;
    - Q1's reading of a new model, and field and entity fillability over one, which no gate here answers.
 
