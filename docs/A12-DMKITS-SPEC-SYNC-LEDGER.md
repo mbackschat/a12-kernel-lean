@@ -88,26 +88,26 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-12-04-02"></a>
 ### SPEC-2026-12-04-02 — An untypeable index default is staged as written, `FieldValueAsNumber` raises on it, and a trimmed `sValue` holding a line break draws the line-break class, measured on kernel 31.3.1
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/01](../spec/01-data-model.md#enumeration-declarations)'s S-value law, [spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique)'s staged-default readers and [spec/04](../spec/04-numbers-and-decimals.md)'s `FieldValueAsNumber` runtime.
 - `delta`: Adds that an `sValue` still holding a CR or LF once trimmed draws the codeless line-break class instead of `MVK_S_VALUE_INVALID`, that a default no document can type is staged as written, reads filled and unequal to every value and is copied unchanged by a computation, and that `FieldValueAsNumber` parses its token as written, so reaching a staged ` 1` raises and a validation rule comparing it fires with no references, `== 1` and `== 2` alike; corrected on 2026-12-07 from an earlier trim-to-1 reading the first capture could not separate.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [untypeable-default checkpoint](sources/fc3b-index-default-probes.md#src-fc3d-untypeable-default), and at `eb90df0d`, the [conversion checkpoint](sources/fc3b-index-default-probes.md#src-fc3d-number-conversion).
 - `acceptance`: a12-dmkits' interpreter agrees with both captures' rows and its static gate with their model-check classes, under the [FC3d request](upstream/FC3D-UPSTREAM-PROPOSAL.md).
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `1b0623c97abc2151aa9b78deaf91de5910aa7a3c`, its batch B member, landed at `3ba9722c568799456b68935f0a3e15b3de515aa6`.
+- `disposition`: accepted on 2026-12-07: the [batch B handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-07b) reports the interpreter agreeing on the member's captures; not re-run here.
 
 <a id="spec-2026-12-04-01"></a>
 ### SPEC-2026-12-04-01 — `ValueAsDate` reads as its resolved day under month and year shifts and differences and in `DateTime`, and a constructed range compares with a computed one, measured on kernel 31.3.1
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/05 §6.3](../spec/05-dates-and-time.md#63-valueasdate)'s Date-operand positions and [§8.4](../spec/05-dates-and-time.md#84-construction-and-equality)'s runtime construction.
 - `delta`: Adds that `AddMonths`, `AddYears`, `DifferenceInMonths` and `DifferenceInYears` admit `ValueAsDate` and read its resolved day, `AddMonths` clamping and `AddYears` correcting into a leap February as for any Date, that `DateTime` over it takes the resolved day, that an unfilled source's month and year differences read 0, that `AddHours` and `DifferenceInHours` over it draw `MVK_WRONG_DATE_FORMAT_FOR_OP`, and that `DateRange(S, E)` beside a computed range compares with its stored form, the range's rejected or poisoned attempt aborting the reader.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [FC7d temporal positions](sources/fc1b-computation-table-probes.md#src-fc7d-temporal-positions).
 - `acceptance`: a12-dmkits' static gate gives the capture's model-check classes on its 19 one-computation models, and its interpreter agrees with `QTempPos`'s rows, under the [FC7d temporal positions request](upstream/FC7D-TEMPORAL-POSITIONS-UPSTREAM-PROPOSAL.md).
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `968175dfda55cc79532dda455c3c9739eca89576`, its batch B member, landed at `3ba9722c568799456b68935f0a3e15b3de515aa6`.
+- `disposition`: accepted on 2026-12-07: the [batch B handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-07b) reports the interpreter agreeing on the member's captures; not re-run here.
 
 <a id="spec-2026-12-02-07"></a>
 ### SPEC-2026-12-02-07 — Group lists, group counts and side group operands read a keyed join's rows as fixed groups, measured on kernel 31.3.1
@@ -256,38 +256,38 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-11-27-01"></a>
 ### SPEC-2026-11-27-01 — A rule iterating a repeatable root runs at its content, or at the root's declared slots when it reads a second root
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/07 §1.3](../spec/07-repetition-and-iteration.md#13-evaluation-domains)'s root dispatch.
 - `delta`: a rule declared in a repeatable root reading a second root, or holding a small-side count, beside a positive presence or value comparison of the instance's fields is admitted and fires only at instances holding that content, formerly unobserved. A rule there reading a second root bypasses root dispatch and walks the root's declared slots under the declared-product rule, a missing instance's fields reading empty, so `[N] < 5 And [/Q/O] > 5` fires at both slots of a `P` of two holding no instance. A negative, a small-side count alone and `Invalid` over a field stay refused statically there.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [root-iteration checkpoint](sources/model-structure-and-declaration-probes.md#src-root-iteration-content) and the [dispatch checkpoint](sources/model-structure-and-declaration-probes.md#src-root-iteration-dispatch).
 - `acceptance`: a12-dmkits' interpreter agrees with every row of the first capture's `RAnd`, `RAlone`, `RCountAnd` and `RNe` and the second's `RNumQ`, `RNumAlone`, `RNumQ3`, `RNumQ7`, `RAnd3` and `RAnd7`, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `b49d6f6a9eab320fef148eabcebbf776d5a48e3d`, its batch B member, landed at `3ba9722c568799456b68935f0a3e15b3de515aa6`.
+- `disposition`: accepted on 2026-12-07: the [batch B handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-07b) reports the interpreter agreeing on the member's captures; not re-run here.
 
 <a id="spec-2026-11-25-13"></a>
 ### SPEC-2026-11-25-13 — A custom condition reads a cell the partial call leaves uncovered, and a generated computation rule answers a partial call
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/11 B.3](../spec/11-messages-and-custom.md#b3-the-invocation)'s data-view bullet and [spec/09 §1](../spec/09-computations.md#1-the-ground-rules)'s generated-rule bullet.
 - `delta`: the callback's view reads a nonrepeatable cell the call does not cover as full validation does, where the bullet named a repeatable cell only; measured on kernel 31.3.1 beside a repeatable row the call does not name; a computation's generated rule is gated by its target and reads operands and preconditions as an authored rule under a partial call, formerly stated nowhere.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [partial custom checkpoint](sources/fc10b-partial-probes.md#src-fc10b-partial-custom) and the [partial computation checkpoint](sources/fc10b-partial-probes.md#src-fc10b-partial-computations).
 - `acceptance`: a12-dmkits' interpreter agrees with the partial channel of the custom capture's `UCond` and `URows` rows and the computation capture's rows, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `3a62dd1a93b9a19bd535dc408491f6280343eda9`, its batch B member, landed at `3ba9722c568799456b68935f0a3e15b3de515aa6`.
+- `disposition`: accepted on 2026-12-07: the [batch B handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-07b) reports the interpreter agreeing on the member's captures; not re-run here.
 
 <a id="spec-2026-11-25-12"></a>
 ### SPEC-2026-11-25-12 — A partial call reports no rule on the root, and the root's repetition answers under it
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/10 §5.2](../spec/10-validation-and-polarity.md#52-which-rules-run-and-where) item 3 and §5.3's structural-coordinate paragraph, and [spec/03 B.1](../spec/03-empty-and-required.md#b1-the-generated-rule-precisely)'s partial relevance of the generated rule.
 - `delta`: a rule reporting on a nonrepeatable root reports nothing under a partial call, formerly unmeasured; `CurrentRepetition` of a nonrepeatable root answers under a coverage naming only the error field, as at one repetition level; a parent-relative requirement's partial gate is measured below the root and on a fixed parent in a repeatable row.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [partial structure checkpoint](sources/fc10b-partial-probes.md#src-fc10b-partial-structure).
 - `acceptance`: a12-dmkits' interpreter agrees with the partial channel of the capture's `SRootT`, `SRel` and `SCur` rows, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `3a62dd1a93b9a19bd535dc408491f6280343eda9`, its batch B member, landed at `3ba9722c568799456b68935f0a3e15b3de515aa6`.
+- `disposition`: accepted on 2026-12-07: the [batch B handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-07b) reports the interpreter agreeing on the member's captures; not re-run here.
 
 <a id="spec-2026-11-25-11"></a>
 ### SPEC-2026-11-25-11 — A partial call judges an index default over the rows it touches, and a keyed no-match under wildcards decides
