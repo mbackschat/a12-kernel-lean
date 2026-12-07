@@ -170,7 +170,7 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 
 - `producer`: the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route) at `eb90df0d619faa089b0c9bbcb27d11533d9d3de2`, clean before and after; one `:adapter:kernelProbe` request of ten rows observing `validateFull` and `validatePart` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row. It replays a12-dmkits' witness of `a12-dmkits-agent-20261207T063754Z-fc10b-pcrow-empty-row` with equal results; not retained, the model being the computation forcing capture's `PCRow`.
 - `runtime`: `A` 0 with two empty `R` rows, `A` 0 with one and `A` 1 with two draw no message in full validation or under `root` or `w`, `NumberOfFilledGroups(R*)` counting the present empty rows as [spec/10 §5.6](../../spec/10-validation-and-polarity.md#56-group-presence-and-group-counts) states and no row rule reaching an empty row; `A` 0 without rows draws `OneR` at `P/A`, and a populated row with `Z` 99 draws the generated rule at `P/R/Z`.
-- `consequence`: [FC10b `remaining`](../upstream/FC10B-REMAINING-UPSTREAM-PROPOSAL.md)'s `PCRow` answers `verifiedSat` under every listed set; its kill of a generated computation rule not run under a partial call rests on `PCScalar` and `PCSum`.
+- `consequence`: [FC10b `remaining`](../MODEL-ANALYSIS-CONTRACT.md#fc10b-remaining)'s `PCRow` answers `verifiedSat` under every listed set; its kill of a generated computation rule not run under a partial call rests on `PCScalar` and `PCSum`.
 
 <a id="src-fc10b-partial-structure"></a>
 #### On kernel 31.3.1 a partial call reports no rule on the root, a parent-relative requirement reads only its covered parent, and the root's repetition answers, measured 2026-11-25

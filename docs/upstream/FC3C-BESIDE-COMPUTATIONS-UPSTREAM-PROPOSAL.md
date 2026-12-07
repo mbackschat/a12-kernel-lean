@@ -1,6 +1,6 @@
 # FC3c and FC4b computations beside index nominations in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the computation half of item FC3c's `beside` and FC4b's computations beside a nomination, merged, of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Undry-run: its dry run follows the [FC10b merged request](FC10B-REMAINING-UPSTREAM-PROPOSAL.md)'s, whose profile it builds on. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the computation half of item FC3c's `beside` and FC4b's computations beside a nomination, merged, of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Undry-run: its dry run follows the [FC10b merged request](../MODEL-ANALYSIS-CONTRACT.md#fc10b-remaining)'s, whose profile it builds on. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
