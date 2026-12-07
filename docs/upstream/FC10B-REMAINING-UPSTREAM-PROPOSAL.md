@@ -68,14 +68,14 @@ Relevant sets are written in `--relevant`'s spelling, as [FC10](../MODEL-ANALYSI
    | `PFJoinIn` | `noSD`, `noSH`, `noDD` | `all`, `groups` |
    | `PCScalar` | `at` | `abt`, `root` |
    | `PCSum` | `tc`, `t` | `tw`, `group` |
-   | `PCRow` | `noY` | `root`, `w` |
+   | `PCRow` | `noY`, `root`, `w` | none |
    | `PRoot` | `p`, `all` | none |
    | `PRel` | `f` | `fg`, `a` |
    | `PCur` | `y` | `x`, `p` |
    | `PUAlways` | `w` | `v`, `p` |
    | `PUWhenW` | `v`, `w` | `vw`, `p` |
 
-   Full validation rejects every document of each model. `PFJoinIn` asks a root `V`, a `Demand` row and its `Head`, and its joining rule `R`, declared in `Demand`, fires at a `Demand` row with `Head` wherever the partner's side is decided. `PCScalar`, `PCSum` and `PCRow` ask the target filled and forbid it equal to its operation, so only the generated rule's silence leaves a document, `PCRow` asking `A` and a filled row. `PRoot` forbids every field and holds `sa`, `GroupNotFilled(..)` reporting on `P`; `PRel` asks `A/G` and forbids `A/F`, which is required relative to `A`; `PCur` asks `X` beside `FieldFilled(X) And CurrentRepetition(/P) == 1`; `PUAlways` asks `V` beside `FieldFilled(V) And CustomCondition Always`, and `PUWhenW` asks `V` and `W` beside `CustomCondition WhenW`.
+   Full validation rejects every document of each model but `PCRow`, which an empty `R` row satisfies, as the [empty-row checkpoint](../sources/fc10b-partial-probes.md#src-fc10b-pcrow-empty-row) measures. `PFJoinIn` asks a root `V`, a `Demand` row and its `Head`, and its joining rule `R`, declared in `Demand`, fires at a `Demand` row with `Head` wherever the partner's side is decided. `PCScalar`, `PCSum` and `PCRow` ask the target filled and forbid it equal to its operation, so only the generated rule's silence leaves a document, `PCRow` asking `A` and a row, which an empty row supplies without reaching its row rules. `PRoot` forbids every field and holds `sa`, `GroupNotFilled(..)` reporting on `P`; `PRel` asks `A/G` and forbids `A/F`, which is required relative to `A`; `PCur` asks `X` beside `FieldFilled(X) And CurrentRepetition(/P) == 1`; `PUAlways` asks `V` beside `FieldFilled(V) And CustomCondition Always`, and `PUWhenW` asks `V` and `W` beside `CustomCondition WhenW`.
 
    Each answer follows from the capture's rows: some listed document is accepted under each `verifiedSat` set, and every listed one is rejected under each `solverReportedUnsatWithinBounds` set, which each model's rules force over every document.
 2. **Witness agreement.** Every witness gate 1 returns, under either relation, is accepted by the model it answers under the interpreter's `validatePart` with its set and, through the existing `:adapter:kernelProbe` route observing `validatePart` with the set's request spelling, under kernel 31.3.1 at the same clock, both strategies agreeing.
@@ -84,7 +84,7 @@ Relevant sets are written in `--relevant`'s spelling, as [FC10](../MODEL-ANALYSI
    - Admission: a newly admitted call still refused: killed by every row.
    - Encoding: a joining rule not run under a partial call: killed by `PFJoinIn` under `all` and `groups`.
    - Encoding: an unmatched side decided without its key column, or without its target, covered: killed by `PFJoinIn` under `noSD` or `noSH`.
-   - Encoding: a generated computation rule not run under a partial call: killed by `PCScalar` under `abt`, `PCSum` under `tw` and `PCRow` under `w`.
+   - Encoding: a generated computation rule not run under a partial call: killed by `PCScalar` under `abt` and `PCSum` under `tw`.
    - Encoding: a `Sum`'s extent decided by every row named concretely: killed by `PCSum` under `tc`.
    - Encoding: a rule on the root run under a partial call: killed by `PRoot` under `p`.
    - Encoding: a relative requirement read as absolute: killed by `PRel` under `f`; a relative requirement never firing under a partial call: killed by `PRel` under `fg`.
