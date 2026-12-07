@@ -12,8 +12,7 @@ This is the cross-session resumption packet: the active programme, its open item
   - FC4b `topology`: [proposal](upstream/FC4B-TOPOLOGY-UPSTREAM-PROPOSAL.md); [interim recorded](sources/inbound-test-data-generator.md#src-inbound-2026-12-01d).
   - FC9b: [proposal](upstream/FC9B-UPSTREAM-PROPOSAL.md); [interim recorded](sources/inbound-test-data-generator.md#src-inbound-2026-12-01e).
   - FC2c: [proposal](upstream/FC2C-UPSTREAM-PROPOSAL.md).
-  - FC4b `nominations`: [proposal](upstream/FC4B-NOMINATIONS-UPSTREAM-PROPOSAL.md).
-  - FC4b `keyed reads`: [proposal](upstream/FC4B-KEYED-READS-UPSTREAM-PROPOSAL.md).
+  - batch A: its eight [proposals](#q2-full-coverage-programme), one combined handback.
 - `owner-blocked`: [IV-P8b and IV-P8c](#interpreter-verification-checklist) wait for the owner's hand-off of their [proposal](upstream/INTERPRETER-COMPUTATION-LAWS-PROPOSAL.md).
 - `baseline`: the committed Lean state passes the integrated build, `lake test` and the trust audit of the [tier gates](TESTING.md#tier-gates); the population replay follows its [cadence](TESTING.md#population-replay-cadence).
 - `stop`: stop the programme at its `finish` rule. A genuine blocker keeps its item unchecked. Do not append an automatic conformance-tail programme.
