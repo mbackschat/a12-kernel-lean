@@ -2,6 +2,15 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-08e"></a>
+## Accepted the 2026-12-08 batch F handback: FC3c `joined operands` and `enumeration copies` and FC4b `single-instance keys` land `test-data-v58` to `test-data-v60` as one profile
+
+- `source`: Peer handback `a12-dmkits-agent-20261208T040829Z-batch-f-v60-handback`, with its evidence archive, SHA-256 `4b7f94ce7f4cc86d68e31431b33c80a359281670c15bac11dbb1e01eae91ce3e`, 398 of 398 members verified, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: the clean landing `feb2100ea833b23ae2fa4df0a2765bfc7279438a`, a descendant of batch E's `91fb83daebb4a6281eca5ca311ea0364d71ebdd4`, publishes v58 to v60 at once; the pin is a12-kernel-lean `4ecac7bb671a5ff37c5a824020b8b362c8a777cc`.
+- `gates`: read here from the raw answers, each from a `CLEAN` source. `K22j_DM`, `SC8R_DM` and `R28_DM` answer `timeout` on both operations at `--timeout-seconds 0`. Their default answers are `verifiedSat` for `SC8R_DM` and `R28_DM` on both operations, each witness replayed here from the archive's Kernel output with no message on both Kernel strategies, and `timeout` for `K22j_DM`. Each model's empty document gives no message on both Kernel strategies. The exit suite ran 3,378 tests with no failure and 3 skips. The 31 earlier controls the archive reruns stay admitted. The decisive check here, at the landing, reran both operations at `--timeout-seconds 0` over the 80 models [FC12](../PLAN.md#q2-full-coverage-programme)'s screen refused at `test-data-v50`: exactly the three members' models changed, from refused to admitted, and every other answer kept its label and feature.
+- `limits`: v58's `joined operands` is gated by admission alone, since `K22j_DM` returns no witness; `R28_DM`'s two witnesses hold no row of `Lines` and no content of `IxRoot` or `IxFix`, so v60's `single` and `frames` are gated by admission and the [captured rows](../MODEL-ANALYSIS-CONTRACT.md#fc4b-single-instance-keys) alone.
+- `waived`: `K22j_DM`'s two default answers, under the proposal's zero-budget admission waiver; native, mutation and cumulative solver campaigns, waived at issue.
+
 <a id="src-inbound-2026-12-08d"></a>
 ## Accepted the 2026-12-08 batch E handback: FC3c `remaining keyed`, FC4b `keyed lists` and FC3d `line breaks` land `test-data-v55` to `test-data-v57` as one profile
 

@@ -960,7 +960,7 @@ Q3 admits a model holding a `repeatable siblings` pair, which it now refuses as 
   - a keyed read of `L` keyed by a field of `S`, or a `guard` keyed by a field other than a partner's String;
   - every other shape `test-data-v57` refuses.
 - `clean`, `pointers`, `wire` and `world`: as `test-data-v57`'s.
-- `controls`: `K22j_DM` is expected to answer `verifiedSat` to `model generate-test-data` and `model detect-contradictions`, since the interpreter at `test-data-v57` reports no message on the empty document; the Kernel is unmeasured on it, so this is **unverified**.
+- `controls`: `K22j_DM`, whose empty document draws no message on either Kernel strategy, answers `timeout` to `model generate-test-data` and `model detect-contradictions` at default budgets, both waived, so this member is gated by its admission alone ([handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-08e)).
 
 <a id="fc3c-enumeration-copies"></a>
 ## FC3c joined and keyed text into an Enumeration target: `test-data-v59`
@@ -975,7 +975,7 @@ Q3 admits a model holding a `repeatable siblings` pair, which it now refuses as 
   - a joined or keyed operand inside `FirstFilledValue`, a concatenation or `FieldValueAsString`;
   - every other shape `test-data-v58` refuses.
 - `clean`, `pointers`, `wire` and `world`: as `test-data-v58`'s.
-- `controls`: `SC8R_DM` is expected to answer `verifiedSat` to `model generate-test-data` and `model detect-contradictions`, since the interpreter at `test-data-v57` reports no message on the empty document; the Kernel is unmeasured on it, so this is **unverified**.
+- `controls`: `SC8R_DM`, whose empty document draws no message on either Kernel strategy, answers `verifiedSat` to `model generate-test-data` and `model detect-contradictions` at `test-data-v59`, each witness drawing no message on either Kernel strategy ([handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-08e)).
 
 <a id="fc3c-keyed-values"></a>
 ## FC3c keyed value reads: `test-data-v38`
@@ -1310,7 +1310,7 @@ Q3 admits a model holding a `repeatable siblings` pair, which it now refuses as 
   - under `frames`, a frame of more than one level, a keyed `L`, or a read of `R` other than a plain copy;
   - every other shape `test-data-v59` refuses.
 - `clean`, `pointers`, `wire` and `world`: as `test-data-v59`'s and [FC4b nested keyed reads](#fc4b-keyed-reads)' `pointers`.
-- `controls`: `R28_DM` is expected to answer `verifiedSat` to `model generate-test-data` and `model detect-contradictions`, since the interpreter at `test-data-v57` reports no message on the empty document; the Kernel is unmeasured on it, so this is **unverified**.
+- `controls`: `R28_DM`, whose empty document draws no message on either Kernel strategy, answers `verifiedSat` to `model generate-test-data` and `model detect-contradictions` at `test-data-v60`, each witness drawing no message on either Kernel strategy, though neither holds a row of `Lines` or any content of `IxRoot` or `IxFix`, so neither exercises a frame join or a key over a root or fixed index ([handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-08e)).
 
 <a id="fc1b-keyed-tables"></a>
 ## FC1b keyed, nominated and nested tables: `test-data-v49`
@@ -1642,7 +1642,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `indexRoles`: a rule across a pair declared in the pair's parent | admitted, [`test-data-v52`](#fc3c-parent-joins) | FC3c `parent joins` |
 | `indexRoles`: a rule joining a pair and one or two further keyed groups | admitted, [`test-data-v54`](#fc3c-partner-joins) | FC3c `partner joins` |
 | `indexRoles`: a computation declared in a pair's parent, `+` across a pair, keyed reads at further placements, kinds and computation positions, and a keyed repeatable group's presence reporting on its group | admitted, [`test-data-v55`](#fc3c-remaining-keyed) | FC3c `remaining keyed` |
-| `indexRoles`: a keyed, filtered starred, clock or count operand of `+` across a pair, a guard keyed by a partner field, and joined or keyed text into a suppressed Enumeration target | refused; [drafted](#fc3c-joined-operands), `test-data-v58`, and [drafted](#fc3c-enumeration-copies), `test-data-v59` | FC3c `joined operands` and `enumeration copies` |
+| `indexRoles`: a keyed, filtered starred, clock or count operand of `+` across a pair, a guard keyed by a partner field, and joined or keyed text into a suppressed Enumeration target | admitted, [`test-data-v58`](#fc3c-joined-operands) and [`test-data-v59`](#fc3c-enumeration-copies) | FC3c `joined operands` and `enumeration copies` |
 | `indexRoles`: any other rule touching two unnested repeatable groups beside an FC3c `second` pair | refused | FC3c `joins` |
 | `indexRoles`: Q3 over an FC3c `second` `repeatable siblings` pair | refused | FC1b `joins` |
 | `indexRoles`: Q3 over an FC3c `second` `nested` or `fixed siblings` pair | refused | FC1b `joins` |
@@ -1662,7 +1662,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | index nominations in a nested model, new as [FC4b nested index nominations](#fc4b-nominations) defines it | admitted, `test-data-v29` ([`nominations`](#fc4b-nominations)) | FC4b |
 | keyed reads in a nested model, `inner presence` and `outer count`, new as [FC4b nested keyed reads](#fc4b-keyed-reads) defines it | admitted, `test-data-v30` ([`keyed reads`](#fc4b-keyed-reads)) | FC4b |
 | `nestedRepetition` or `indexRoles`: a keyed list below an outer key, a read selected below a key, and a join beside a nested group | admitted, [`test-data-v56`](#fc4b-keyed-lists) | FC4b `keyed lists` |
-| `nestedRepetition` or `indexRoles`: a key over a root or fixed index read by a list or below it, and a one-sided frame join | refused; [drafted](#fc4b-single-instance-keys), `test-data-v60` | FC4b `single-instance keys` |
+| `nestedRepetition` or `indexRoles`: a key over a root or fixed index read by a list or below it, and a one-sided frame join | admitted, [`test-data-v60`](#fc4b-single-instance-keys) | FC4b `single-instance keys` |
 | computations in a nested model, new as [FC4b nested computations](#fc4b-computations) defines it | admitted, `test-data-v31` ([`computations`](#fc4b-computations)) | FC4b |
 | filters, correlation, `CurrentRepetition`, `@From` and parent-relative requiredness in a nested model, new as [FC4b nested filters](#fc4b-filters) defines it | admitted, `test-data-v32` ([`filters`](#fc4b-filters)) | FC4b |
 | `nestedRepetition`: filters, correlation, `CurrentRepetition` and `@From` beside a nomination or in a computation, keyed reads outside FC4b `keyed reads`' `reads`, a touching rule beside a nomination, a nomination outside FC4b `nominations`' `nomination` form, and computations beside a nomination in a nested model, and, in a nested model of an arrangement FC4's `fragment` refuses, parent-relative requiredness beside a nomination or a filtered computation and a `root-iteration` rule holding none of FC4b `filters`' constructs, which keep it | refused; a computation [admitted](#fc3c-beside-computations), `test-data-v45`; every item FC4b `compositions`' `admitted` admits [admitted](#fc4b-compositions), `test-data-v48`, a partial call and a `--field` call with a relevant selection over such a model staying refused; Q3 over a nested model [drafted](#fc1b-keyed-tables), `test-data-v49` | FC4b; FC10b; Q3 FC1b |
