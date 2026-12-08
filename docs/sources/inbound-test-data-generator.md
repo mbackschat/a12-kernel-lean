@@ -2,6 +2,13 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-08c"></a>
+## Waived batch E's two `KR` default-budget answers: recorded `timeout`, satisfiable by an exact witness
+
+- `source`: Peer message `a12-dmkits-agent-20261208T003308Z-batch-e-kr-timeout`, with its evidence archive, SHA-256 `89d67aa23461aafd77f60e00836e50e109ad756a02b6a96fb278722da47cf4e1`, 40 manifest entries verified, posted on the owner's agent channel, kept as no file here.
+- `finding`: over the signed `KR`, SHA-256 `37a085eae204c44009dcba932c514344e57f70e93edf58833a450f4107c9c79b`, `test-data-v55` from the clean `d3dd0706f507ddae614d1548567c20fa0650ea7b` answers `timeout` to both operations at the 30-second default, in the batch and standalone, where the [contract](../MODEL-ANALYSIS-CONTRACT.md#fc3c-remaining-keyed) expects `verifiedSat`. A document filling `Q` and one row keyed `a` draws no message on both Kernel 31.3.1 strategies and the interpreter, and removing its `DT` draws `fnDT` on all three; with the stored assignment fixed to each document, Z3 answers `sat` and `unsat` over the captured Q1 assertions, read here.
+- `ruling`: both answers stay recorded as `timeout` and are waived, not passed, as solver cost; the witness shows no wrong answer.
+
 <a id="src-inbound-2026-12-08b"></a>
 ## Ruled on the 2026-12-08 batch E below-key question: v56 `below` narrows to `[F For k] > c` with `c` at least 0
 
