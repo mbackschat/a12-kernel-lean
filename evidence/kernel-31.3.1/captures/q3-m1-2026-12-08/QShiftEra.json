@@ -1,0 +1,497 @@
+{
+ "header": {
+  "id": "QShiftEra_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QShiftEra_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Probe/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/Start",
+        "name": "Start",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/K",
+        "name": "K",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/M",
+        "name": "M",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DaysT",
+        "name": "DaysT",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DaysGuard",
+        "name": "DaysGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DaysGuardS",
+        "name": "DaysGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DaysAlt1",
+        "name": "DaysAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DaysAlt1S",
+        "name": "DaysAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DaysTS",
+        "name": "DaysTS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/MonthsT",
+        "name": "MonthsT",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/MonthsGuard",
+        "name": "MonthsGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/MonthsGuardS",
+        "name": "MonthsGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/MonthsAlt1",
+        "name": "MonthsAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/MonthsAlt1S",
+        "name": "MonthsAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/MonthsTS",
+        "name": "MonthsTS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DaysComp",
+        "name": "DaysComp",
+        "Computation": {
+         "computedFieldRelPath": "../DaysT",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 0",
+           "operation": "AddDays(Start, [K])"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DaysComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DaysGuardComp",
+        "name": "DaysGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../DaysGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DaysGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DaysGuardSComp",
+        "name": "DaysGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../DaysGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[DaysGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DaysGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DaysAlt1Comp",
+        "name": "DaysAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../DaysAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DaysAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DaysAlt1SComp",
+        "name": "DaysAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../DaysAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[DaysAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DaysAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DaysTSComp",
+        "name": "DaysTSComp",
+        "Computation": {
+         "computedFieldRelPath": "../DaysTS",
+         "computationAlternatives": [
+          {
+           "precondition": "FieldFilled(DaysT)",
+           "operation": "2"
+          },
+          {
+           "precondition": "FieldNotFilled(DaysT)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DaysTSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/MonthsComp",
+        "name": "MonthsComp",
+        "Computation": {
+         "computedFieldRelPath": "../MonthsT",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 0",
+           "operation": "AddMonths(Start, [M])"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MonthsComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/MonthsGuardComp",
+        "name": "MonthsGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../MonthsGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MonthsGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/MonthsGuardSComp",
+        "name": "MonthsGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../MonthsGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[MonthsGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MonthsGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/MonthsAlt1Comp",
+        "name": "MonthsAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../MonthsAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MonthsAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/MonthsAlt1SComp",
+        "name": "MonthsAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../MonthsAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[MonthsAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MonthsAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/MonthsTSComp",
+        "name": "MonthsTSComp",
+        "Computation": {
+         "computedFieldRelPath": "../MonthsTS",
+         "computationAlternatives": [
+          {
+           "precondition": "FieldFilled(MonthsT)",
+           "operation": "2"
+          },
+          {
+           "precondition": "FieldNotFilled(MonthsT)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MonthsTSComp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

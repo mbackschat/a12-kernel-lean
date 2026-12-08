@@ -1,0 +1,74 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "6ab9b13736d070317dedc87fefc6654f818b128a",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.16.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "QCust.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "QShiftDays.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "QShiftMonths.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "QShiftYears.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "QShiftEra.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "QIdxDefault.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "QIdxDefaultRef.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "QIdxRoot.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "QIdxInside.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "QIdxRep.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  }
+ ]
+}

@@ -425,10 +425,10 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 | Class, by feature and detail | Models | Kept by |
 |---|---:|---|
 | a Base Year outside 1 to 9999 in a computation | 59 | **unverified** |
-| `customValidators`, whole model or per target | 25 | [`star-operators`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-star-operators), which FC9 leaves in Q3 |
-| the whole-model `indexRoles` | 24 | [FC1b keyed tables](../MODEL-ANALYSIS-CONTRACT.md#fc1b-keyed-tables) |
-| a group read omitting an unguarded field | 12 | [`containing`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-containing) |
-| a negative or nonconstant Date shift | 10 | **unverified** |
+| `customValidators`, whole model or per target | 25 | [`star-operators`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-star-operators); a registered type drafted by [Q3 real-model admissions](../MODEL-ANALYSIS-CONTRACT.md#q3-real-models) |
+| the whole-model `indexRoles` | 24 | [FC1b keyed tables](../MODEL-ANALYSIS-CONTRACT.md#fc1b-keyed-tables); a typeable default and an inside reader drafted by [Q3 real-model admissions](../MODEL-ANALYSIS-CONTRACT.md#q3-real-models) |
+| a group read omitting an unguarded field, all twelve the [self-group](#src-fc1b-table-self-group) and [containing](#src-fc1b-table-containing) captures' order controls | 12 | [`self-group`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-self-group)'s `omitted` |
+| a negative or nonconstant Date shift | 10 | drafted by [Q3 real-model admissions](../MODEL-ANALYSIS-CONTRACT.md#q3-real-models) |
 | a row-ranging star | 7 | **unverified** |
 | an outside-row read | 4 | **unverified** |
 | a year-bearing Date into a day-month target | 4 | **unverified** |
@@ -438,6 +438,22 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 | a per-target `indexRoles` | 2 | **unverified** |
 | `nestedPowerBase` | 1 | FC7c, parked |
 | `nestedRepetition` | 1 | **unverified** |
+
+<a id="src-q3-m1-capture"></a>
+#### On kernel 31.3.1 a table reads a registered custom type, a Date shift by a negative or field amount renders its year of era, and a compute call stages an index default only through referenced content, measured 2026-12-08
+
+- `trigger`: the [Q3 coverage programme](../PLAN.md#q3-coverage-programme)'s M1 needs Q3 probe controls for the three classes the [corpus screen](#src-q3-corpus-screen) refuses whole or per target and no retained capture probes as a table: custom types, Date shifts and index nominations.
+- `producer`: a12-dmkits `6ab9b13736d070317dedc87fefc6654f818b128a`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after; dmtool `0.16.0`, Kernel `31.3.1` built and runtime; ten `:adapter:kernelProbe` requests of 491 rows observing `validateFull` and `compute` at the clock `2026-11-14T23:30:00.700Z`, one at a time, both engines agreeing on every row, `source.state: CLEAN`; `dmtool model check` admits all ten, `KERNEL_CONFIRMED` (`model-check.json`).
+- `models`: authored by script in [Q3's control layout](kernel-31-calibration-probes.md#src-q3-computation-table-controls) under UTC, each table's alternatives in [`ComputationTableCustomShiftIndexLocks`](../../A12Kernel/Reference/Dm/ComputationTableCustomShiftIndexLocks.lean)' table.
+  - `custom`: `QCust`, 101 rows over `A` absent, 0, 3 and 7, a String `S` and a Custom `C` of the type `Code` the request registers with maximum 3 and pattern `[a-z]+`, as the [FC9b capture](kernel-31-calibration-probes.md#src-fc9b-custom-computations) declares it.
+  - `shift`: `QShiftDays`, `QShiftMonths` and `QShiftYears`, 109 rows each, computing a `yyyy-MM-dd` Date by the unit's shift of the Date `Start` by the field `K` or by `-1`, `Start` 15 October 1582 or 29 February of 1600 or 2024, `K` from 1 to −300000000; `QShiftEra`, six rows: five shifting by `AddDays` and `AddMonths` to year −2000 and to 29 February of year 0, and one with `A` 0.
+  - `index`: `QIdxDefault` and `QIdxDefaultRef`, a non-repeatable group `N` nominating the Enumeration `K` of `A` and `B` with the `sValue` `A` beside a String `V`, the second adding a table reading `V`; `QIdxRoot`, the root nominating a String `K`; `QIdxInside`, a non-repeatable `N` nominating a String `K` beside an unreferenced `U`, with a table declared in `N` reading `K`; `QIdxRep`, a two-slot `R` nominating `QIdxDefault`'s `K`, with a table declared in `R` reading it.
+- `runtime`:
+  - `custom`: `Valid` and `Invalid` over a filled `S` are complementary and neither holds over an empty one; `Valid(S, "Nope")`, naming a type the request does not register, poisons its precondition over a filled `S` and falls through over an empty one; a Custom `C` the type rejects draws its formal finding and poisons every read of it; a Custom target given a value the type rejects errors.
+  - `shift`: a landing at year 0 or below renders its year of era: `AddDays` by −1469737 from 1 June 2024 reaches 31 May of year −2000 and stores `2001-05-31`, and `AddMonths` by −48288 stores `2001-06-01`. A real day below the floor, rendered or not, errors once. A landing on 29 February of year 0 or below renders a common year of era, `0001`, `0425` or a five-digit or wider year; the target then draws `datumFormatFalsch` beside `berechnungsWertFehler`, and the compute call fails as a whole on both engines, on four `QShiftMonths` rows, six `QShiftYears` rows and both era rows. No `QShiftDays` row lands on such a day. A stored `Start` of 15 October 1582 draws `datumFalsch`.
+  - `index`: a compute call reads `N`'s empty key as `A` only where `V`, which a computation references, is filled; with `V` unreferenced it reads the key as clean empty; full validation stages `A` either way. A table inside its own nomination reads the empty key as clean where only the unreferenced `U` is filled. `R`'s lone row reads its empty key as `A`, and a second row's empty key poisons. An empty root key poisons the precondition reading it. Each poisoning document draws its own `mandatoryField`.
+- `local`: Lean agreed with every row but the twelve failing ones, where it reported one error. Its rule for a target drawing a second diagnostic covered only a day and month re-completed in the Base Year; it now also covers a complete Date whose attempted text names no real day, and Lean fails the call on exactly those rows. [`ComputationTableCustomShiftIndexLocks`](../../A12Kernel/Reference/Dm/ComputationTableCustomShiftIndexLocks.lean) locks every row and each table's answers over the searched documents.
+- `limits`: UTC only, one clock, `yyyy-MM-dd` targets; a shift in a precondition, a DateTime target, another custom type shape, an index nested deeper than one level and an untypeable or line-break default read in a precondition are unmeasured here.
 
 <a id="src-fc7d-remaining-census"></a>
 #### On kernel 31.3.1 the model check refuses a starred or filtered operand of `ValueAsDate`, `DateRange` and a pattern condition, and a filtered `SumOfProducts` operand, measured 2026-12-01

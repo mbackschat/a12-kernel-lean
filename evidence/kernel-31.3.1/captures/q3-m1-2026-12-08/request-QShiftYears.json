@@ -1,0 +1,1056 @@
+{
+ "model": "QShiftYears.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "rootMissing",
+   "documentInline": {}
+  },
+  {
+   "name": "A=0",
+   "documentInline": {
+    "Probe": {
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "A=0,K=-1",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "K": -1
+    }
+   }
+  },
+  {
+   "name": "A=0,K=1",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "K": 1
+    }
+   }
+  },
+  {
+   "name": "A=0,K=-365",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "K": -365
+    }
+   }
+  },
+  {
+   "name": "A=0,K=-2023",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "K": -2023
+    }
+   }
+  },
+  {
+   "name": "A=0,K=-2024",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "K": -2024
+    }
+   }
+  },
+  {
+   "name": "A=0,K=-600000",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "K": -600000
+    }
+   }
+  },
+  {
+   "name": "A=0,K=-20000",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "K": -20000
+    }
+   }
+  },
+  {
+   "name": "A=0,K=-300000000",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "K": -300000000
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=1582-10-15",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "1582-10-15"
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=1582-10-15,K=-1",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "1582-10-15",
+     "K": -1
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=1582-10-15,K=1",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "1582-10-15",
+     "K": 1
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=1582-10-15,K=-365",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "1582-10-15",
+     "K": -365
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=1582-10-15,K=-2023",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "1582-10-15",
+     "K": -2023
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=1582-10-15,K=-2024",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "1582-10-15",
+     "K": -2024
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=1582-10-15,K=-600000",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "1582-10-15",
+     "K": -600000
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=1582-10-15,K=-20000",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "1582-10-15",
+     "K": -20000
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=1582-10-15,K=-300000000",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "1582-10-15",
+     "K": -300000000
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=1600-02-29",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "1600-02-29"
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=1600-02-29,K=-1",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "1600-02-29",
+     "K": -1
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=1600-02-29,K=1",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "1600-02-29",
+     "K": 1
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=1600-02-29,K=-365",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "1600-02-29",
+     "K": -365
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=1600-02-29,K=-2023",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "1600-02-29",
+     "K": -2023
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=1600-02-29,K=-2024",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "1600-02-29",
+     "K": -2024
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=1600-02-29,K=-600000",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "1600-02-29",
+     "K": -600000
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=1600-02-29,K=-20000",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "1600-02-29",
+     "K": -20000
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=1600-02-29,K=-300000000",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "1600-02-29",
+     "K": -300000000
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=2024-02-29",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "2024-02-29"
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=2024-02-29,K=-1",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "2024-02-29",
+     "K": -1
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=2024-02-29,K=1",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "2024-02-29",
+     "K": 1
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=2024-02-29,K=-365",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "2024-02-29",
+     "K": -365
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=2024-02-29,K=-2023",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "2024-02-29",
+     "K": -2023
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=2024-02-29,K=-2024",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "2024-02-29",
+     "K": -2024
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=2024-02-29,K=-600000",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "2024-02-29",
+     "K": -600000
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=2024-02-29,K=-20000",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "2024-02-29",
+     "K": -20000
+    }
+   }
+  },
+  {
+   "name": "A=0,Start=2024-02-29,K=-300000000",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "2024-02-29",
+     "K": -300000000
+    }
+   }
+  },
+  {
+   "name": "A=3",
+   "documentInline": {
+    "Probe": {
+     "A": 3
+    }
+   }
+  },
+  {
+   "name": "A=3,K=-1",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "K": -1
+    }
+   }
+  },
+  {
+   "name": "A=3,K=1",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "K": 1
+    }
+   }
+  },
+  {
+   "name": "A=3,K=-365",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "K": -365
+    }
+   }
+  },
+  {
+   "name": "A=3,K=-2023",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "K": -2023
+    }
+   }
+  },
+  {
+   "name": "A=3,K=-2024",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "K": -2024
+    }
+   }
+  },
+  {
+   "name": "A=3,K=-600000",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "K": -600000
+    }
+   }
+  },
+  {
+   "name": "A=3,K=-20000",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "K": -20000
+    }
+   }
+  },
+  {
+   "name": "A=3,K=-300000000",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "K": -300000000
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=1582-10-15",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "1582-10-15"
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=1582-10-15,K=-1",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "1582-10-15",
+     "K": -1
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=1582-10-15,K=1",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "1582-10-15",
+     "K": 1
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=1582-10-15,K=-365",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "1582-10-15",
+     "K": -365
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=1582-10-15,K=-2023",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "1582-10-15",
+     "K": -2023
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=1582-10-15,K=-2024",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "1582-10-15",
+     "K": -2024
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=1582-10-15,K=-600000",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "1582-10-15",
+     "K": -600000
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=1582-10-15,K=-20000",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "1582-10-15",
+     "K": -20000
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=1582-10-15,K=-300000000",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "1582-10-15",
+     "K": -300000000
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=1600-02-29",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "1600-02-29"
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=1600-02-29,K=-1",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "1600-02-29",
+     "K": -1
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=1600-02-29,K=1",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "1600-02-29",
+     "K": 1
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=1600-02-29,K=-365",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "1600-02-29",
+     "K": -365
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=1600-02-29,K=-2023",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "1600-02-29",
+     "K": -2023
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=1600-02-29,K=-2024",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "1600-02-29",
+     "K": -2024
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=1600-02-29,K=-600000",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "1600-02-29",
+     "K": -600000
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=1600-02-29,K=-20000",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "1600-02-29",
+     "K": -20000
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=1600-02-29,K=-300000000",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "1600-02-29",
+     "K": -300000000
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=2024-02-29",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "2024-02-29"
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=2024-02-29,K=-1",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "2024-02-29",
+     "K": -1
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=2024-02-29,K=1",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "2024-02-29",
+     "K": 1
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=2024-02-29,K=-365",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "2024-02-29",
+     "K": -365
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=2024-02-29,K=-2023",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "2024-02-29",
+     "K": -2023
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=2024-02-29,K=-2024",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "2024-02-29",
+     "K": -2024
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=2024-02-29,K=-600000",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "2024-02-29",
+     "K": -600000
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=2024-02-29,K=-20000",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "2024-02-29",
+     "K": -20000
+    }
+   }
+  },
+  {
+   "name": "A=3,Start=2024-02-29,K=-300000000",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "2024-02-29",
+     "K": -300000000
+    }
+   }
+  },
+  {
+   "name": "A=7",
+   "documentInline": {
+    "Probe": {
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "A=7,K=-1",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "K": -1
+    }
+   }
+  },
+  {
+   "name": "A=7,K=1",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "K": 1
+    }
+   }
+  },
+  {
+   "name": "A=7,K=-365",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "K": -365
+    }
+   }
+  },
+  {
+   "name": "A=7,K=-2023",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "K": -2023
+    }
+   }
+  },
+  {
+   "name": "A=7,K=-2024",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "K": -2024
+    }
+   }
+  },
+  {
+   "name": "A=7,K=-600000",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "K": -600000
+    }
+   }
+  },
+  {
+   "name": "A=7,K=-20000",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "K": -20000
+    }
+   }
+  },
+  {
+   "name": "A=7,K=-300000000",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "K": -300000000
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=1582-10-15",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "1582-10-15"
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=1582-10-15,K=-1",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "1582-10-15",
+     "K": -1
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=1582-10-15,K=1",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "1582-10-15",
+     "K": 1
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=1582-10-15,K=-365",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "1582-10-15",
+     "K": -365
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=1582-10-15,K=-2023",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "1582-10-15",
+     "K": -2023
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=1582-10-15,K=-2024",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "1582-10-15",
+     "K": -2024
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=1582-10-15,K=-600000",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "1582-10-15",
+     "K": -600000
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=1582-10-15,K=-20000",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "1582-10-15",
+     "K": -20000
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=1582-10-15,K=-300000000",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "1582-10-15",
+     "K": -300000000
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=1600-02-29",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "1600-02-29"
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=1600-02-29,K=-1",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "1600-02-29",
+     "K": -1
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=1600-02-29,K=1",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "1600-02-29",
+     "K": 1
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=1600-02-29,K=-365",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "1600-02-29",
+     "K": -365
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=1600-02-29,K=-2023",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "1600-02-29",
+     "K": -2023
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=1600-02-29,K=-2024",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "1600-02-29",
+     "K": -2024
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=1600-02-29,K=-600000",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "1600-02-29",
+     "K": -600000
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=1600-02-29,K=-20000",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "1600-02-29",
+     "K": -20000
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=1600-02-29,K=-300000000",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "1600-02-29",
+     "K": -300000000
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=2024-02-29",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "2024-02-29"
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=2024-02-29,K=-1",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "2024-02-29",
+     "K": -1
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=2024-02-29,K=1",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "2024-02-29",
+     "K": 1
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=2024-02-29,K=-365",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "2024-02-29",
+     "K": -365
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=2024-02-29,K=-2023",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "2024-02-29",
+     "K": -2023
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=2024-02-29,K=-2024",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "2024-02-29",
+     "K": -2024
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=2024-02-29,K=-600000",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "2024-02-29",
+     "K": -600000
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=2024-02-29,K=-20000",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "2024-02-29",
+     "K": -20000
+    }
+   }
+  },
+  {
+   "name": "A=7,Start=2024-02-29,K=-300000000",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Start": "2024-02-29",
+     "K": -300000000
+    }
+   }
+  }
+ ]
+}

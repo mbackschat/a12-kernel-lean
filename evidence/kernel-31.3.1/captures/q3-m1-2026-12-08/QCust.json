@@ -1,0 +1,1250 @@
+{
+ "header": {
+  "id": "QCust_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QCust_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Probe/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/S",
+        "name": "S",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "maxLength": 5
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/C",
+        "name": "C",
+        "Field": {
+         "fieldType": {
+          "type": "CustomFieldType",
+          "CustomFieldType": {
+           "name": "Code"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CustT",
+        "name": "CustT",
+        "Field": {
+         "fieldType": {
+          "type": "CustomFieldType",
+          "CustomFieldType": {
+           "name": "Code"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CustGuard",
+        "name": "CustGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CustGuardS",
+        "name": "CustGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CustAlt1",
+        "name": "CustAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CustAlt1S",
+        "name": "CustAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CustAlt2",
+        "name": "CustAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CustAlt2S",
+        "name": "CustAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CustTS",
+        "name": "CustTS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ValidT",
+        "name": "ValidT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ValidGuard",
+        "name": "ValidGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ValidGuardS",
+        "name": "ValidGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ValidAlt1",
+        "name": "ValidAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ValidAlt1S",
+        "name": "ValidAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ValidAlt2",
+        "name": "ValidAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ValidAlt2S",
+        "name": "ValidAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/UnregT",
+        "name": "UnregT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/UnregGuard",
+        "name": "UnregGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/UnregGuardS",
+        "name": "UnregGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/UnregAlt1",
+        "name": "UnregAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/UnregAlt1S",
+        "name": "UnregAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/UnregAlt2",
+        "name": "UnregAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/UnregAlt2S",
+        "name": "UnregAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ReadT",
+        "name": "ReadT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ReadGuard",
+        "name": "ReadGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ReadGuardS",
+        "name": "ReadGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ReadAlt1",
+        "name": "ReadAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ReadAlt1S",
+        "name": "ReadAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ReadAlt2",
+        "name": "ReadAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ReadAlt2S",
+        "name": "ReadAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CopyT",
+        "name": "CopyT",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "maxLength": 5
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CopyGuard",
+        "name": "CopyGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CopyGuardS",
+        "name": "CopyGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CopyAlt1",
+        "name": "CopyAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CopyAlt1S",
+        "name": "CopyAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CopyTS",
+        "name": "CopyTS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CustComp",
+        "name": "CustComp",
+        "Computation": {
+         "computedFieldRelPath": "../CustT",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5",
+           "operation": "[S]"
+          },
+          {
+           "precondition": "[A] > 0",
+           "operation": "\"ab\""
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CustComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CustGuardComp",
+        "name": "CustGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../CustGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CustGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CustGuardSComp",
+        "name": "CustGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../CustGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[CustGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CustGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CustAlt1Comp",
+        "name": "CustAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CustAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CustAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CustAlt1SComp",
+        "name": "CustAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CustAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[CustAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CustAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CustAlt2Comp",
+        "name": "CustAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CustAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CustAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CustAlt2SComp",
+        "name": "CustAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CustAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[CustAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CustAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CustTSComp",
+        "name": "CustTSComp",
+        "Computation": {
+         "computedFieldRelPath": "../CustTS",
+         "computationAlternatives": [
+          {
+           "precondition": "FieldFilled(CustT)",
+           "operation": "2"
+          },
+          {
+           "precondition": "FieldNotFilled(CustT)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CustTSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ValidComp",
+        "name": "ValidComp",
+        "Computation": {
+         "computedFieldRelPath": "../ValidT",
+         "computationAlternatives": [
+          {
+           "precondition": "Valid(S, \"Code\")",
+           "operation": "1"
+          },
+          {
+           "precondition": "Invalid(S, \"Code\")",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ValidComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ValidGuardComp",
+        "name": "ValidGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../ValidGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ValidGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ValidGuardSComp",
+        "name": "ValidGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../ValidGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[ValidGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ValidGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ValidAlt1Comp",
+        "name": "ValidAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../ValidAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "Valid(S, \"Code\")",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ValidAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ValidAlt1SComp",
+        "name": "ValidAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../ValidAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[ValidAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ValidAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ValidAlt2Comp",
+        "name": "ValidAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../ValidAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "Invalid(S, \"Code\")",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ValidAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ValidAlt2SComp",
+        "name": "ValidAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../ValidAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[ValidAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ValidAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/UnregComp",
+        "name": "UnregComp",
+        "Computation": {
+         "computedFieldRelPath": "../UnregT",
+         "computationAlternatives": [
+          {
+           "precondition": "Valid(S, \"Nope\")",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] > 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UnregComp"
+          }
+         ],
+         "commonPrecondition": "[A] > 0"
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/UnregGuardComp",
+        "name": "UnregGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../UnregGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UnregGuardComp"
+          }
+         ],
+         "commonPrecondition": "[A] > 0"
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/UnregGuardSComp",
+        "name": "UnregGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../UnregGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[UnregGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UnregGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/UnregAlt1Comp",
+        "name": "UnregAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../UnregAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "Valid(S, \"Nope\")",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UnregAlt1Comp"
+          }
+         ],
+         "commonPrecondition": "[A] > 0"
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/UnregAlt1SComp",
+        "name": "UnregAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../UnregAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[UnregAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UnregAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/UnregAlt2Comp",
+        "name": "UnregAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../UnregAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UnregAlt2Comp"
+          }
+         ],
+         "commonPrecondition": "[A] > 0"
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/UnregAlt2SComp",
+        "name": "UnregAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../UnregAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[UnregAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UnregAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ReadComp",
+        "name": "ReadComp",
+        "Computation": {
+         "computedFieldRelPath": "../ReadT",
+         "computationAlternatives": [
+          {
+           "precondition": "[C] == \"ab\"",
+           "operation": "1"
+          },
+          {
+           "precondition": "FieldFilled(C)",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReadComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ReadGuardComp",
+        "name": "ReadGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../ReadGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReadGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ReadGuardSComp",
+        "name": "ReadGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../ReadGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[ReadGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReadGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ReadAlt1Comp",
+        "name": "ReadAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../ReadAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[C] == \"ab\"",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReadAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ReadAlt1SComp",
+        "name": "ReadAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../ReadAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[ReadAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReadAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ReadAlt2Comp",
+        "name": "ReadAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../ReadAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "FieldFilled(C)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReadAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ReadAlt2SComp",
+        "name": "ReadAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../ReadAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[ReadAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReadAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CopyComp",
+        "name": "CopyComp",
+        "Computation": {
+         "computedFieldRelPath": "../CopyT",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 0",
+           "operation": "[C]"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CopyComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CopyGuardComp",
+        "name": "CopyGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../CopyGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CopyGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CopyGuardSComp",
+        "name": "CopyGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../CopyGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[CopyGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CopyGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CopyAlt1Comp",
+        "name": "CopyAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CopyAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CopyAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CopyAlt1SComp",
+        "name": "CopyAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CopyAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[CopyAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CopyAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CopyTSComp",
+        "name": "CopyTSComp",
+        "Computation": {
+         "computedFieldRelPath": "../CopyTS",
+         "computationAlternatives": [
+          {
+           "precondition": "FieldFilled(CopyT)",
+           "operation": "2"
+          },
+          {
+           "precondition": "FieldNotFilled(CopyT)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CopyTSComp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

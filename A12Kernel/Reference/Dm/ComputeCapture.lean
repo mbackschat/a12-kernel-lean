@@ -102,6 +102,50 @@ def agreedOutcomes (modelText requestText artifactText : String) : Option (List 
     if lean != (← kernelOutcomes kernelRow) then none
     pure lean.1
 
+/-- Whether one artifact row's `compute` observation failed as a whole call; `none` when the engines
+disagree or another observation faulted. -/
+@[no_expose] def kernelRaised? (row : Json) : Option Bool := do
+  if (row.getObjValAs? Bool "enginesAgree").toOption != some true then none
+  let engine ← (← (row.getObjValAs? (Array Json) "engines").toOption)[0]?
+  match engine.getObjVal? "fault" with
+  | .ok fault => if (fault.getObjValAs? String "observation").toOption == some "compute" then some true else none
+  | .error _ => some false
+
+/-- Whether Lean's run of `doc` fails as a whole call, a target drawing a second diagnostic at its own
+pointer, which A12's assembly of the call's findings cannot hold (spec/05 §2.7); `none` where Lean refuses
+the document or its run fails otherwise. -/
+@[no_expose] def leanRaises? (dm : DmModel) (planned : PlannedComputations dm) (doc : Json) : Option Bool := do
+  let input ← (readDocument dm doc).toOption
+  if !input.refusals.isEmpty then none
+  let checked ← (checkDocument planned.prepared "en_US" input.data).toOption
+  let some plan := planned.plan | pure false
+  match plan.executeResult planned.world planned.prepared.patterns checked with
+  | .error (.assembly _ (.duplicatePointer _)) => pure true
+  | .error _ => none
+  | .ok _ => pure false
+
+/-- `agreedOutcomes` over a capture some of whose rows fail as a whole call: per request row in order, `none`
+where the Kernel's `compute` observation and Lean's run both fail so, and otherwise Lean's computed outcomes,
+which with the formal-error channel equal the Kernel's; `none` overall at any other row. -/
+def agreedOrRaised (modelText requestText artifactText : String) :
+    Option (List (Option (List ComputedOutcome))) := do
+  let dm ← ((parseModelJson modelText).bind (readModel ·)).toOption
+  let request ← (Json.parse requestText).toOption
+  let artifact ← (Json.parse artifactText).toOption
+  let requested ← (request.getObjValAs? (Array Json) "rows").toOption
+  let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
+  let planned ← planned? dm (← SampleAcceptanceCapture.requestWorld request)
+  requested.toList.mapM fun row => do
+    let name ← (row.getObjValAs? String "name").toOption
+    let document ← (row.getObjVal? "documentInline").toOption
+    let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
+    let raised ← kernelRaised? kernelRow
+    if raised != (← leanRaises? dm planned document) then none
+    if raised then pure none else
+    let lean ← leanOutcomesPlanned dm planned document
+    if lean != (← kernelOutcomes kernelRow) then none
+    pure (some lean.1)
+
 /-- Whether Lean's computed outcomes and formal-error channel equal the Kernel's on every request row. -/
 def agreed (modelText requestText artifactText : String) : Bool :=
   (agreedOutcomes modelText requestText artifactText).isSome

@@ -106,21 +106,9 @@ observation that faulted, on Lean's the run's assembly fault; `none` where Lean 
 engines disagree. -/
 private def raisedOrOutcome (dm : DmModel) (planned : PlannedComputations dm) (doc kernelRow : Json) :
     Option (String × String) := do
-  if (kernelRow.getObjValAs? Bool "enginesAgree").toOption != some true then none
-  let engine ← (← (kernelRow.getObjValAs? (Array Json) "engines").toOption)[0]?
-  let kernel ← match engine.getObjVal? "fault" with
-    | .ok fault =>
-        if (fault.getObjValAs? String "observation").toOption == some "compute" then some "raised" else none
-    | .error _ => (kernelOutcomes kernelRow).map fun (outcomes, _) =>
-        outcomes.foldl (fun text o => text ++ o.outcome) ""
-  let input ← (readDocument dm doc).toOption
-  let checked ← (checkDocument planned.prepared "en_US" input.data).toOption
-  let plan ← planned.plan
-  let lean ← match plan.executeResult planned.world planned.prepared.patterns checked with
-    | .error (.assembly _ (.duplicatePointer _)) => pure "raised"
-    | .error _ => none
-    | .ok _ => (leanOutcomesPlanned dm planned doc).map fun (outcomes, _) =>
-        outcomes.foldl (fun text o => text ++ o.outcome) ""
+  let spell (outcomes : List ComputedOutcome) := outcomes.foldl (fun text o => text ++ o.outcome) ""
+  let kernel ← if ← kernelRaised? kernelRow then pure "raised" else (kernelOutcomes kernelRow).map (spell ·.1)
+  let lean ← if ← leanRaises? dm planned doc then pure "raised" else (leanOutcomesPlanned dm planned doc).map (spell ·.1)
   pure (kernel, lean)
 
 private def yearlessRows (c : Capture) : Option (List (String × String × String)) := do

@@ -696,17 +696,44 @@ structure MixedComputationCheckedResult where
   formalErrorsInOperands : List ComputationFormalInputFinding
   deriving Repr, DecidableEq
 
-/-- Whether an errored Date target with a day and a month but no year draws a second diagnostic at its
-pointer. The target check refuses the Base-Year re-completion as no real date, and the store then re-parses
-that completion and fails again, so the call cannot assemble its result (spec/05 §3.1, spec/09's result
-assembly; a12-dmkits KF666 reads the mechanism from source). A five-digit year or a value below the floor
-draws one diagnostic, as does a day and month refused only for a Base Year past 9999, which errors alone
-and lets the call assemble (FC2b reads capture, 2026-11-18). -/
+/-- Whether an errored Date target draws a second diagnostic at its pointer: the target check refuses the
+attempt, the store then re-parses it as no real day and fails again, so the call cannot assemble its result
+(spec/09's result assembly; a12-dmkits KF666 reads the mechanism from source). A day and month with no year
+fails so where its Base-Year re-completion is no real date (spec/05 §3.1); a complete Date where its text names
+29 February of a common year, which a landing at year 0 or below reaches by rendering its year of era (spec/05
+§2.7; the Q3 M1 capture, 2026-12-08). A wide year or a real day below the floor draws one diagnostic, as does
+a day and month refused only for a Base Year past 9999, which errors alone and lets the call assemble (FC2b
+reads capture, 2026-11-18). -/
 def DocumentTargetOutcome.drawsSecondDiagnostic (model : FlatModel) (target : FieldId) :
     DocumentTargetOutcome → Bool
-  | .fullDate (.errored attempted _) => reCompletionFails attempted.text
+  | .fullDate (.errored attempted _) => reCompletionFails attempted.text || unrealDay attempted.text
   | _ => false
 where
+  /-- A complete Date's attempted text read back as `TemporalTargetText.year` and two-digit fields render it,
+  naming no real day. -/
+  unrealDay (text : String) : Bool :=
+    match model.lookupUniqueId target with
+    | .ok declaration =>
+        match certifyFullDateInputField declaration with
+        | .ok _ =>
+            let chars := text.toList
+            let number (digits : List Char) : Option Nat :=
+              (String.ofList (if digits.head? == some '+' then digits.tail else digits)).toNat?
+            let n := chars.length
+            let decoded : Option DateParts := do
+              if chars[2]? == some '.' then
+                pure { day := ← number (chars.take 2), month := ← number ((chars.drop 3).take 2),
+                       year := ← number (chars.drop 6) }
+              else
+                let fields := if chars.contains '-' then 3 else 2
+                let tail := chars.drop (n - 2 * fields)
+                pure { day := ← number (chars.drop (n - 2)), month := ← number (tail.filter (· != '-') |>.take 2),
+                       year := ← number (chars.take (n - 2 * fields)) }
+            match decoded with
+            | some parts => !parts.isReal
+            | none => false
+        | .error _ => false
+    | .error _ => false
   reCompletionFails (text : String) : Bool :=
     match model.lookupUniqueId target, ModelZone.ConcreteProfile.ofId? model.timeZoneId with
     | .ok declaration, some profile =>

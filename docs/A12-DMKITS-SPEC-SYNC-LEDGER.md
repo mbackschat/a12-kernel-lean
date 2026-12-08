@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-08-01"></a>
+### SPEC-2026-12-08-01 — An era-crossing day or month shift into a Date target renders its year of era and fails the call on a common-year 29 February, measured on kernel 31.3.1
+
+- `status`: pending
+- `canonical`: [spec/05 §2.7](../spec/05-dates-and-time.md#27-calendar-basis), the closing measurement paragraph of the year-0 bullets.
+- `delta`: Removes the limit that left an era-crossing `AddDays` and `AddMonths` unmeasured. Both store a landing at year −2000 as its year of era, as `AddYears` does, and a landing on 29 February of year 0 or below draws two findings at the target and fails the whole compute call.
+- `basis`: Kernel 31.3.1 at a12-dmkits `6ab9b1373`, the [Q3 M1 capture](sources/fc1b-computation-table-probes.md#src-q3-m1-capture), models `QShiftEra`, `QShiftMonths` and `QShiftYears`.
+- `acceptance`: a12-dmkits' interpreter agrees with those models' rows, a failing row failing as a whole call, under the request that admits a Date target computed through a negative or non-constant shift in Q3.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-05-01"></a>
 ### SPEC-2026-12-05-01 — A faulting stored month faults only the readers that complete it, measured on kernel 31.3.1
 

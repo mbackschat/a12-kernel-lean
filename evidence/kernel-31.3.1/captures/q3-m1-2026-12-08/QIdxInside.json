@@ -1,0 +1,328 @@
+{
+ "header": {
+  "id": "QIdxInside_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QIdxInside_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Probe/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/N",
+        "name": "N",
+        "Group": {
+         "repeatability": 1,
+         "indexFieldName": "K",
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/N/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {
+              "maxLength": 5
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/N/U",
+           "name": "U",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {
+              "maxLength": 5
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/N/InT",
+           "name": "InT",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/N/InGuard",
+           "name": "InGuard",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/N/InGuardS",
+           "name": "InGuardS",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/N/InAlt1",
+           "name": "InAlt1",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/N/InAlt1S",
+           "name": "InAlt1S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/N/InAlt2",
+           "name": "InAlt2",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/N/InAlt2S",
+           "name": "InAlt2S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/N/InComp",
+           "name": "InComp",
+           "Computation": {
+            "computedFieldRelPath": "../InT",
+            "computationAlternatives": [
+             {
+              "precondition": "[K] == \"a\"",
+              "operation": "1"
+             },
+             {
+              "precondition": "[A] > 0",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "InComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/N/InGuardComp",
+           "name": "InGuardComp",
+           "Computation": {
+            "computedFieldRelPath": "../InGuard",
+            "computationAlternatives": [
+             {
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "InGuardComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/N/InGuardSComp",
+           "name": "InGuardSComp",
+           "Computation": {
+            "computedFieldRelPath": "../InGuardS",
+            "computationAlternatives": [
+             {
+              "operation": "[InGuard] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "InGuardSComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/N/InAlt1Comp",
+           "name": "InAlt1Comp",
+           "Computation": {
+            "computedFieldRelPath": "../InAlt1",
+            "computationAlternatives": [
+             {
+              "precondition": "[K] == \"a\"",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "InAlt1Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/N/InAlt1SComp",
+           "name": "InAlt1SComp",
+           "Computation": {
+            "computedFieldRelPath": "../InAlt1S",
+            "computationAlternatives": [
+             {
+              "operation": "[InAlt1] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "InAlt1SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/N/InAlt2Comp",
+           "name": "InAlt2Comp",
+           "Computation": {
+            "computedFieldRelPath": "../InAlt2",
+            "computationAlternatives": [
+             {
+              "precondition": "[A] > 0",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "InAlt2Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/N/InAlt2SComp",
+           "name": "InAlt2SComp",
+           "Computation": {
+            "computedFieldRelPath": "../InAlt2S",
+            "computationAlternatives": [
+             {
+              "operation": "[InAlt2] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "InAlt2SComp"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "model": "QShiftEra.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "days-2000",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "2024-06-01",
+     "K": -1469737
+    }
+   }
+  },
+  {
+   "name": "days-0229",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "2024-02-29",
+     "K": -739251
+    }
+   }
+  },
+  {
+   "name": "months-2000",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "2024-06-01",
+     "M": -48288
+    }
+   }
+  },
+  {
+   "name": "months-0229",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "2024-02-29",
+     "M": -24288
+    }
+   }
+  },
+  {
+   "name": "months-0004",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Start": "2024-02-29",
+     "M": -24240
+    }
+   }
+  },
+  {
+   "name": "off",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Start": "2024-06-01",
+     "K": -1,
+     "M": -1
+    }
+   }
+  }
+ ]
+}

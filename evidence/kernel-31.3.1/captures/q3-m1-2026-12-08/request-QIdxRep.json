@@ -1,0 +1,122 @@
+{
+ "model": "QIdxRep.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "rootMissing",
+   "documentInline": {}
+  },
+  {
+   "name": "noR",
+   "documentInline": {
+    "Probe": {
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "R=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "R": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "R=[{V}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "R": [
+      {
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "R=[{K:B}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "R": [
+      {
+       "K": "B"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "R=[{K:A},{K:B}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "R": [
+      {
+       "K": "A"
+      },
+      {
+       "K": "B"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "R=[{K:B},{K:A}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "R": [
+      {
+       "K": "B"
+      },
+      {
+       "K": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "R=[{K:B},{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "R": [
+      {
+       "K": "B"
+      },
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "R=[{K:B},{V}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "R": [
+      {
+       "K": "B"
+      },
+      {
+       "V": "v"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
