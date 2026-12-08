@@ -30,12 +30,12 @@ No authored contradiction control: v61's expected contradiction is the one `RPad
 - **a12-dmkits**:
   - lets a String copy of a line-break default carry the raw text, judged by the target's own line-break check;
   - encodes keyed reads as components of `Time`, under its three extractors, `Min` and `DateTime`, at a root placement.
-- **Profile and bytes.** `test-data-v62` replaces `test-data-v60`, which retires, and `test-data-v62-with-smt2` replaces `test-data-v60-with-smt2`. Should another request take any of these numbers first, this batch takes the next free numbers, as each `profile` states. A model `test-data-v60` admits keeps its bytes apart from `profile` and `contractRevision`, the latter naming the a12-kernel-lean commit that carries this proposal; every other field, the other contract revisions included, stays as at `test-data-v60`, in Q1, Q2 and Q3.
+- **Profile and bytes.** `test-data-v62` replaces `test-data-v60`, which retires, and `test-data-v62-with-smt2` replaces `test-data-v60-with-smt2`. Should another request take any of these numbers first, this batch takes the next free numbers, as each `profile` states. A model `test-data-v60` admits keeps its answer, and its results change only as [FC1](../MODEL-ANALYSIS-CONTRACT.md#fc1-computations)'s `profile` lets a profile change them: their `profile`, the generator result's and the explanation's `contractRevision`, naming the a12-kernel-lean revision the request is sent at, and the schema constants naming them, besides run identity, while field fillability's and Q1's own contract-revision fields keep their pins.
 - **This repository** owns the contract and answers a semantic disagreement through the contract, never through a fixture.
 
 ## Acceptance gates
 
-1. **Admission and answers.** At zero budget Q1, `model generate-test-data` and `model detect-contradictions` answer none of the four models `unsupported`; Q3 keeps its refusal. At default budgets the operations answer as each section's `controls` expects, every witness replayed on both Kernel strategies. Those expectations are derived, so a different answer is reported, not failed.
+1. **Admission and answers.** At zero budget Q1, `model generate-test-data` and `model detect-contradictions` answer none of the four models `unsupported`; Q3 keeps its refusal. At default budgets `model generate-test-data` and `model detect-contradictions` answer as each section's `controls` expects, every witness replayed on both Kernel strategies. Those expectations are derived, so a different answer is reported, not failed.
 2. **Suite.** One full suite at `test-data-v62`, under the same-revision recovery rule.
 
 Waived, and reported as waived, never as passed:
