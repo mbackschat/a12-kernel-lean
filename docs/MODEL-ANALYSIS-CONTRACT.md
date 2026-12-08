@@ -1598,6 +1598,71 @@ Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1
 
   The deciding witnesses: `ReadT` selects `FieldFilled(C)` with `C` `abc`, and `UnregT` aborts with `S` filled. Each `ShiftT` reads `A` alone, and a witness lands no landing that fails the call. `QShiftEra` gaps with `A` 0. The index answers do not separate the compute call's staging from full validation's, so its witnesses' replays check it: with only `V` filled, `QIdxDefault`'s `KeyT` reads the key clean empty while `QIdxDefaultRef`'s selects `A`. `QIdxRoot`'s and `QIdxRep`'s empty keys abort only off the searched documents.
 
+<a id="q3-completeness"></a>
+## Q3 completeness admissions: `test-data-v65`
+
+- `profile`: `test-data-v65` is `test-data-v64`, [Q3 real-model admissions](#q3-real-models)' profile, with Q3, `model analyze-computations`, admitting the `members` below. Q1 and Q2 keep every answer, refusal and usage error, and so does every Q3 target that is not new. Should another request take `test-data-v65` first, this profile takes the next free number and builds on that request's profile.
+- `new`: a target is new when `test-data-v64` refuses it, or its whole model, only because of a member below, so that with the member admitted it passes that refusal; a refusal later in the order it then reaches answers it. A refusal earlier in the order still answers first.
+- `members`:
+  - `baseYear`: a table's temporal target, read, constant or operator under a Base Year outside 1 to 9999, in a model Q2 admits at `test-data-v64` as [FC2b](#fc2b-base-year-bounds) and [FC2c](#fc2c-base-year-reads) admit it, `test-data-v64`'s `baseYear outside 1 to 9999` detail retiring. A model Q2 refuses under `baseYear`, `unrunnable` or `storedYearless`, keeps that refusal in Q3, feature and detail as Q2 writes them.
+  - `dayMonth`: a Date target whose effective format is a day and month, under a common Base Year, fed by a year-bearing Date, which [FC1b `temporal`](#fc1b-temporal)'s `unstated forms` keeps, its detail retiring.
+  - `index`, wherever Q1 and Q2 admit the model:
+    - `untypeable`: an Enumeration index whose `sValue` [FC3d](#fc3d-untypeable-defaults) or [FC3d line-break defaults](#fc3d-line-break-defaults) admit, in [Q3 real-model admissions](#q3-real-models)' `layouts`;
+    - `deeper`: a typeable `sValue` of a non-repeatable nomination directly below the root that holds a repeatable group, every other nomination of the model within those `layouts`;
+    - `keyed Time`: the keyed Time components [FC3c keyed reads as Time components](#fc3c-keyed-arguments) admits in Q1 and Q2, in a table's precondition or operation.
+  - `joins`, each refused at `test-data-v64` as an outside-row read or under `indexRoles`:
+    - `partner`: in a model whose index nominations are more than one `repeatable siblings` pair's, a table directly in a repeatable group nominating a String or an Enumeration key reading a field directly in a repeatable sibling, its partner, that nominates a key of the same name and kind, as FC1b `joins` admits a pair's, whatever the other nominations of the model;
+    - `keyed`: a keyed read [FC1b keyed tables](#fc1b-keyed-tables)' `keyed` admits, a partner's field as its key included, in such a model or one holding a pair;
+    - `nested`: a table directly in a repeatable group nominating such a key inside a repeatable group directly below a non-repeatable group, reading a field directly in a repeatable sibling of that outer group nominating a key of the same name and kind.
+  - `stars`, in a table whose target lies outside every repeatable group, a Number field but where `FirstFilledValue` computes a String one: `NoFieldFilled` of a filtered row-ranging star alone; `AtLeastOneGroupFilled` of a fixed group beside a filtered row-ranging star; `AtLeastOneFieldFilled` and `AtLeastOneGroupFilled` of two row-ranging stars over two repeatable groups; `MoreThanOneFieldFilled` of a filtered row-ranging star beside a Number field; and `FirstFilledValue` and `NumberOfDifferentValues` of a row-ranging star over a String field. A filter is one [FC1b `lists`](#fc1b-lists)' `filters` admits.
+  - `scale`: a declaration whose preamble suppresses `MVK_INVALID_COMPARE_DEC_PLACES` beside an alternative declaring a tolerance band.
+- `reading`:
+  - `baseYear`: as FC2c's `admitted` reads it in Q2 ([spec/05](../spec/05-dates-and-time.md#where-a-yearless-value-gets-its-year)). A read completing a yearless value or an omitted-year constant faults where the Base Year is below 1 or the completed date lies past the runtime's range, as do `StartOfDateRange(BaseYear)` and `EndOfDateRange(BaseYear)` below 1 and beyond ±999999999: in a precondition the fault poisons it and aborts the scan, even over an empty comparand, and in an operation it is a rejected attempt. `BaseYear` read as a Number is the declared value, so `BaseYear > 0` is false under −1 and 0, and read as a Date it is 1 January of that year ([spec/05 §7](../spec/05-dates-and-time.md#7-the-point-in-time-and-reference-sources)), which every stored Date exceeds under −1 and 0 and none reaches under 10000.
+  - `dayMonth`: as [spec/05 §3.1](../spec/05-dates-and-time.md#31-date) states: the target stores the value's day and month, a shifted value counting as year-bearing; a landing on 29 February under a common Base Year draws two diagnostics on the target and fails the compute call as a whole, so its document is not searched, as Q3 real-model admissions' `searched` states.
+  - `index`: as Q3 real-model admissions' `staging` and `searched` state, with:
+    - `untypeable`: a staged key reads the `sValue` as written, filled and equal to no declared value ([spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique)), so `FieldFilled` holds and `[K] == "A"` does not over ` A` or a carriage return;
+    - `deeper`: as spec/03 §B.4 states, a row of the repeatable group below the nomination counts, an empty row included, where a computation references a field of its group, a computation targeting one included, so `QIdxDeep`'s key reads its `sValue` once a `Rows` row exists, and an unreferenced filled field of the nomination alone leaves it clean empty;
+    - `keyed Time`: as FC3c keyed reads as Time components reads it in Q2; an empty component makes the Time empty, so `HoursFromTime(…) > 5` reading it is false and the alternative falls through, measured for `>` alone.
+  - `joins`: as FC1b `joins`' `reading` states: each row of the target's group reads the partner row holding its own key, a row without one reading a row of empty cells. A key read off the partner row, as `GroupFilled(/Probe/Oth For /Probe/Dem/Dept)` is, names no row at a target row without a partner, so the keyed group presence is false and nothing poisons ([spec/09 §5.4](../spec/09-computations.md#54-parallel-joins)). A third sibling changes no join. Under the nested arm, each inner row reads the partner row holding its key, whatever outer row holds it, as `QNestJoin`'s second `Lines` row shows.
+  - `stars`: as [spec/14](../spec/14-operator-reference.md#traversal) states for the operator, a star ranging over every instantiated row as [FC1b `rows`](#fc1b-rows)' `reading` states and a filter keeping the rows where it holds as [FC1b `filters`](#fc1b-filters) reads it, over a String star as over a Number one.
+  - `scale`: as [spec/09 §1.3](../spec/09-computations.md#13-the-scale-gate) states, an alternative declaring a tolerance band meets no scale gate, so the suppression changes no stored value and no answer.
+- `refused`, each with the refusal `test-data-v64` gives it:
+  - `computationConstruct`: a group read omitting an unguarded field, which [`self-group`](#fc1b-self-group)'s `omitted` keeps, and `nestedPowerBase`;
+  - `nestedRepetition`, the whole-model refusal;
+  - every shape a member does not name, a star spanning two repeatable levels, a row-ranging star over a yearless Date, a star in a table whose target lies inside a repeatable group or is of another kind than the member names, another operator or operand form over a row-ranging star and a join from deeper than one level below the outer group among them.
+- `replay`: every target keeps its `test-data-v64` replay.
+- `measured`: the [Q3 M2 capture](sources/fc1b-computation-table-probes.md#src-q3-m2-capture)'s fifteen models over 464 rows, UTC, one clock, `yyyy-MM-dd` Date sources, the Base Years 2000, −1, 0, 10000 and 1000000000, two-slot groups but `QJoinTwo`'s and `QJoinThree`'s three-slot `Sup` and `Dem`. **Unverified:** every other admitted shape, Base Year, layout, operator operand and number of siblings is assumed to read alike.
+- `controls`: each model of the Q3 M2 capture, without `--callbacks`. Each answer below is a `true` expecting `verifiedSat` or a `false` expecting `solverReportedUnsatWithinBounds`, derived by hand over the whole searched domain, **unverified** there, and judged by [`ComputationTableCompletenessLocks`](../A12Kernel/Reference/Dm/ComputationTableCompletenessLocks.lean) over the captured rows, which hold a witness of each `true`. A target in a repeatable group answers a question where some searched document has its property at some row, as FC1b `joins`' `rows` states; the lock judges each row apart. `QByCtl`, `QJoinTwo` and `QStarFilt`'s `AnyFT`, `MaxDT` and `HavDT` are admitted at `test-data-v64` and keep their answers. Every other target is one of the capture's own probes and has no expected answer here.
+
+  | Model | Target | `guarded` | `selected` | `overlap(1, 2)` | `gap` | `aborts` |
+  |---|---|---|---|---|---|---|
+  | `QByCtl` | `/Probe/CmpT` | true | true, false | true | true | false |
+  | `QByCtl` | `/Probe/NumT` | true | true, false | true | false | false |
+  | `QByCtl`, `QByM1`, `QByZ`, `QByBig`, `QByFar` | `/Probe/DmT` | true | true, true | true | true | false |
+  | `QByCtl`, `QByM1`, `QByZ`, `QByBig`, `QByFar` | `/Probe/DiffT` | true | true | | true | false |
+  | `QByCtl` | `/Probe/OmitT` | true | true, true | true | true | false |
+  | `QByM1`, `QByZ` | `/Probe/CmpT` | true | true, false | false | false | true |
+  | `QByM1`, `QByZ` | `/Probe/NumT` | true | false, true | false | true | false |
+  | `QByM1`, `QByZ`, `QByFar` | `/Probe/OmitT` | true | false, false | false | false | true |
+  | `QByBig` | `/Probe/CmpT` | true | false, false | false | true | false |
+  | `QByBig`, `QByFar` | `/Probe/NumT` | true | true, false | true | false | false |
+  | `QByBig` | `/Probe/OmitT` | true | false, true | false | true | false |
+  | `QByFar` | `/Probe/CmpT` | true | false, false | false | false | true |
+  | `QDayMonth` | `/Probe/DmT` | true | true, true | true | true | false |
+  | `QIdxPad`, `QIdxBreak` | `/Probe/KeyT` | true | true, true | true | true | false |
+  | `QIdxPad`, `QIdxBreak` | `/Probe/ValT` | true | true | | true | false |
+  | `QIdxDeep` | `/Probe/KeyT` | true | true, true | false | true | false |
+  | `QKeyTime` | `/Probe/KtT`, `/Probe/KhT` | true | true, true | true | true | false |
+  | `QStarFilt` | `/Probe/NoFT`, `/Probe/AnyFT`, `/Probe/AnyGT`, `/Probe/ListFT`, `/Probe/ListGT`, `/Probe/MoreT`, `/Probe/MaxDT`, `/Probe/NdvT` | true | true, true | true | true | false |
+  | `QStarFilt` | `/Probe/FfTT`, `/Probe/HavDT` | true | true | | true | false |
+  | `QJoinTwo`, `QJoinThree` | `/Probe/Sup/JT` | true | true, true | true | true | false |
+  | `QJoinTwo`, `QJoinThree` | `/Probe/Sup/JvT` | true | true | | true | false |
+  | `QJoinThree` | `/Probe/Sup/JgT`, `/Probe/KdT` | true | true, true | true | true | false |
+  | `QNestJoin` | `/Probe/Lines/Slots/NjT` | true | true, true | true | true | false |
+  | `QScaleTol` | `/Probe/SupT`, `/Probe/TolT` | true | true, true | true | true | false |
+
+  The deciding witnesses: under −1 and 0 `CmpT` aborts with `A` filled above 0 and `Full` empty, and `OmitT` aborts on every guarded document. `QIdxDeep`'s key selects `A` with only an empty `Rows` row, and reads clean empty with only `V` filled. `JgT` falls through to `[Head] > 0` at a `Sup` row whose `Dept` no `Dem` row holds.
+
 <a id="fc9-callbacks"></a>
 ## FC9 custom conditions and validators: `test-data-v9`
 
@@ -1721,7 +1786,8 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | computations (Q2) | admitted, `test-data-v2` | FC1 |
 | computation targets and constructs Q3 refuses | partly admitted by FC1 `tables` | FC1b |
 | Q3: a registered custom field type, a negative or nonconstant Date shift, a typeable index default beside a computation and a reader inside its own nomination | admitted, [`test-data-v64`](#q3-real-models) | Q3 M1 |
-| Q3: a group read omitting an unguarded field, an untypeable or line-break index default, keyed Time components, and the other classes of the [Q3 corpus screen](sources/fc1b-computation-table-probes.md#src-q3-corpus-screen) | refused | [Q3 M2](PLAN.md#q3-coverage-programme) |
+| Q3: a Base Year outside 1 to 9999, a day-month target fed by a year-bearing Date, an untypeable or line-break index default, a nomination holding a repeatable group, keyed Time components, joins and keyed reads beside further nominations or from a nested row, seven row-ranging star shapes, and a suppressed scale gate beside a tolerance band | drafted, [`test-data-v65`](#q3-completeness) | Q3 M2 |
+| Q3: a group read omitting an unguarded field, `nestedRepetition`, a star across two repeatable levels and a row-ranging star over a yearless Date, the [Q3 corpus screen](sources/fc1b-computation-table-probes.md#src-q3-corpus-screen)'s last classes | refused | [Q3 M2](PLAN.md#q3-coverage-programme) |
 | dates and times | admitted, `test-data-v3` | FC2 |
 | `baseYear` outside 1 to 9999 | admitted, `test-data-v12`, but for FC2b's four shapes | [FC2b](#fc2b-base-year-bounds) |
 | `baseYear.unreachedCompletion` and `baseYear.baseYearRead` | admitted, `test-data-v28` | [FC2c](#fc2c-base-year-reads) |

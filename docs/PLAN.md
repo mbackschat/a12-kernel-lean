@@ -146,7 +146,9 @@ Owner direction of 2026-12-08: Q3's `model analyze-computations` admits the clas
     - `rows`: an outside-row read, `B31_DM` across a nested repetition, `K22j_DM` and `SC8R_DM` across a join, and `QContainW`, a replay model; `R28_DM`'s nested repetition.
     - `scale`: a suppressed scale gate beside a tolerance band, `PowC`, `PowE` and `SumRaise`, locked by `PowerScaleRangeLocks` and `RaisePlacementLocks`.
   - `captured`: on 2026-12-08, the [Q3 M2 capture](sources/fc1b-computation-table-probes.md#src-q3-m2-capture), fifteen models in Q3's control layout, one per class or its admitted control, locked by [`ComputationTableCompletenessLocks`](../A12Kernel/Reference/Dm/ComputationTableCompletenessLocks.lean); a12-dmkits admits a join pair only where the model's only two nominations are repeatable root-level siblings, so `K22j_DM`'s and `SC8R_DM`'s refusals are that rule and two per-target keyed shapes. Not probed: R28's whole-model `nestedRepetition` and the group read.
-  - `next`: draft one batch at entry `test-data-v64` over this capture, dry-run it until clean, and send it.
+  - `drafted`: [Q3 completeness admissions](MODEL-ANALYSIS-CONTRACT.md#q3-completeness), `test-data-v65`, as one [proposal](upstream/BATCH-Q3-M2-UPSTREAM-PROPOSAL.md) over this capture, after the [M1 rescreen](sources/inbound-test-data-generator.md#src-inbound-2026-12-08h) at `test-data-v64` confirmed each class's refusal and the controls' refusals stood.
+  - `left`: the group read, R28's `nestedRepetition`, `B31_DM`'s star across two repeatable levels and the `SY_*` row-ranging stars over a yearless Date, none with Q3 controls; the group read needs a replay design. A second M2 batch takes them after this one lands.
+  - `next`: dry-run the proposal until clean, then send it.
 
 <a id="interpreter-verification-checklist"></a>
 ## Interpreter verification checklist
