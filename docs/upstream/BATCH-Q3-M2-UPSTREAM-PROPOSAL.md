@@ -1,6 +1,6 @@
 # Batch Q3 M2: completeness admissions in a12-dmkits' computation-table analysis
 
-> **Status:** temporary upstream proposal for M2 of the [Q3 coverage programme](../PLAN.md#q3-coverage-programme), drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Its entry profile is `test-data-v64`, batch Q3 M1's exit, and its exit profile is `test-data-v65`. Once a12-dmkits accepts its handback, the durable facts move into their owners, and this file is deleted.
+> **Status:** temporary upstream proposal for M2 of the [Q3 coverage programme](../PLAN.md#q3-coverage-programme), drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Its entry profile is `test-data-v64`, batch Q3 M1's exit, and its exit profile is `test-data-v65`. Five implementer dry runs reviewed it; the wording fixes after the fifth, which chose one reading of each ambiguity it found and changed no gate, are unreviewed until the handback. Once a12-dmkits accepts its handback, the durable facts move into their owners, and this file is deleted.
 
 ## Request
 
@@ -72,5 +72,5 @@ One message naming:
 
 ## Excluded
 
-- The section's `refused` list, among them the group read omitting an unguarded field, `nestedRepetition`, `nestedPowerBase`, a Base Year outside 1 to 9999 beside a yearless field, `Exact` beside a tolerance band, a star or `SumOfTerms` across two repeatable levels, a read from another root's table of a group holding a repeatable group a row-ranging star over a yearless Date, a day-month target of another format than `MM-dd` and a join from deeper than one level below the outer group, which a later batch takes.
+- The section's `refused` list, among them the group read omitting an unguarded field, `nestedRepetition`, `nestedPowerBase`, a Base Year outside 1 to 9999 beside a yearless field, `Exact` beside a tolerance band, a star or `SumOfTerms` across two repeatable levels, a read from another root's table of a group holding a repeatable group and a row-ranging star over a yearless Date, which a later batch takes, and a day-month target of another format than `MM-dd` and a join from deeper than one level below the outer group, which no batch schedules yet.
 - Q1 and Q2, whose answers this batch leaves unchanged.
