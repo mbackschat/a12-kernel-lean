@@ -1,0 +1,150 @@
+{
+ "model": "QByZ.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "rootMissing",
+   "documentInline": {}
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "Probe": {}
+   }
+  },
+  {
+   "name": "Full=1600-01-01",
+   "documentInline": {
+    "Probe": {
+     "Full": "1600-01-01"
+    }
+   }
+  },
+  {
+   "name": "Full=2000-06-16",
+   "documentInline": {
+    "Probe": {
+     "Full": "2000-06-16"
+    }
+   }
+  },
+  {
+   "name": "Full=9999-12-31",
+   "documentInline": {
+    "Probe": {
+     "Full": "9999-12-31"
+    }
+   }
+  },
+  {
+   "name": "A=0",
+   "documentInline": {
+    "Probe": {
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "A=0,Full=1600-01-01",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Full": "1600-01-01"
+    }
+   }
+  },
+  {
+   "name": "A=0,Full=2000-06-16",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Full": "2000-06-16"
+    }
+   }
+  },
+  {
+   "name": "A=0,Full=9999-12-31",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Full": "9999-12-31"
+    }
+   }
+  },
+  {
+   "name": "A=3",
+   "documentInline": {
+    "Probe": {
+     "A": 3
+    }
+   }
+  },
+  {
+   "name": "A=3,Full=1600-01-01",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Full": "1600-01-01"
+    }
+   }
+  },
+  {
+   "name": "A=3,Full=2000-06-16",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Full": "2000-06-16"
+    }
+   }
+  },
+  {
+   "name": "A=3,Full=9999-12-31",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Full": "9999-12-31"
+    }
+   }
+  },
+  {
+   "name": "A=7",
+   "documentInline": {
+    "Probe": {
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "A=7,Full=1600-01-01",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Full": "1600-01-01"
+    }
+   }
+  },
+  {
+   "name": "A=7,Full=2000-06-16",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Full": "2000-06-16"
+    }
+   }
+  },
+  {
+   "name": "A=7,Full=9999-12-31",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Full": "9999-12-31"
+    }
+   }
+  }
+ ]
+}

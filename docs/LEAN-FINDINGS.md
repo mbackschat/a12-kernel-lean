@@ -2928,3 +2928,13 @@ The model reader's lone-surrogate pass, a `partial def` over the file's characte
 Lean treatment: [`rewriteInto`](../A12Kernel/Reference/Dm/LoneSurrogate.lean) appends to an `Array` and makes every recursive call a tail call; [`checkScaling`](../A12Kernel/ScalingMain.lean) reads a four-million-character string member through `parseModelJson` before it measures, at the default stack. The other `partial` definitions that read whole files, StrictJson's scanners, the document and model readers and the process loops, either call themselves only in tail position or recurse only as deep as the input's nesting.
 
 **Write a pass over input text or rows with an accumulator and tail calls, and test its stack in a compiled executable at the default stack, not in an elaborated example.**
+
+## LF232 — a free row's cells read empty only where the reader consults the row inventory
+
+> Date: 2026-12-08. Sections: computations, key joins. Basis: the [Q3 M2 capture](sources/fc1b-computation-table-probes.md#src-q3-m2-capture)'s `QJoinThree`, where Lean poisoned `Jg` on 48 rows and the Kernel fell through cleanly; Lean-only variants with the same guard keyed by `Sup`'s own `Dept`, and with an operation reading `Dem`, separating the key read from the partner route
+
+A joined computation evaluates a guard leaf keyed by a partner field at the partner row its key matches, and where none matches at `CheckedDocument.keyOnlyEnvironment?`'s free row, whose docstring states that every cell of that uninstantiated row reads clean empty. The guard context read it through `computationFillContext.read`, which maps a field address whose row the document does not instantiate to `malformedCheckedCell`, as it maps a missing declaration. The key then read as malformed, and spec/08 §4 makes a malformed field-valued key poison, so `GroupFilled(/Probe/Oth For /Probe/Dem/Dept)` aborted the table where the Kernel read a clean no-match.
+
+Lean treatment: [`CheckedDocument.parallelGuardContextAt`](../A12Kernel/Elaboration/ParallelNumericGuard.lean) reads a cell as clean empty when the document's read is malformed and `rowsPresent` reports the row absent, so a genuinely malformed stored cell keeps its class and only a malformed read pays for the inventory lookup; [`ComputationTableCompletenessLocks`](../A12Kernel/Reference/Dm/ComputationTableCompletenessLocks.lean) guards it.
+
+**Where an account binds an environment to a row the document may not instantiate, read through `rowsPresent` beside `read`: `read` alone cannot tell an absent row from a malformed cell.**

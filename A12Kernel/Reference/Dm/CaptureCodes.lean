@@ -146,4 +146,24 @@ def codeRows (c : Capture) : Option (List (String × List String × List String)
     let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
     pure (name, sort (← kernelCodes kernelRow), sort (← codes.bind (·.codesWithIndex doc)))
 
+/-- One capture's run, from one Lean run of its model: the names of the rows failing as a whole call; the
+non-failing rows' outcomes, all of them and those whose Kernel validation drew no code, the documents Q3
+searches; and whether every row's validation codes equal the Kernel's. -/
+structure Run where
+  raised : List String
+  all : List (List ComputedOutcome)
+  searched : List (List ComputedOutcome)
+  codesAgree : Bool
+
+/-- `none` unless every row agrees with the Kernel's computed outcomes or fails as a whole call on both sides. -/
+def run (c : Capture) : Option Run := do
+  let rows ← ComputeCapture.agreedOrRaised c.model c.request c.artifact
+  let codes ← codeRows c
+  let named := codes.zip rows
+  pure {
+    raised := named.filterMap fun ((name, _, _), row) => if row.isNone then some name else none
+    all := rows.filterMap id
+    searched := named.filterMap fun ((_, kernel, _), row) => if kernel.isEmpty then row else none
+    codesAgree := codes.all fun (_, kernel, lean) => kernel == lean }
+
 end A12Kernel.Dm.CaptureCodes

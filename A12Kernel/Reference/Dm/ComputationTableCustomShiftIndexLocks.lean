@@ -87,29 +87,10 @@ private def captures : List (String × CaptureCodes.Capture) := [
     (include_str "../../../evidence/kernel-31.3.1/captures/q3-m1-2026-12-08/request-QIdxRep.json")
     (include_str "../../../evidence/kernel-31.3.1/captures/q3-m1-2026-12-08/artifact-QIdxRep.json")]
 
-/-- One capture's run, from one Lean run of its model: the names of the rows failing as a whole call; the
-non-failing rows' outcomes, all of them and the searched ones; and whether every row's validation codes equal
-the Kernel's. `none` unless every row agrees or fails on both sides. -/
-private structure Run where
-  raised : List String
-  all : List (List ComputedOutcome)
-  searched : List (List ComputedOutcome)
-  codesAgree : Bool
+private def runs : Option (List (String × CaptureCodes.Run)) :=
+  captures.mapM fun (name, c) => do pure (name, ← CaptureCodes.run c)
 
-private def run (c : CaptureCodes.Capture) : Option Run := do
-  let rows ← agreedOrRaised c.model c.request c.artifact
-  let codes ← CaptureCodes.codeRows c
-  let named := codes.zip rows
-  pure {
-    raised := named.filterMap fun ((name, _, _), row) => if row.isNone then some name else none
-    all := rows.filterMap id
-    searched := named.filterMap fun ((_, kernel, _), row) => if kernel.isEmpty then row else none
-    codesAgree := codes.all fun (_, kernel, lean) => kernel == lean }
-
-private def runs : Option (List (String × Run)) :=
-  captures.mapM fun (name, c) => do pure (name, ← run c)
-
-private def answers (r : Run) (tables : List (String × Nat)) : Option (List Answers) :=
+private def answers (r : CaptureCodes.Run) (tables : List (String × Nat)) : Option (List Answers) :=
   tables.mapM fun (t, n) => answersOver r.searched t n
 
 /-- Every row's validation codes agree with the Kernel's, and exactly the predicted rows fail as a whole

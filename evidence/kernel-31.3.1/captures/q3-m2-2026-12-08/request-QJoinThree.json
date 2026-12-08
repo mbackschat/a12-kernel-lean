@@ -1,0 +1,2231 @@
+{
+ "model": "QJoinThree.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "rootMissing",
+   "documentInline": {}
+  },
+  {
+   "name": "Sup=[{'Dept': 'a', 'Head': 1}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Dept': 'a', 'Head': 1}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Dept': 'a', 'Head': 1}],Oth=[{'Code': 'x'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Dept': 'a', 'Head': 1}],Oth=[{'Code': 'x'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Dept': 'a', 'Head': 1}],Oth=[{'Code': 'a'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Dept': 'a', 'Head': 1}],Oth=[{'Code': 'a'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],Oth=[{'Code': 'x'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],Oth=[{'Code': 'x'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],Oth=[{'Code': 'a'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],Oth=[{'Code': 'a'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Dept': 'c', 'Head': 1}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Dept': 'c', 'Head': 1}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Dept': 'c', 'Head': 1}],Oth=[{'Code': 'x'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Dept': 'c', 'Head': 1}],Oth=[{'Code': 'x'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Dept': 'c', 'Head': 1}],Oth=[{'Code': 'a'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Dept': 'c', 'Head': 1}],Oth=[{'Code': 'a'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Head': 3}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Head': 3}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Head': 3}],Oth=[{'Code': 'x'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Head': 3}],Oth=[{'Code': 'x'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Head': 3}],Oth=[{'Code': 'a'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Sup=[{'Head': 3}],Oth=[{'Code': 'a'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'a', 'Head': 1}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'a', 'Head': 1}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'a', 'Head': 1}],Oth=[{'Code': 'x'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'a', 'Head': 1}],Oth=[{'Code': 'x'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'a', 'Head': 1}],Oth=[{'Code': 'a'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'a', 'Head': 1}],Oth=[{'Code': 'a'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],Oth=[{'Code': 'x'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],Oth=[{'Code': 'x'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],Oth=[{'Code': 'a'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],Oth=[{'Code': 'a'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'c', 'Head': 1}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'c', 'Head': 1}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'c', 'Head': 1}],Oth=[{'Code': 'x'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'c', 'Head': 1}],Oth=[{'Code': 'x'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'c', 'Head': 1}],Oth=[{'Code': 'a'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'c', 'Head': 1}],Oth=[{'Code': 'a'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Head': 3}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Head': 3}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Head': 3}],Oth=[{'Code': 'x'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Head': 3}],Oth=[{'Code': 'x'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Head': 3}],Oth=[{'Code': 'a'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a', 'Base': 7}],Sup=[{'Head': 3}],Oth=[{'Code': 'a'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'a', 'Head': 1}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'a', 'Head': 1}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'a', 'Head': 1}],Oth=[{'Code': 'x'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'a', 'Head': 1}],Oth=[{'Code': 'x'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'a', 'Head': 1}],Oth=[{'Code': 'a'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'a', 'Head': 1}],Oth=[{'Code': 'a'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],Oth=[{'Code': 'x'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],Oth=[{'Code': 'x'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],Oth=[{'Code': 'a'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],Oth=[{'Code': 'a'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'c', 'Head': 1}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'c', 'Head': 1}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'c', 'Head': 1}],Oth=[{'Code': 'x'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'c', 'Head': 1}],Oth=[{'Code': 'x'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'c', 'Head': 1}],Oth=[{'Code': 'a'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Dept': 'c', 'Head': 1}],Oth=[{'Code': 'a'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Head': 3}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Head': 3}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Head': 3}],Oth=[{'Code': 'x'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Head': 3}],Oth=[{'Code': 'x'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Head': 3}],Oth=[{'Code': 'a'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'b', 'Base': 2}, {'Dept': 'a', 'Base': 7}],Sup=[{'Head': 3}],Oth=[{'Code': 'a'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "b",
+       "Base": 2
+      },
+      {
+       "Dept": "a",
+       "Base": 7
+      }
+     ],
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Dept': 'a', 'Head': 1}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Dept': 'a', 'Head': 1}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Dept': 'a', 'Head': 1}],Oth=[{'Code': 'x'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Dept': 'a', 'Head': 1}],Oth=[{'Code': 'x'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Dept': 'a', 'Head': 1}],Oth=[{'Code': 'a'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Dept': 'a', 'Head': 1}],Oth=[{'Code': 'a'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],Oth=[{'Code': 'x'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],Oth=[{'Code': 'x'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],Oth=[{'Code': 'a'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Dept': 'b'}, {'Dept': 'a', 'Head': 2}],Oth=[{'Code': 'a'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b"
+      },
+      {
+       "Dept": "a",
+       "Head": 2
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Dept': 'c', 'Head': 1}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Dept': 'c', 'Head': 1}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Dept': 'c', 'Head': 1}],Oth=[{'Code': 'x'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Dept': 'c', 'Head': 1}],Oth=[{'Code': 'x'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Dept': 'c', 'Head': 1}],Oth=[{'Code': 'a'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Dept': 'c', 'Head': 1}],Oth=[{'Code': 'a'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "c",
+       "Head": 1
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Head': 3}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Head': 3}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Head': 3}],Oth=[{'Code': 'x'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Head': 3}],Oth=[{'Code': 'x'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "x"
+      }
+     ],
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Head': 3}],Oth=[{'Code': 'a'}],A=0",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "Dem=[{'Dept': 'a'}],Sup=[{'Head': 3}],Oth=[{'Code': 'a'}],A=7",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Sup": [
+      {
+       "Head": 3
+      }
+     ],
+     "Oth": [
+      {
+       "Code": "a"
+      }
+     ],
+     "A": 7
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,626 @@
+{
+ "header": {
+  "id": "QKeyTime_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QKeyTime_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Probe/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/Key",
+        "name": "Key",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "maxLength": 5
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/G",
+        "name": "G",
+        "Group": {
+         "repeatability": 2,
+         "indexFieldName": "Id",
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/G/Id",
+           "name": "Id",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {
+              "maxLength": 5
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/G/Hour",
+           "name": "Hour",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 23
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/G/Minute",
+           "name": "Minute",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 59
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KtT",
+        "name": "KtT",
+        "Field": {
+         "fieldType": {
+          "type": "TimeType",
+          "TimeType": {
+           "format": "HH:mm:ss"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KtGuard",
+        "name": "KtGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KtGuardS",
+        "name": "KtGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KtAlt1",
+        "name": "KtAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KtAlt1S",
+        "name": "KtAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KtAlt2",
+        "name": "KtAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KtAlt2S",
+        "name": "KtAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KtTS",
+        "name": "KtTS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KhT",
+        "name": "KhT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KhGuard",
+        "name": "KhGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KhGuardS",
+        "name": "KhGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KhAlt1",
+        "name": "KhAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KhAlt1S",
+        "name": "KhAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KhAlt2",
+        "name": "KhAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KhAlt2S",
+        "name": "KhAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KtComp",
+        "name": "KtComp",
+        "Computation": {
+         "computedFieldRelPath": "../KtT",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5",
+           "operation": "Time(G/Hour For Key)"
+          },
+          {
+           "precondition": "[A] > 0",
+           "operation": "Time(G/Hour For Key, G/Minute For Key)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KtComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KtGuardComp",
+        "name": "KtGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../KtGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KtGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KtGuardSComp",
+        "name": "KtGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../KtGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[KtGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KtGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KtAlt1Comp",
+        "name": "KtAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../KtAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KtAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KtAlt1SComp",
+        "name": "KtAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../KtAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[KtAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KtAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KtAlt2Comp",
+        "name": "KtAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../KtAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KtAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KtAlt2SComp",
+        "name": "KtAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../KtAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[KtAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KtAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KtTSComp",
+        "name": "KtTSComp",
+        "Computation": {
+         "computedFieldRelPath": "../KtTS",
+         "computationAlternatives": [
+          {
+           "precondition": "FieldFilled(KtT)",
+           "operation": "2"
+          },
+          {
+           "precondition": "FieldNotFilled(KtT)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KtTSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KhComp",
+        "name": "KhComp",
+        "Computation": {
+         "computedFieldRelPath": "../KhT",
+         "computationAlternatives": [
+          {
+           "precondition": "HoursFromTime(Time(G/Hour For Key, G/Minute For Key)) > 5",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] > 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KhComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KhGuardComp",
+        "name": "KhGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../KhGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KhGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KhGuardSComp",
+        "name": "KhGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../KhGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[KhGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KhGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KhAlt1Comp",
+        "name": "KhAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../KhAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "HoursFromTime(Time(G/Hour For Key, G/Minute For Key)) > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KhAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KhAlt1SComp",
+        "name": "KhAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../KhAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[KhAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KhAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KhAlt2Comp",
+        "name": "KhAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../KhAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KhAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KhAlt2SComp",
+        "name": "KhAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../KhAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[KhAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KhAlt2SComp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

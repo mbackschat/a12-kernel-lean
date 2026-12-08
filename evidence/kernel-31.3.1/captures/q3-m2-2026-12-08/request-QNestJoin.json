@@ -1,0 +1,243 @@
+{
+ "model": "QNestJoin.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "rootMissing",
+   "documentInline": {}
+  },
+  {
+   "name": "Lines=[{'Slots': [{'Key': 'a'}]}]",
+   "documentInline": {
+    "Probe": {
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Lines=[{'Slots': [{'Key': 'b', 'Y': 1}, {'Key': 'a', 'Y': 2}]}, {'Slots': [{'Key': 'a'}]}]",
+   "documentInline": {
+    "Probe": {
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "b",
+         "Y": 1
+        },
+        {
+         "Key": "a",
+         "Y": 2
+        }
+       ]
+      },
+      {
+       "Slots": [
+        {
+         "Key": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Lines=[{'Slots': [{'Y': 3}]}]",
+   "documentInline": {
+    "Probe": {
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Y": 3
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Refs=[{'Key': 'a', 'Amount': 7}],Lines=[{'Slots': [{'Key': 'a'}]}]",
+   "documentInline": {
+    "Probe": {
+     "Refs": [
+      {
+       "Key": "a",
+       "Amount": 7
+      }
+     ],
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Refs=[{'Key': 'a', 'Amount': 7}],Lines=[{'Slots': [{'Key': 'b', 'Y': 1}, {'Key': 'a', 'Y': 2}]}, {'Slots': [{'Key': 'a'}]}]",
+   "documentInline": {
+    "Probe": {
+     "Refs": [
+      {
+       "Key": "a",
+       "Amount": 7
+      }
+     ],
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "b",
+         "Y": 1
+        },
+        {
+         "Key": "a",
+         "Y": 2
+        }
+       ]
+      },
+      {
+       "Slots": [
+        {
+         "Key": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Refs=[{'Key': 'a', 'Amount': 7}],Lines=[{'Slots': [{'Y': 3}]}]",
+   "documentInline": {
+    "Probe": {
+     "Refs": [
+      {
+       "Key": "a",
+       "Amount": 7
+      }
+     ],
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Y": 3
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Refs=[{'Key': 'b', 'Amount': 1}, {'Key': 'a', 'Amount': 9}],Lines=[{'Slots': [{'Key': 'a'}]}]",
+   "documentInline": {
+    "Probe": {
+     "Refs": [
+      {
+       "Key": "b",
+       "Amount": 1
+      },
+      {
+       "Key": "a",
+       "Amount": 9
+      }
+     ],
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Refs=[{'Key': 'b', 'Amount': 1}, {'Key': 'a', 'Amount': 9}],Lines=[{'Slots': [{'Key': 'b', 'Y': 1}, {'Key': 'a', 'Y': 2}]}, {'Slots': [{'Key': 'a'}]}]",
+   "documentInline": {
+    "Probe": {
+     "Refs": [
+      {
+       "Key": "b",
+       "Amount": 1
+      },
+      {
+       "Key": "a",
+       "Amount": 9
+      }
+     ],
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "b",
+         "Y": 1
+        },
+        {
+         "Key": "a",
+         "Y": 2
+        }
+       ]
+      },
+      {
+       "Slots": [
+        {
+         "Key": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Refs=[{'Key': 'b', 'Amount': 1}, {'Key': 'a', 'Amount': 9}],Lines=[{'Slots': [{'Y': 3}]}]",
+   "documentInline": {
+    "Probe": {
+     "Refs": [
+      {
+       "Key": "b",
+       "Amount": 1
+      },
+      {
+       "Key": "a",
+       "Amount": 9
+      }
+     ],
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Y": 3
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

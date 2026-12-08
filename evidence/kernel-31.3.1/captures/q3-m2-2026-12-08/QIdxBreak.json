@@ -1,0 +1,499 @@
+{
+ "header": {
+  "id": "QIdxBreak_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QIdxBreak_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Probe/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/N",
+        "name": "N",
+        "Group": {
+         "repeatability": 1,
+         "indexFieldName": "K",
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/N/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "EnumerationType",
+             "EnumerationType": {
+              "values": [
+               {
+                "value": "A"
+               },
+               {
+                "value": "B"
+               }
+              ],
+              "sValue": "\r"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/N/V",
+           "name": "V",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KeyT",
+        "name": "KeyT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KeyGuard",
+        "name": "KeyGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KeyGuardS",
+        "name": "KeyGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KeyAlt1",
+        "name": "KeyAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KeyAlt1S",
+        "name": "KeyAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KeyAlt2",
+        "name": "KeyAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KeyAlt2S",
+        "name": "KeyAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ValT",
+        "name": "ValT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ValGuard",
+        "name": "ValGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ValGuardS",
+        "name": "ValGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ValAlt1",
+        "name": "ValAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ValAlt1S",
+        "name": "ValAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KeyComp",
+        "name": "KeyComp",
+        "Computation": {
+         "computedFieldRelPath": "../KeyT",
+         "computationAlternatives": [
+          {
+           "precondition": "[N/K] == \"A\"",
+           "operation": "1"
+          },
+          {
+           "precondition": "FieldFilled(N/K)",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KeyComp"
+          }
+         ],
+         "commonPrecondition": "[A] > 0"
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KeyGuardComp",
+        "name": "KeyGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../KeyGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KeyGuardComp"
+          }
+         ],
+         "commonPrecondition": "[A] > 0"
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KeyGuardSComp",
+        "name": "KeyGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../KeyGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[KeyGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KeyGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KeyAlt1Comp",
+        "name": "KeyAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../KeyAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[N/K] == \"A\"",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KeyAlt1Comp"
+          }
+         ],
+         "commonPrecondition": "[A] > 0"
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KeyAlt1SComp",
+        "name": "KeyAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../KeyAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[KeyAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KeyAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KeyAlt2Comp",
+        "name": "KeyAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../KeyAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "FieldFilled(N/K)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KeyAlt2Comp"
+          }
+         ],
+         "commonPrecondition": "[A] > 0"
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KeyAlt2SComp",
+        "name": "KeyAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../KeyAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[KeyAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KeyAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ValComp",
+        "name": "ValComp",
+        "Computation": {
+         "computedFieldRelPath": "../ValT",
+         "computationAlternatives": [
+          {
+           "precondition": "FieldFilled(N/V)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ValComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ValGuardComp",
+        "name": "ValGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../ValGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ValGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ValGuardSComp",
+        "name": "ValGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../ValGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[ValGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ValGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ValAlt1Comp",
+        "name": "ValAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../ValAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "FieldFilled(N/V)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ValAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ValAlt1SComp",
+        "name": "ValAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../ValAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[ValAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ValAlt1SComp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

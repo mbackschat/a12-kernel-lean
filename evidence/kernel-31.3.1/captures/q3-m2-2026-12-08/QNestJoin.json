@@ -1,0 +1,394 @@
+{
+ "header": {
+  "id": "QNestJoin_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QNestJoin_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Probe/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/Refs",
+        "name": "Refs",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/Refs/Key",
+           "name": "Key",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {
+              "maxLength": 5
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Refs/Amount",
+           "name": "Amount",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          }
+         ],
+         "indexFieldName": "Key"
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/Lines",
+        "name": "Lines",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/Lines/X",
+           "name": "X",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/Probe/Lines/Slots",
+           "name": "Slots",
+           "Group": {
+            "repeatability": 2,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/Probe/Lines/Slots/Key",
+              "name": "Key",
+              "Field": {
+               "fieldType": {
+                "type": "StringType",
+                "StringType": {
+                 "maxLength": 5
+                }
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/Probe/Lines/Slots/Y",
+              "name": "Y",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0,
+                 "minValue": 0,
+                 "maxValue": 9
+                }
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/Probe/Lines/Slots/NjT",
+              "name": "NjT",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0
+                }
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/Probe/Lines/Slots/NjGuard",
+              "name": "NjGuard",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0
+                }
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/Probe/Lines/Slots/NjGuardS",
+              "name": "NjGuardS",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0
+                }
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/Probe/Lines/Slots/NjAlt1",
+              "name": "NjAlt1",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0
+                }
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/Probe/Lines/Slots/NjAlt1S",
+              "name": "NjAlt1S",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0
+                }
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/Probe/Lines/Slots/NjAlt2",
+              "name": "NjAlt2",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0
+                }
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/Probe/Lines/Slots/NjAlt2S",
+              "name": "NjAlt2S",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0
+                }
+               }
+              }
+             },
+             {
+              "type": "Computation",
+              "id": "/Probe/Lines/Slots/NjComp",
+              "name": "NjComp",
+              "Computation": {
+               "computedFieldRelPath": "../NjT",
+               "computationAlternatives": [
+                {
+                 "precondition": "[/Probe/Refs/Amount] > 5",
+                 "operation": "1"
+                },
+                {
+                 "precondition": "[Y] > 0",
+                 "operation": "2"
+                }
+               ],
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "NjComp"
+                }
+               ]
+              }
+             },
+             {
+              "type": "Computation",
+              "id": "/Probe/Lines/Slots/NjGuardComp",
+              "name": "NjGuardComp",
+              "Computation": {
+               "computedFieldRelPath": "../NjGuard",
+               "computationAlternatives": [
+                {
+                 "operation": "1"
+                }
+               ],
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "NjGuardComp"
+                }
+               ]
+              }
+             },
+             {
+              "type": "Computation",
+              "id": "/Probe/Lines/Slots/NjGuardSComp",
+              "name": "NjGuardSComp",
+              "Computation": {
+               "computedFieldRelPath": "../NjGuardS",
+               "computationAlternatives": [
+                {
+                 "operation": "[NjGuard] + 1"
+                }
+               ],
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "NjGuardSComp"
+                }
+               ]
+              }
+             },
+             {
+              "type": "Computation",
+              "id": "/Probe/Lines/Slots/NjAlt1Comp",
+              "name": "NjAlt1Comp",
+              "Computation": {
+               "computedFieldRelPath": "../NjAlt1",
+               "computationAlternatives": [
+                {
+                 "precondition": "[/Probe/Refs/Amount] > 5",
+                 "operation": "1"
+                }
+               ],
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "NjAlt1Comp"
+                }
+               ]
+              }
+             },
+             {
+              "type": "Computation",
+              "id": "/Probe/Lines/Slots/NjAlt1SComp",
+              "name": "NjAlt1SComp",
+              "Computation": {
+               "computedFieldRelPath": "../NjAlt1S",
+               "computationAlternatives": [
+                {
+                 "operation": "[NjAlt1] + 1"
+                }
+               ],
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "NjAlt1SComp"
+                }
+               ]
+              }
+             },
+             {
+              "type": "Computation",
+              "id": "/Probe/Lines/Slots/NjAlt2Comp",
+              "name": "NjAlt2Comp",
+              "Computation": {
+               "computedFieldRelPath": "../NjAlt2",
+               "computationAlternatives": [
+                {
+                 "precondition": "[Y] > 0",
+                 "operation": "1"
+                }
+               ],
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "NjAlt2Comp"
+                }
+               ]
+              }
+             },
+             {
+              "type": "Computation",
+              "id": "/Probe/Lines/Slots/NjAlt2SComp",
+              "name": "NjAlt2SComp",
+              "Computation": {
+               "computedFieldRelPath": "../NjAlt2S",
+               "computationAlternatives": [
+                {
+                 "operation": "[NjAlt2] + 1"
+                }
+               ],
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "NjAlt2SComp"
+                }
+               ]
+              }
+             }
+            ],
+            "indexFieldName": "Key"
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

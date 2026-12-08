@@ -145,6 +145,8 @@ Owner direction of 2026-12-08: Q3's `model analyze-computations` admits the clas
     - `stars and lists`: a row-ranging star the star admission refuses, the four `fc2c-stored-yearless-readers` models over a stored yearless Date; a star beside another field-list operand and a filtered group quantifier, `QStarLists` and two FC7 group-list models.
     - `rows`: an outside-row read, `B31_DM` across a nested repetition, `K22j_DM` and `SC8R_DM` across a join, and `QContainW`, a replay model; `R28_DM`'s nested repetition.
     - `scale`: a suppressed scale gate beside a tolerance band, `PowC`, `PowE` and `SumRaise`, locked by `PowerScaleRangeLocks` and `RaisePlacementLocks`.
+  - `captured`: on 2026-12-08, the [Q3 M2 capture](sources/fc1b-computation-table-probes.md#src-q3-m2-capture), fifteen models in Q3's control layout, one per class or its admitted control, locked by [`ComputationTableCompletenessLocks`](../A12Kernel/Reference/Dm/ComputationTableCompletenessLocks.lean); a12-dmkits admits a join pair only where the model's only two nominations are repeatable root-level siblings, so `K22j_DM`'s and `SC8R_DM`'s refusals are that rule and two per-target keyed shapes. Not probed: R28's whole-model `nestedRepetition` and the group read.
+  - `next`: after M1's handback, draft one batch at entry `test-data-v64` over this capture, dry-run it until clean, and send it.
 
 <a id="interpreter-verification-checklist"></a>
 ## Interpreter verification checklist
