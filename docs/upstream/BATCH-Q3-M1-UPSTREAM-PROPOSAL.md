@@ -19,7 +19,7 @@ The owner, as a12-dmkits' owner, asks for one widening of `model analyze-computa
 | Which targets are new, how each member reads, what stays refused | the contract section's `new`, `members`, `searched`, `reading` and `refused` | gates 1 and 2 |
 | The expected answers of the ten control models | that section's `controls` table | gate 2 |
 | The searched documents, less whole-call failures | its `searched` and `reading`'s `shift`, with [spec/05 §2.7](../../spec/05-dates-and-time.md#27-calendar-basis) | gate 2's `QShift*` answers and witness replay, and gate 3 |
-| The compute call's staging of a default | its `reading`'s `index`, with [spec/03 §B.4](../../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique) | gate 2's `QIdx*` answers |
+| The compute call's staging of a default | its `reading`'s `index`, with [spec/03 §B.4](../../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique) | gate 2's `QIdx*` witness replays, and gate 3 |
 
 ## Responsibilities
 
