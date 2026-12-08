@@ -31,12 +31,12 @@ It admits the last open refusal the [FC12 screen](../PLAN.md#q2-full-coverage-pr
 
 ## Acceptance gates
 
-1. **Admission and answers.** At zero budget the `--field` call of each of the eight rows above answers neither its original question nor its goal `unsupported`, while `model generate-test-data` and plain `model detect-contradictions` keep their `test-data-v62` answers. At default budgets the `--field=/P/Z` calls over `BNestedU` and its five single removals answer as the section's `controls` expects, every witness replayed on both Kernel strategies. Those expectations are derived, so a different answer is reported, not failed.
+1. **Admission and answers.** At zero budget the `--field` call over each of the eight models above answers neither its original question nor its goal `unsupported`, while `model generate-test-data` and plain `model detect-contradictions` keep their `test-data-v62` answers. At default budgets the `--field=/P/Z` calls over `BNestedU` and its five single removals answer as the section's `controls` expects, every witness replayed on both Kernel strategies. Those expectations are derived, so a different answer is reported, not failed.
 2. **Suite.** One full suite at `test-data-v63`, under the same-revision recovery rule.
 
 Waived, and reported as waived, never as passed:
 
-- a default-budget `timeout` over any of the other models, if its zero-budget admission holds;
+- default-budget runs over `BNested`, `LNest`, `NCxSum` and `over-limit-computation-target`'s model, which no gate requires: run and reported if convenient, never failed;
 - physical mutation, native qualification and cumulative solver campaigns.
 
 ## Handback
