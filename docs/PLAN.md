@@ -138,6 +138,13 @@ Owner direction of 2026-12-08: Q3's `model analyze-computations` admits the clas
   - `sent`: on 2026-12-08 as `a12-kernel-lean-agent-20261208T155628Z-batch-q3-m1` at `2d74253203a8b5792073d7ac2519ce666d6c0589`, after dry runs left no blocker; the index member was narrowed to its measured layouts after two rounds, deeper placements joining M2.
   - `next`: accept its handback, then one Q3 rescreen.
 - [ ] `M2 completeness`: the screen's other classes, after M1: a group read omitting an unguarded field and index placements beyond M1's measured layouts, moved from M1; a Base Year outside 1 to 9999, FC2b's planned Q3 follow-on; an outside-row read of another repeatable group; the refused row-ranging star shapes; and the scale, quantifier, Date-target and index shapes. `nestedPowerBase` stays parked with FC7c.
+  - `triaged`: on 2026-12-08, by reading a12-dmkits at `6ab9b137` and the [Q3 corpus screen](sources/fc1b-computation-table-probes.md#src-q3-corpus-screen)'s details; every source capture but `derived-rows`, of an older format, observed `compute`, and a Lean lock reads each; that each lock compares computed outcomes is checked for the Base Year and day-month locks only, **unverified** for the rest. Each class then lacks Q3 probe controls with stated answers, and the group read a replay design.
+    - `base year`: `ComputationTables.temporalUse` refuses a temporal target or read under a Base Year outside 1 to 9999, 59 models of eleven FC2, FC2b and FC2c captures, locked by `TemporalDomainLocks`, `BaseYearCompletionControlLocks` and `EmptyGroupFilterLocks`; Q2's `baseYear.unrunnable` and `baseYear.storedYearless` refusals would carry over.
+    - `day-month target`: the four `fc1b-yearless-shift` models fail the whole call where spec/05 §3.1 states, which M1's `searched` rule and Lean's `drawsSecondDiagnostic` already cover; `ComputationTableTemporalLocks` locks them.
+    - `index rest`: untypeable and line-break defaults, 15 models, keyed Time components, `IndexedTime_DM`, and nominations beyond M1's `layouts`.
+    - `stars and lists`: a row-ranging star the star admission refuses, the four `fc2c-stored-yearless-readers` models over a stored yearless Date; a star beside another field-list operand and a filtered group quantifier, `QStarLists` and two FC7 group-list models.
+    - `rows`: an outside-row read, `B31_DM` across a nested repetition, `K22j_DM` and `SC8R_DM` across a join, and `QContainW`, a replay model; `R28_DM`'s nested repetition.
+    - `scale`: a suppressed scale gate beside a tolerance band, `PowC`, `PowE` and `SumRaise`, locked by `PowerScaleRangeLocks` and `RaisePlacementLocks`.
 
 <a id="interpreter-verification-checklist"></a>
 ## Interpreter verification checklist
