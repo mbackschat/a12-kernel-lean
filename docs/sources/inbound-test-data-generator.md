@@ -2,6 +2,15 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-08g"></a>
+## Accepted the 2026-12-08 batch H handback: FC4b `fillability computations` lands `test-data-v63`
+
+- `source`: Peer handback `a12-dmkits-agent-20261208T113309Z-batch-h-v63-handback`, with its evidence archive, SHA-256 `7c9a0ae6397243d2ac307261d94007ab22539c59b859a1fbfddad95081a8db9b`, 476 of 476 members verified, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: the clean landing `6ab9b13736d070317dedc87fefc6654f818b128a`, a descendant of batch G's `b3af0d99f279de0bbe33c47854eacf6ae1857832`. Its one production change retries a fillability call without a selection that `test-data-v62` refused under `nestedRepetition` with ordinary generation; the rest renames the profile and contract. The pin is a12-kernel-lean `c0c328a1405dc5c8671cabb44369d6e0b3a1df0b`, and the archive's issued proposal is this repository's bytes.
+- `gates`: read here from the raw answers, each from a `CLEAN` source at `test-data-v63`. Over `/P/Z`, `BNestedU` answers `solverReportedUnsatWithinBounds`, its removals `-without-NeedV`, `-NoEq`, `-ReqE`, `-Index` and `-cR` answer `verifiedSat`, the goal over `-without-NeedV` answers `verifiedSat`, and every other goal answers `solverReportedUnsatWithinBounds` with the explanation `/P/NeedV` alone, as the [contract](../MODEL-ANALYSIS-CONTRACT.md#fc4b-fillability-computations)'s derived `controls` expect. Each of the 11 replayed documents draws no message on either Kernel strategy. The exit suite ran 3,396 tests in 308 classes with 3 skips; its six solver timeouts passed same-revision recovery.
+- `decisive`: at the landing, with the measurement checkout re-pinned there, the `--field` call over each of the 8 models FC12's fillability run found refused answers at zero budget, and four controls, `NCxThree`, `R28_DM` and two generator-refused models, keep their `test-data-v62` answers.
+- `waived`: default-budget runs over `BNested`, `LNest`, `NCxSum` and `over-limit-computation-target`'s model, and native, mutation and cumulative solver campaigns, waived at issue.
+
 <a id="src-inbound-2026-12-08f"></a>
 ## Accepted the 2026-12-08 batch G handback: FC3d `line-break copies` and FC3c `keyed arguments` land `test-data-v61` and `test-data-v62` as one profile
 
