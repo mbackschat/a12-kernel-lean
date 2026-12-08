@@ -135,8 +135,9 @@ Owner direction of 2026-12-08: Q3's `model analyze-computations` admits the clas
     - `group read`: the Kernel orders computed fields by least topological order by full name, which the [`self-group`](MODEL-ANALYSIS-CONTRACT.md#fc1b-self-group) controls `QSelfCY` and `QSelfYC` capture; the read answers by that order.
   - `moved`: on 2026-12-08 the group read moved to M2. All twelve models the screen refuses for it are this repository's own order controls, and `self-group`'s replay reads such a field out of the target's run order (`QSplit`), so admitting it needs a new replay design and controls.
   - `drafted`: the other three, [Q3 real-model admissions](MODEL-ANALYSIS-CONTRACT.md#q3-real-models), `test-data-v64`, over the [Q3 M1 capture](sources/fc1b-computation-table-probes.md#src-q3-m1-capture), locked by [`ComputationTableCustomShiftIndexLocks`](../A12Kernel/Reference/Dm/ComputationTableCustomShiftIndexLocks.lean).
-  - `next`: one batch after implementer dry runs find no blocker, then its handback and one Q3 rescreen.
-- [ ] `M2 completeness`: the screen's other classes, after M1: a group read omitting an unguarded field, moved from M1; a Base Year outside 1 to 9999, FC2b's planned Q3 follow-on; an outside-row read of another repeatable group; the refused row-ranging star shapes; and the scale, quantifier, Date-target and index shapes. `nestedPowerBase` stays parked with FC7c.
+  - `sent`: on 2026-12-08 as `a12-kernel-lean-agent-20261208T155628Z-batch-q3-m1` at `2d74253203a8b5792073d7ac2519ce666d6c0589`, after dry runs left no blocker; the index member was narrowed to its measured layouts after two rounds, deeper placements joining M2.
+  - `next`: accept its handback, then one Q3 rescreen.
+- [ ] `M2 completeness`: the screen's other classes, after M1: a group read omitting an unguarded field and index placements beyond M1's measured layouts, moved from M1; a Base Year outside 1 to 9999, FC2b's planned Q3 follow-on; an outside-row read of another repeatable group; the refused row-ranging star shapes; and the scale, quantifier, Date-target and index shapes. `nestedPowerBase` stays parked with FC7c.
 
 <a id="interpreter-verification-checklist"></a>
 ## Interpreter verification checklist
