@@ -413,6 +413,32 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `local`: Lean's replay matches all 1,470 lines, and [`ComputationTableStarredLocks`](../../A12Kernel/Reference/Dm/ComputationTableStarredLocks.lean) locks the agreement and each table's selected alternative.
 - `limits`: one document per reading; a filled 0 under the unfiltered pair or `NoGroupFilled`, and a starred read in a row table skipping or stopping at its evaluating row, are not separated here.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc7d-starred-survivors-2026-12-01/), with no rendered message text, [manifest](../../evidence/kernel-31.3.1/captures/fc7d-starred-survivors-2026-12-01/MANIFEST.sha256) SHA-256 `41755b4bebf3e5593a664bff5fa89b42ea512339d778bdf5ea92b14aaa95c9bc`.
+<a id="src-q3-corpus-screen"></a>
+#### On 2026-12-08 Q3 refuses some target in 146 of the 395 buildable retained models holding a computation
+
+- `trigger`: the Q2 programme stopped at its `finish`, which measures Q2 only; FC1b and FC7d's open rows had no corpus reachability.
+- `producer`: a12-dmkits `6ab9b13736d070317dedc87fefc6654f818b128a`, `test-data-v63`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after; `model analyze-computations` with `--timeout-seconds 0`, one call at a time.
+- `run`: once over each of the 395 models, of FC12's 2,439 that build, that hold a computation. 249 answer every target, and 146 refuse at least one.
+- `owner`: every request's profile leaves Q3's refusals as they stand, and the [Refusals](../MODEL-ANALYSIS-CONTRACT.md#refusals) table's Q3 row routes them to FC1b. Which contract clause keeps a class is **unverified** but where the table links one.
+- `limits`: one zero-budget call per model decides admission only; the raw answers are not retained here.
+
+| Class, by feature and detail | Models | Kept by |
+|---|---:|---|
+| a Base Year outside 1 to 9999 in a computation | 59 | **unverified** |
+| `customValidators`, whole model or per target | 25 | [`star-operators`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-star-operators), which FC9 leaves in Q3 |
+| the whole-model `indexRoles` | 24 | [FC1b keyed tables](../MODEL-ANALYSIS-CONTRACT.md#fc1b-keyed-tables) |
+| a group read omitting an unguarded field | 12 | [`containing`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-containing) |
+| a negative or nonconstant Date shift | 10 | **unverified** |
+| a row-ranging star | 7 | **unverified** |
+| an outside-row read | 4 | **unverified** |
+| a year-bearing Date into a day-month target | 4 | **unverified** |
+| a row-ranging star beside another field-list operand | 3 | [`lists`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-lists) |
+| a suppressed scale with a tolerance band | 3 | **unverified** |
+| a filtered group quantifier | 2 | **unverified** |
+| a per-target `indexRoles` | 2 | **unverified** |
+| `nestedPowerBase` | 1 | FC7c, parked |
+| `nestedRepetition` | 1 | **unverified** |
+
 <a id="src-fc7d-remaining-census"></a>
 #### On kernel 31.3.1 the model check refuses a starred or filtered operand of `ValueAsDate`, `DateRange` and a pattern condition, and a filtered `SumOfProducts` operand, measured 2026-12-01
 

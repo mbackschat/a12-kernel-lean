@@ -1435,8 +1435,9 @@ Q3 admits a model holding a `repeatable siblings` pair, which it now refuses as 
 - `clean`, `pointers`, `wire` and `world`: as `test-data-v41`'s.
 - `partial`: a pattern this profile admits adds no partial refusal; a partial call over a model holding one is decided by FC10's partial check as before.
 - `refused`: these keep `patternOutsideFragment`, its detail as FC8's `carriers` states, every refusal earlier in the order preceding it:
-  - `\p{…}`, `\P{…}`, `\b`, `\B` and the flags `c`, `u` and `U`, a host boundary until a version-pinned Unicode data source is approved;
-  - a backreference to a group inside a repetition or a lookahead, a host boundary, and a named reference;
+  - `\p{…}`, `\P{…}`, `\b`, `\B` and the flags `c`, `u` and `U`, a host boundary by owner decision of 2026-12-01, reopenable once a version-pinned Unicode data source, a library or generated tables, is approved and the Kernel JVM's Unicode version is measured, the reader's refusal being the seam;
+  - a backreference to a group inside a repetition or a lookahead, a host boundary decided 2026-12-02: its stale captures follow Java's search order, so reading one needs an ordered backtracking matcher beside the path-set one, exponential in the worst case as `(a+)+` shows ([spec/06](../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)); reopenable when a consumer model needs one, the reader's refusal being the seam;
+  - a named reference;
   - every other construct the reader leaves outside its fragment;
   - Q3 over a pattern outside FC8's fragment, as [FC7d `patterns`](#fc7d-patterns) leaves it.
 - `constraints`: as FC8's: the declared pattern, kind `pattern` at the String field's expanded path and removed with its pattern message, is a removable member, as the control capture's removal models measure.
