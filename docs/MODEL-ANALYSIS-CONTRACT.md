@@ -1737,7 +1737,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | custom conditions and validators | admitted, `test-data-v9` | FC9 |
 | a computation reading or writing a Custom field or holding `Valid` or `Invalid` naming a type | admitted, `test-data-v27` | [FC9b](#fc9b-callbacks-in-computations) |
 | partial validation | admitted, `test-data-v10` | FC10 |
-| `partialOutsideFragment` | refused; the multi-cell operands [FC10b partial extents](#fc10b-extents) lists admitted, `test-data-v34`; the index and keyed reads [FC10b partial keyed reads](#fc10b-keyed) lists admitted, `test-data-v35`; the joins, computations, structure and custom conditions [FC10b partial joins, computations, structure and custom conditions](#fc10b-remaining) lists admitted, `test-data-v44` | FC10b |
+| `partialOutsideFragment` | refused; the multi-cell operands [FC10b partial extents](#fc10b-extents) lists admitted, `test-data-v34`; the index and keyed reads [FC10b partial keyed reads](#fc10b-keyed) lists admitted, `test-data-v35`; the joins, computations, structure and custom conditions [FC10b partial joins, computations, structure and custom conditions](#fc10b-remaining) lists admitted, `test-data-v44`; parked from FC12's `finish` by owner direction of 2026-12-08 | FC10b |
 | field fillability's excluded entities | admitted, `test-data-v11` | FC11 |
 | root iteration | refused | FC15, over the [root-iteration](sources/model-structure-and-declaration-probes.md#src-root-iteration-content) and [dispatch](sources/model-structure-and-declaration-probes.md#src-root-iteration-dispatch) captures |
 | reader differences | refused | none: a safe host boundary, as FC0 keeps it |
