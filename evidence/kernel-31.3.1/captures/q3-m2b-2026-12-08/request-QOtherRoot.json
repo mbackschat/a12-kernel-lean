@@ -1,0 +1,214 @@
+{
+ "model": "QOtherRoot.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "rootMissing",
+   "documentInline": {}
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "Probe": {}
+   }
+  },
+  {
+   "name": "Box={\"Y\":1}",
+   "documentInline": {
+    "Probe": {
+     "Box": {
+      "Y": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "Rows=[{}]",
+   "documentInline": {
+    "Probe": {
+     "Rows": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "Rows=[{}],Box={\"Y\":1}",
+   "documentInline": {
+    "Probe": {
+     "Rows": [
+      {}
+     ],
+     "Box": {
+      "Y": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "Rows=[{\"R\":1}]",
+   "documentInline": {
+    "Probe": {
+     "Rows": [
+      {
+       "R": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Rows=[{\"R\":1}],Box={\"Y\":1}",
+   "documentInline": {
+    "Probe": {
+     "Rows": [
+      {
+       "R": 1
+      }
+     ],
+     "Box": {
+      "Y": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "Rows=[{},{\"R\":2}]",
+   "documentInline": {
+    "Probe": {
+     "Rows": [
+      {},
+      {
+       "R": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Rows=[{},{\"R\":2}],Box={\"Y\":1}",
+   "documentInline": {
+    "Probe": {
+     "Rows": [
+      {},
+      {
+       "R": 2
+      }
+     ],
+     "Box": {
+      "Y": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "A=7",
+   "documentInline": {
+    "Probe": {
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "A=7,Box={\"Y\":1}",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Box": {
+      "Y": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "A=7,Rows=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Rows": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Rows=[{}],Box={\"Y\":1}",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Rows": [
+      {}
+     ],
+     "Box": {
+      "Y": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "A=7,Rows=[{\"R\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Rows": [
+      {
+       "R": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Rows=[{\"R\":1}],Box={\"Y\":1}",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Rows": [
+      {
+       "R": 1
+      }
+     ],
+     "Box": {
+      "Y": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "A=7,Rows=[{},{\"R\":2}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Rows": [
+      {},
+      {
+       "R": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Rows=[{},{\"R\":2}],Box={\"Y\":1}",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Rows": [
+      {},
+      {
+       "R": 2
+      }
+     ],
+     "Box": {
+      "Y": 1
+     }
+    }
+   }
+  }
+ ]
+}

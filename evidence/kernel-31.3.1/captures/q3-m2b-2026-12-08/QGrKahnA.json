@@ -1,0 +1,378 @@
+{
+ "header": {
+  "id": "QGrKahnA_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QGrKahnA_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   }
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Aux",
+     "name": "Aux",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Aux/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Aux/M",
+        "name": "M",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Aux/MGuarded",
+        "name": "MGuarded",
+        "Computation": {
+         "computedFieldRelPath": "../M",
+         "computationAlternatives": [
+          {
+           "precondition": "GroupFilled(/Aux)",
+           "operation": "3"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MGuarded"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Aux/MPlain",
+        "name": "MPlain",
+        "Computation": {
+         "computedFieldRelPath": "../M",
+         "computationAlternatives": [
+          {
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MPlain"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "type": "Group",
+     "id": "/Other",
+     "name": "Other",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Other/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Other/ZComp",
+        "name": "ZComp",
+        "Computation": {
+         "computedFieldRelPath": "../Z",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ZComp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "type": "Group",
+     "id": "/Tdg",
+     "name": "Tdg",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Tdg/AGuard",
+        "name": "AGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Tdg/AGuardS",
+        "name": "AGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Tdg/AAlt1",
+        "name": "AAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Tdg/AAlt1S",
+        "name": "AAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Tdg/ACopy",
+        "name": "ACopy",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Tdg/ATgtS",
+        "name": "ATgtS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Tdg/AGuardComp",
+        "name": "AGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../AGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Tdg/AGuardSComp",
+        "name": "AGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../AGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[/Tdg/AGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Tdg/AAlt1Comp",
+        "name": "AAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../AAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "GroupFilled(/Aux)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Tdg/AAlt1SComp",
+        "name": "AAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../AAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[/Tdg/AAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Tdg/ACopyComp",
+        "name": "ACopyComp",
+        "Computation": {
+         "computedFieldRelPath": "../ACopy",
+         "computationAlternatives": [
+          {
+           "precondition": "GroupFilled(/Aux)",
+           "operation": "[/Other/Z] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ACopyComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Tdg/ATgtSComp",
+        "name": "ATgtSComp",
+        "Computation": {
+         "computedFieldRelPath": "../ATgtS",
+         "computationAlternatives": [
+          {
+           "precondition": "FieldFilled(/Tdg/ACopy)",
+           "operation": "2"
+          },
+          {
+           "precondition": "FieldNotFilled(/Tdg/ACopy)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ATgtSComp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

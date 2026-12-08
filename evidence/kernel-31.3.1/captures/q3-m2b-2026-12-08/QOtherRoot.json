@@ -1,0 +1,582 @@
+{
+ "header": {
+  "id": "QOtherRoot_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QOtherRoot_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Probe/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/Rows",
+        "name": "Rows",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/Rows/R",
+           "name": "R",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/Box",
+        "name": "Box",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/Box/Y",
+           "name": "Y",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "type": "Group",
+     "id": "/Tdg",
+     "name": "Tdg",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Tdg/GrpT",
+        "name": "GrpT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Tdg/GrpGuard",
+        "name": "GrpGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Tdg/GrpGuardS",
+        "name": "GrpGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Tdg/GrpAlt1",
+        "name": "GrpAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Tdg/GrpAlt1S",
+        "name": "GrpAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Tdg/GrpAlt2",
+        "name": "GrpAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Tdg/GrpAlt2S",
+        "name": "GrpAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Tdg/AnyT",
+        "name": "AnyT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Tdg/AnyGuard",
+        "name": "AnyGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Tdg/AnyGuardS",
+        "name": "AnyGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Tdg/AnyAlt1",
+        "name": "AnyAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Tdg/AnyAlt1S",
+        "name": "AnyAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Tdg/AnyAlt2",
+        "name": "AnyAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Tdg/AnyAlt2S",
+        "name": "AnyAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Tdg/GrpComp",
+        "name": "GrpComp",
+        "Computation": {
+         "computedFieldRelPath": "../GrpT",
+         "computationAlternatives": [
+          {
+           "precondition": "GroupFilled(/Probe)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] > 5",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GrpComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Tdg/GrpGuardComp",
+        "name": "GrpGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../GrpGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GrpGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Tdg/GrpGuardSComp",
+        "name": "GrpGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../GrpGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[GrpGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GrpGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Tdg/GrpAlt1Comp",
+        "name": "GrpAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GrpAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "GroupFilled(/Probe)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GrpAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Tdg/GrpAlt1SComp",
+        "name": "GrpAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../GrpAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[GrpAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GrpAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Tdg/GrpAlt2Comp",
+        "name": "GrpAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GrpAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GrpAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Tdg/GrpAlt2SComp",
+        "name": "GrpAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../GrpAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[GrpAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GrpAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Tdg/AnyComp",
+        "name": "AnyComp",
+        "Computation": {
+         "computedFieldRelPath": "../AnyT",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneGroupFilled(/Probe)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] > 5",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AnyComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Tdg/AnyGuardComp",
+        "name": "AnyGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../AnyGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AnyGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Tdg/AnyGuardSComp",
+        "name": "AnyGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../AnyGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[AnyGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AnyGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Tdg/AnyAlt1Comp",
+        "name": "AnyAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../AnyAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneGroupFilled(/Probe)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AnyAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Tdg/AnyAlt1SComp",
+        "name": "AnyAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../AnyAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[AnyAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AnyAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Tdg/AnyAlt2Comp",
+        "name": "AnyAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../AnyAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AnyAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Tdg/AnyAlt2SComp",
+        "name": "AnyAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../AnyAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[AnyAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AnyAlt2SComp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

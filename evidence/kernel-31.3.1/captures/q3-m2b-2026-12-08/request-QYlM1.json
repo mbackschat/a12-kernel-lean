@@ -1,0 +1,189 @@
+{
+ "model": "QYlM1.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "rootMissing",
+   "documentInline": {}
+  },
+  {
+   "name": "A=0",
+   "documentInline": {
+    "Probe": {
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "A=0,*other={\"Dot\":\"15.06.\",\"Rg\":\"06-14/06-15\"}",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Dot": "15.06.",
+     "Rg": "06-14/06-15"
+    }
+   }
+  },
+  {
+   "name": "A=0,DM=\"06-15\"",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "DM": "06-15"
+    }
+   }
+  },
+  {
+   "name": "A=0,DM=\"06-15\",*other={\"Dot\":\"15.06.\",\"Rg\":\"06-14/06-15\"}",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "DM": "06-15",
+     "Dot": "15.06.",
+     "Rg": "06-14/06-15"
+    }
+   }
+  },
+  {
+   "name": "A=0,DM=\"02-29\"",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "DM": "02-29"
+    }
+   }
+  },
+  {
+   "name": "A=0,DM=\"02-29\",*other={\"Dot\":\"15.06.\",\"Rg\":\"06-14/06-15\"}",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "DM": "02-29",
+     "Dot": "15.06.",
+     "Rg": "06-14/06-15"
+    }
+   }
+  },
+  {
+   "name": "A=3",
+   "documentInline": {
+    "Probe": {
+     "A": 3
+    }
+   }
+  },
+  {
+   "name": "A=3,*other={\"Dot\":\"15.06.\",\"Rg\":\"06-14/06-15\"}",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Dot": "15.06.",
+     "Rg": "06-14/06-15"
+    }
+   }
+  },
+  {
+   "name": "A=3,DM=\"06-15\"",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "DM": "06-15"
+    }
+   }
+  },
+  {
+   "name": "A=3,DM=\"06-15\",*other={\"Dot\":\"15.06.\",\"Rg\":\"06-14/06-15\"}",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "DM": "06-15",
+     "Dot": "15.06.",
+     "Rg": "06-14/06-15"
+    }
+   }
+  },
+  {
+   "name": "A=3,DM=\"02-29\"",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "DM": "02-29"
+    }
+   }
+  },
+  {
+   "name": "A=3,DM=\"02-29\",*other={\"Dot\":\"15.06.\",\"Rg\":\"06-14/06-15\"}",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "DM": "02-29",
+     "Dot": "15.06.",
+     "Rg": "06-14/06-15"
+    }
+   }
+  },
+  {
+   "name": "A=7",
+   "documentInline": {
+    "Probe": {
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "A=7,*other={\"Dot\":\"15.06.\",\"Rg\":\"06-14/06-15\"}",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Dot": "15.06.",
+     "Rg": "06-14/06-15"
+    }
+   }
+  },
+  {
+   "name": "A=7,DM=\"06-15\"",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "DM": "06-15"
+    }
+   }
+  },
+  {
+   "name": "A=7,DM=\"06-15\",*other={\"Dot\":\"15.06.\",\"Rg\":\"06-14/06-15\"}",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "DM": "06-15",
+     "Dot": "15.06.",
+     "Rg": "06-14/06-15"
+    }
+   }
+  },
+  {
+   "name": "A=7,DM=\"02-29\"",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "DM": "02-29"
+    }
+   }
+  },
+  {
+   "name": "A=7,DM=\"02-29\",*other={\"Dot\":\"15.06.\",\"Rg\":\"06-14/06-15\"}",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "DM": "02-29",
+     "Dot": "15.06.",
+     "Rg": "06-14/06-15"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,402 @@
+{
+ "model": "QStarYl.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "rootMissing",
+   "documentInline": {}
+  },
+  {
+   "name": "A=0",
+   "documentInline": {
+    "Probe": {
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "A=0,Month=\"06\"",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Month": "06"
+    }
+   }
+  },
+  {
+   "name": "A=0,G=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "G": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,G=[{}],Month=\"06\"",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "G": [
+      {}
+     ],
+     "Month": "06"
+    }
+   }
+  },
+  {
+   "name": "A=0,G=[{\"M\":\"03\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "G": [
+      {
+       "M": "03"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,G=[{\"M\":\"03\"}],Month=\"06\"",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "G": [
+      {
+       "M": "03"
+      }
+     ],
+     "Month": "06"
+    }
+   }
+  },
+  {
+   "name": "A=0,G=[{\"M\":\"03\"},{\"M\":\"11\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "G": [
+      {
+       "M": "03"
+      },
+      {
+       "M": "11"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,G=[{\"M\":\"03\"},{\"M\":\"11\"}],Month=\"06\"",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "G": [
+      {
+       "M": "03"
+      },
+      {
+       "M": "11"
+      }
+     ],
+     "Month": "06"
+    }
+   }
+  },
+  {
+   "name": "A=0,G=[{\"M\":\"11\"},{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "G": [
+      {
+       "M": "11"
+      },
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,G=[{\"M\":\"11\"},{}],Month=\"06\"",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "G": [
+      {
+       "M": "11"
+      },
+      {}
+     ],
+     "Month": "06"
+    }
+   }
+  },
+  {
+   "name": "A=3",
+   "documentInline": {
+    "Probe": {
+     "A": 3
+    }
+   }
+  },
+  {
+   "name": "A=3,Month=\"06\"",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Month": "06"
+    }
+   }
+  },
+  {
+   "name": "A=3,G=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "G": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,G=[{}],Month=\"06\"",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "G": [
+      {}
+     ],
+     "Month": "06"
+    }
+   }
+  },
+  {
+   "name": "A=3,G=[{\"M\":\"03\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "G": [
+      {
+       "M": "03"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,G=[{\"M\":\"03\"}],Month=\"06\"",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "G": [
+      {
+       "M": "03"
+      }
+     ],
+     "Month": "06"
+    }
+   }
+  },
+  {
+   "name": "A=3,G=[{\"M\":\"03\"},{\"M\":\"11\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "G": [
+      {
+       "M": "03"
+      },
+      {
+       "M": "11"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,G=[{\"M\":\"03\"},{\"M\":\"11\"}],Month=\"06\"",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "G": [
+      {
+       "M": "03"
+      },
+      {
+       "M": "11"
+      }
+     ],
+     "Month": "06"
+    }
+   }
+  },
+  {
+   "name": "A=3,G=[{\"M\":\"11\"},{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "G": [
+      {
+       "M": "11"
+      },
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,G=[{\"M\":\"11\"},{}],Month=\"06\"",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "G": [
+      {
+       "M": "11"
+      },
+      {}
+     ],
+     "Month": "06"
+    }
+   }
+  },
+  {
+   "name": "A=7",
+   "documentInline": {
+    "Probe": {
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "A=7,Month=\"06\"",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Month": "06"
+    }
+   }
+  },
+  {
+   "name": "A=7,G=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "G": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,G=[{}],Month=\"06\"",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "G": [
+      {}
+     ],
+     "Month": "06"
+    }
+   }
+  },
+  {
+   "name": "A=7,G=[{\"M\":\"03\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "G": [
+      {
+       "M": "03"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,G=[{\"M\":\"03\"}],Month=\"06\"",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "G": [
+      {
+       "M": "03"
+      }
+     ],
+     "Month": "06"
+    }
+   }
+  },
+  {
+   "name": "A=7,G=[{\"M\":\"03\"},{\"M\":\"11\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "G": [
+      {
+       "M": "03"
+      },
+      {
+       "M": "11"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,G=[{\"M\":\"03\"},{\"M\":\"11\"}],Month=\"06\"",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "G": [
+      {
+       "M": "03"
+      },
+      {
+       "M": "11"
+      }
+     ],
+     "Month": "06"
+    }
+   }
+  },
+  {
+   "name": "A=7,G=[{\"M\":\"11\"},{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "G": [
+      {
+       "M": "11"
+      },
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,G=[{\"M\":\"11\"},{}],Month=\"06\"",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "G": [
+      {
+       "M": "11"
+      },
+      {}
+     ],
+     "Month": "06"
+    }
+   }
+  }
+ ]
+}
