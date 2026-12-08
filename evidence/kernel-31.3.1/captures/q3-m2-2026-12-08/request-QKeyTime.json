@@ -444,6 +444,223 @@
      ]
     }
    }
+  },
+  {
+   "name": "A=3",
+   "documentInline": {
+    "Probe": {
+     "A": 3
+    }
+   }
+  },
+  {
+   "name": "A=3,G=[{'Id': 'a', 'Hour': 3}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "G": [
+      {
+       "Id": "a",
+       "Hour": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,G=[{'Id': 'a', 'Hour': 7, 'Minute': 30}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "G": [
+      {
+       "Id": "a",
+       "Hour": 7,
+       "Minute": 30
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,G=[{'Id': 'a', 'Hour': 23}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "G": [
+      {
+       "Id": "a",
+       "Hour": 23
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,G=[{'Id': 'b', 'Hour': 8}, {'Id': 'a', 'Hour': 2}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "G": [
+      {
+       "Id": "b",
+       "Hour": 8
+      },
+      {
+       "Id": "a",
+       "Hour": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Key=a",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Key": "a"
+    }
+   }
+  },
+  {
+   "name": "A=3,Key=a,G=[{'Id': 'a', 'Hour': 3}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Key": "a",
+     "G": [
+      {
+       "Id": "a",
+       "Hour": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Key=a,G=[{'Id': 'a', 'Hour': 7, 'Minute': 30}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Key": "a",
+     "G": [
+      {
+       "Id": "a",
+       "Hour": 7,
+       "Minute": 30
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Key=a,G=[{'Id': 'a', 'Hour': 23}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Key": "a",
+     "G": [
+      {
+       "Id": "a",
+       "Hour": 23
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Key=a,G=[{'Id': 'b', 'Hour': 8}, {'Id': 'a', 'Hour': 2}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Key": "a",
+     "G": [
+      {
+       "Id": "b",
+       "Hour": 8
+      },
+      {
+       "Id": "a",
+       "Hour": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Key=b",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Key": "b"
+    }
+   }
+  },
+  {
+   "name": "A=3,Key=b,G=[{'Id': 'a', 'Hour': 3}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Key": "b",
+     "G": [
+      {
+       "Id": "a",
+       "Hour": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Key=b,G=[{'Id': 'a', 'Hour': 7, 'Minute': 30}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Key": "b",
+     "G": [
+      {
+       "Id": "a",
+       "Hour": 7,
+       "Minute": 30
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Key=b,G=[{'Id': 'a', 'Hour': 23}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Key": "b",
+     "G": [
+      {
+       "Id": "a",
+       "Hour": 23
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Key=b,G=[{'Id': 'b', 'Hour': 8}, {'Id': 'a', 'Hour': 2}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Key": "b",
+     "G": [
+      {
+       "Id": "b",
+       "Hour": 8
+      },
+      {
+       "Id": "a",
+       "Hour": 2
+      }
+     ]
+    }
+   }
   }
  ]
 }
