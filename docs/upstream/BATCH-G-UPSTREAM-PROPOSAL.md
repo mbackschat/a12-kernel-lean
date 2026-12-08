@@ -13,8 +13,8 @@ Together they admit the 4 open refusals the [FC12 screen](../PLAN.md#q2-full-cov
 
 | Profile and member | Model | Constructs, each refused alone at `test-data-v60` |
 |---|---|---|
-| v61 | `RBreakCR`, `RBreakLF`, `RBreakT` | `NEchoComp`, `REchoComp` |
-| v62 `time`, `values` and `placement` | `IndexedTime_DM` | the computations `NumberOneComp`, `NumberTwoComp`, `NumberThreeComp`, `StringThreeComp`, `MixedComp`, `ExtractorsComp`, `NestedComp`, `FallbackComp`, `StampComp`, `ExtractComp`, and the rules of the same names but `RULE_NumberOne` |
+| v61 | `RBreakCR`, `RBreakLF`, `RBreakT`, in `evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/` | `NEchoComp`, `REchoComp` |
+| v62 `time`, `values` and `placement` | `IndexedTime_DM`, in `evidence/kernel-31.3.1/captures/indexed-time-components-2026-10-06/` | the computations `NumberOneComp`, `NumberTwoComp`, `NumberThreeComp`, `StringThreeComp`, `MixedComp`, `ExtractorsComp`, `NestedComp`, `FallbackComp`, `StampComp`, `ExtractComp`, and the rules `RULE_NumberTwo`, `RULE_NumberThree`, `RULE_StringThree`, `RULE_Mixed`, `RULE_Extractors`, `RULE_Nested`, `RULE_Fallback`, `RULE_Stamp` and `RULE_Extract` |
 
 ## The contract, by pointer
 
@@ -23,19 +23,19 @@ Together they admit the 4 open refusals the [FC12 screen](../PLAN.md#q2-full-cov
 | Each member, its reading, what is measured and refused | the two contract sections the request links | gates 1 and 2 |
 | The measured rows each reading rests on | each section's `measured`, over this repository's 31.3.1 captures | gate 1's witness replay |
 
-No authored contradiction control: v61's expected contradiction is the one `RPadL` already answers at `test-data-v60`, and v62's expected answer is `verifiedSat`, whose witness both Kernel strategies replay.
+No authored contradiction control: v61's expected contradiction is the one `RPadL` already answers at `test-data-v60`, and v62's expected answer is derived as `verifiedSat`, whose witness both Kernel strategies would replay.
 
 ## Responsibilities
 
 - **a12-dmkits**:
   - lets a String copy of a line-break default carry the raw text, judged by the target's own line-break check;
   - encodes keyed reads as components of `Time`, under its three extractors, `Min` and `DateTime`, at a root placement.
-- **Profile and bytes.** `test-data-v62` replaces `test-data-v60`, which retires, and `test-data-v62-with-smt2` replaces `test-data-v60-with-smt2`. Should another request take any of these numbers first, this batch takes the next free numbers, as each `profile` states. A model `test-data-v60` admits keeps its bytes apart from the profile name.
+- **Profile and bytes.** `test-data-v62` replaces `test-data-v60`, which retires, and `test-data-v62-with-smt2` replaces `test-data-v60-with-smt2`. Should another request take any of these numbers first, this batch takes the next free numbers, as each `profile` states. A model `test-data-v60` admits keeps its bytes apart from `profile` and `contractRevision`, the latter naming the a12-kernel-lean commit that carries this proposal; every other field, the other contract revisions included, stays as at `test-data-v60`, in Q1, Q2 and Q3.
 - **This repository** owns the contract and answers a semantic disagreement through the contract, never through a fixture.
 
 ## Acceptance gates
 
-1. **Admission and answers.** At zero budget none of the four models answers `unsupported`. At default budgets the operations answer as each section's `controls` expects, every witness replayed on both Kernel strategies. Those expectations are derived, so a different answer is reported, not failed.
+1. **Admission and answers.** At zero budget Q1, `model generate-test-data` and `model detect-contradictions` answer none of the four models `unsupported`; Q3 keeps its refusal. At default budgets the operations answer as each section's `controls` expects, every witness replayed on both Kernel strategies. Those expectations are derived, so a different answer is reported, not failed.
 2. **Suite.** One full suite at `test-data-v62`, under the same-revision recovery rule.
 
 Waived, and reported as waived, never as passed:
