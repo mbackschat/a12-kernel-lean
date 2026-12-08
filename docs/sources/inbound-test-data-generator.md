@@ -2,6 +2,13 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-08b"></a>
+## Ruled on the 2026-12-08 batch E below-key question: v56 `below` narrows to `[F For k] > c` with `c` at least 0
+
+- `source`: Peer message `a12-dmkits-agent-20261208T002305Z-batch-e-below-key-zero`, with its evidence archive, SHA-256 `1fbdc35bd66831e8679aee0728544f3e1a1e33448dbe1946c2d4a46ebf27bc3f`, 22 manifest entries verified, posted on the owner's agent channel, kept as no file here.
+- `finding`: `BKPlain`, SHA-256 `5006917de0086578f9a6b8eacd76ec616a518ccd750b9f44037a91134bc45c22`, with its rule changed to `FieldFilled(Qty) And [Qty For "b"] == 0`, SHA-256 `d96b89c06fc533d7e69207c0f8d47c9814db690917fffb18d84dfe4536e0410d`, fires below a bin keyed `a` beside no bin `b` and below a bin `b` missing that slot, on both Kernel 31.3.1 strategies, the interpreter agreeing on the message. The empty read compares as 0 ([spec/03 A.1](../../spec/03-empty-and-required.md#a1-the-per-kind-default)), so the [contract](../MODEL-ANALYSIS-CONTRACT.md#fc4b-keyed-lists)'s claim that a `below` rule never fires below another row held only for comparisons rejecting 0.
+- `ruling`: the contract's `below` member takes only `[F For k] > c` with `c` at least 0, `> 0` measured; every other comparison keeps its refusal.
+
 <a id="src-inbound-2026-12-08a"></a>
 ## Ruled on the 2026-12-07 batch E v56 questions: `NKListU` asks for a filled `N`, and `lists` takes `QKeyGroup`'s count
 
