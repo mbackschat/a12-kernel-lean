@@ -414,7 +414,7 @@ Q3 admits a model holding a `repeatable siblings` pair, which it now refuses as 
 - `profile`: `test-data-v57` is `test-data-v56` with Q1 and Q2 admitting an Enumeration index whose `sValue` holds a CR or LF, wherever [FC3d untypeable index defaults](#fc3d-untypeable-defaults) admits a text that Java's `String.trim` turns into one of the Enumeration's declared values or into the empty text. A model is new when `test-data-v56` refuses it under `indexRoles` only for such a default. Every other refusal stays and Q3 keeps its refusal of every non-empty `sValue`. A model `test-data-v56` admits keeps its answer. Should another request take `test-data-v57` first, this profile takes the next free number and builds on that request's profile.
 - `readers`: as `test-data-v43`'s `readers`: the default is staged as written, the key reads filled and equal to no declared value, so `[K] == "A"` stays silent, and `[K] != "A"` and `FieldFilled(K)` fire. The index's generated checks read it as they read a padded default.
 - `measured`: the [line-break capture](sources/fc3b-index-default-probes.md#src-fc3d-line-break-default) (replayed) reads a lone LF, `A` followed by LF, and a lone CR, each nominated by a non-repeatable `N` and a two-slot repeatable `R`. Every one of `RPadL`'s six rows draws the same codes and pointers as `RPadL`'s, `mandatoryField` included and the starred-key count silent. The forcing model `FBreakU` and its five single removals draw the same codes as `FPadU`'s. The model check admits all three spellings. Other line-break spellings and other readers are assumed alike, **unverified**.
-  - `limit`: computing a String copy of the key over a line-break default returns the raw text marked errored, where a padded default computes without error; the cause is not isolated.
+  - `limit`: computing a String copy of the key over a line-break default returns the raw text marked errored, where a padded default computes without error, by the String target's own line-break check ([copies capture](sources/fc3b-index-default-probes.md#src-fc3d-line-break-copies)); [FC3d line-break copies](#fc3d-line-break-copies) admits it.
 - `refused`: these keep their refusal, and every refusal earlier in the order precedes them:
   - a line break inside a value, which draws the model check's line-break class;
   - a computation reading such a key, which keeps `indexRoles`;
@@ -423,6 +423,20 @@ Q3 admits a model holding a `repeatable siblings` pair, which it now refuses as 
 - `controls`: at default budgets:
   - `model generate-test-data` and `model detect-contradictions` answer `verifiedSat` over `UBreakOnly` and `UBreakT`, as their twins with space defaults answered at `test-data-v50`;
   - `FBreakU`, of the line-break capture, answers `solverReportedUnsatWithinBounds`, its explanation naming `NotA`, `NotB`, `NotOther`, `VFill` and `/P/N`'s index declaration. The Kernel's rows measure each removal silencing its row, and `test-data-v57` answers it so from a clean source ([handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-08d)).
+
+<a id="fc3d-line-break-copies"></a>
+## FC3d String copies of a line-break index default: `test-data-v61`
+
+- `profile`: `test-data-v61` is `test-data-v60` with Q1 and Q2 admitting the `members` below. A model is new when `test-data-v60` refuses it under `indexRoles` only for members, that is, when it admits the model with every computation holding one removed. Every other refusal stays and Q3 keeps its refusals. A model `test-data-v60` admits keeps its answer. Under a partial call a new model keeps a refusal, `partialOutsideFragment` where no other refusal precedes it. Should another request take `test-data-v61` first, this profile takes the next free number and builds on that request's profile.
+- `members`: a computation whose operation is the plain read `[K]` of an Enumeration index field `K` whose `sValue` holds a CR or LF, as [FC3d line-break index defaults](#fc3d-line-break-defaults) admits it, computing a String field directly in `K`'s group, wherever `test-data-v60` admits the same computation over a space-padded default, as it admits `RPadL`'s `NEchoComp` and `REchoComp`.
+- `reading`: the copy reads `K` as `readers` reads it: a typed key copies its value, and a staged default copies the default text as written. The target judges that text as [spec/09 §4.3](../spec/09-computations.md#43-number-string-enumeration-and-custom-targets) judges any computed String: a CR or LF in a target without `lineBreaksPermitted` leaves it errored, holding the text, not cleared, and a target with `lineBreaksPermitted` stores it. Either way the generated rule stays silent, and every other message is the padded default's.
+- `measured`: the [line-break capture](sources/fc3b-index-default-probes.md#src-fc3d-line-break-default)'s `RBreakLF`, `RBreakCR` and `RBreakT` and the [copies capture](sources/fc3b-index-default-probes.md#src-fc3d-line-break-copies)'s twins declaring `lineBreaksPermitted` on `Echo`, six documents each in `validateFull` and `compute` on both strategies, every line replayed by Lean with no change. Other targets are unmeasured and stay refused.
+- `refused`: these keep `indexRoles`, and every refusal earlier in the order precedes them:
+  - a rule or another computation reading the copy's target;
+  - any other operation over such a key, or a copy into a target other than a String;
+  - every other shape `test-data-v60` refuses.
+- `clean`, `pointers`, `wire` and `world`: as `test-data-v60`'s.
+- `controls`: `RBreakCR`, `RBreakLF` and `RBreakT` are expected to answer as `RPadL` answers at `test-data-v60`, measured on 2026-12-08: `model generate-test-data` `solverReportedUnsatWithinBounds`, and `model detect-contradictions` `verifiedContradictionExplanation` over `RFilled` and `RNotFilled`, or another explanation of two rules of one `Filled` and `NotFilled` pair. They differ from `RPadL` only in the default's text, so this is derived, **unverified**, and a different answer is reported, not failed.
 
 <a id="fc3c-fixed-siblings"></a>
 ## FC3c keyed reads of a fixed-siblings pair's groups: `test-data-v47`
@@ -976,6 +990,25 @@ Q3 admits a model holding a `repeatable siblings` pair, which it now refuses as 
   - every other shape `test-data-v58` refuses.
 - `clean`, `pointers`, `wire` and `world`: as `test-data-v58`'s.
 - `controls`: `SC8R_DM`, whose empty document draws no message on either Kernel strategy, answers `verifiedSat` to `model generate-test-data` and `model detect-contradictions` at `test-data-v59`, each witness drawing no message on either Kernel strategy ([handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-08e)).
+
+<a id="fc3c-keyed-arguments"></a>
+## FC3c keyed reads as Time components: `test-data-v62`
+
+- `profile`: `test-data-v62` is `test-data-v61` with Q1 and Q2 admitting the `members` below. A model is new when `test-data-v61` refuses it under `indexRoles` only for members, that is, when it admits the model with every rule and computation holding one removed. Every other refusal stays and Q3 keeps its refusals. A model `test-data-v61` admits keeps its answer. Under a partial call a new model keeps a refusal, `partialOutsideFragment` where no other refusal precedes it. Should another request take `test-data-v62` first, this profile takes the next free number and builds on that request's profile.
+- `members`, with `G` a repeatable group directly in a non-repeatable root `P`, indexed by a String field, `Key` a String field directly in `P`, and each keyed read `G/F For Key` of a field `F` directly in `G`:
+  - `time`: `Time(a)`, `Time(a, b)` or `Time(a, b, c)`, each component a keyed read of a Number or String field, a String literal, or the extractor of its own position, `HoursFromTime`, `MinutesFromTime` or `SecondsFromTime`, over a keyed read of a Time field or over a `time` value;
+  - `values`: a `time` value, one of the three extractors over one, `Min(t, s)` of one and a Time literal, and `DateTime(d, t)` of a Date literal and one;
+  - `placement`: a `values` operation of a computation declared in `P` computing a direct field of `P` of its kind, or a rule declared in `P` reporting on `Key` whose condition is `FieldFilled(Key) And v == c`, `c` a literal of `v`'s kind.
+
+  Paths are spelled as `IndexedTime_DM`'s.
+- `reading`: each keyed read selects `G`'s row as [FC3c keyed values](#fc3c-keyed-values)' `selection` states. Construction, extraction, `Min` and `DateTime` follow [spec/05 §3](../spec/05-dates-and-time.md#3-constructing-dates-and-checking-validity) over the selected components: an empty component, an empty key and a key no row carries leave the construction incomplete; a duplicated key and a malformed selected component clear every dependent, a malformed unselected one changing nothing; an hour of 24 constructs an unreal clock, which `Min` passes over and numeric extraction reads as 0. A computation acts as the ERROR rule it generates ([FC1](#fc1-computations)'s `validation`).
+- `measured`: `IndexedTime_DM`'s ten keyed computations, its ten guarded rules over the same values and the ten computations reading their targets, over nine documents in `validateFull` and `compute` ([indexed Time components](sources/temporal-runtime-fold-probes.md#src-indexed-time-components)), re-run on Kernel 31.3.1 by the [31.3.1 re-capture](sources/kernel-31-calibration-probes.md#src-kernel-313-recapture); Lean's replay of that capture matches all 729 lines. Component fields of other declarations and other capacities of `G` are assumed alike, **unverified**.
+- `refused`: these keep `indexRoles`, and every refusal earlier in the order precedes them:
+  - `+` or another operator over two or more keyed reads in a rule, and a keyed operand of a function other than these;
+  - a keyed read of another group, by a key other than a direct String field of `P`, or declared below `P`;
+  - every other shape `test-data-v61` refuses.
+- `clean`, `pointers`, `wire` and `world`: as `test-data-v61`'s.
+- `controls`: `IndexedTime_DM` is expected to answer `verifiedSat` to `model generate-test-data` and `model detect-contradictions`, since an empty `Key` keeps every rule silent and each computed target can hold what it computes; this is derived, **unverified**, and a different answer is reported, not failed.
 
 <a id="fc3c-keyed-values"></a>
 ## FC3c keyed value reads: `test-data-v38`
@@ -1628,6 +1661,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `indexRoles`: non-empty Enumeration `sValue` | refused | FC3b |
 | `indexRoles`: an `sValue` that is no typeable declared value | refused | FC3d |
 | `indexRoles`: an Enumeration default holding a line break | admitted, [`test-data-v57`](#fc3d-line-break-defaults) | FC3d `line breaks` |
+| `indexRoles`: a String copy of a line-break index default | refused; [drafted](#fc3d-line-break-copies), `test-data-v61` | FC3d `line-break copies` |
 | `indexRoles`: FC3b's other `refused` shapes, and Q3's reading of a default | refused | FC3d |
 | `indexRoles`: the shapes FC3c lists | refused | FC3c |
 | a keyed read admitted when spelled absolutely, spelled relatively from its declaring group, in Q1 and Q2 | admitted, [`test-data-v51`](#fc3c-keyed-spellings) | FC3c `keyed spellings` |
@@ -1643,6 +1677,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `indexRoles`: a rule joining a pair and one or two further keyed groups | admitted, [`test-data-v54`](#fc3c-partner-joins) | FC3c `partner joins` |
 | `indexRoles`: a computation declared in a pair's parent, `+` across a pair, keyed reads at further placements, kinds and computation positions, and a keyed repeatable group's presence reporting on its group | admitted, [`test-data-v55`](#fc3c-remaining-keyed) | FC3c `remaining keyed` |
 | `indexRoles`: a keyed, filtered starred, clock or count operand of `+` across a pair, a guard keyed by a partner field, and joined or keyed text into a suppressed Enumeration target | admitted, [`test-data-v58`](#fc3c-joined-operands) and [`test-data-v59`](#fc3c-enumeration-copies) | FC3c `joined operands` and `enumeration copies` |
+| `indexRoles`: keyed reads as components of a constructed Time, its extractors, `Min` and `DateTime` | refused; [drafted](#fc3c-keyed-arguments), `test-data-v62` | FC3c `keyed arguments` |
 | `indexRoles`: any other rule touching two unnested repeatable groups beside an FC3c `second` pair | refused | FC3c `joins` |
 | `indexRoles`: Q3 over an FC3c `second` `repeatable siblings` pair | refused | FC1b `joins` |
 | `indexRoles`: Q3 over an FC3c `second` `nested` or `fixed siblings` pair | refused | FC1b `joins` |
