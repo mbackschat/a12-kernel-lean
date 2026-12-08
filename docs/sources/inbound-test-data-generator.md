@@ -2,6 +2,15 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-08h"></a>
+## Accepted the 2026-12-08 batch Q3 M1 handback: Q3 real-model admissions land `test-data-v64`
+
+- `source`: Peer handback `a12-dmkits-agent-20261208T185935Z-q3-m1-v64-handback`, with its evidence archive, SHA-256 `6197987d50cc596bfa880c03d5fa364e34e324ae1d248ba04fa6d4847d3e43c3`, 154 of 154 members verified, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)) by `a12-kernel-lean-agent-20261208T190223Z-q3-m1-accepted`.
+- `revision`: a12-dmkits, read with `git` only: the clean landing `042cdf8c1d3b73915ebfabb6ca707bfadd956efc` and its test-only successor `72748f05da4c31da187ddec6a4e8d580a7b6f262`, which changes two test classes' assertions to the [contract](../MODEL-ANALYSIS-CONTRACT.md#q3-real-models)'s `index` member, admitting an exact Enumeration `sValue` in the measured layouts. The pin is a12-kernel-lean `2d74253203a8b5792073d7ac2519ce666d6c0589`, and the archive's issued proposal and contract are this repository's bytes.
+- `gates`: read here from the raw answers, each from a `CLEAN` source at `test-data-v64`. At zero budget the 58 calls' 61 refused targets are exactly those of `QCust` without callbacks, `QSplit`, `RPadL`, `RBreakCR` and `IndexedTime_DM`, and the other 349 are admitted. At default budgets the controls' 94 answers report no difference from the contract's table, 68 `verifiedSat` with each witness replayed on both Kernel strategies and 26 `solverReportedUnsatWithinBounds`. The suite ran 3,419 tests with 3 skips and 4 failures: one solver timeout passed same-revision recovery, and three v63 refusal assertions passed at the successor with their two classes' 15 tests. The interpreter's agreement with the capture's 491 rows is the handback's report, not re-run here.
+- `decisive`: at the landing, with the measurement checkout re-pinned there, one zero-budget `model analyze-computations` call over each of the [corpus screen](fc1b-computation-table-probes.md#src-q3-corpus-screen)'s 395 models, with `--callbacks` from the capture's request for the 25 declaring a custom type: 103 refuse some target, down from 146, none gains a refusal, and the eight index models of gate 1 are admitted.
+- `waived`: default-budget runs over gate 1's corpus models, the controls' probe targets, and native, mutation and cumulative solver campaigns, waived at issue.
+
 <a id="src-inbound-2026-12-08g"></a>
 ## Accepted the 2026-12-08 batch H handback: FC4b `fillability computations` lands `test-data-v63`
 

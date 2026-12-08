@@ -425,10 +425,10 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 | Class, by feature and detail | Models | Kept by |
 |---|---:|---|
 | a Base Year outside 1 to 9999 in a computation | 59 | **unverified** |
-| `customValidators`, whole model or per target | 25 | [`star-operators`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-star-operators); a registered type drafted by [Q3 real-model admissions](../MODEL-ANALYSIS-CONTRACT.md#q3-real-models) |
-| the whole-model `indexRoles` | 24 | [FC1b keyed tables](../MODEL-ANALYSIS-CONTRACT.md#fc1b-keyed-tables); a typeable default and an inside reader drafted by [Q3 real-model admissions](../MODEL-ANALYSIS-CONTRACT.md#q3-real-models) |
+| `customValidators`, whole model or per target | 25 | [`star-operators`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-star-operators); a registered type admitted at `test-data-v64` by [Q3 real-model admissions](../MODEL-ANALYSIS-CONTRACT.md#q3-real-models) |
+| the whole-model `indexRoles` | 24 | [FC1b keyed tables](../MODEL-ANALYSIS-CONTRACT.md#fc1b-keyed-tables); a typeable default and an inside reader admitted at `test-data-v64` by [Q3 real-model admissions](../MODEL-ANALYSIS-CONTRACT.md#q3-real-models) |
 | a group read omitting an unguarded field, all twelve the [self-group](#src-fc1b-table-self-group) and [containing](#src-fc1b-table-containing) captures' order controls | 12 | [`self-group`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-self-group)'s `omitted` |
-| a negative or nonconstant Date shift | 10 | drafted by [Q3 real-model admissions](../MODEL-ANALYSIS-CONTRACT.md#q3-real-models) |
+| a negative or nonconstant Date shift | 10 | admitted at `test-data-v64` by [Q3 real-model admissions](../MODEL-ANALYSIS-CONTRACT.md#q3-real-models) |
 | a row-ranging star | 7 | **unverified** |
 | an outside-row read | 4 | **unverified** |
 | a year-bearing Date into a day-month target | 4 | **unverified** |

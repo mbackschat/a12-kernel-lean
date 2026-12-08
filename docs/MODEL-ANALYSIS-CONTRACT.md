@@ -1720,7 +1720,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 |---|---|---|
 | computations (Q2) | admitted, `test-data-v2` | FC1 |
 | computation targets and constructs Q3 refuses | partly admitted by FC1 `tables` | FC1b |
-| Q3: a registered custom field type, a negative or nonconstant Date shift, a typeable index default beside a computation and a reader inside its own nomination | drafted, [`test-data-v64`](#q3-real-models) | Q3 M1 |
+| Q3: a registered custom field type, a negative or nonconstant Date shift, a typeable index default beside a computation and a reader inside its own nomination | admitted, [`test-data-v64`](#q3-real-models) | Q3 M1 |
 | Q3: a group read omitting an unguarded field, an untypeable or line-break index default, keyed Time components, and the other classes of the [Q3 corpus screen](sources/fc1b-computation-table-probes.md#src-q3-corpus-screen) | refused | [Q3 M2](PLAN.md#q3-coverage-programme) |
 | dates and times | admitted, `test-data-v3` | FC2 |
 | `baseYear` outside 1 to 9999 | admitted, `test-data-v12`, but for FC2b's four shapes | [FC2b](#fc2b-base-year-bounds) |
