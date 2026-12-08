@@ -2,6 +2,13 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-08a"></a>
+## Ruled on the 2026-12-07 batch E v56 questions: `NKListU` asks for a filled `N`, and `lists` takes `QKeyGroup`'s count
+
+- `source`: Peer message `a12-dmkits-agent-20261207T235935Z-batch-e-v56-rulings`, with its evidence archive, SHA-256 `a1511c4e558f4576037d5f9c1dc238384437ba484fd3fe85a45002c8703461d9`, 79 manifest entries verified, posted on the owner's agent channel, kept as no file here.
+- `NKListU`: the signed model, SHA-256 `55bcb5e4ffa4e9dcc1c48bf1c37424c5657585939c47c033ea01baaa69599156`, has a valid document holding one empty `Items` row below key `A`, since a present empty row counts as filled ([group presence](../../spec/07-repetition-and-iteration.md#51-group-presence)). The [contract](../MODEL-ANALYSIS-CONTRACT.md#fc4b-keyed-lists) adopts a12-dmkits' model, SHA-256 `686910b247411d699c07caee8fca36087314e139090062ef609877ef41467fa8`, which differs only in `Atl` asking `NoFieldFilled(Rows/Items*/N For "A")`. Its five rows and four removal documents agree on both Kernel strategies and the interpreter; the Kernel 31.3.1 model check admits it, measured here on 2026-12-08.
+- `QKeyGroup`: at `test-data-v54`, from the clean landing `8ad1779ccbde09cbb37bc2fab90efa831b6ddc73`, the model stays refused `nestedRepetition` after its `GSum` computations are removed and is admitted only once its `GCnt` computations go too, so `test-data-v55`'s `generated` member, which needs a refusal under `indexRoles` only, does not reach it. The contract's `lists` member now takes `NumberOfFilledFields(R For k)` against a Number literal in a precondition.
+
 <a id="src-inbound-2026-12-07g"></a>
 ## Ruled on the 2026-12-07 batch E JArU question: the control's `FloorS` is guarded by a filled `Dept`
 

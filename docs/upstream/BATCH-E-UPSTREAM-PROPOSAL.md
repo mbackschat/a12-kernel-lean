@@ -21,7 +21,7 @@ Together they admit 28 of the 31 refusals the [FC12 screen](../PLAN.md#q2-full-c
 | v55 `kinds` | `KLCoKind`, `TK` |
 | v55 `generated` | `QKey`, `QKeyRoot` |
 | v55 `group targets` | `KR1`, `KR3` |
-| v56 `lists` | `GAtl`, `GNo`, `GNoMiss`, `SNone`, `SSum`, and `QKeyGroup` with v55 `generated` |
+| v56 `lists` | `GAtl`, `GNo`, `GNoMiss`, `SNone`, `SSum`, and `QKeyGroup`, whose `GCnt` counts take `lists`' `NumberOfFilledFields` |
 | v56 `below` | `BKPlain` |
 | v56 `joins` | `rule-d2td` |
 | v57 | `UBreakOnly`, `UBreakT` |
