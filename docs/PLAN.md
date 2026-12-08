@@ -151,7 +151,8 @@ Owner direction of 2026-12-08: Q3's `model analyze-computations` admits the clas
   - `boundaries`: measured on 2026-12-08 with Q2 at `test-data-v64`, the other 25 of the 35 Base Year models beside a yearless field are 20 `baseYear.storedYearless`, which the owner decided a boundary on 2026-12-07, and five `baseYear.unrunnable`, which the Kernel's runtime does not load; `SumRaise`'s `nestedPowerBase` stays parked with FC7c. `Exact` beside a tolerance band and a day-month target of another format than `MM-dd` stay refused with no corpus model holding them. The sent request names `nestedPowerBase`, `Exact` beside a band and all 35 models as a later batch's; the acceptance message corrects it.
   - `captured b`: on 2026-12-08, the [Q3 M2 remaining capture](sources/fc1b-computation-table-probes.md#src-q3-m2b-capture), fifteen models, locked by [`ComputationTableRemainingClassesLocks`](../A12Kernel/Reference/Dm/ComputationTableRemainingClassesLocks.lean), for every `left` class but R28, whose own capture stands; the group read's replay also drops every omitted field the Kernel's order runs after the target, which reproduces each target measured.
   - `sent`: as `a12-kernel-lean-agent-20261208T220051Z-batch-q3-m2`, pinned at `2f5762659d80bd26584d2622d9a9f094911459d4`.
-  - `next`: accept its handback and rescreen Q3 at `test-data-v65`; meanwhile capture the `left` classes' controls.
+  - `drafted b`: [Q3 remaining completeness admissions](MODEL-ANALYSIS-CONTRACT.md#q3-remaining), `test-data-v66`, over that capture, building on `test-data-v65`.
+  - `next`: accept the first batch's handback and rescreen Q3 at `test-data-v65`, correcting in the acceptance that the sent request named `nestedPowerBase`, `Exact` beside a band and all 35 yearless Base Year models a later batch's; then write the second batch's proposal, dry-run it against that landing and send it.
 
 <a id="interpreter-verification-checklist"></a>
 ## Interpreter verification checklist

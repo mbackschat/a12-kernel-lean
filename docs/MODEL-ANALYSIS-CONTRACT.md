@@ -1668,6 +1668,54 @@ Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1
 
   The deciding witnesses: under −1 and 0 `CmpT` aborts with `A` filled above 0 and `Full` empty, and `OmitT` aborts on every guarded document. `QIdxDeep`'s key selects `A` with only an empty `Rows` row, and reads clean empty with only `V` filled. `JgT` falls through to `[Head] > 0` at a `Sup` row whose `Dept` no `Dem` row holds.
 
+<a id="q3-remaining"></a>
+## Q3 remaining completeness admissions: `test-data-v66`
+
+- `profile`: `test-data-v66` is `test-data-v65`, [Q3 completeness admissions](#q3-completeness)' profile, with Q3, `model analyze-computations`, admitting the `members` below. Q1 and Q2 keep every answer, refusal and usage error, and so does every Q3 target that is not new. Should another request take `test-data-v66` first, this profile takes the next free number and builds on that request's profile.
+- `new`: as Q3 completeness admissions' `new` states, for the members below against `test-data-v65`.
+- `members`:
+  - `baseYear`: Q3 completeness admissions' `baseYear`, in a model declaring a Date, DateTime or DateRange field whose effective format has no year part too, where neither [FC2b](#fc2b-base-year-bounds)'s `unrunnable` nor its `storedYearless` reaches the model. A model either reaches keeps `test-data-v65`'s refusal, its bytes unchanged.
+  - `stars`: with `G` a repeatable group directly below the non-repeatable root, `M` a stored Date field directly in `G` whose effective format is `MM` and which no computation targets, and a Base Year in 1 to 9999, each form below in a computation declared on the root computing a direct field of the root:
+    - as an operation: `MaxValue(G*/M)`, `MinValue(G*/M)` and `FirstFilledValue(G*/M)` into a Date field declaring only the format `MM`, and `NumberOfDifferentValues(G*/M)` into a Number field declaring only `maxFractionalDigits` 0;
+    - as an alternative's precondition: `NumberOfDifferentValues(G*/M) > m`, `m` a Number literal, and `MaxValue(G*/M) > [f]`, `f` a stored Date field directly in the root declaring only the format `MM`.
+  - `levels`: with `L` a repeatable group directly below the non-repeatable root, `S` a repeatable group directly in `L` and `X` a stored Number field directly in `S` that no computation targets, each form below in a computation declared on the root computing a direct Number field of the root declaring only `maxFractionalDigits` 0: as an operation, `SumOfTerms(L*/S*, [L/S/X])` and `Sum(L*/S*/X)`; as an alternative's precondition, `NumberOfFilledFields(L*/S*/X) > m`, `m` a Number literal, and `AtLeastOneFieldFilled(L*/S*/X)`.
+  - `otherRoot`: in a table declared in one root group, `GroupFilled(R)` or `AtLeastOneGroupFilled(R)` as an alternative's precondition, `R` another root group holding a repeatable group, where [FC1b `containing`](#fc1b-containing) admits the read but for that group.
+  - `groupRead`: a read [`self-group`](#fc1b-self-group)'s `forms` admit, omitting a field one of whose alternatives has no precondition, which `self-group`'s `omitted` refuses, where no target whose analysis holds the read lies in a repeatable group.
+  - `nesting`: a model Q2's `model generate-test-data` admits draws no whole-model `nestedRepetition` from Q3; each target then answers, or keeps the refusal `test-data-v65` gives its own shape.
+- `reading`:
+  - `baseYear`: as Q3 completeness admissions' `baseYear` and FC2c's `admitted` read it in Q2. Under a Base Year outside 1 to 9999 a filled day-and-month Date or DateRange draws its format finding, so no searched document holds one filled, and `FieldNotFilled` of it holds; an `MM` Date `storedYearless` does not reach reads its month.
+  - `stars`: as [spec/14](../spec/14-operator-reference.md#traversal) states for the operator, an `MM` value read as FC2c's `admitted` completes it under the Base Year, the star ranging over every instantiated row as [FC1b `rows`](#fc1b-rows)' `reading` states.
+  - `levels`: the star ranges over every instantiated `S` row of every instantiated `L` row, as [spec/07 §4.1](../spec/07-repetition-and-iteration.md#41-binding) states for a star read from the root.
+  - `otherRoot`: as `containing`'s reads state, the read retaining every field of `R`, its repeatable group's rows included, a row holding content as FC1b `rows`' `reading` states.
+  - `groupRead`: the read sees the group as the Kernel's order, `self-group`'s `order`, leaves it at the reading table's turn: a field the order runs before carries its computed outcome, and one the order runs after holds no value, since a calculation run strips every computed field's input ([spec/09 §3.1](../spec/09-computations.md#31-a-precondition-clear-cascades-as-empty)).
+- `replay`: where the analysed target's own table holds a `groupRead` read, `self-group`'s `replay` also drops every declaration of each field the read omits that the Kernel's order runs after the target, and the replayed document holds no value in such a field. Every other target keeps its `test-data-v65` replay.
+- `refused`, each with the refusal `test-data-v65` gives it:
+  - `computationConstruct`: `nestedPowerBase`, and a `groupRead` read where a target whose analysis holds it lies in a repeatable group;
+  - every shape a member does not name, among them a model `unrunnable` or `storedYearless` reaches, a day-month target of another format than `MM-dd`, a scale suppression under `Exact`, a star over a Date of another yearless format, a star spanning three repeatable levels, and a join from deeper than one level below the outer group.
+- `measured`: the [Q3 M2 remaining capture](sources/fc1b-computation-table-probes.md#src-q3-m2b-capture)'s fifteen models over 246 rows, UTC, one clock, the Base Years 2000, 10000, −1 and 1000000000 beside the `MM-dd` and `dd.MM.` Dates and `MM-dd` range, and 2000 and 10000 beside an `MM` Date, two-slot groups, and the group-read replays over the [containing](sources/fc1b-computation-table-probes.md#src-fc1b-table-containing) and [self-group](sources/fc1b-computation-table-probes.md#src-fc1b-table-self-group) captures' documents. **Unverified:** every other admitted Base Year, yearless format and group size, and a group read omitting a field of another kind or depth, are assumed to read alike.
+- `controls`: each model below, without `--callbacks`, as Q3 completeness admissions' `controls` state; [`ComputationTableRemainingClassesLocks`](../A12Kernel/Reference/Dm/ComputationTableRemainingClassesLocks.lean) judges each answer over the captured rows, and the group-read answers over the replays' rows, each copy holding its original target's value on every document. `QYlCtl` is admitted at `test-data-v65` and keeps its answers; every other target of the capture is one of its own probes and has no expected answer here.
+
+  | Model | Target | `guarded` | `selected` | `overlap(1, 2)` | `gap` | `aborts` |
+  |---|---|---|---|---|---|---|
+  | `QYlBig`, `QYlM1`, `QYlFar` | `/Probe/DmfT` | true | true, false | false | false | false |
+  | `QYlBig`, `QYlM1`, `QYlFar` | `/Probe/DmtT` | true | true, true | true | true | false |
+  | `QYlBig`, `QYlM1`, `QYlFar` | `/Probe/DotT` | true | false, false | false | true | false |
+  | `QYlBig` | `/Probe/MonT` | true | true, true | true | true | false |
+  | `QStarYl` | `/Probe/MxT`, `/Probe/NdT` | true | true, true | true | true | false |
+  | `QStarYl` | `/Probe/FfT` | true | true | | true | false |
+  | `QTwoLevel` | `/Probe/SotT`, `/Probe/NfT` | true | true, true | true | true | false |
+  | `QOtherRoot` | `/Tdg/GrpT`, `/Tdg/AnyT` | true | true, false | true | true | false |
+  | `fc1b-table-containing-2026-11-17/QSplit` | `/Probe/X` | true | true, true | true | false | false |
+  | `fc1b-table-self-group-2026-11-17/QOrderPass` | `/R/A` | true | true | | true | false |
+  | `fc1b-table-self-group-2026-11-17/QOrderKahn` | `/Aux/A` | true | true | | false | false |
+  | `fc1b-table-self-group-2026-11-17/QSelfCY` | `/Aux/Sub/C` | true | true | | true | false |
+  | `fc1b-table-self-group-2026-11-17/QSelfBCY` | `/Aux/Sub/C` | true | true | | false | false |
+  | `fc1b-table-self-group-2026-11-17/QSelfFlat` | `/Aux/C` | true | true | | true | false |
+  | `fc1b-table-self-group-2026-11-17/QSelfCY` | `/Dst/E`, `/Dst/E5` | true | true, true | true | false | false |
+  | `fc1b-table-self-group-2026-11-17/QSelfBCY` | `/Dst/E`, `/Dst/E5` | true | true, false | true | false | false |
+
+  The deciding witnesses: beside the Base Years outside 1 to 9999 no searched document fills `DM`, so `FieldNotFilled(DM)` selects whenever `A` is above 0. `QSplit`'s `X` reads `Probe` before `Y` computes, so it selects 2 with `Gate` empty; `QOrderKahn`'s `M` and `QSelfBCY`'s `B` run before the reader and fill its group on every document.
+
 <a id="fc9-callbacks"></a>
 ## FC9 custom conditions and validators: `test-data-v9`
 
@@ -1792,7 +1840,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | computation targets and constructs Q3 refuses | partly admitted by FC1 `tables` | FC1b |
 | Q3: a registered custom field type, a negative or nonconstant Date shift, a typeable index default beside a computation and a reader inside its own nomination | admitted, [`test-data-v64`](#q3-real-models) | Q3 M1 |
 | Q3: a Base Year outside 1 to 9999, a day-month target fed by a year-bearing Date, an untypeable or line-break index default, a nomination holding a repeatable group, keyed Time components, joins and keyed reads beside further nominations or from a nested row, seven row-ranging star shapes, and a suppressed scale gate beside a tolerance band | drafted, [`test-data-v65`](#q3-completeness) | Q3 M2 |
-| Q3: a group read omitting an unguarded field, `nestedRepetition`, a star across two repeatable levels and a row-ranging star over a yearless Date, the [Q3 corpus screen](sources/fc1b-computation-table-probes.md#src-q3-corpus-screen)'s last classes | refused | [Q3 M2](PLAN.md#q3-coverage-programme) |
+| Q3: a group read omitting an unguarded field, `nestedRepetition` where Q2 admits the model, a Base Year outside 1 to 9999 beside a yearless field Q2 admits, a star across two repeatable levels, another root's read of a group holding a repeatable group and a row-ranging star over an `MM` Date, the [Q3 corpus screen](sources/fc1b-computation-table-probes.md#src-q3-corpus-screen)'s last classes | drafted, [`test-data-v66`](#q3-remaining) | [Q3 M2](PLAN.md#q3-coverage-programme) |
 | dates and times | admitted, `test-data-v3` | FC2 |
 | `baseYear` outside 1 to 9999 | admitted, `test-data-v12`, but for FC2b's four shapes | [FC2b](#fc2b-base-year-bounds) |
 | `baseYear.unreachedCompletion` and `baseYear.baseYearRead` | admitted, `test-data-v28` | [FC2c](#fc2c-base-year-reads) |
