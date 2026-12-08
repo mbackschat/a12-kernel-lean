@@ -2,6 +2,15 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-08f"></a>
+## Accepted the 2026-12-08 batch G handback: FC3d `line-break copies` and FC3c `keyed arguments` land `test-data-v61` and `test-data-v62` as one profile
+
+- `source`: Peer handback `a12-dmkits-agent-20261208T071833Z-batch-g-v62-handback`, with its evidence archive, SHA-256 `d3867912986500abf5c3eff549caa4c95ffea2c291108a95fa2130674672e9eb`, 645 of 645 members verified, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: the clean landing `b3af0d99f279de0bbe33c47854eacf6ae1857832`, a descendant of batch F's `feb2100ea833b23ae2fa4df0a2765bfc7279438a`, publishes v61 and v62 at once; its child `2edb8d2d88e2b12f757e0ca649889f40119b4950` changes one demo document only. The pin is a12-kernel-lean `45d0e1792c29cedcda7eb2cdd1e10ee9737be927`, and the archive's issued proposal and four models are this repository's bytes.
+- `gates`: read here from the raw answers, each from a `CLEAN` source at `test-data-v62`. `RBreakCR`, `RBreakLF` and `RBreakT` answer `solverReportedUnsatWithinBounds` and `verifiedContradictionExplanation` over `RFilled` and `RNotFilled`; `IndexedTime_DM` answers `verifiedSat` to both operations. Each of the eight replayed documents, two removal witnesses per `RBreak` model and one witness per `IndexedTime_DM` operation, draws no message on either Kernel strategy. The exit suite ran 3,393 tests in 308 classes with no failure and 3 skips.
+- `decisive`: at the landing, the [FC12](../PLAN.md#q2-full-coverage-programme) whole-corpus screen changed exactly the four models, from refused to admitted, and every other answer kept its label and feature.
+- `waived`: native, mutation and cumulative solver campaigns, waived at issue; no default answer needed the timeout waiver.
+
 <a id="src-inbound-2026-12-08e"></a>
 ## Accepted the 2026-12-08 batch F handback: FC3c `joined operands` and `enumeration copies` and FC4b `single-instance keys` land `test-data-v58` to `test-data-v60` as one profile
 

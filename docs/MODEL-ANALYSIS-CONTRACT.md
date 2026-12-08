@@ -436,7 +436,7 @@ Q3 admits a model holding a `repeatable siblings` pair, which it now refuses as 
   - any other operation over such a key, or a copy into another target;
   - every other shape `test-data-v60` refuses.
 - `clean`, `pointers`, `wire` and `world`: as `test-data-v60`'s.
-- `controls`: `RBreakCR`, `RBreakLF` and `RBreakT` are expected to answer as `RPadL` answers at `test-data-v60`, measured at a12-dmkits `feb2100ea` on 2026-12-08: `model generate-test-data` `solverReportedUnsatWithinBounds`, and `model detect-contradictions` `verifiedContradictionExplanation` over `RFilled` and `RNotFilled`, or another explanation of two rules of one `Filled` and `NotFilled` pair. They differ from `RPadL` only in the default's text, so this is derived, **unverified**, and a different answer is reported, not failed.
+- `controls`: `RBreakCR`, `RBreakLF` and `RBreakT` answer as `RPadL` does at `test-data-v60`: at `test-data-v62` `model generate-test-data` answers `solverReportedUnsatWithinBounds`, and `model detect-contradictions` `verifiedContradictionExplanation` over `RFilled` and `RNotFilled`, each removal's witness drawing no message on either Kernel strategy ([handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-08f)).
 
 <a id="fc3c-fixed-siblings"></a>
 ## FC3c keyed reads of a fixed-siblings pair's groups: `test-data-v47`
@@ -1011,7 +1011,7 @@ Q3 admits a model holding a `repeatable siblings` pair, which it now refuses as 
   - a listed value whose keyed reads name two groups or a key other than one direct String field of `P`, or the value declared below `P`, unless `test-data-v61` admits it;
   - every other shape `test-data-v61` refuses.
 - `clean`, `pointers`, `wire` and `world`: as `test-data-v61`'s.
-- `controls`: `IndexedTime_DM` is expected to answer `verifiedSat` to `model generate-test-data` and `model detect-contradictions`, since an empty `Key` keeps every rule silent and each computed target can hold what it computes; this is derived, **unverified**, and a different answer is reported, not failed.
+- `controls`: `IndexedTime_DM` answers `verifiedSat` to `model generate-test-data` and `model detect-contradictions` at `test-data-v62`, each witness drawing no message on either Kernel strategy ([handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-08f)).
 
 <a id="fc3c-keyed-values"></a>
 ## FC3c keyed value reads: `test-data-v38`
@@ -1664,7 +1664,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `indexRoles`: non-empty Enumeration `sValue` | refused | FC3b |
 | `indexRoles`: an `sValue` that is no typeable declared value | refused | FC3d |
 | `indexRoles`: an Enumeration default holding a line break | admitted, [`test-data-v57`](#fc3d-line-break-defaults) | FC3d `line breaks` |
-| `indexRoles`: a String copy of a line-break index default | refused; [drafted](#fc3d-line-break-copies), `test-data-v61` | FC3d `line-break copies` |
+| `indexRoles`: a String copy of a line-break index default | admitted, [`test-data-v61`](#fc3d-line-break-copies) | FC3d `line-break copies` |
 | `indexRoles`: FC3b's other `refused` shapes, and Q3's reading of a default | refused | FC3d |
 | `indexRoles`: the shapes FC3c lists | refused | FC3c |
 | a keyed read admitted when spelled absolutely, spelled relatively from its declaring group, in Q1 and Q2 | admitted, [`test-data-v51`](#fc3c-keyed-spellings) | FC3c `keyed spellings` |
@@ -1680,7 +1680,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `indexRoles`: a rule joining a pair and one or two further keyed groups | admitted, [`test-data-v54`](#fc3c-partner-joins) | FC3c `partner joins` |
 | `indexRoles`: a computation declared in a pair's parent, `+` across a pair, keyed reads at further placements, kinds and computation positions, and a keyed repeatable group's presence reporting on its group | admitted, [`test-data-v55`](#fc3c-remaining-keyed) | FC3c `remaining keyed` |
 | `indexRoles`: a keyed, filtered starred, clock or count operand of `+` across a pair, a guard keyed by a partner field, and joined or keyed text into a suppressed Enumeration target | admitted, [`test-data-v58`](#fc3c-joined-operands) and [`test-data-v59`](#fc3c-enumeration-copies) | FC3c `joined operands` and `enumeration copies` |
-| `indexRoles`: keyed reads as components of a constructed Time, its extractors, `Min` and `DateTime` | refused; [drafted](#fc3c-keyed-arguments), `test-data-v62` | FC3c `keyed arguments` |
+| `indexRoles`: keyed reads as components of a constructed Time, its extractors, `Min` and `DateTime` | admitted, [`test-data-v62`](#fc3c-keyed-arguments) | FC3c `keyed arguments` |
 | `indexRoles`: any other rule touching two unnested repeatable groups beside an FC3c `second` pair | refused | FC3c `joins` |
 | `indexRoles`: Q3 over an FC3c `second` `repeatable siblings` pair | refused | FC1b `joins` |
 | `indexRoles`: Q3 over an FC3c `second` `nested` or `fixed siblings` pair | refused | FC1b `joins` |
