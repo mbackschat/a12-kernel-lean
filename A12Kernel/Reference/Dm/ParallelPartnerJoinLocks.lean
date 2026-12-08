@@ -25,7 +25,8 @@ lacks, a key only the partners carry, which binds the error side's sentinel, and
 carries, which binds the sentinel on both sides of the pair
 ([gates checkpoint](../../../docs/sources/key-join-and-parallel-probes.md#src-three-group-gates),
 [partner-control checkpoint](../../../docs/sources/key-join-and-parallel-probes.md#src-partner-controls)).
-The last section renders `J3P_DM`'s partner tokens, whose texts the partner-control capture keeps.
+A further section replays a two-group join beside a starred group nested in its joined side. The last section renders
+`J3P_DM`'s partner tokens, whose texts the partner-control capture keeps.
 -/
 
 namespace A12Kernel.Dm.ParallelPartnerJoinLocks
@@ -125,6 +126,41 @@ example : [j3r, j3o, j4k, j3p].all fun capture => Id.run do
     let some row := (request.getObjValAs? (List Json) "rows").toOption.bind (·.head?) | return false
     let some document := (row.getObjVal? "documentInline").toOption | return false
     return (leanFindings dm document).any (!·.isEmpty) := by
+  native_decide
+
+/-! The [nesting capture](../../../docs/sources/key-join-and-parallel-probes.md#src-fc4b-join-beside-nesting) joins
+`Demand` and `Supply` on `Dept` beside `Sum(Demand/Lines*/Qty) > 0`, `Lines` nested in `Demand`; its twin `d2tdA`
+drops the `Sum` leaf. -/
+private def d2td : Capture := {
+  model := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-join-beside-nesting-2026-12-07/rule-d2td.json"
+  request := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-join-beside-nesting-2026-12-07/request-rule-d2td.json"
+  artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-join-beside-nesting-2026-12-07/artifact-rule-d2td.json" }
+
+private def d2tdA : Capture := {
+  model := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-join-beside-nesting-2026-12-07/rule-d2td-A.json"
+  request := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-join-beside-nesting-2026-12-07/request-rule-d2td-A.json"
+  artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-join-beside-nesting-2026-12-07/artifact-rule-d2td-A.json" }
+
+/-- Per request row, Lean's findings as error pointer and type. -/
+private def firings (capture : Capture) : Option (List (List (String × String))) := do
+  let dm ← (Json.parse capture.model >>= readModel).toOption
+  let rows ← ((Json.parse capture.request).toOption >>= (·.getObjValAs? (List Json) "rows" |>.toOption))
+  rows.mapM fun row => do
+    let found ← leanFindings dm (← (row.getObjVal? "documentInline").toOption)
+    pure (found.map fun (_, pointer, kind, _) => (pointer, kind))
+
+/-- Every row of both models agrees, and the firings separate the star's scope: `d2tdA` fires at every `Demand` row
+with a `Supply` partner, while `d2td` fires only where that joined row's own `Lines` sum is positive. `crossLines`
+pairs `Demand` `a`, without `Lines`, and leaves `b`, holding a positive `Qty`, unmatched, so `d2td` is silent
+there: the star reads the joined row's own `Lines`, not every row's. -/
+example : [d2td, d2tdA].map (fun c => (·.map (·.2)) <$> agreement c) =
+      List.replicate 2 (some (List.replicate 6 true)) ∧
+    [d2td, d2tdA].map firings =
+    [some [[("Form/Demand/Head", "OMISSION_ERROR")], [], [], [("Form/Demand/Head", "OMISSION_ERROR")], [], []],
+      some [[("Form/Demand/Head", "VALUE_ERROR")], [("Form/Demand/Head", "VALUE_ERROR")],
+        [("Form/Demand/Head", "VALUE_ERROR")],
+        [("Form/Demand/Head", "VALUE_ERROR"), ("Form/Demand[2]/Head", "VALUE_ERROR")],
+        [("Form/Demand/Head", "VALUE_ERROR")], []]] := by
   native_decide
 
 private def renderInputs (dm : DmModel) (document : Document) : ValidationMessageInputs := {

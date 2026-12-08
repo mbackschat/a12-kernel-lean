@@ -74,6 +74,54 @@ example : readers.all fun (_, c) => ComputeCapture.agreed c.model c.request c.ar
 example : readers.all fun (_, c) => (codeRows c).any (·.all fun (_, kernel, lean) => kernel == lean) := by
   native_decide
 
+/-! The [line-break capture](../../../docs/sources/fc3b-index-default-probes.md#src-fc3d-line-break-default)
+stages a lone LF, `A\n` or a lone CR as `RPadL`'s default, and the
+[copies capture](../../../docs/sources/fc3b-index-default-probes.md#src-fc3d-line-break-copies) repeats each model with
+`Echo` permitting line breaks. Validation reads each default as `RPadL` reads its padded one. In `rLone`, the lone `R`
+row holding only `V`, the copy holds the raw default: errored where its String target forbids a line break, a value
+where the target permits one, so the target's line-break check alone errs it. -/
+private def lineBreaks : List (String × Capture) := [
+  ("RBreakLF",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/RBreakLF.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/request-RBreakLF.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/artifact-RBreakLF.json" }),
+  ("RBreakLFLB",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-copies-2026-12-08/RBreakLFLB.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-copies-2026-12-08/request-RBreakLFLB.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-copies-2026-12-08/artifact-RBreakLFLB.json" }),
+  ("RBreakCR",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/RBreakCR.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/request-RBreakCR.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/artifact-RBreakCR.json" }),
+  ("RBreakCRLB",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-copies-2026-12-08/RBreakCRLB.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-copies-2026-12-08/request-RBreakCRLB.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-copies-2026-12-08/artifact-RBreakCRLB.json" }),
+  ("RBreakT",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/RBreakT.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/request-RBreakT.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/artifact-RBreakT.json" }),
+  ("RBreakTLB",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-copies-2026-12-08/RBreakTLB.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-copies-2026-12-08/request-RBreakTLB.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-copies-2026-12-08/artifact-RBreakTLB.json" })]
+
+/-- Lean's full-validation codes agree with the Kernel's on every row of both line-break captures. -/
+example : lineBreaks.all fun (_, c) => (codeRows c).any (·.all fun (_, kernel, lean) => kernel == lean) := by
+  native_decide
+
+/-- `rLone`'s computed outcomes, when Lean's outcomes and formal-error channel agree with the Kernel's on every row. -/
+private def loneCopy (name : String) : Option (List ComputedOutcome) := do
+  let c ← lineBreaks.lookup name
+  (← ComputeCapture.agreedOutcomes c.model c.request c.artifact)[2]?
+
+/-- Every row agrees, and `rLone`'s copy is errored with the raw default exactly where `Echo` forbids line breaks. -/
+example : ["LF", "CR", "T"].map (fun s => (loneCopy s!"RBreak{s}", loneCopy s!"RBreak{s}LB")) ==
+    ["\n", "\r", "A\n"].map fun raw =>
+      (some [{ pointer := "P/R/Echo", outcome := s!"errored {raw}" }],
+        some [{ pointer := "P/R/Echo", outcome := s!"value {raw}" }]) := by
+  native_decide
+
 /-! The [conversion capture](../../../docs/sources/fc3b-index-default-probes.md#src-fc3d-number-conversion) reads
 an index default staged as ` 1`, `1 ` or tab and `1`, and a typed control, with both `FieldValueAsNumber(K) == 1` and
 `== 2`. A padded default fails the conversion, so both comparisons' rules fire as runtime failures; reading it as 1
@@ -139,7 +187,8 @@ example : (do
 required (`VFill`). `FPadU`'s index of `A` and `B` defaults to ` A`, beside `NotA`, `NotB` and `NotOther`, a filled key
 that is neither; `FNumU`'s of `1` and `2` defaults to ` 1`, beside `NotOne`, `NotTwo` and `IsOne`,
 `FieldValueAsNumber(K) == 1`. Each rejects every row; each removal of a member, the index included, accepts the
-row named for it. `NotOne` is no member: a typed `1` fires `IsOne` too, so its removal still rejects every row. -/
+row named for it. `NotOne` is no member: a typed `1` fires `IsOne` too, so its removal still rejects every row.
+`FBreakU`, from the line-break capture, is `FPadU` with the default `A\n`, and its removals answer as `FPadU`'s do. -/
 
 private def controls : List (String × Capture) := [
   ("FPadU",
@@ -189,7 +238,31 @@ private def controls : List (String × Capture) := [
   ("FNumU-without-Index",
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/FNumU-without-Index.json"
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-FNumU-without-Index.json"
-      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-FNumU-without-Index.json" })]
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-FNumU-without-Index.json" }),
+  ("FBreakU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/FBreakU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/request-FBreakU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/artifact-FBreakU.json" }),
+  ("FBreakU-without-NotA",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/FBreakU-without-NotA.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/request-FBreakU-without-NotA.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/artifact-FBreakU-without-NotA.json" }),
+  ("FBreakU-without-NotB",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/FBreakU-without-NotB.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/request-FBreakU-without-NotB.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/artifact-FBreakU-without-NotB.json" }),
+  ("FBreakU-without-NotOther",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/FBreakU-without-NotOther.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/request-FBreakU-without-NotOther.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/artifact-FBreakU-without-NotOther.json" }),
+  ("FBreakU-without-VFill",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/FBreakU-without-VFill.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/request-FBreakU-without-VFill.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/artifact-FBreakU-without-VFill.json" }),
+  ("FBreakU-without-Index",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/FBreakU-without-Index.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/request-FBreakU-without-Index.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-line-break-default-2026-12-07/artifact-FBreakU-without-Index.json" })]
 
 private def rejectsAll (name : String) : Bool :=
   ((controls.lookup name).bind codeRows).any (·.all fun entry => !entry.2.1.isEmpty)
@@ -203,8 +276,9 @@ example : controls.all fun (_, c) => (codeRows c).any (·.all fun (_, kernel, le
 
 /-- Each control rejects every row, each member's removal accepts that member's row, and `NotOne`'s removal
 accepts none. -/
-example : rejectsAll "FPadU" && rejectsAll "FNumU" && rejectsAll "FNumU-without-NotOne" &&
-    ["NotA", "NotB", "NotOther", "VFill", "Index"].all (fun m => acceptsRow s!"FPadU-without-{m}" s!"for{m}") &&
+example : rejectsAll "FPadU" && rejectsAll "FBreakU" && rejectsAll "FNumU" && rejectsAll "FNumU-without-NotOne" &&
+    ["FPadU", "FBreakU"].all (fun c => ["NotA", "NotB", "NotOther", "VFill", "Index"].all
+      fun m => acceptsRow s!"{c}-without-{m}" s!"for{m}") &&
     ["NotTwo", "IsOne", "VFill", "Index"].all (fun m => acceptsRow s!"FNumU-without-{m}" s!"for{m}") := by
   native_decide
 

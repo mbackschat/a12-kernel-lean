@@ -284,4 +284,31 @@ example : (do
     pure (kernel, lean)) == some ([("QKeyU-without-Idx", ["MVK_NO_INDEX_FIELD"])], ["MVK_NO_INDEX_FIELD"]) := by
   native_decide
 
+/-! The [generated-rule capture](../../../docs/sources/fc1b-computation-table-probes.md#src-fc1b-generated-keyed-rules)
+reruns `QKey` and `QKeyGroup` with each document storing one keyed target, so the computation's generated rule
+compares that seed with the keyed alternative's value. -/
+private def seeded : List Capture := [
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-generated-keyed-rules-2026-12-07/QKey.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-generated-keyed-rules-2026-12-07/request-QKey-seeded.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-generated-keyed-rules-2026-12-07/artifact-QKey-seeded.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-generated-keyed-rules-2026-12-07/QKeyGroup.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-generated-keyed-rules-2026-12-07/request-QKeyGroup-seeded.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-generated-keyed-rules-2026-12-07/artifact-QKeyGroup-seeded.json" }]
+
+/-- Lean's codes and computed outcomes agree with the Kernel's on every seeded row. -/
+example : seeded.all fun c => (codeRows c).any (·.all fun (_, kernel, lean) => kernel == lean) &&
+    ComputeCapture.agreed c.model c.request c.artifact := by
+  native_decide
+
+/-- The rows each seeded model rejects: a generated rule fires exactly where the seed differs from the keyed
+alternative's value, `b3.t4` and `sumMiss.t2` reading a key no row carries as an empty row, and `aDup.t4`'s
+duplicated key clearing `KOpT`, so only `uniqueIndex` fires there. -/
+example : seeded.map (fun c => (codeRows c).map (·.filterMap fun (row, kernel, _) =>
+      if kernel.isEmpty then none else some (row, kernel))) ==
+    [some [("a3.t5", ["KOpComp"]), ("aNone.t3", ["KOpComp"]), ("b3.t4", ["KOpComp"]),
+        ("aDup.t4", ["uniqueIndex", "uniqueIndex"])],
+      some [("cntKeyOnly.t1", ["GCntComp"]), ("cntThree.t2", ["GCntComp"]), ("sumLow.t2", ["GSumComp"]),
+        ("sumHigh.t1", ["GSumComp"]), ("sumMiss.t2", ["GSumComp"])]] := by
+  native_decide
+
 end A12Kernel.Dm.ComputationTableKeyedLocks
