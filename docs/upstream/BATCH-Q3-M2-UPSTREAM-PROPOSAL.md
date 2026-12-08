@@ -72,5 +72,5 @@ One message naming:
 
 ## Excluded
 
-- The section's `refused` list: the group read omitting an unguarded field, `nestedRepetition`, `nestedPowerBase`, a Base Year outside 1 to 9999 beside a yearless field, `Exact` beside a tolerance band, a star or `SumOfTerms` across two repeatable levels, a read from another root's table of a group holding a repeatable group and a row-ranging star over a yearless Date, which a later batch takes.
+- The section's `refused` list, among them the group read omitting an unguarded field, `nestedRepetition`, `nestedPowerBase`, a Base Year outside 1 to 9999 beside a yearless field, `Exact` beside a tolerance band, a star or `SumOfTerms` across two repeatable levels, a read from another root's table of a group holding a repeatable group a row-ranging star over a yearless Date, a day-month target of another format than `MM-dd` and a join from deeper than one level below the outer group, which a later batch takes.
 - Q1 and Q2, whose answers this batch leaves unchanged.
