@@ -1,0 +1,723 @@
+{
+ "model": "QJoinMix.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "rootMissing",
+   "documentInline": {}
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "Probe": {}
+   }
+  },
+  {
+   "name": "Led=[{\"Code\":\"x\"}]",
+   "documentInline": {
+    "Probe": {
+     "Led": [
+      {
+       "Code": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Sup=[{\"Dept\":\"a\",\"Head\":1}]",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Sup=[{\"Dept\":\"a\",\"Head\":1}],Led=[{\"Code\":\"x\"}]",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "Led": [
+      {
+       "Code": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Sup=[{\"Dept\":\"b\",\"Head\":0}]",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "b",
+       "Head": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Sup=[{\"Dept\":\"b\",\"Head\":0}],Led=[{\"Code\":\"x\"}]",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "b",
+       "Head": 0
+      }
+     ],
+     "Led": [
+      {
+       "Code": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Sup=[{\"Dept\":\"a\"}]",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "a"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Sup=[{\"Dept\":\"a\"}],Led=[{\"Code\":\"x\"}]",
+   "documentInline": {
+    "Probe": {
+     "Sup": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Led": [
+      {
+       "Code": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Dem=[{\"Dept\":\"a\",\"Base\":7,\"Label\":\"x\"}]",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7,
+       "Label": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Dem=[{\"Dept\":\"a\",\"Base\":7,\"Label\":\"x\"}],Led=[{\"Code\":\"x\"}]",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7,
+       "Label": "x"
+      }
+     ],
+     "Led": [
+      {
+       "Code": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Dem=[{\"Dept\":\"a\",\"Base\":7,\"Label\":\"x\"}],Sup=[{\"Dept\":\"a\",\"Head\":1}]",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7,
+       "Label": "x"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Dem=[{\"Dept\":\"a\",\"Base\":7,\"Label\":\"x\"}],Sup=[{\"Dept\":\"a\",\"Head\":1}],Led=[{\"Code\":\"x\"}]",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7,
+       "Label": "x"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "Led": [
+      {
+       "Code": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Dem=[{\"Dept\":\"a\",\"Base\":7,\"Label\":\"x\"}],Sup=[{\"Dept\":\"b\",\"Head\":0}]",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7,
+       "Label": "x"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b",
+       "Head": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Dem=[{\"Dept\":\"a\",\"Base\":7,\"Label\":\"x\"}],Sup=[{\"Dept\":\"b\",\"Head\":0}],Led=[{\"Code\":\"x\"}]",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7,
+       "Label": "x"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b",
+       "Head": 0
+      }
+     ],
+     "Led": [
+      {
+       "Code": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Dem=[{\"Dept\":\"a\",\"Base\":7,\"Label\":\"x\"}],Sup=[{\"Dept\":\"a\"}]",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7,
+       "Label": "x"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Dem=[{\"Dept\":\"a\",\"Base\":7,\"Label\":\"x\"}],Sup=[{\"Dept\":\"a\"}],Led=[{\"Code\":\"x\"}]",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 7,
+       "Label": "x"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Led": [
+      {
+       "Code": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Dem=[{\"Dept\":\"a\",\"Base\":1,\"Label\":\"y\"}]",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 1,
+       "Label": "y"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Dem=[{\"Dept\":\"a\",\"Base\":1,\"Label\":\"y\"}],Led=[{\"Code\":\"x\"}]",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 1,
+       "Label": "y"
+      }
+     ],
+     "Led": [
+      {
+       "Code": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Dem=[{\"Dept\":\"a\",\"Base\":1,\"Label\":\"y\"}],Sup=[{\"Dept\":\"a\",\"Head\":1}]",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 1,
+       "Label": "y"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Dem=[{\"Dept\":\"a\",\"Base\":1,\"Label\":\"y\"}],Sup=[{\"Dept\":\"a\",\"Head\":1}],Led=[{\"Code\":\"x\"}]",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 1,
+       "Label": "y"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "Led": [
+      {
+       "Code": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Dem=[{\"Dept\":\"a\",\"Base\":1,\"Label\":\"y\"}],Sup=[{\"Dept\":\"b\",\"Head\":0}]",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 1,
+       "Label": "y"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b",
+       "Head": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Dem=[{\"Dept\":\"a\",\"Base\":1,\"Label\":\"y\"}],Sup=[{\"Dept\":\"b\",\"Head\":0}],Led=[{\"Code\":\"x\"}]",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 1,
+       "Label": "y"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "b",
+       "Head": 0
+      }
+     ],
+     "Led": [
+      {
+       "Code": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Dem=[{\"Dept\":\"a\",\"Base\":1,\"Label\":\"y\"}],Sup=[{\"Dept\":\"a\"}]",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 1,
+       "Label": "y"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Dem=[{\"Dept\":\"a\",\"Base\":1,\"Label\":\"y\"}],Sup=[{\"Dept\":\"a\"}],Led=[{\"Code\":\"x\"}]",
+   "documentInline": {
+    "Probe": {
+     "Dem": [
+      {
+       "Dept": "a",
+       "Base": 1,
+       "Label": "y"
+      }
+     ],
+     "Sup": [
+      {
+       "Dept": "a"
+      }
+     ],
+     "Led": [
+      {
+       "Code": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "jn:empty",
+   "documentInline": {
+    "Jn": {}
+   }
+  },
+  {
+   "name": "jn:NB=[{\"NK\":\"1.00\",\"W\":7}]",
+   "documentInline": {
+    "Jn": {
+     "NB": [
+      {
+       "NK": "1.00",
+       "W": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "jn:NB=[{\"NK\":\"2.00\",\"W\":1}]",
+   "documentInline": {
+    "Jn": {
+     "NB": [
+      {
+       "NK": "2.00",
+       "W": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "jn:NB=[{\"NK\":\"1.5\",\"W\":7}]",
+   "documentInline": {
+    "Jn": {
+     "NB": [
+      {
+       "NK": "1.5",
+       "W": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "jn:NA=[{\"NK\":\"1\",\"V\":1}]",
+   "documentInline": {
+    "Jn": {
+     "NA": [
+      {
+       "NK": "1",
+       "V": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "jn:NA=[{\"NK\":\"1\",\"V\":1}],NB=[{\"NK\":\"1.00\",\"W\":7}]",
+   "documentInline": {
+    "Jn": {
+     "NA": [
+      {
+       "NK": "1",
+       "V": 1
+      }
+     ],
+     "NB": [
+      {
+       "NK": "1.00",
+       "W": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "jn:NA=[{\"NK\":\"1\",\"V\":1}],NB=[{\"NK\":\"2.00\",\"W\":1}]",
+   "documentInline": {
+    "Jn": {
+     "NA": [
+      {
+       "NK": "1",
+       "V": 1
+      }
+     ],
+     "NB": [
+      {
+       "NK": "2.00",
+       "W": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "jn:NA=[{\"NK\":\"1\",\"V\":1}],NB=[{\"NK\":\"1.5\",\"W\":7}]",
+   "documentInline": {
+    "Jn": {
+     "NA": [
+      {
+       "NK": "1",
+       "V": 1
+      }
+     ],
+     "NB": [
+      {
+       "NK": "1.5",
+       "W": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "jn:NA=[{\"NK\":\"1\",\"V\":1},{\"NK\":\"2\",\"V\":3}]",
+   "documentInline": {
+    "Jn": {
+     "NA": [
+      {
+       "NK": "1",
+       "V": 1
+      },
+      {
+       "NK": "2",
+       "V": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "jn:NA=[{\"NK\":\"1\",\"V\":1},{\"NK\":\"2\",\"V\":3}],NB=[{\"NK\":\"1.00\",\"W\":7}]",
+   "documentInline": {
+    "Jn": {
+     "NA": [
+      {
+       "NK": "1",
+       "V": 1
+      },
+      {
+       "NK": "2",
+       "V": 3
+      }
+     ],
+     "NB": [
+      {
+       "NK": "1.00",
+       "W": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "jn:NA=[{\"NK\":\"1\",\"V\":1},{\"NK\":\"2\",\"V\":3}],NB=[{\"NK\":\"2.00\",\"W\":1}]",
+   "documentInline": {
+    "Jn": {
+     "NA": [
+      {
+       "NK": "1",
+       "V": 1
+      },
+      {
+       "NK": "2",
+       "V": 3
+      }
+     ],
+     "NB": [
+      {
+       "NK": "2.00",
+       "W": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "jn:NA=[{\"NK\":\"1\",\"V\":1},{\"NK\":\"2\",\"V\":3}],NB=[{\"NK\":\"1.5\",\"W\":7}]",
+   "documentInline": {
+    "Jn": {
+     "NA": [
+      {
+       "NK": "1",
+       "V": 1
+      },
+      {
+       "NK": "2",
+       "V": 3
+      }
+     ],
+     "NB": [
+      {
+       "NK": "1.5",
+       "W": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "jn:NA=[{\"NK\":\"1\"}]",
+   "documentInline": {
+    "Jn": {
+     "NA": [
+      {
+       "NK": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "jn:NA=[{\"NK\":\"1\"}],NB=[{\"NK\":\"1.00\",\"W\":7}]",
+   "documentInline": {
+    "Jn": {
+     "NA": [
+      {
+       "NK": "1"
+      }
+     ],
+     "NB": [
+      {
+       "NK": "1.00",
+       "W": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "jn:NA=[{\"NK\":\"1\"}],NB=[{\"NK\":\"2.00\",\"W\":1}]",
+   "documentInline": {
+    "Jn": {
+     "NA": [
+      {
+       "NK": "1"
+      }
+     ],
+     "NB": [
+      {
+       "NK": "2.00",
+       "W": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "jn:NA=[{\"NK\":\"1\"}],NB=[{\"NK\":\"1.5\",\"W\":7}]",
+   "documentInline": {
+    "Jn": {
+     "NA": [
+      {
+       "NK": "1"
+      }
+     ],
+     "NB": [
+      {
+       "NK": "1.5",
+       "W": 7
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -278,6 +278,7 @@ import A12Kernel.Reference.Dm.ComputationTableStarredLocks
 import A12Kernel.Reference.Dm.ComputationTableCustomShiftIndexLocks
 import A12Kernel.Reference.Dm.ComputationTableCompletenessLocks
 import A12Kernel.Reference.Dm.ComputationTableRemainingClassesLocks
+import A12Kernel.Reference.Dm.ComputationTableResidueLocks
 import A12Kernel.Reference.Dm.RaisePlacementLocks
 import A12Kernel.Reference.Dm.ComputedSampleControlLocks
 import A12Kernel.Reference.Dm.TemporalKeyAndPrecisionLocks

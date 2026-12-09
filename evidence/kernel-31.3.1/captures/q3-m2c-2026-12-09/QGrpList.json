@@ -1,0 +1,2716 @@
+{
+ "header": {
+  "id": "QGrpList_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QGrpList_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Probe/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/Details",
+        "name": "Details",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/Details/D",
+           "name": "D",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/Samples",
+        "name": "Samples",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/Samples/Reading",
+           "name": "Reading",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Samples/Accepted",
+           "name": "Accepted",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/Extras",
+        "name": "Extras",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/Extras/Value",
+           "name": "Value",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/Other",
+        "name": "Other",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/Other/Value",
+           "name": "Value",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA2T",
+        "name": "FA2T",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA2Guard",
+        "name": "FA2Guard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA2GuardS",
+        "name": "FA2GuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA2Alt1",
+        "name": "FA2Alt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA2Alt1S",
+        "name": "FA2Alt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA2Alt2",
+        "name": "FA2Alt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA2Alt2S",
+        "name": "FA2Alt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN2T",
+        "name": "FN2T",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN2Guard",
+        "name": "FN2Guard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN2GuardS",
+        "name": "FN2GuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN2Alt1",
+        "name": "FN2Alt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN2Alt1S",
+        "name": "FN2Alt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN2Alt2",
+        "name": "FN2Alt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN2Alt2S",
+        "name": "FN2Alt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN2T",
+        "name": "GN2T",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN2Guard",
+        "name": "GN2Guard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN2GuardS",
+        "name": "GN2GuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN2Alt1",
+        "name": "GN2Alt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN2Alt1S",
+        "name": "GN2Alt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN2Alt2",
+        "name": "GN2Alt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN2Alt2S",
+        "name": "GN2Alt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA7T",
+        "name": "FA7T",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA7Guard",
+        "name": "FA7Guard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA7GuardS",
+        "name": "FA7GuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA7Alt1",
+        "name": "FA7Alt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA7Alt1S",
+        "name": "FA7Alt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA7Alt2",
+        "name": "FA7Alt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA7Alt2S",
+        "name": "FA7Alt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN7T",
+        "name": "FN7T",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN7Guard",
+        "name": "FN7Guard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN7GuardS",
+        "name": "FN7GuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN7Alt1",
+        "name": "FN7Alt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN7Alt1S",
+        "name": "FN7Alt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN7Alt2",
+        "name": "FN7Alt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN7Alt2S",
+        "name": "FN7Alt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GA7T",
+        "name": "GA7T",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GA7Guard",
+        "name": "GA7Guard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GA7GuardS",
+        "name": "GA7GuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GA7Alt1",
+        "name": "GA7Alt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GA7Alt1S",
+        "name": "GA7Alt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GA7Alt2",
+        "name": "GA7Alt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GA7Alt2S",
+        "name": "GA7Alt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN7T",
+        "name": "GN7T",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN7Guard",
+        "name": "GN7Guard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN7GuardS",
+        "name": "GN7GuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN7Alt1",
+        "name": "GN7Alt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN7Alt1S",
+        "name": "GN7Alt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN7Alt2",
+        "name": "GN7Alt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN7Alt2S",
+        "name": "GN7Alt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA8T",
+        "name": "FA8T",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA8Guard",
+        "name": "FA8Guard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA8GuardS",
+        "name": "FA8GuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA8Alt1",
+        "name": "FA8Alt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA8Alt1S",
+        "name": "FA8Alt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA8Alt2",
+        "name": "FA8Alt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FA8Alt2S",
+        "name": "FA8Alt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN8T",
+        "name": "FN8T",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN8Guard",
+        "name": "FN8Guard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN8GuardS",
+        "name": "FN8GuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN8Alt1",
+        "name": "FN8Alt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN8Alt1S",
+        "name": "FN8Alt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN8Alt2",
+        "name": "FN8Alt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FN8Alt2S",
+        "name": "FN8Alt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GA8T",
+        "name": "GA8T",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GA8Guard",
+        "name": "GA8Guard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GA8GuardS",
+        "name": "GA8GuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GA8Alt1",
+        "name": "GA8Alt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GA8Alt1S",
+        "name": "GA8Alt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GA8Alt2",
+        "name": "GA8Alt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GA8Alt2S",
+        "name": "GA8Alt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN8T",
+        "name": "GN8T",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN8Guard",
+        "name": "GN8Guard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN8GuardS",
+        "name": "GN8GuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN8Alt1",
+        "name": "GN8Alt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN8Alt1S",
+        "name": "GN8Alt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN8Alt2",
+        "name": "GN8Alt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GN8Alt2S",
+        "name": "GN8Alt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA2Comp",
+        "name": "FA2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FA2T",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneFieldFilled(Details, Samples*/Reading Having [Samples/Accepted] > 0)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] > 5",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA2GuardComp",
+        "name": "FA2GuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../FA2Guard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA2GuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA2GuardSComp",
+        "name": "FA2GuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../FA2GuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[FA2Guard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA2GuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA2Alt1Comp",
+        "name": "FA2Alt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FA2Alt1",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneFieldFilled(Details, Samples*/Reading Having [Samples/Accepted] > 0)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA2Alt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA2Alt1SComp",
+        "name": "FA2Alt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../FA2Alt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[FA2Alt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA2Alt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA2Alt2Comp",
+        "name": "FA2Alt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FA2Alt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA2Alt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA2Alt2SComp",
+        "name": "FA2Alt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../FA2Alt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[FA2Alt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA2Alt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN2Comp",
+        "name": "FN2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FN2T",
+         "computationAlternatives": [
+          {
+           "precondition": "NoFieldFilled(Details, Samples*/Reading Having [Samples/Accepted] > 0)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] > 5",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN2GuardComp",
+        "name": "FN2GuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../FN2Guard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN2GuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN2GuardSComp",
+        "name": "FN2GuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../FN2GuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[FN2Guard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN2GuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN2Alt1Comp",
+        "name": "FN2Alt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FN2Alt1",
+         "computationAlternatives": [
+          {
+           "precondition": "NoFieldFilled(Details, Samples*/Reading Having [Samples/Accepted] > 0)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN2Alt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN2Alt1SComp",
+        "name": "FN2Alt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../FN2Alt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[FN2Alt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN2Alt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN2Alt2Comp",
+        "name": "FN2Alt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FN2Alt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN2Alt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN2Alt2SComp",
+        "name": "FN2Alt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../FN2Alt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[FN2Alt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN2Alt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN2Comp",
+        "name": "GN2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GN2T",
+         "computationAlternatives": [
+          {
+           "precondition": "NoGroupFilled(Details, Samples*/Reading Having [Samples/Accepted] > 0)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] > 5",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN2GuardComp",
+        "name": "GN2GuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../GN2Guard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN2GuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN2GuardSComp",
+        "name": "GN2GuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../GN2GuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[GN2Guard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN2GuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN2Alt1Comp",
+        "name": "GN2Alt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GN2Alt1",
+         "computationAlternatives": [
+          {
+           "precondition": "NoGroupFilled(Details, Samples*/Reading Having [Samples/Accepted] > 0)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN2Alt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN2Alt1SComp",
+        "name": "GN2Alt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../GN2Alt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[GN2Alt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN2Alt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN2Alt2Comp",
+        "name": "GN2Alt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GN2Alt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN2Alt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN2Alt2SComp",
+        "name": "GN2Alt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../GN2Alt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[GN2Alt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN2Alt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA7Comp",
+        "name": "FA7Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FA7T",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneFieldFilled(Extras*, Samples*/Reading Having [Samples/Accepted] > 0)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] > 5",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA7Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA7GuardComp",
+        "name": "FA7GuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../FA7Guard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA7GuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA7GuardSComp",
+        "name": "FA7GuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../FA7GuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[FA7Guard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA7GuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA7Alt1Comp",
+        "name": "FA7Alt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FA7Alt1",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneFieldFilled(Extras*, Samples*/Reading Having [Samples/Accepted] > 0)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA7Alt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA7Alt1SComp",
+        "name": "FA7Alt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../FA7Alt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[FA7Alt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA7Alt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA7Alt2Comp",
+        "name": "FA7Alt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FA7Alt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA7Alt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA7Alt2SComp",
+        "name": "FA7Alt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../FA7Alt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[FA7Alt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA7Alt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN7Comp",
+        "name": "FN7Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FN7T",
+         "computationAlternatives": [
+          {
+           "precondition": "NoFieldFilled(Extras*, Samples*/Reading Having [Samples/Accepted] > 0)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] > 5",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN7Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN7GuardComp",
+        "name": "FN7GuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../FN7Guard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN7GuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN7GuardSComp",
+        "name": "FN7GuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../FN7GuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[FN7Guard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN7GuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN7Alt1Comp",
+        "name": "FN7Alt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FN7Alt1",
+         "computationAlternatives": [
+          {
+           "precondition": "NoFieldFilled(Extras*, Samples*/Reading Having [Samples/Accepted] > 0)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN7Alt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN7Alt1SComp",
+        "name": "FN7Alt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../FN7Alt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[FN7Alt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN7Alt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN7Alt2Comp",
+        "name": "FN7Alt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FN7Alt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN7Alt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN7Alt2SComp",
+        "name": "FN7Alt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../FN7Alt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[FN7Alt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN7Alt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GA7Comp",
+        "name": "GA7Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GA7T",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneGroupFilled(Extras*, Samples*/Reading Having [Samples/Accepted] > 0)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] > 5",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GA7Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GA7GuardComp",
+        "name": "GA7GuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../GA7Guard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GA7GuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GA7GuardSComp",
+        "name": "GA7GuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../GA7GuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[GA7Guard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GA7GuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GA7Alt1Comp",
+        "name": "GA7Alt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GA7Alt1",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneGroupFilled(Extras*, Samples*/Reading Having [Samples/Accepted] > 0)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GA7Alt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GA7Alt1SComp",
+        "name": "GA7Alt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../GA7Alt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[GA7Alt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GA7Alt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GA7Alt2Comp",
+        "name": "GA7Alt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GA7Alt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GA7Alt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GA7Alt2SComp",
+        "name": "GA7Alt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../GA7Alt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[GA7Alt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GA7Alt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN7Comp",
+        "name": "GN7Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GN7T",
+         "computationAlternatives": [
+          {
+           "precondition": "NoGroupFilled(Extras*, Samples*/Reading Having [Samples/Accepted] > 0)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] > 5",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN7Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN7GuardComp",
+        "name": "GN7GuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../GN7Guard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN7GuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN7GuardSComp",
+        "name": "GN7GuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../GN7GuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[GN7Guard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN7GuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN7Alt1Comp",
+        "name": "GN7Alt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GN7Alt1",
+         "computationAlternatives": [
+          {
+           "precondition": "NoGroupFilled(Extras*, Samples*/Reading Having [Samples/Accepted] > 0)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN7Alt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN7Alt1SComp",
+        "name": "GN7Alt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../GN7Alt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[GN7Alt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN7Alt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN7Alt2Comp",
+        "name": "GN7Alt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GN7Alt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN7Alt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN7Alt2SComp",
+        "name": "GN7Alt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../GN7Alt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[GN7Alt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN7Alt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA8Comp",
+        "name": "FA8Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FA8T",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneFieldFilled(Extras*, Other*, Samples*/Reading)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] > 5",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA8Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA8GuardComp",
+        "name": "FA8GuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../FA8Guard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA8GuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA8GuardSComp",
+        "name": "FA8GuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../FA8GuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[FA8Guard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA8GuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA8Alt1Comp",
+        "name": "FA8Alt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FA8Alt1",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneFieldFilled(Extras*, Other*, Samples*/Reading)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA8Alt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA8Alt1SComp",
+        "name": "FA8Alt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../FA8Alt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[FA8Alt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA8Alt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA8Alt2Comp",
+        "name": "FA8Alt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FA8Alt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA8Alt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FA8Alt2SComp",
+        "name": "FA8Alt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../FA8Alt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[FA8Alt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FA8Alt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN8Comp",
+        "name": "FN8Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FN8T",
+         "computationAlternatives": [
+          {
+           "precondition": "NoFieldFilled(Extras*, Other*, Samples*/Reading)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] > 5",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN8Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN8GuardComp",
+        "name": "FN8GuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../FN8Guard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN8GuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN8GuardSComp",
+        "name": "FN8GuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../FN8GuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[FN8Guard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN8GuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN8Alt1Comp",
+        "name": "FN8Alt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FN8Alt1",
+         "computationAlternatives": [
+          {
+           "precondition": "NoFieldFilled(Extras*, Other*, Samples*/Reading)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN8Alt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN8Alt1SComp",
+        "name": "FN8Alt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../FN8Alt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[FN8Alt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN8Alt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN8Alt2Comp",
+        "name": "FN8Alt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FN8Alt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN8Alt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FN8Alt2SComp",
+        "name": "FN8Alt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../FN8Alt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[FN8Alt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FN8Alt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GA8Comp",
+        "name": "GA8Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GA8T",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneGroupFilled(Extras*, Other*, Samples*/Reading)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] > 5",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GA8Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GA8GuardComp",
+        "name": "GA8GuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../GA8Guard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GA8GuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GA8GuardSComp",
+        "name": "GA8GuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../GA8GuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[GA8Guard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GA8GuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GA8Alt1Comp",
+        "name": "GA8Alt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GA8Alt1",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneGroupFilled(Extras*, Other*, Samples*/Reading)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GA8Alt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GA8Alt1SComp",
+        "name": "GA8Alt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../GA8Alt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[GA8Alt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GA8Alt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GA8Alt2Comp",
+        "name": "GA8Alt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GA8Alt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GA8Alt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GA8Alt2SComp",
+        "name": "GA8Alt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../GA8Alt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[GA8Alt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GA8Alt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN8Comp",
+        "name": "GN8Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GN8T",
+         "computationAlternatives": [
+          {
+           "precondition": "NoGroupFilled(Extras*, Other*, Samples*/Reading)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] > 5",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN8Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN8GuardComp",
+        "name": "GN8GuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../GN8Guard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN8GuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN8GuardSComp",
+        "name": "GN8GuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../GN8GuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[GN8Guard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN8GuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN8Alt1Comp",
+        "name": "GN8Alt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GN8Alt1",
+         "computationAlternatives": [
+          {
+           "precondition": "NoGroupFilled(Extras*, Other*, Samples*/Reading)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN8Alt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN8Alt1SComp",
+        "name": "GN8Alt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../GN8Alt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[GN8Alt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN8Alt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN8Alt2Comp",
+        "name": "GN8Alt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GN8Alt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN8Alt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GN8Alt2SComp",
+        "name": "GN8Alt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../GN8Alt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[GN8Alt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GN8Alt2SComp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

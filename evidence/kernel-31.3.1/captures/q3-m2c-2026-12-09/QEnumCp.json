@@ -1,0 +1,696 @@
+{
+ "header": {
+  "id": "QEnumCp_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QEnumCp_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Probe/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/Cats",
+        "name": "Cats",
+        "Group": {
+         "repeatability": 3,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/Cats/Key",
+           "name": "Key",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {
+              "maxLength": 5
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Cats/Code",
+           "name": "Code",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {
+              "maxLength": 5
+             }
+            }
+           }
+          }
+         ],
+         "indexFieldName": "Key"
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/Lines",
+        "name": "Lines",
+        "Group": {
+         "repeatability": 3,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/Lines/LText",
+           "name": "LText",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {
+              "maxLength": 5
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/EkT",
+        "name": "EkT",
+        "Field": {
+         "fieldType": {
+          "type": "EnumerationType",
+          "EnumerationType": {
+           "values": [
+            {
+             "value": "A",
+             "label": [
+              {
+               "locale": "en_US",
+               "text": "Alpha"
+              }
+             ]
+            },
+            {
+             "value": "9",
+             "label": [
+              {
+               "locale": "en_US",
+               "text": "Nine"
+              }
+             ]
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/EkGuard",
+        "name": "EkGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/EkGuardS",
+        "name": "EkGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/EkAlt1",
+        "name": "EkAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/EkAlt1S",
+        "name": "EkAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/EkAlt2",
+        "name": "EkAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/EkAlt2S",
+        "name": "EkAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/EkTS",
+        "name": "EkTS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FgT",
+        "name": "FgT",
+        "Field": {
+         "fieldType": {
+          "type": "EnumerationType",
+          "EnumerationType": {
+           "values": [
+            {
+             "value": "A",
+             "label": [
+              {
+               "locale": "en_US",
+               "text": "Alpha"
+              }
+             ]
+            },
+            {
+             "value": "9",
+             "label": [
+              {
+               "locale": "en_US",
+               "text": "Nine"
+              }
+             ]
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FgGuard",
+        "name": "FgGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FgGuardS",
+        "name": "FgGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FgAlt1",
+        "name": "FgAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FgAlt1S",
+        "name": "FgAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FgAlt2",
+        "name": "FgAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FgAlt2S",
+        "name": "FgAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FgTS",
+        "name": "FgTS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/EkComp",
+        "name": "EkComp",
+        "Computation": {
+         "computedFieldRelPath": "../EkT",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5",
+           "operation": "[Cats/Code For \"k1\"]"
+          },
+          {
+           "precondition": "[A] > 0",
+           "operation": "\"9\""
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EkComp"
+          }
+         ],
+         "additionalParserInformation": "@SuppressWarning(MVK_ERROR_INVALID_ENUM_CALCULATION)"
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/EkGuardComp",
+        "name": "EkGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../EkGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EkGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/EkGuardSComp",
+        "name": "EkGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../EkGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[EkGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EkGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/EkAlt1Comp",
+        "name": "EkAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../EkAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EkAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/EkAlt1SComp",
+        "name": "EkAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../EkAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[EkAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EkAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/EkAlt2Comp",
+        "name": "EkAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../EkAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EkAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/EkAlt2SComp",
+        "name": "EkAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../EkAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[EkAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EkAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/EkTSComp",
+        "name": "EkTSComp",
+        "Computation": {
+         "computedFieldRelPath": "../EkTS",
+         "computationAlternatives": [
+          {
+           "precondition": "FieldFilled(EkT)",
+           "operation": "2"
+          },
+          {
+           "precondition": "FieldNotFilled(EkT)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EkTSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FgComp",
+        "name": "FgComp",
+        "Computation": {
+         "computedFieldRelPath": "../FgT",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5",
+           "operation": "FirstFilledValue(Lines*/LText)"
+          },
+          {
+           "precondition": "[A] > 0",
+           "operation": "\"A\""
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FgComp"
+          }
+         ],
+         "additionalParserInformation": "@SuppressWarning(MVK_ERROR_INVALID_ENUM_CALCULATION)"
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FgGuardComp",
+        "name": "FgGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../FgGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FgGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FgGuardSComp",
+        "name": "FgGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../FgGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[FgGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FgGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FgAlt1Comp",
+        "name": "FgAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FgAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FgAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FgAlt1SComp",
+        "name": "FgAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../FgAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[FgAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FgAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FgAlt2Comp",
+        "name": "FgAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FgAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FgAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FgAlt2SComp",
+        "name": "FgAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../FgAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[FgAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FgAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FgTSComp",
+        "name": "FgTSComp",
+        "Computation": {
+         "computedFieldRelPath": "../FgTS",
+         "computationAlternatives": [
+          {
+           "precondition": "FieldFilled(FgT)",
+           "operation": "2"
+          },
+          {
+           "precondition": "FieldNotFilled(FgT)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FgTSComp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,2631 @@
+{
+ "model": "QGrpList.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "rootMissing",
+   "documentInline": {}
+  },
+  {
+   "name": "A=0",
+   "documentInline": {
+    "Probe": {
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "A=0,Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{}],Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {}
+     ],
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{}],Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {}
+     ],
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{}],Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {}
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{}],Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {}
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{\"Reading\":1,\"Accepted\":0}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{\"Reading\":1,\"Accepted\":0}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{\"Reading\":1,\"Accepted\":0}],Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ],
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{\"Reading\":1,\"Accepted\":0}],Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ],
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{\"Reading\":1,\"Accepted\":0}],Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{\"Reading\":1,\"Accepted\":0}],Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{\"Reading\":1,\"Accepted\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{\"Reading\":1,\"Accepted\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{\"Reading\":1,\"Accepted\":1}],Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{\"Reading\":1,\"Accepted\":1}],Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{\"Reading\":1,\"Accepted\":1}],Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{\"Reading\":1,\"Accepted\":1}],Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{\"Accepted\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{\"Accepted\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{\"Accepted\":1}],Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{\"Accepted\":1}],Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{\"Accepted\":1}],Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{\"Accepted\":1}],Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{},{\"Reading\":2,\"Accepted\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{},{\"Reading\":2,\"Accepted\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{},{\"Reading\":2,\"Accepted\":1}],Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{},{\"Reading\":2,\"Accepted\":1}],Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{},{\"Reading\":2,\"Accepted\":1}],Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Samples=[{},{\"Reading\":2,\"Accepted\":1}],Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1}",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{}],Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {}
+     ],
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{}],Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {}
+     ],
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{}],Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {}
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{}],Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {}
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":0}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":0}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":0}],Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ],
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":0}],Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ],
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":0}],Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":0}],Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":1}],Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":1}],Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":1}],Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":1}],Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{\"Accepted\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{\"Accepted\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{\"Accepted\":1}],Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{\"Accepted\":1}],Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{\"Accepted\":1}],Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{\"Accepted\":1}],Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{},{\"Reading\":2,\"Accepted\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{},{\"Reading\":2,\"Accepted\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{},{\"Reading\":2,\"Accepted\":1}],Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{},{\"Reading\":2,\"Accepted\":1}],Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{},{\"Reading\":2,\"Accepted\":1}],Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Details={\"D\":1},Samples=[{},{\"Reading\":2,\"Accepted\":1}],Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7",
+   "documentInline": {
+    "Probe": {
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "A=7,Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{}],Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {}
+     ],
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{}],Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {}
+     ],
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{}],Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {}
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{}],Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {}
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{\"Reading\":1,\"Accepted\":0}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{\"Reading\":1,\"Accepted\":0}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{\"Reading\":1,\"Accepted\":0}],Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ],
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{\"Reading\":1,\"Accepted\":0}],Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ],
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{\"Reading\":1,\"Accepted\":0}],Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{\"Reading\":1,\"Accepted\":0}],Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{\"Reading\":1,\"Accepted\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{\"Reading\":1,\"Accepted\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{\"Reading\":1,\"Accepted\":1}],Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{\"Reading\":1,\"Accepted\":1}],Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{\"Reading\":1,\"Accepted\":1}],Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{\"Reading\":1,\"Accepted\":1}],Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{\"Accepted\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{\"Accepted\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{\"Accepted\":1}],Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{\"Accepted\":1}],Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{\"Accepted\":1}],Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{\"Accepted\":1}],Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{},{\"Reading\":2,\"Accepted\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{},{\"Reading\":2,\"Accepted\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{},{\"Reading\":2,\"Accepted\":1}],Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{},{\"Reading\":2,\"Accepted\":1}],Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{},{\"Reading\":2,\"Accepted\":1}],Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Samples=[{},{\"Reading\":2,\"Accepted\":1}],Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1}",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{}],Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {}
+     ],
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{}],Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {}
+     ],
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{}],Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {}
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{}],Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {}
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":0}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":0}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":0}],Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ],
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":0}],Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ],
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":0}],Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":0}],Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 0
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":1}],Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":1}],Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":1}],Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{\"Reading\":1,\"Accepted\":1}],Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Reading": 1,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{\"Accepted\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{\"Accepted\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{\"Accepted\":1}],Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{\"Accepted\":1}],Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{\"Accepted\":1}],Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{\"Accepted\":1}],Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{},{\"Reading\":2,\"Accepted\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{},{\"Reading\":2,\"Accepted\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{},{\"Reading\":2,\"Accepted\":1}],Extras=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{},{\"Reading\":2,\"Accepted\":1}],Extras=[{}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {}
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{},{\"Reading\":2,\"Accepted\":1}],Extras=[{\"Value\":1}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Details={\"D\":1},Samples=[{},{\"Reading\":2,\"Accepted\":1}],Extras=[{\"Value\":1}],Other=[{}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Details": {
+      "D": 1
+     },
+     "Samples": [
+      {},
+      {
+       "Reading": 2,
+       "Accepted": 1
+      }
+     ],
+     "Extras": [
+      {
+       "Value": 1
+      }
+     ],
+     "Other": [
+      {}
+     ]
+    }
+   }
+  }
+ ]
+}

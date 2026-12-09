@@ -1,0 +1,1602 @@
+{
+ "model": "QEnumCp.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "rootMissing",
+   "documentInline": {}
+  },
+  {
+   "name": "A=0",
+   "documentInline": {
+    "Probe": {
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "A=0,Lines=[{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Lines": [
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Lines=[{},{\"LText\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Lines": [
+      {},
+      {
+       "LText": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Lines=[{\"LText\":\"Nine\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Lines": [
+      {
+       "LText": "Nine"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Lines=[{\"LText\":\"z\"},{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Lines": [
+      {
+       "LText": "z"
+      },
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k1\",\"Code\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k1\",\"Code\":\"A\"}],Lines=[{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "A"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k1\",\"Code\":\"A\"}],Lines=[{},{\"LText\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "A"
+      }
+     ],
+     "Lines": [
+      {},
+      {
+       "LText": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k1\",\"Code\":\"A\"}],Lines=[{\"LText\":\"Nine\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "A"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "Nine"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k1\",\"Code\":\"A\"}],Lines=[{\"LText\":\"z\"},{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "A"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "z"
+      },
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k1\",\"Code\":\"Alpha\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "Alpha"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k1\",\"Code\":\"Alpha\"}],Lines=[{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "Alpha"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k1\",\"Code\":\"Alpha\"}],Lines=[{},{\"LText\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "Alpha"
+      }
+     ],
+     "Lines": [
+      {},
+      {
+       "LText": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k1\",\"Code\":\"Alpha\"}],Lines=[{\"LText\":\"Nine\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "Alpha"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "Nine"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k1\",\"Code\":\"Alpha\"}],Lines=[{\"LText\":\"z\"},{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "Alpha"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "z"
+      },
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k1\",\"Code\":\"x\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k1\",\"Code\":\"x\"}],Lines=[{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "x"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k1\",\"Code\":\"x\"}],Lines=[{},{\"LText\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "x"
+      }
+     ],
+     "Lines": [
+      {},
+      {
+       "LText": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k1\",\"Code\":\"x\"}],Lines=[{\"LText\":\"Nine\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "x"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "Nine"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k1\",\"Code\":\"x\"}],Lines=[{\"LText\":\"z\"},{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "x"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "z"
+      },
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k2\",\"Code\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k2",
+       "Code": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k2\",\"Code\":\"9\"}],Lines=[{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k2",
+       "Code": "9"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k2\",\"Code\":\"9\"}],Lines=[{},{\"LText\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k2",
+       "Code": "9"
+      }
+     ],
+     "Lines": [
+      {},
+      {
+       "LText": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k2\",\"Code\":\"9\"}],Lines=[{\"LText\":\"Nine\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k2",
+       "Code": "9"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "Nine"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k2\",\"Code\":\"9\"}],Lines=[{\"LText\":\"z\"},{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k2",
+       "Code": "9"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "z"
+      },
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k1\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k1\"}],Lines=[{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k1"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k1\"}],Lines=[{},{\"LText\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k1"
+      }
+     ],
+     "Lines": [
+      {},
+      {
+       "LText": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k1\"}],Lines=[{\"LText\":\"Nine\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k1"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "Nine"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=0,Cats=[{\"Key\":\"k1\"}],Lines=[{\"LText\":\"z\"},{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "Cats": [
+      {
+       "Key": "k1"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "z"
+      },
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3",
+   "documentInline": {
+    "Probe": {
+     "A": 3
+    }
+   }
+  },
+  {
+   "name": "A=3,Lines=[{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Lines": [
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Lines=[{},{\"LText\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Lines": [
+      {},
+      {
+       "LText": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Lines=[{\"LText\":\"Nine\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Lines": [
+      {
+       "LText": "Nine"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Lines=[{\"LText\":\"z\"},{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Lines": [
+      {
+       "LText": "z"
+      },
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k1\",\"Code\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k1\",\"Code\":\"A\"}],Lines=[{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "A"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k1\",\"Code\":\"A\"}],Lines=[{},{\"LText\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "A"
+      }
+     ],
+     "Lines": [
+      {},
+      {
+       "LText": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k1\",\"Code\":\"A\"}],Lines=[{\"LText\":\"Nine\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "A"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "Nine"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k1\",\"Code\":\"A\"}],Lines=[{\"LText\":\"z\"},{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "A"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "z"
+      },
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k1\",\"Code\":\"Alpha\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "Alpha"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k1\",\"Code\":\"Alpha\"}],Lines=[{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "Alpha"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k1\",\"Code\":\"Alpha\"}],Lines=[{},{\"LText\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "Alpha"
+      }
+     ],
+     "Lines": [
+      {},
+      {
+       "LText": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k1\",\"Code\":\"Alpha\"}],Lines=[{\"LText\":\"Nine\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "Alpha"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "Nine"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k1\",\"Code\":\"Alpha\"}],Lines=[{\"LText\":\"z\"},{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "Alpha"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "z"
+      },
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k1\",\"Code\":\"x\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k1\",\"Code\":\"x\"}],Lines=[{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "x"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k1\",\"Code\":\"x\"}],Lines=[{},{\"LText\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "x"
+      }
+     ],
+     "Lines": [
+      {},
+      {
+       "LText": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k1\",\"Code\":\"x\"}],Lines=[{\"LText\":\"Nine\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "x"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "Nine"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k1\",\"Code\":\"x\"}],Lines=[{\"LText\":\"z\"},{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "x"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "z"
+      },
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k2\",\"Code\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k2",
+       "Code": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k2\",\"Code\":\"9\"}],Lines=[{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k2",
+       "Code": "9"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k2\",\"Code\":\"9\"}],Lines=[{},{\"LText\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k2",
+       "Code": "9"
+      }
+     ],
+     "Lines": [
+      {},
+      {
+       "LText": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k2\",\"Code\":\"9\"}],Lines=[{\"LText\":\"Nine\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k2",
+       "Code": "9"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "Nine"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k2\",\"Code\":\"9\"}],Lines=[{\"LText\":\"z\"},{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k2",
+       "Code": "9"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "z"
+      },
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k1\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k1\"}],Lines=[{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k1"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k1\"}],Lines=[{},{\"LText\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k1"
+      }
+     ],
+     "Lines": [
+      {},
+      {
+       "LText": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k1\"}],Lines=[{\"LText\":\"Nine\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k1"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "Nine"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=3,Cats=[{\"Key\":\"k1\"}],Lines=[{\"LText\":\"z\"},{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "Cats": [
+      {
+       "Key": "k1"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "z"
+      },
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7",
+   "documentInline": {
+    "Probe": {
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "A=7,Lines=[{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Lines": [
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Lines=[{},{\"LText\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Lines": [
+      {},
+      {
+       "LText": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Lines=[{\"LText\":\"Nine\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Lines": [
+      {
+       "LText": "Nine"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Lines=[{\"LText\":\"z\"},{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Lines": [
+      {
+       "LText": "z"
+      },
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k1\",\"Code\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k1\",\"Code\":\"A\"}],Lines=[{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "A"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k1\",\"Code\":\"A\"}],Lines=[{},{\"LText\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "A"
+      }
+     ],
+     "Lines": [
+      {},
+      {
+       "LText": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k1\",\"Code\":\"A\"}],Lines=[{\"LText\":\"Nine\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "A"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "Nine"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k1\",\"Code\":\"A\"}],Lines=[{\"LText\":\"z\"},{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "A"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "z"
+      },
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k1\",\"Code\":\"Alpha\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "Alpha"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k1\",\"Code\":\"Alpha\"}],Lines=[{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "Alpha"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k1\",\"Code\":\"Alpha\"}],Lines=[{},{\"LText\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "Alpha"
+      }
+     ],
+     "Lines": [
+      {},
+      {
+       "LText": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k1\",\"Code\":\"Alpha\"}],Lines=[{\"LText\":\"Nine\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "Alpha"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "Nine"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k1\",\"Code\":\"Alpha\"}],Lines=[{\"LText\":\"z\"},{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "Alpha"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "z"
+      },
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k1\",\"Code\":\"x\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k1\",\"Code\":\"x\"}],Lines=[{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "x"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k1\",\"Code\":\"x\"}],Lines=[{},{\"LText\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "x"
+      }
+     ],
+     "Lines": [
+      {},
+      {
+       "LText": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k1\",\"Code\":\"x\"}],Lines=[{\"LText\":\"Nine\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "x"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "Nine"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k1\",\"Code\":\"x\"}],Lines=[{\"LText\":\"z\"},{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k1",
+       "Code": "x"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "z"
+      },
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k2\",\"Code\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k2",
+       "Code": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k2\",\"Code\":\"9\"}],Lines=[{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k2",
+       "Code": "9"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k2\",\"Code\":\"9\"}],Lines=[{},{\"LText\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k2",
+       "Code": "9"
+      }
+     ],
+     "Lines": [
+      {},
+      {
+       "LText": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k2\",\"Code\":\"9\"}],Lines=[{\"LText\":\"Nine\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k2",
+       "Code": "9"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "Nine"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k2\",\"Code\":\"9\"}],Lines=[{\"LText\":\"z\"},{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k2",
+       "Code": "9"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "z"
+      },
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k1\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k1\"}],Lines=[{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k1"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k1\"}],Lines=[{},{\"LText\":\"9\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k1"
+      }
+     ],
+     "Lines": [
+      {},
+      {
+       "LText": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k1\"}],Lines=[{\"LText\":\"Nine\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k1"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "Nine"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A=7,Cats=[{\"Key\":\"k1\"}],Lines=[{\"LText\":\"z\"},{\"LText\":\"A\"}]",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "Cats": [
+      {
+       "Key": "k1"
+      }
+     ],
+     "Lines": [
+      {
+       "LText": "z"
+      },
+      {
+       "LText": "A"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
