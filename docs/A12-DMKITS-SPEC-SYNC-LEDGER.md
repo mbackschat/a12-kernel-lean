@@ -40,14 +40,14 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-12-09-01"></a>
 ### SPEC-2026-12-09-01 — A partial call decides keyed reads alike over every key kind and placement, leaves a miss beside a covered malformed key undecided, and reads a fixed nomination's content over covered cells, measured on kernel 31.3.1
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/10 §5.5](../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row), the scalar keyed read row, and [spec/03 B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique), the partial-call paragraph.
 - `delta`: Removes the limit that left the index column's formal availability unmeasured: a no-match is not decided while a covered key in the column is malformed. Extends the partial keyed account to every key kind, a path-spelled nomination, a group below a fixed one and two nominations, each read decided alone, re-measuring the fixed group and the repeatable root over String keys. Adds that a partial call fires a non-repeatable nomination's `mandatoryField` only where it covers the key and the group's content, reading the content over covered cells only.
 - `basis`: Kernel 31.3.1 at a12-dmkits `7baefc21b`, the [kinds forcing](sources/fc10b-partial-probes.md#src-fc10b-kinds-forcing) and [generated-check](sources/fc10b-partial-probes.md#src-fc10b-kinds-checks) captures.
 - `acceptance`: a12-dmkits' interpreter agrees with both captures' rows, generated findings included, under the request that admits these keyed reads in a partial call.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `08e3323dd1d528d7ca8934e56593530e8b2d5009`, its interpreter correction, landed at `fd41c3f2f732805e219a50208356f83e1d583b23`.
+- `disposition`: accepted on 2026-12-09: the [FC10b `kinds` handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-09e) reports the interpreter agreeing on all 901 rows of both captures, generated findings included, after its correction left a miss undecided where the call does not cover the nomination; not re-run here.
 
 <a id="spec-2026-12-08-01"></a>
 ### SPEC-2026-12-08-01 — An era-crossing day or month shift into a Date target renders its year of era and fails the call on a common-year 29 February, measured on kernel 31.3.1
@@ -494,7 +494,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's rows under FC3c `kinds`' `coinciding` request.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `67a76aad05b6d7bf364b5cfaa24b104725f61594`, the coinciding-key handback and the final checkpoint.
-- `disposition`: accepted 2026-11-29 by the [FC3c final checkpoint review](sources/inbound-test-data-generator.md#src-inbound-2026-11-29d): the uncorrected interpreter agrees with all 34 rows of the request's seven requests, both directions of the coinciding key among them.
+- `disposition`: accepted 2026-11-29 by the [FC3c final checkpoint review](sources/inbound-generator-november.md#src-inbound-2026-11-29d): the uncorrected interpreter agrees with all 34 rows of the request's seven requests, both directions of the coinciding key among them.
 
 <a id="spec-2026-11-20-04"></a>
 ### SPEC-2026-11-20-04 — A key spelling that coincides across formats or kinds selects by text, and keyed value comparisons and presences read each key kind alike, measured
@@ -506,7 +506,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with both captures' rows, every row included, under the first FC3c request that reads them, FC3c `kinds`' keyed-leaf request, whose handback settles the whole entry; the later `coinciding` request admits that part without reopening it.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `f675ea8622d7e7d16598be62437c5b759104339d`, the keyed-leaf handback, and `67a76aad05b6d7bf364b5cfaa24b104725f61594`, the final checkpoint re-running its gates.
-- `disposition`: accepted 2026-11-29 by the [FC3c final checkpoint review](sources/inbound-test-data-generator.md#src-inbound-2026-11-29d): the uncorrected interpreter agrees with all 559 rows of the keyed-leaf request's 107 requests, and the coinciding request's 34 rows add the `MMdd` and `ddMM` directions without reopening the entry.
+- `disposition`: accepted 2026-11-29 by the [FC3c final checkpoint review](sources/inbound-generator-november.md#src-inbound-2026-11-29d): the uncorrected interpreter agrees with all 559 rows of the keyed-leaf request's 107 requests, and the coinciding request's 34 rows add the `MMdd` and `ddMM` directions without reopening the entry.
 
 <a id="spec-2026-11-20-03"></a>
 ### SPEC-2026-11-20-03 — A keyed read over every key kind selects by the declared index field's identity, measured
@@ -518,7 +518,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with both captures' rows under the FC3c request that admits these keyed reads.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `bf4e653db49319c59bd57bd14a8f308e2250a1ad`, the keyed-kinds handback, and `67a76aad05b6d7bf364b5cfaa24b104725f61594`, the final checkpoint re-running its gates.
-- `disposition`: accepted 2026-11-29 by the [FC3c final checkpoint review](sources/inbound-test-data-generator.md#src-inbound-2026-11-29d): the uncorrected interpreter agrees with all 129 rows of the keyed-kinds request's 45 requests.
+- `disposition`: accepted 2026-11-29 by the [FC3c final checkpoint review](sources/inbound-generator-november.md#src-inbound-2026-11-29d): the uncorrected interpreter agrees with all 129 rows of the keyed-kinds request's 45 requests.
 
 <a id="spec-2026-11-20-02"></a>
 ### SPEC-2026-11-20-02 — A temporal join key pairs by its stored text, so one day in two formats never pairs, measured
@@ -530,7 +530,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with both captures' rows under the FC3c request that admits these joins.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `3a5ba14ac15b68a43ecb0d09a82adf870913c518`, the second `joins` handback, its interpreter corrected at `4f11f34ad`, and `67a76aad05b6d7bf364b5cfaa24b104725f61594`, the final checkpoint re-running its gates.
-- `disposition`: accepted 2026-11-29 by the [FC3c final checkpoint review](sources/inbound-test-data-generator.md#src-inbound-2026-11-29d): the interpreter, corrected at `4f11f34ad` to choose a calendar comparison only by declared types, agrees with all 209 rows of the second `joins` request's 42 requests, `JKDateFmt`'s unpaired day among them.
+- `disposition`: accepted 2026-11-29 by the [FC3c final checkpoint review](sources/inbound-generator-november.md#src-inbound-2026-11-29d): the interpreter, corrected at `4f11f34ad` to choose a calendar comparison only by declared types, agrees with all 209 rows of the second `joins` request's 42 requests, `JKDateFmt`'s unpaired day among them.
 
 <a id="spec-2026-11-20-01"></a>
 ### SPEC-2026-11-20-01 — A rejected index key meets no uniqueness check, and every key kind's identity is its stored text but Number's value, measured
@@ -542,7 +542,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' KF669 row and that test's name no longer state `uniqueIndex` beside a rejection on kernel 31.3.1, and its interpreter agrees with the capture's 37 rows.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `9e19c1def2f4da855f9f6be591b3cd5e2a416f72`, the `kinds` handback, and `67a76aad05b6d7bf364b5cfaa24b104725f61594`, the final checkpoint re-running its gates.
-- `disposition`: accepted 2026-11-29 by the [FC3c final checkpoint review](sources/inbound-test-data-generator.md#src-inbound-2026-11-29d): the uncorrected interpreter agrees with the kinds capture's 37 rows, and a12-dmkits' KF669 row and the renamed `CustomTestRangeLawsTest` case no longer state `uniqueIndex` beside a rejection, since `e2ec284f8`.
+- `disposition`: accepted 2026-11-29 by the [FC3c final checkpoint review](sources/inbound-generator-november.md#src-inbound-2026-11-29d): the uncorrected interpreter agrees with the kinds capture's 37 rows, and a12-dmkits' KF669 row and the renamed `CustomTestRangeLawsTest` case no longer state `uniqueIndex` beside a rejection, since `e2ec284f8`.
 
 <a id="spec-2026-11-19-04"></a>
 ### SPEC-2026-11-19-04 — Every index placement and spelling arms its own group kind's checks, and a repeatable root's index alone is admitted, measured
@@ -554,7 +554,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the seven captures' rows, each under the FC3c request owning its placement: `placements`, `second`, `spellings`, `root` and `depth`, the joins `PJoin0`'s and `PJoinDeep`'s rows under FC3c's `joins`.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `2bc4ca6c53f26f0dc53f0d7a132950119504e5c8`, for the placement, placement-content, placement-control and spelling captures; `0a6111a5b4cf95fc37b03fffaf13129b75d696aa`, `626542d7d61126bca8c168a083f3183c78734e22` and `086e68b121bf5273a5723f8fc5a26114175552dc`, for the second-nomination, join and root captures; `e386ec1efacf3adf7796ec5896d1f2a13cbc0cd5` and `67a76aad05b6d7bf364b5cfaa24b104725f61594`, for the depth capture; `d4f1b8ca17149dd72f961b9621acd80e5345e6dc`, batch A's landing, its interpreter comparisons bound at `f944f6506bacfc9e4ccaf4fb565227bc4ef8f5c6`, for `PJoinDeep`.
-- `disposition`: the `placements` and `spellings` portion is accepted by the [FC3c checkpoint review](sources/inbound-test-data-generator.md#src-inbound-2026-11-27), the interpreter corrected at `ce343e45f` and agreeing with `placements`' 84 rows and `spellings`' 94; the `second` and `root` portions and `PJoin0`'s rows under the first `joins` are accepted by the [`root` checkpoint review](sources/inbound-test-data-generator.md#src-inbound-2026-11-28), the interpreter agreeing uncorrected with `second`'s 101 rows, the first `joins`' 41 and `root`'s 40; the `depth` portion is accepted by the [FC3c final checkpoint review](sources/inbound-test-data-generator.md#src-inbound-2026-11-29d), the interpreter agreeing uncorrected with `depth`'s 57 rows. `PJoinDeep`'s rows, the last portion, are accepted with [FC3c joins other](MODEL-ANALYSIS-CONTRACT.md#fc3c-index-joins-other)'s `further nominations` at batch A's landing `d4f1b8ca17149dd72f961b9621acd80e5345e6dc` on 2026-12-07, the [batch A handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-07) reporting the interpreter agreeing uncorrected; not re-run here.
+- `disposition`: the `placements` and `spellings` portion is accepted by the [FC3c checkpoint review](sources/inbound-generator-november.md#src-inbound-2026-11-27), the interpreter corrected at `ce343e45f` and agreeing with `placements`' 84 rows and `spellings`' 94; the `second` and `root` portions and `PJoin0`'s rows under the first `joins` are accepted by the [`root` checkpoint review](sources/inbound-generator-november.md#src-inbound-2026-11-28), the interpreter agreeing uncorrected with `second`'s 101 rows, the first `joins`' 41 and `root`'s 40; the `depth` portion is accepted by the [FC3c final checkpoint review](sources/inbound-generator-november.md#src-inbound-2026-11-29d), the interpreter agreeing uncorrected with `depth`'s 57 rows. `PJoinDeep`'s rows, the last portion, are accepted with [FC3c joins other](MODEL-ANALYSIS-CONTRACT.md#fc3c-index-joins-other)'s `further nominations` at batch A's landing `d4f1b8ca17149dd72f961b9621acd80e5345e6dc` on 2026-12-07, the [batch A handback](sources/inbound-test-data-generator.md#src-inbound-2026-12-07) reporting the interpreter agreeing uncorrected; not re-run here.
 
 <a id="spec-2026-11-19-03"></a>
 ### SPEC-2026-11-19-03 — Keyed reads: an absent or empty fixed instance is a clean no-match, a keyed group presence may report on its group, and a keyed level is not iterated, measured
@@ -566,7 +566,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the `NKey` and `NKeyG` rows and the locus capture's rows, under FC3c's `keyed` request.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `580ff82f8f0d6f8c118533763235cc267e9e8f81`, the `keyed` handback, and `2bc4ca6c53f26f0dc53f0d7a132950119504e5c8`, the checkpoint re-running its gates.
-- `disposition`: accepted 2026-11-27 by the [FC3c checkpoint review](sources/inbound-test-data-generator.md#src-inbound-2026-11-27): the interpreter agrees with all 224 rows of the `keyed` request's 31 requests at both revisions, the `NKey`, `NKeyG` and locus rows among them.
+- `disposition`: accepted 2026-11-27 by the [FC3c checkpoint review](sources/inbound-generator-november.md#src-inbound-2026-11-27): the interpreter agrees with all 224 rows of the `keyed` request's 31 requests at both revisions, the `NKey`, `NKeyG` and locus rows among them.
 
 <a id="spec-2026-11-19-02"></a>
 ### SPEC-2026-11-19-02 — A shifted yearless Date reaching a leap day fails a day-month target's whole compute call under a common Base Year, measured
@@ -602,7 +602,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the Kernel's computed outcomes on every row of the self-group capture's run-order models: the six `QSelf` models, `QSelfDeep`, `QSelfDeepRule`, `QSelfFlat`, `QOrderKahn` and `QOrderPass`.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `dd4028afc9f612544a44e4fa64d9c7e728b2d6d2`, its evidence at `5fabfd5036070af39618efb33e9e00e14b416f45`.
-- `disposition`: the interpreter at `8e7834f1d1e2f617ab60ca81f9dc0b90209db6b7` agrees with the Kernel's computed outcomes, operand errors and validation codes on every row of the self-group capture, its run-order models included ([FC1b `containing` and `self-group` review](sources/inbound-test-data-generator.md#src-inbound-2026-11-24)).
+- `disposition`: the interpreter at `8e7834f1d1e2f617ab60ca81f9dc0b90209db6b7` agrees with the Kernel's computed outcomes, operand errors and validation codes on every row of the self-group capture, its run-order models included ([FC1b `containing` and `self-group` review](sources/inbound-generator-november.md#src-inbound-2026-11-24)).
 
 <a id="spec-2026-11-17-01"></a>
 ### SPEC-2026-11-17-01 — An operand list is scanned in authored order, one star after the other, measured
@@ -822,7 +822,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the five captures' rows, validation codes and computation outcomes, or records per row why its account differs, and refuses a model of the failing band; under FC2 a model declaring a Base Year outside 1 to 9999 is refused, so this entry gates no FC2 answer, and FC2b's request carries it.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `1397fd3e27080bf19e12b4dde17f8debcc9acbba`
-- `disposition`: accepted 2026-11-25 by the [FC2b final handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-25b); the interim review verified the captures' rows and the failing band's refusal, the final review the 66 inherited obligations.
+- `disposition`: accepted 2026-11-25 by the [FC2b final handback review](sources/inbound-generator-november.md#src-inbound-2026-11-25b); the interim review verified the captures' rows and the failing band's refusal, the final review the 66 inherited obligations.
 
 <a id="spec-2026-11-14-05"></a>
 ### SPEC-2026-11-14-05 — A temporal key matches only its own stored spelling, and a non-repeatable nomination's content is group presence's
@@ -846,7 +846,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the index-default capture's 34 rows and the default-reads capture's 9, validation codes and computation outcomes, and with the table-admission capture's `QIndex`, `QIdxKind` and `Gate` and the two layout captures' and the row-target capture's computation outcomes and operand errors, and refuses both computed-key models with `MVK_ERROR_INDEX_AS_CALCULATED_FIELD`, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `ce5f68b01ce678654911a6aeef11036d8467703f`, for the table-admission capture; `eeac382bcfb06513155b8764c3259e37b57c3c26`, for the layout, inner, row-target and computed-key captures; `9feffd2ba03522772068910902a25af0cffcbecb`, for the index-default and default-reads captures.
-- `disposition`: accepted 2026-11-25: the table-admission portion by the [FC1b `admission` review](sources/inbound-generator-early.md#src-inbound-2026-11-18c), the layout, inner and row-target portion by the [FC1b `index` review](sources/inbound-generator-early.md#src-inbound-2026-11-19), and the index-default and default-reads portion by the [FC3b final handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-25c), the interpreter corrected at `7b82031e7` and agreeing on all 106 rows of FC3b's five captures.
+- `disposition`: accepted 2026-11-25: the table-admission portion by the [FC1b `admission` review](sources/inbound-generator-early.md#src-inbound-2026-11-18c), the layout, inner and row-target portion by the [FC1b `index` review](sources/inbound-generator-early.md#src-inbound-2026-11-19), and the index-default and default-reads portion by the [FC3b final handback review](sources/inbound-generator-november.md#src-inbound-2026-11-25c), the interpreter corrected at `7b82031e7` and agreeing on all 106 rows of FC3b's five captures.
 
 <a id="spec-2026-11-14-03"></a>
 ### SPEC-2026-11-14-03 — An empty semantic-index key reads as no match, the keyed read's traversal and temporal gate, and the open K cells
