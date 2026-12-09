@@ -35,6 +35,13 @@
 - `limit`: an undeclared array, number, boolean or `null`, an undeclared object inside a row, any undeclared member at the document root, and any notification the conversion raises, are unmeasured on this route.
 - `sync`: [SPEC-2026-10-22-02](https://github.com/mbackschat/a12-kernel-lean/blob/e48204df08f6dd823c28011f520672cfefe0fd60/docs/A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-10-22-02).
 
+<a id="src-declared-length-combining-peer"></a>
+#### A declared String length counts a combining sequence's two units on kernel 31.3.1, peer-measured 2026-12-09
+
+- `source`: Peer message `a12-dmkits-agent-20261209T195408Z-adapter-oracle-evidence`, archive SHA-256 `c23e6a4de96a587b2802249f9ba5d9027053a9185e8ed54dc487f542325504cb`, kept as no file here; a12-dmkits' `TdgTextDomainDiffTest` at `fd21986f77171df249983c526e12b7dc1e21af1b`, both Kernel strategies and its interpreter agreeing on each finding list. Not re-run here.
+- `claim`: under `minLength = maxLength = 2`, with the supported characters held fixed, `e` draws `stringZuKurz`, `e` followed by U+0301 is accepted, and that pair followed by `e` draws `stringZuLang`, as [spec/06](../../spec/06-strings-and-enumerations.md)'s format measure in UTF-16 code units states. The pair separates that measure from a count of user-perceived characters, not from a count of code points.
+- `sync`: **no `spec/` change**.
+
 <a id="src-technical-length-k13"></a>
 #### The technical length guard counts authored UTF-16 units before charset, read from source 2026-10-13
 

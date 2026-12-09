@@ -393,6 +393,15 @@ Checkpoints for the Kernel's rule-collection analysis services — derivations o
 - `bytes`: [`mandatory-information-count-seed-cardinality/`](../../evidence/kernel-30.8.1/captures/mandatory-information-count-seed-cardinality/) retains the model, request, and artifact. Their SHA-256 values are `1f8b28f3a677e94b4bb0bf1c6c03270b92feb46a1a1881e3b9398120d83c19ab`, `a77d0d9aac64b209a09b20629c1485e9f8f68547e44879f7faa55ed3115d2bbb`, and `a1b50aecdcec411b2aa4d6a94f853e79990c6c2bbb8a9d9dae5bdb1bd574104b`. This is a bounded raw capture with no typed local replay, so it establishes neither `L` nor `C` coverage.
 - `sync`: **no `spec/` change.** [`spec/`](../../spec/) still has no rule-set meta-information section; [SG14](../SEMANTICS-GAPS.md#sg14--mandatory-information-derivation) owns the wider obligation, and the [implementation map](../IMPLEMENTATION-MAP.md#cap-flat-mandatory-information) owns the checked slice.
 
+<a id="src-mandatory-information-peer-31-3-1"></a>
+#### Mandatory-information derivation keeps the narrowed threshold on kernel 31.3.1 over unseeded count inputs, peer-measured 2026-12-09
+
+- `source`: Peer message `a12-dmkits-agent-20261209T195408Z-adapter-oracle-evidence`, with its evidence archive, SHA-256 `c23e6a4de96a587b2802249f9ba5d9027053a9185e8ed54dc487f542325504cb`, posted on the owner's agent channel, kept as no file here; the lock is a12-dmkits' `KernelProbeMandatoryInformationTest` at `fd21986f77171df249983c526e12b7dc1e21af1b`, Kernel 31.3.1, model-level, no document. Not re-run here.
+- `fixture`: one root, two count inputs that no other rule makes mandatory, and the target `/Claim/Adjuster/Phone`; the adapter reads each stored threshold back as authored before the call.
+- `claim`: a bare `NumberOfFilledFields(A, B) >= z` derives nothing for `z` of 2, 3 and `4294967295`. Conjoined with `FieldNotFilled(target)`, `z` of 0 and `4294967296` put the target in both field sets and its root in `mandatoryRootGroups`, while `4294967295` and `4294967297` derive nothing. That is this account's zero-seed arm ([seed cardinality](#src-mandatory-information-count-seed-cardinality)) and its signed-32-bit narrowing with the `-1` sentinel ([narrowing](#src-mandatory-information-narrowing)), now on the target kernel; `4294967297` narrows to 1, which two unseeded inputs do not meet.
+- `limit`: one fixture, inclusive count-on-left comparisons only; no seeded arm on kernel 31.3.1, so the 30.8.1 records' seeded and reversed spellings stay measured on 30.8.1 alone. No Lean replay of this fixture.
+- `sync`: **no `spec/` change**, as for the records above; [SG14](../SEMANTICS-GAPS.md#sg14--mandatory-information-derivation) keeps its scope.
+
 <a id="src-mandatory-information-count-dependencies"></a>
 #### Mandatory-information derivation closes through a dependency-derived filled-count operand and reused target, measured locally on 2026-09-02
 
