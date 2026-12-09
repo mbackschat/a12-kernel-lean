@@ -1717,6 +1717,48 @@ Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1
 
   The deciding witnesses: beside the Base Years outside 1 to 9999 no searched document fills `DM`, so `FieldNotFilled(DM)` selects whenever `A` is above 0. `QSplit`'s `X` reads `Probe` before `Y` computes, so it selects 2 with `Gate` empty; `QOrderKahn`'s `M` and `QSelfBCY`'s `B` run before the reader and fill its group on every document.
 
+<a id="q3-residue"></a>
+## Q3 residue admissions: `test-data-v67`
+
+- `profile`: `test-data-v67` is `test-data-v66`, [Q3 remaining completeness admissions](#q3-remaining)' profile, with Q3, `model analyze-computations`, admitting the `members` below. Q1 and Q2 keep every answer, refusal and usage error, and so does every Q3 target that is not new. Should another request take `test-data-v67` first, this profile takes the next free number and builds on that request's profile.
+- `new`: as Q3 completeness admissions' `new` states, for the members below against `test-data-v66`.
+- `members`:
+  - `filteredMore`: `MoreThanOneFieldFilled` joins the operators of [FC1b `lists`](#fc1b-lists)' `admitted` row for one filtered star and one unstarred operand, in either order, under every condition of that item; `lists`' `shape` refusal of the `FiltMoreKeep…` tables retires.
+  - `groupLists`: with `G`, `f`, `φ`, `H` and `B` as [Q3 completeness admissions](#q3-completeness)' `stars` define them, and `K` a third repeatable group directly below the root holding only stored fields, each form below as an alternative's precondition, in a computation declared on the root computing a direct Number field of the root declaring only `maxFractionalDigits` 0:
+    - beside a fixed group: `AtLeastOneFieldFilled(B, G*/f Having φ)`, `NoFieldFilled(B, G*/f Having φ)` and `NoGroupFilled(B, G*/f Having φ)`;
+    - beside a group star: `AtLeastOneFieldFilled`, `NoFieldFilled`, `AtLeastOneGroupFilled` and `NoGroupFilled` of `(H*, G*/f Having φ)`;
+    - beside two group stars: the same four of `(H*, K*, G*/f)`;
+    - `retired`: for these forms alone, every refusal that refuses one of them retires, FC1b `lists`' `shape` and `operand form`, [`star-operators`](#fc1b-star-operators)' `groups` and `presence`, [FC7d `starred`](#fc7d-starred) and the detail `filteredGroupQuantifier` among them.
+  - `enumCopies`: in a computation [FC3c enumeration copies](#fc3c-enumeration-copies)' `members` describe, into an Enumeration target under `@SuppressWarning(MVK_ERROR_INVALID_ENUM_CALCULATION)` and at a placement Q3 admits for the same suppressed computation over an unjoined, unkeyed String read, as its operation:
+    - `keyed`: that member's keyed String read `[G/F For k]`;
+    - `star`: `FirstFilledValue(G*/s)`, `G` and `s` as Q3 completeness admissions' `stars` define them, in a computation declared on the root computing a direct Enumeration field of the root.
+  - `joins`, each refused at `test-data-v66` as an outside-row read or under `indexRoles`:
+    - `roots`: in a model whose index nominations lie on repeatable groups directly below two or more non-repeatable roots, each root's nominations are judged alone, as though they were the model's: a root holding exactly one pair as [FC1b `joins`](#fc1b-joins)' `pair` admits it, and one holding three or more as Q3 completeness admissions' `joins` `partner` admits them. FC1b `joins`' `refused` `model` retires for such a model only where each root's nominations pass alone.
+    - `numberKeys`: a pair whose two keys are Number fields of one name, each declaring `maxFractionalDigits` and no `minFractionalDigits`, whatever their scales, is admitted as a String pair is.
+    - `fieldKey`: in a model `partner` admits, `GroupFilled(O For Q/F)` in a table directly in `S`, `O` a third nominating group of `S`'s root keyed by a String field and `F` a String field directly in the partner `Q` that is not its key.
+- `reading`:
+  - `filteredMore`: as FC1b `lists`' `order` reads a list: one stream in authored order, a filtered star contributing its kept rows only, the scan stopping at the second filled cell ([spec/02 A.4.6](../spec/02-logic-and-formal-errors.md#a46-computation-ordered-field-fill-scans)), so a rejected or poisoned cell it reaches before then aborts it, whichever operand comes first.
+  - `groupLists`: as [spec/02 A.4.9](../spec/02-logic-and-formal-errors.md#a49-static-admission-of-group-and-field-slot-operands) states for a list holding a starred field: the field quantifiers read the fixed group by its fields and each starred group by its rows' fields, a row its filter rejects counting as unfilled; the group quantifiers read a starred group by its rows, a created row counting as filled though every field in it is empty, and otherwise give the field twin's verdict.
+  - `enumCopies`: as FC3c enumeration copies' `reading` judges the copied text in the target; the text decides only the target's value, so a label or an undeclared text leaves the target errored without aborting the copy's own scan, and a table reading that target reads an invalid computed target ([spec/09 §3.2](../spec/09-computations.md#32-an-invalidity-clear-poisons)).
+  - `joins`: as FC1b `joins`' `reading` states. Number keys pair by numeric value, a key `1` pairing with `1.00` and with no `1.5` ([spec/09 §5.4](../spec/09-computations.md#54-parallel-joins)). `fieldKey` reads `F` in the row's partner and looks up `O`'s row holding that text; a row without a partner, or a text no row of `O` holds, leaves the read a clean false, with no abort.
+- `replay`: as at `test-data-v66`.
+- `refused`, each with the refusal `test-data-v66` gives it:
+  - `computationConstruct`: a filtered group star, two filtered stars in one list, a group star after the field star, a fixed group beside a group star, and a `fieldKey` read keyed by a field of another kind or depth;
+  - `indexRoles`: a Number key declaring `minFractionalDigits`, a pair of two kinds, and a root whose own nominations do not pass alone;
+  - every shape a member does not name, among them `R28_DM`'s authored keyed reads over a root and a fixed index and its joins from rows two levels below the outer group.
+- `measured`: the [Q3 M2c-1 capture](sources/fc1b-computation-table-probes.md#src-q3-m2c-capture)'s three models over 277 rows, UTC, one clock, Number keys of scales 0 and 2, and `QStarLists`' `FiltMoreKeep…` tables of the [star-list capture](sources/fc1b-computation-table-probes.md#src-fc1b-table-star-lists). **Unverified:** other filters and group sizes, a group star holding computed fields, Number keys of other scales or bounds, a `fieldKey` read in a table of `Q` or over a partner whose `F` is empty, and `enumCopies` into an Enumeration declaring other values, are assumed to read alike.
+- `controls`: each model below, without `--callbacks`, as Q3 completeness admissions' `controls` state; [`ComputationTableResidueLocks`](../A12Kernel/Reference/Dm/ComputationTableResidueLocks.lean) and, for `QStarLists`, [`ComputationTableStarListLocks`](../A12Kernel/Reference/Dm/ComputationTableStarListLocks.lean) judge each answer over the captured rows, a row table's answer holding where some searched document has its property at some row. Every other target of the capture the table does not list is one of its own probes and has none.
+
+  | Model | Target | `guarded` | `selected` | `overlap(1, 2)` | `gap` | `aborts` |
+  |---|---|---|---|---|---|---|
+  | `QGrpList` | `/Probe/FA2T`, `/Probe/FN2T`, `/Probe/GN2T`, `/Probe/FA7T`, `/Probe/FN7T`, `/Probe/GA7T`, `/Probe/GN7T`, `/Probe/FA8T`, `/Probe/FN8T`, `/Probe/GA8T`, `/Probe/GN8T` | true | true, true | true | true | false |
+  | `QEnumCp` | `/Probe/EkT`, `/Probe/FgT` | true | true, true | true | true | false |
+  | `QJoinMix` | `/Probe/Sup/JlT`, `/Jn/NA/NwT` | true | true, true | true | true | false |
+  | `QJoinMix` | `/Probe/Sup/JbT`, `/Jn/NA/NvT` | true | true | | true | false |
+  | `fc1b-table-star-lists-2026-11-17/QStarLists` | `/Probe/FiltMoreKeepLastT`, `/Probe/FiltMoreKeepFirstT` | true | false, true | false | false | true |
+
+  The deciding witnesses: `QStarLists`' kept row 3 always rejects `L`, so the scan reaches it and aborts whenever the first alternative is reached, `A` being one filled cell either way. `QJoinMix`'s `JlT` selects its first alternative only where `Dem`'s `Label` names `Led`'s row, and `NwT` only where `NA`'s `1` pairs with `NB`'s `1.00`.
+
 <a id="fc9-callbacks"></a>
 ## FC9 custom conditions and validators: `test-data-v9`
 
