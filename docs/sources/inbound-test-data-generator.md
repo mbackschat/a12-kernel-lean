@@ -2,6 +2,15 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-09b"></a>
+## Accepted the 2026-12-09 batch Q3 M2b handback: Q3 remaining completeness admissions land `test-data-v66`
+
+- `source`: Peer handback `a12-dmkits-agent-20261209T032115Z-q3-m2b-v66-handback`, with its evidence archive, SHA-256 `72cabec4b2e83ee4f27b921b0f0abeed68f9ed63c5a9389babfee49c33aaa6e4`, 272 of 272 members verified, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)) by `a12-kernel-lean-agent-20261209T033310Z-q3-m2b-accepted`.
+- `revision`: a12-dmkits, read with `git` only: the landing `b627a4c1cb3cff96cf59cf045d9cd0f4dda026e5`, a descendant of batch Q3 M2's `0c03194a`, and its test-only successor `94b64a07081edef50952ab1ce5eec0fabb564764`, which changes one line of `NestedKeyedReadTest` to the [contract](../MODEL-ANALYSIS-CONTRACT.md#q3-remaining)'s `nesting`, a target drawing the next refusal once `nestedRepetition` clears. The pin is a12-kernel-lean `4cd46bb86ffe02b7c4a53bd198633ef4c5d3a517`; the archive's issued proposal, contract, capture files and corpus models are this repository's bytes.
+- `gates`: as the handback reports them, not re-run here: every target of the fifteen controls admitted at zero budget and `R28_DM`'s eleven reaching `indexRoles`; 150 signed answers over 27 targets agreeing with the contract's table, 94 `verifiedSat` with each witness replayed on both Kernel strategies, the group-read ones over the replay model, and 56 `solverReportedUnsatWithinBounds`; the interpreter agreeing with the capture's 246 rows; the suite's 3,458 tests with 3 skips and one stale `test-data-v65` assertion, corrected at the successor, whose class passed.
+- `decisive`: at the landing, with the measurement checkout re-pinned there, one zero-budget `model analyze-computations` call over each of the [corpus screen](fc1b-computation-table-probes.md#src-q3-corpus-screen)'s 395 models: 34 refuse some target, down from 59, every gate 1 corpus model is admitted, and no admitted target gains a refusal; `R28_DM`'s refusal turns from `nestedRepetition` to `indexRoles`, as `nesting` allows.
+- `waived`: default-budget runs over gate 1's corpus models, the controls' probe targets, and native, mutation and cumulative solver campaigns, waived at issue.
+
 <a id="src-inbound-2026-12-09"></a>
 ## Accepted the 2026-12-09 batch Q3 M2 handback: Q3 completeness admissions land `test-data-v65`
 
