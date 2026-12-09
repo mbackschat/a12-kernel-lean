@@ -481,6 +481,63 @@
    }
   },
   {
+   "name": "join:edge-sum",
+   "documentInline": {
+    "Join": {
+     "Refs": [
+      {
+       "Key": "a",
+       "Amount": 999999999999999,
+       "Name": "n",
+       "On": "2026-01-20",
+       "Kind": "A"
+      }
+     ],
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "a"
+        }
+       ]
+      },
+      {
+       "Slots": [
+        {
+         "Key": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "join:edge-date",
+   "documentInline": {
+    "Join": {
+     "Refs": [
+      {
+       "Key": "a",
+       "Amount": 1,
+       "Name": "n",
+       "On": "9999-12-31",
+       "Kind": "B"
+      }
+     ],
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
    "name": "hold:empty",
    "documentInline": {
     "Hold": {}

@@ -26,7 +26,7 @@ residue model it stands for. Each table `X` computes `XT`; a table declared insi
 | the same | `NA/Nw`, `NA/Nv` | `[/Jn/NB/W] > 5`, `[V] > 0`; `FieldFilled(V)` → `[/Jn/NB/W] + [V]` | a second root whose Number keys of scales 0 and 2 join by numeric value, `1` pairing with `1.00` |
 | `QR28` | `Lines/Slots/Sl`, `Lines/Slots/Sk`, `Gr`, `Ho`, `Ix` | `[Total] > 5`, `FieldFilled(TName)`; `[KindCopy] == "A"`, `DayFromDate(OnNext) > 5`; `[Grand] > 8`, `[Grand] > 5`; `[Out] > 5`, `[Out2] > 5`; `[Cover/CAmt] > 0`, `[Cover/CAmt] == 0` | `R28_DM` under UTC: authored keyed reads over a self-nominating root and a fixed nomination, beside a nested join's copies of each kind and their dependents, a two-level sum over a computed field and a fixed Number-keyed nomination |
 
-`QR28`'s row tables read `Join`'s nested `Slots` rows, `Sk`'s second alternative holding only where a copied day shifted by one day exceeds 5 and `Gr`'s first only where the sum reaches the second `Lines` row. `QJoinMix`'s documents fill either root, never both. The lock judges answers over the documents full validation leaves
+`QR28`'s row tables read `Join`'s nested `Slots` rows, `Sk`'s second alternative holding only where a copied day shifted by one day exceeds 5 and, among the captured rows, `Gr`'s first only where the sum reaches the second `Lines` row. `QJoinMix`'s documents fill either root, never both. The lock judges answers over the documents full validation leaves
 without a finding and whose compute call does not fail as a whole. Q3 also searches a document drawing only an
 authored rule's finding; `QR28`'s four such `ix` rows change no answer, each table's answers holding at other
 rows too, and its six `hold` rows drawing a generated finding lie outside both domains. Every row agrees with the Kernel's computed
@@ -112,10 +112,10 @@ example : (do
     ("QJoinMix", [shape true [true, true] true true false, shape true [true] false true false,
       shape true [true, true] true true false, shape true [true] false true false,
       shape true [false, true] false false false, shape true [true] false false false]),
-    ("QR28", [shape true [true, false] true true false, shape true [false, true] false true false,
-      shape true [false, true] false true false, shape true [true, false] true true false,
-      shape true [false, true] false true false, shape true [false, true] false true false,
-      shape true [true, true] true true false, shape true [true, true] true true false,
+    ("QR28", [shape true [true, true] true true false, shape true [false, true] false true false,
+      shape true [true, true] true true false, shape true [true, false] true true true,
+      shape true [false, true] false true false, shape true [true, true] true true false,
+      shape true [true, true] true true true, shape true [true, true] true true false,
       shape true [true, true] false true false])] := by
   native_decide
 

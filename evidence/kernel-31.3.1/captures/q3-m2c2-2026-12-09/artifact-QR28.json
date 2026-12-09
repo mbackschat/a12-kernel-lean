@@ -8370,6 +8370,1170 @@
       ]
     },
     {
+      "name" : "join:edge-sum",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Hold/HoAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Hold/HoAlt2S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Hold/HoGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Hold/HoGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Hold/Out",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Hold/Out2",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "IxRoot/IxAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "IxRoot/IxAlt2",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "IxRoot/IxAlt2S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "IxRoot/IxGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "IxRoot/IxGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "IxRoot/IxT",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/GrGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/GrGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Grand",
+                "cleared" : false,
+                "errored" : true,
+                "value" : "1999999999999998"
+              },
+              {
+                "field" : "Join/Lines/Slots/Doubled",
+                "cleared" : false,
+                "errored" : true,
+                "value" : "1999999999999998"
+              },
+              {
+                "field" : "Join/Lines/Slots/KindCopy",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "A"
+              },
+              {
+                "field" : "Join/Lines/Slots/NameCopy",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "n"
+              },
+              {
+                "field" : "Join/Lines/Slots/OnNext",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2026-01-21"
+              },
+              {
+                "field" : "Join/Lines/Slots/SkAlt1",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SkAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/SkAlt2",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SkAlt2S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/SkGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SkGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/SkT",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlAlt1",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlAlt2",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlAlt2S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlT",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/TKind",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "A"
+              },
+              {
+                "field" : "Join/Lines/Slots/TName",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "n"
+              },
+              {
+                "field" : "Join/Lines/Slots/TOn",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2026-01-20"
+              },
+              {
+                "field" : "Join/Lines/Slots/Total",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "999999999999999"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/Doubled",
+                "cleared" : false,
+                "errored" : true,
+                "value" : "1999999999999998"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/KindCopy",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "A"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/NameCopy",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "n"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/OnNext",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2026-01-21"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SkAlt1",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SkAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SkAlt2",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SkAlt2S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SkGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SkGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SkT",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SlAlt1",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SlAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SlAlt2",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SlAlt2S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SlGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SlGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SlT",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/TKind",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "A"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/TName",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "n"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/TOn",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2026-01-20"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/Total",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "999999999999999"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Hold/HoAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Hold/HoAlt2S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Hold/HoGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Hold/HoGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Hold/Out",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Hold/Out2",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "IxRoot/IxAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "IxRoot/IxAlt2",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "IxRoot/IxAlt2S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "IxRoot/IxGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "IxRoot/IxGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "IxRoot/IxT",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/GrGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/GrGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Grand",
+                "cleared" : false,
+                "errored" : true,
+                "value" : "1999999999999998"
+              },
+              {
+                "field" : "Join/Lines/Slots/Doubled",
+                "cleared" : false,
+                "errored" : true,
+                "value" : "1999999999999998"
+              },
+              {
+                "field" : "Join/Lines/Slots/KindCopy",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "A"
+              },
+              {
+                "field" : "Join/Lines/Slots/NameCopy",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "n"
+              },
+              {
+                "field" : "Join/Lines/Slots/OnNext",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2026-01-21"
+              },
+              {
+                "field" : "Join/Lines/Slots/SkAlt1",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SkAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/SkAlt2",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SkAlt2S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/SkGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SkGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/SkT",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlAlt1",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlAlt2",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlAlt2S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlT",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/TKind",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "A"
+              },
+              {
+                "field" : "Join/Lines/Slots/TName",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "n"
+              },
+              {
+                "field" : "Join/Lines/Slots/TOn",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2026-01-20"
+              },
+              {
+                "field" : "Join/Lines/Slots/Total",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "999999999999999"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/Doubled",
+                "cleared" : false,
+                "errored" : true,
+                "value" : "1999999999999998"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/KindCopy",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "A"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/NameCopy",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "n"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/OnNext",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2026-01-21"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SkAlt1",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SkAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SkAlt2",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SkAlt2S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SkGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SkGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SkT",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SlAlt1",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SlAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SlAlt2",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SlAlt2S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SlGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SlGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/SlT",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/TKind",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "A"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/TName",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "n"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/TOn",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2026-01-20"
+              },
+              {
+                "field" : "Join/Lines[2]/Slots/Total",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "999999999999999"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "join:edge-date",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Hold/HoAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Hold/HoAlt2S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Hold/HoGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Hold/HoGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Hold/Out",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Hold/Out2",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "IxRoot/IxAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "IxRoot/IxAlt2",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "IxRoot/IxAlt2S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "IxRoot/IxGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "IxRoot/IxGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "IxRoot/IxT",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/GrAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/GrAlt2S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/GrGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/GrGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Grand",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/Doubled",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/KindCopy",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "B"
+              },
+              {
+                "field" : "Join/Lines/Slots/NameCopy",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "n"
+              },
+              {
+                "field" : "Join/Lines/Slots/OnNext",
+                "cleared" : false,
+                "errored" : true,
+                "value" : "+10000-01-01"
+              },
+              {
+                "field" : "Join/Lines/Slots/SkAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SkGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SkGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlAlt2",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlAlt2S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlT",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/TKind",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "B"
+              },
+              {
+                "field" : "Join/Lines/Slots/TName",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "n"
+              },
+              {
+                "field" : "Join/Lines/Slots/TOn",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "9999-12-31"
+              },
+              {
+                "field" : "Join/Lines/Slots/Total",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Hold/HoAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Hold/HoAlt2S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Hold/HoGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Hold/HoGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Hold/Out",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Hold/Out2",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "IxRoot/IxAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "IxRoot/IxAlt2",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "IxRoot/IxAlt2S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "IxRoot/IxGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "IxRoot/IxGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "IxRoot/IxT",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/GrAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/GrAlt2S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/GrGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/GrGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Grand",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/Doubled",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/KindCopy",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "B"
+              },
+              {
+                "field" : "Join/Lines/Slots/NameCopy",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "n"
+              },
+              {
+                "field" : "Join/Lines/Slots/OnNext",
+                "cleared" : false,
+                "errored" : true,
+                "value" : "+10000-01-01"
+              },
+              {
+                "field" : "Join/Lines/Slots/SkAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SkGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SkGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlAlt1S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlAlt2",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlAlt2S",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlGuard",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlGuardS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/SlT",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Join/Lines/Slots/TKind",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "B"
+              },
+              {
+                "field" : "Join/Lines/Slots/TName",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "n"
+              },
+              {
+                "field" : "Join/Lines/Slots/TOn",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "9999-12-31"
+              },
+              {
+                "field" : "Join/Lines/Slots/Total",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
       "name" : "hold:empty",
       "enginesAgree" : true,
       "engines" : [
