@@ -1,6 +1,6 @@
 # FC10b partial joins over every pair key kind and placement in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the `join keys` batch of item FC10b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Its entry profile is `test-data-v69`, FC10b `kinds`' exit, and its exit profile is `test-data-v70`. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the `join keys` batch of item FC10b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Its entry profile is `test-data-v69`, FC10b `kinds`' exit, and its exit profile is `test-data-v70`. Three implementer dry runs reviewed it; the first two found blockers, a fixed-nested count outside the extents fragment, the sets' spelling, a per-leaf outside read and the Q1 witnesses' replay, which the `counts` admission and wording fixes settled, and the third found none, its wording fixes changing no gate. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
@@ -26,7 +26,7 @@ In short, the pointers deciding where this is shorter:
 - Keys pair by the full call's identity: `7` with `007` of a Number allowing leading zeros, `5` with `5.00` across minimum fraction digits 0 and 2, visited once per token, a Date with a DateTime by stored text, so only where their formats coincide.
 - A leaf reading a field outside the pair reads UNKNOWN where the call does not cover that field, as spec/10 §5.3 reads any uncovered operand, so the measured rule `And`-ing it with the join is decided only where the call covers both.
 - `NumberOfFilledGroups` of a fixed-nested side reads as over a repeatable group directly below `P`.
-- Each side's generated checks fire only at covered cells. A duplicated key takes its rows out of the join only where both duplicates are covered; a call covering one joins it. A row whose key is empty or malformed never pairs.
+- Each side's generated checks fire only at covered cells. A duplicated key takes its rows out of the join only where both duplicates are covered; a call covering one joins it. A row whose key is empty or malformed never pairs. While a covered key of the partner is empty, malformed or duplicated, an unmatched visit is not decided, as spec/07 §2.3 reads a compromised index.
 - Measured: only the 26 controls' shapes, as the contract's `measured` states; every other admitted call is assumed alike, **unverified**.
 
 ## Responsibilities
@@ -44,9 +44,9 @@ In short, the pointers deciding where this is shorter:
 
 ## Acceptance gates
 
-Models are named relative to `evidence/kernel-31.3.1/captures/` at the a12-kernel-lean revision the request is sent at. Each model of `fc10b-join-keys-forcing-2026-12-09/` is the forcing pair: a root `P` holding a String `V`, `ReqV` asking it filled, `OneD` firing while `V` is filled and no `Demand` row is, and repeatable `Demand` and `Supply` of capacity two keyed by `Dept`, each holding a Number `Head`, beside the placement and outside-read models' root `C` or `N` with `K` and `W`; `Demand` declares `HeadReq`, firing at a keyed row without `Head`, and the joining rule `R`, `FieldFilled(Head) And (FieldFilled(<Supply>/Head) Or FieldNotFilled(<Supply>/Head))`, reporting on `../Head`, in `JOutC` and `JOutNK` also `And` a tautology over `/P/C` or `/P/N/K`.
+Models are named relative to `evidence/kernel-31.3.1/captures/` at the a12-kernel-lean revision the request is sent at. Each model of `fc10b-join-keys-forcing-2026-12-09/` is the forcing pair: a root `P` holding a String `V`, `ReqV` asking it filled, `OneD` firing while `V` is filled and no `Demand` row is, and repeatable `Demand` and `Supply` of capacity two keyed by `Dept`, each holding a Number `Head`, beside the placement and outside-read models' root `C` or `N` with `K` and `W`, and in `JDeep` inside fixed `F1` and `F2`; `Demand` declares `HeadReq`, firing at a keyed row without `Head`, and the joining rule `R`, `FieldFilled(Head) And (FieldFilled(<Supply>/Head) Or FieldNotFilled(<Supply>/Head))`, reporting on `../Head`, in `JOutC` and `JOutNK` also `And` a tautology over `/P/C` or `/P/N/K`.
 
-A set deciding the join therefore leaves no accepted document. `fc10b-join-keys-checks-2026-12-09/` holds five of these models, `CJNum`, `CJNumLz`, `CJEnum`, `CJDate` and `CJCustom`, and the String pair `CJStr`, `JNum`'s model with String keys, under other documents. Calls over `JCustom` and `JStrCustom` take `--callbacks` with a file holding their request's `customFieldTypes`; no other call takes it.
+A set deciding the join therefore leaves no accepted document. `fc10b-join-keys-checks-2026-12-09/` holds five of these models, `CJNum`, `CJNumLz`, `CJEnum`, `CJDate` and `CJCustom`, and the String pair `CJStr`, `JNum`'s model with String keys, under other documents. Calls over `JCustom` and `JStrCustom` take `--callbacks` with a file holding their request's `customFieldTypes` object under that key, `{"customFieldTypes": {"Code": {"pattern": "[A-Z]{2}[0-9]"}}}`; no other call takes it.
 
 Relevant sets are written in `--relevant`'s spelling, `[0]` naming every repetition. For `D` and `S` the model's `Demand` and `Supply`, `/P/F1/Demand` and `/P/F2/Supply` in `JDeep` and `/P/Demand` and `/P/Supply` elsewhere, and `O` the outside field, `/P/C` in `JOutC` and `/P/N/K` in `JOutNK`, each set holds `/P/V`, and in those two models `O` but under `allNoOut`, beside:
 
@@ -59,7 +59,7 @@ Relevant sets are written in `--relevant`'s spelling, `[0]` naming every repetit
 | `rows1` | `D[1]`, `S[1]` |
 | `allNoOut` | `all`'s entries without `O`, in `JOutC` and `JOutNK` only |
 
-Gate 2 and the captures' requests write the same sets in the probe's spelling.
+The captures' requests write the same sets in the probe's spelling, which reads an entry without `reps` as every repetition, so gate 2 copies them verbatim.
 
 1. **Controls.** For each of the 20 forcing models, at the clock `2026-11-14T23:30:00.700Z`, `model generate-test-data` under both acceptance relations with each set its request names, with `--max-rows` at its default:
    - `all` and `groups` answer `solverReportedUnsatWithinBounds`;
@@ -67,13 +67,13 @@ Gate 2 and the captures' requests write the same sets in the probe's spelling.
 
    Each answer follows from the capture's rows: some listed document is accepted under each `verifiedSat` set and every listed document is rejected under each `solverReportedUnsatWithinBounds` set.
 
-   Over the whole searched domain the second is derived by hand from measured behaviour: under those sets both sides' keys and targets, and the outside field, are covered, so a `Demand` row with a clean key and `Head` decides `R`, matched or not; a row with a key and no `Head` fires `HeadReq`; a covered key that is empty, duplicated or malformed draws `mandatoryField`, `uniqueIndex` or its formal finding, as the generated-check controls measure for six kinds and the contract's `generated` states for the rest, assumed alike, **unverified**; and with no filled `Demand` row `OneD` or `ReqV` fires. A different answer is reported with its witness or bounds, not failed.
+   Over the whole searched domain the second is derived by hand from measured behaviour: under those sets both sides' keys and targets, and the outside field, are covered, so a `Demand` row with a clean key and `Head` decides `R`, matched or not; a row with a key and no `Head` fires `HeadReq`; a covered key that is empty, duplicated or malformed draws `mandatoryField`, `uniqueIndex` or its formal finding, as the generated-check controls measure for six kinds and the contract's `generated` states for the rest, assumed alike, **unverified**; and with no filled `Demand` row `OneD` or `ReqV` fires. An answer other than `solverReportedUnsatWithinBounds` under `all` or `groups` is reported with its witness or bounds, not failed; the answers the landed implementation returns are the baseline gate 4's mutants are judged against.
 
    For `JNum` and `JDeep`, `model detect-dead-rules --rule <D>/R --relevant` with the `all` set answers `verifiedSat`, its witness holding a `Demand` row with a clean key and `Head`, on which `R` fires, and with the `noSD` set `solverReportedUnsatWithinBounds`, no partner key being covered; each at the same clock and default bounds, a newly admitted Q1 partial call.
-2. **Witness agreement.** Every Q2 witness gate 1 returns, under either relation, is accepted by the model it answers under the interpreter's `validatePart` with its set and, through the existing `:adapter:kernelProbe` route observing `validatePart` with the set's request spelling, under kernel 31.3.1 at the same clock, both strategies agreeing; each Q1 witness instead fires `R` under both. A replay over `JCustom` or `JStrCustom` carries its capture request's `customFieldTypes`.
+2. **Witness agreement.** Every Q2 witness gate 1 returns, under either relation, is accepted by the model it answers under the interpreter's `validatePart` with its set and, through the existing `:adapter:kernelProbe` route observing `validatePart` with the capture request's `relevant` entries verbatim, under kernel 31.3.1 at the same clock, both engines agreeing (`enginesAgree`); each Q1 witness instead fires `R` under both. A replay over `JCustom` or `JStrCustom` carries its capture request's `customFieldTypes`.
 3. **Interpreter agreement.** On each of the two captures' 852 and 245 rows, under the request's declared registry, the interpreter's full messages and its partial messages under the row's set equal the Kernel's in codes and multiplicity, generated findings included.
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's admission or encoding and nowhere else, is killed by a gate-1 answer; a kill is any answer other than the expected one, a refusal, `replayRejected` and a failed run included:
-   - Admission: a newly admitted call still refused: killed by every gate-1 call.
+   - Admission: a newly admitted call still refused: killed by each gate-1 call it refuses.
    - Encoding: a join over keys of a kind or pair of kinds other than two Strings left undecided: killed by each such model under `all`, then an answer other than `solverReportedUnsatWithinBounds`.
    - Encoding: a side's coverage read at a wrong path, `/P/Demand` for `JDeep`'s `/P/F1/Demand`: killed by `JDeep` under `all`, then an answer other than `solverReportedUnsatWithinBounds`.
    - Encoding: the join decided only where a further nomination's cells are covered too: killed by `JBesideF` and `JBesideR` under `all`, then an answer other than `solverReportedUnsatWithinBounds`.
@@ -83,7 +83,7 @@ Gate 2 and the captures' requests write the same sets in the probe's spelling.
    - each pair's key identity: `7` and `007`, `5` and `5.00` visited once per token, a Date beside a DateTime of the same and of another format, and a String beside a custom key;
    - each side's generated checks at covered and uncovered cells, a duplicated key out of the join with both duplicates covered and joined with one, and an empty or malformed key's row unpaired beside a covered match;
    - a custom-typed key admitted while a custom-typed non-key field draws `partialOutsideFragment`;
-   - `NumberOfFilledGroups` of a fixed-nested side admitted while that of a fixed-nested repeatable group outside a pair keeps its refusal, and an outside leaf under `Or` reading UNKNOWN where its field is uncovered;
+   - `NumberOfFilledGroups` of a fixed-nested side admitted while that of a fixed-nested repeatable group outside a pair keeps its refusal, and an outside leaf under `Or` reading UNKNOWN where its field is uncovered, an encoding test of the contract's reading that no capture measures;
    - each shape the contract's first two `refused` bullets name, each with its `test-data-v69` refusal.
 
 ## Handback
