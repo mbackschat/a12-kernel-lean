@@ -1,0 +1,140 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "7baefc21bc2ad232647beecd6b7f9a10e37698b5",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.16.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "FBool.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FConfirm.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FCustom.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FDate.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FDateGrp.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FDateTime.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FDateVal.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FDeep.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FEnum.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FFixed.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FFrag.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FNum.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FNumGrp.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FNumLz.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FNumVal.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FPath.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FRange.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FRoot.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FTime.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FTwo.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FTwoBoth.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  }
+ ]
+}

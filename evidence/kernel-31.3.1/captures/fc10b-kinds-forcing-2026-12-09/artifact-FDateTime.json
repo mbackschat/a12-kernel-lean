@@ -1,0 +1,5571 @@
+{
+  "schemaVersion" : 2,
+  "producer" : {
+    "dmtoolVersion" : "0.16.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "7baefc21bc2ad232647beecd6b7f9a10e37698b5",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "FDateTime.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "none-v",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "none-k",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "none-kq",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "none-g",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "none-r1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "none-r2",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "none-r12",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "a-v",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "a-k",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "a-kq",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "a-g",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "a-r1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "a-r2",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "a-r12",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K",
+                "P/Rows/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "b-v",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "b-k",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "b-kq",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "b-g",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "b-r1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "b-r2",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "b-r12",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Rows[-5]/K",
+                "/P[1]/Rows[-5]/Qty"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P[1]/Rows[-5]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  },
+                  {
+                    "path" : "/P[1]/Rows[-5]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "2020-01-02T09:00:00Z"
+                  }
+                ],
+                [
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "ba-v",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "ba-k",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "ba-kq",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "ba-g",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "ba-r1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "ba-r2",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "ba-r12",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "xa-v",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "xa-k",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "xa-kq",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "xa-g",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "xa-r1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "xa-r2",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "xa-r12",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/K",
+                "P/Rows[2]/Qty",
+                "P/V"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows[2]/K",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rows[2]/Qty",
+                    "repetitionIndexes" : [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/V",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/Rows/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/K"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rows/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
