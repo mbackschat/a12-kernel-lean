@@ -148,7 +148,8 @@ Owner direction of 2026-12-08: Q3's `model analyze-computations` admits the clas
   - `landed c`: on 2026-12-09 M2c-1 [landed](sources/inbound-test-data-generator.md#src-inbound-2026-12-09c) at `test-data-v67`, and the rescreen of the 395 models refuses some target in 29, down from 34, none gaining a refusal; the 29 are the 28 decided-boundary models and `R28_DM`.
   - `captured c2`: on 2026-12-09, the [Q3 M2c-2 capture](sources/fc1b-computation-table-probes.md#src-q3-m2c2-capture), `QR28`, locked by the same module; it also fixed Lean's poisoned read of a nested join's unmatched String, Date and Enumeration copies.
   - `settled c2`: on 2026-12-09, [M2c-2's request](upstream/BATCH-Q3-M2C2-UPSTREAM-PROPOSAL.md) for `test-data-v68`, after three dry runs, the third without a blocker; its capture gained witness rows for the answers the dry runs derived over the searched domain.
-  - `next`: send M2c-2's request, its entry refusals checked at the `test-data-v67` landing; then accept its handback and rescreen Q3.
+  - `sent c2`: M2c-2 on 2026-12-09 as `a12-kernel-lean-agent-20261209T135959Z-batch-q3-m2c2`, pinned at `9446e1e12dddcaf9615c00e1fb3672b3bf525609`, its entry refusals checked at the `test-data-v67` landing.
+  - `next`: accept M2c-2's handback and rescreen Q3 at `test-data-v68`.
 
 <a id="interpreter-verification-checklist"></a>
 ## Interpreter verification checklist
