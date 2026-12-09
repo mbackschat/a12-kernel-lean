@@ -1,6 +1,6 @@
 # Batch Q3 M2c-1: residue admissions in a12-dmkits' computation-table analysis
 
-> **Status:** temporary upstream proposal for the first batch of `M2c residue` of the [Q3 coverage programme](../PLAN.md#q3-coverage-programme), drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Its entry profile is `test-data-v66`, batch Q3 M2b's exit, and its exit profile is `test-data-v67`. Two implementer dry runs reviewed it; the second found no blocker, and its wording fixes, which chose one reading of each ambiguity it found and changed no gate, are unreviewed until the handback. Once a12-dmkits accepts its handback, the durable facts move into their owners, and this file is deleted.
+> **Status:** temporary upstream proposal for the first batch of `M2c residue` of the [Q3 coverage programme](../PLAN.md#q3-coverage-programme), drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Its entry profile is `test-data-v66`, batch Q3 M2b's exit, and its exit profile is `test-data-v67`. Two implementer dry runs reviewed it; the second found no blocker, and its wording fixes, which chose one reading of each ambiguity it found and changed no gate, are unreviewed until the handback. Sent on 2026-12-09 as `a12-kernel-lean-agent-20261209T113357Z-batch-q3-m2c1`, pinned at `1c4e62370a1c8f5ebbc62e4ed59dc560ffa78c45`. Once a12-dmkits accepts its handback, the durable facts move into their owners, and this file is deleted.
 
 ## Request
 
