@@ -1,6 +1,6 @@
 # Batch Q3 M2b: remaining completeness admissions in a12-dmkits' computation-table analysis
 
-> **Status:** temporary upstream proposal for the second batch of M2 of the [Q3 coverage programme](../PLAN.md#q3-coverage-programme), drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Its entry profile is `test-data-v65`, batch Q3 M2's exit, and its exit profile is `test-data-v66`. Draft, not yet dry-run. Once a12-dmkits accepts its handback, the durable facts move into their owners, and this file is deleted.
+> **Status:** temporary upstream proposal for the second batch of M2 of the [Q3 coverage programme](../PLAN.md#q3-coverage-programme), drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Its entry profile is `test-data-v65`, batch Q3 M2's exit, and its exit profile is `test-data-v66`. One implementer dry run reviewed it; its fixes changed admission, so another follows. Once a12-dmkits accepts its handback, the durable facts move into their owners, and this file is deleted.
 
 ## Request
 
@@ -8,12 +8,12 @@ The owner, as a12-dmkits' owner, asks for one widening of `model analyze-computa
 
 | Member | Refused at `test-data-v65` as | Admitted at `test-data-v66` |
 |---|---|---|
-| `baseYear` | `computationConstruct`, detail `<target>: baseYear outside 1 to 9999` | that temporal use in a model also declaring a field of a yearless format, where neither `unrunnable` nor `storedYearless` reaches the model |
-| `stars` | `computationConstruct`, detail `<target>: row-ranging star <path>` | six forms over a stored `MM` Date in a repeatable group |
+| `baseYear` | `computationConstruct`, detail `<target>: baseYear outside 1 to 9999` | that temporal use in a model also declaring a Date, DateTime or DateRange field whose format has no year part, where neither `unrunnable` nor `storedYearless` reaches the model |
+| `stars` | `computationConstruct`, detail `<target>: row-ranging star <path>` | six forms over a stored `MM` Date in a repeatable group, under a declared Base Year in 1 to 9999 |
 | `levels` | `computationConstruct`, detail `<target>: outside-row read <path>` | four forms ranging over two repeatable levels from the root |
 | `otherRoot` | `computationConstruct`, detail `<target>: outside-row read <path>` | `GroupFilled` and `AtLeastOneGroupFilled` of another root holding a repeatable group |
-| `groupRead` | `computationConstruct`, detail naming the first read `self-group`'s `omitted` refuses | that read, where no target whose analysis holds it lies in a repeatable group, with a new replay |
-| `nesting` | `nestedRepetition`, whole model | each target of a model Q2's generator admits |
+| `groupRead` | `computationConstruct`, detail naming the first read `self-group`'s `omitted` refuses | that read, where neither the analysed target nor the target of a table holding the read lies in a repeatable group, an omitted field the Kernel runs first being a producer, with a new replay |
+| `nesting` | `nestedRepetition`, whole model | a model Q2's generator admits, no longer refused whole; no Q3 control measures it |
 
 ## The contract, by pointer
 
@@ -21,13 +21,14 @@ The owner, as a12-dmkits' owner, asks for one widening of `model analyze-computa
 |---|---|---|
 | Which targets are new, how each member reads, what stays refused | the contract section's `new`, `members`, `reading` and `refused` | gates 1 and 2 |
 | The expected answers of the control models | that section's `controls` table | gate 2 |
-| The group read's run-order reading and its replay | that section's `reading`'s `groupRead` and its `replay`, with [spec/09 §3.1](../../spec/09-computations.md#31-a-precondition-clear-cascades-as-empty) | gate 2's group-read answers and witness replays, and gate 3's `QGr*` models |
+| The group read's run-order reading, its producers and its replay | that section's `reading`'s `groupRead` and its `replay`, with [spec/09 §3.1](../../spec/09-computations.md#31-a-precondition-clear-cascades-as-empty) | gate 2's group-read answers and witness replays, and gate 3's `QGr*` models |
 | A star over two levels | its `reading`'s `levels`, with [spec/07 §4.1](../../spec/07-repetition-and-iteration.md#41-binding) | gate 2's `QTwoLevel` answers and gate 3 |
 
 ## Responsibilities
 
 - **a12-dmkits** answers each new target as the section states, and its interpreter's compute agrees with every row of the Q3 M2 remaining capture.
-- **Profile and bytes.** `test-data-v66` replaces `test-data-v65`, which retires, and `test-data-v66-with-smt2` replaces `test-data-v65-with-smt2`. Should another request take either number first, this batch takes the next free numbers, as the section's `profile` states. Every result's `profile`, `contractRevision` and `computationContractRevision`, the schema constants naming them, and every description and example naming the profile change as batch Q3 M2's did, the revisions to the a12-kernel-lean revision the request is sent at; `reachabilityContractRevision` keeps its pin. No other field changes besides run identity, and no refusal gains a feature, a detail or a place in the order: each kept refusal keeps its `test-data-v65` bytes.
+- **Profile and bytes.** `test-data-v66` replaces `test-data-v65`, which retires, and `test-data-v66-with-smt2` replaces `test-data-v65-with-smt2`. Should another request take either number first, this batch takes the next free numbers, as the section's `profile` states. Every result's `profile`, `contractRevision` and `computationContractRevision`, the schema constants naming them, and every description and example naming the profile change as batch Q3 M2's did, the revisions to the a12-kernel-lean revision the request is sent at; `reachabilityContractRevision` keeps its pin. No other field changes besides run identity, and no refusal of a target that is not new gains a feature, a detail or a place in the order: each kept refusal keeps its `test-data-v65` bytes.
+- **New targets and witnesses.** A new target may reach a later refusal, as the section's `new` states. In a model under a Base Year outside 1 to 9999 beside a yearless field, a kept target's witness may change, since no searched document fills a day-and-month field there, while its answers stay.
 - **This repository** owns the contract and answers a semantic disagreement through the contract, never through a fixture.
 
 ## Acceptance gates
@@ -44,12 +45,12 @@ Models are named relative to `evidence/kernel-31.3.1/captures/` at the a12-kerne
      - `groupRead`, twelve models, none with a target in a repeatable group: `fc1b-table-containing-2026-11-17/QSplit` and `fc1b-table-self-group-2026-11-17/` `QOrderKahn`, `QOrderPass`, `QSelfAuxCY`, `QSelfAuxYC`, `QSelfBCY`, `QSelfBYC`, `QSelfCY`, `QSelfDeep`, `QSelfDeepRule`, `QSelfFlat` and `QSelfYC`;
    - `runtime-open-cells-2026-10-28/R28_DM`, under `nesting`, is reported target by target, each admitted or with the refusal its own shape reaches; which targets answer is **unverified**, so a difference is reported, not failed;
    - these keep each `test-data-v65` refusal byte for byte:
-     - `baseYear outside 1 to 9999` in the 25 models `unrunnable` or `storedYearless` reaches: `fc2-base-year-bounds-2026-11-14/` `BY_m1` and `BY_z`; `fc2b-base-year-carriers-2026-11-18/` `BB_Yld`, `BB_Yldout`, `BB_Ym1`, `BB_Ymax`, `BB_Ymin`, `BB_Ymsok`, `BB_Ymsout`, `BB_Yn5`, `BB_Ynld`, `BB_Ynldout`, `BB_Ynms`, `BB_Ynmsin`, `BB_Ynmsout` and `BB_Yz`; `fc2b-base-year-reads-2026-11-18/` `BM_Yfar`, `BM_Ym1`, `BM_Yn5`, `BS_Yfar`, `BS_Ym1` and `BS_Ymsok`; and `fc2c-stored-yearless-readers-2026-12-05/` `SY_big`, `SY_top` and `SY_z`, whose row-ranging star targets keep theirs too;
+     - `baseYear outside 1 to 9999` in the 25 models `unrunnable` or `storedYearless` reaches: `fc2-base-year-bounds-2026-11-14/` `BY_m1` and `BY_z`; `fc2b-base-year-carriers-2026-11-18/` `BB_Yld`, `BB_Yldout`, `BB_Ym1`, `BB_Ymax`, `BB_Ymin`, `BB_Ymsok`, `BB_Ymsout`, `BB_Yn5`, `BB_Ynld`, `BB_Ynldout`, `BB_Ynms`, `BB_Ynmsin`, `BB_Ynmsout` and `BB_Yz`; `fc2b-base-year-reads-2026-11-18/` `BM_Yfar`, `BM_Ym1`, `BM_Yn5`, `BS_Yfar`, `BS_Ym1` and `BS_Ymsok`; and `fc2c-stored-yearless-readers-2026-12-05/` `SY_big`, `SY_top` and `SY_z`, whose row-ranging star targets keep theirs too; `BS_Yfar`, `BS_Ym1` and `BS_Ymsok` are `storedYearless` through a date-fragment `MM` field;
      - `nestedPowerBase` in `power-scale-range-2026-11-12/` `PowC` and `PowE` and `raise-placement-2026-11-13/SumRaise`;
      - every refused target of `fc1b-table-star-lists-2026-11-17/QStarLists`, `fc7-group-list-composition-2026-11-16/model`, `fc7-group-list-empty-row-2026-11-16/model`, `k22-joined-computations-2026-10-24/K22j_DM` and `suppressed-enum-calculation-shapes-2026-11-07/SC8R_DM`, shapes no member names.
 
    Over-admission is checked by this repository's Q3 rescreen of the corpus at the landing, as for batch Q3 M2: a target whose answer changes outside the models above is reported back with the member admitting it, and one no member admits as a defect.
-2. **Answers.** At default budgets each target the section's `controls` table lists answers as it states, a `true` as `verifiedSat`, its witness replayed on both Kernel strategies, and a `false` as `solverReportedUnsatWithinBounds`. Those answers are derived by hand over the whole searched domain, so a different answer is reported with its witness or bounds, not failed.
+2. **Answers.** At default budgets each target the section's `controls` table lists answers as it states, a `true` as `verifiedSat`, its witness replayed on both Kernel strategies over the model the target's replay derives, for a group-read target the `replay`'s model with its dropped declarations, and a `false` as `solverReportedUnsatWithinBounds`. Those answers are derived by hand over the whole searched domain, so a different answer is reported with its witness or bounds, not failed.
 3. **Interpreter.** The interpreter's `compute` agrees with every row of the fifteen `q3-m2b-2026-12-08` captures, its computed outcomes and formal-error channel.
 4. **Suite.** One full suite at `test-data-v66`; a test that fails only because it asserts a `test-data-v65` refusal or profile string may be corrected in a test-only successor commit on the same main sources, named in the handback, as batch Q3 M2's successor was. Q1 and Q2 keep every answer.
 
