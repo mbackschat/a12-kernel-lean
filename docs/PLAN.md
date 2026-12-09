@@ -154,7 +154,8 @@ Owner direction of 2026-12-08: Q3's `model analyze-computations` admits the clas
   - `landed`: on 2026-12-09 the batch [landed](sources/inbound-test-data-generator.md#src-inbound-2026-12-09) at `test-data-v65`, and the rescreen of the 395 models refuses some target in 59, down from 103, none gaining a refusal.
   - `residue`: five of the 59 keep shapes no batch names, `QStarLists`'s computed starred list, the FC7 group-list models' row-ranging stars and filtered quantifiers, `K22j_DM`'s joins and `SC8R_DM`'s `OutE` and `OutG`, none with Q3 controls; once the second batch lands, the owner decides whether a third takes them or they are boundaries.
   - `drafted b`: [Q3 remaining completeness admissions](MODEL-ANALYSIS-CONTRACT.md#q3-remaining), `test-data-v66`, over that capture, building on `test-data-v65`, as one [proposal](upstream/BATCH-Q3-M2B-UPSTREAM-PROPOSAL.md).
-  - `next`: dry-run the second batch's proposal against the `test-data-v65` landing until no blocker remains, then send it.
+  - `sent b`: on 2026-12-09 as `a12-kernel-lean-agent-20261209T015806Z-batch-q3-m2b`, pinned at `4cd46bb86ffe02b7c4a53bd198633ef4c5d3a517`, after two dry runs, the second without a blocker.
+  - `next`: accept the second batch's handback and rescreen Q3 at `test-data-v66`; then the owner decides `residue` and what follows the Q3 programme.
 
 <a id="interpreter-verification-checklist"></a>
 ## Interpreter verification checklist
