@@ -1762,6 +1762,37 @@ Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1
 
   The deciding witnesses: `QStarLists`' kept row 3 always rejects `L`, so the scan reaches it and aborts whenever the first alternative is reached, `A` being one filled cell either way. `QJoinMix`'s `JlT` selects its first alternative only where `Dem`'s `Label` names `Led`'s row, and `NwT` only where `NA`'s `1` pairs with `NB`'s `1.00`. `EkTS` and `FgTS` abort exactly where the copy wrote a label or an undeclared text.
 
+<a id="q3-residue-frames"></a>
+## Q3 residue admissions over a root or fixed index and a one-sided frame: `test-data-v68`
+
+- `profile`: `test-data-v68` is `test-data-v67`, [Q3 residue admissions](#q3-residue)' profile, with Q3, `model analyze-computations`, admitting the `members` below. Q1 and Q2 keep every answer, refusal and usage error, and so does every Q3 target that is not new. Should another request take `test-data-v68` first, this profile takes the next free number and builds on that request's profile.
+- `new`: as [Q3 completeness admissions](#q3-completeness)' `new` states, for the members below against `test-data-v67`; a target may need more than one member, as `QR28`'s `/Join/GrT` needs all three.
+- `members`:
+  - `keyedRules`: an authored rule whose keyed reads [FC4b keys over a root or fixed index](#fc4b-single-instance-keys)' `single` admits in Q1 and Q2 no longer draws Q3's whole-model `indexRoles`; like every other authored rule, it constrains nothing and draws no refusal, as [FC1b `authored`](#fc1b-admission) states. Every other keyed read keeps its `test-data-v67` refusal.
+  - `frameRoots`: Q3 residue admissions' `roots` judges two more kinds of root alone, in a model of two or more non-repeatable roots: a root whose only nomination is a non-repeatable group as `single`'s `N` places it passes, as a root of one nomination does; and a root whose nominations are exactly the `Q` and `S` of Q3 completeness admissions' `joins` `nested` passes, its tables in `S` admitted as `nested` admits them. Every other root is judged as `roots` judges it.
+  - `computedLevels`: [Q3 remaining completeness admissions](#q3-remaining)' `levels`, its `X` a Number field directly in `S` computed by a table Q3 admits, every other condition of `levels` unchanged; a `positivesOnly` declared `false`, as on `R28_DM`'s `Grand`, binds as the absent member does ([spec/01 §1.1](../spec/01-data-model.md#member-binding)), so it is no further declaration.
+- `reading`:
+  - `keyedRules`: a rule decides no answer, since Q3 searches every document whose compute call does not fail as a whole, as [Q3 real-model admissions](#q3-real-models)' `searched` states.
+  - `frameRoots`: as `roots` and `nested` read: each row of `S` reads the row of `Q` holding its key, whichever row of `L` it lies in. A row of `S` without a partner reads a row of empty cells ([spec/07 §2.4](../spec/07-repetition-and-iteration.md#24-reading-the-joined-row)), so a Number copy computes 0, as FC4b keys over a root or fixed index' `frames` measured, and a String, Date or Enumeration copy, and each copy of it, is a clean empty value to a table reading it: `FieldFilled(TName)`, `[KindCopy] == "A"` and `DayFromDate(OnNext) > 5` are false at such a row, with no abort.
+  - `computedLevels`: as `levels` reads, the star reading each row's computed `X`, a row of `S` without a partner contributing 0 under `frameRoots`. A reached `X` that is errored or poisoned aborts the scan, **unverified**, as no searched document of the capture holds one.
+- `replay`: as at `test-data-v67`.
+- `refused`: each keeps the refusal `test-data-v67` gives it, its feature, detail and place in the order unchanged, among them:
+  - for `keyedRules`: an authored rule holding a keyed read `single` does not admit, and a keyed read in a computation;
+  - for `frameRoots`: a root holding a `nested` pair beside a further nomination, a nominating `L`, and a model of one root;
+  - for `computedLevels`: an `X` that a table Q3 refuses computes, and each form `levels` does not name;
+  - every shape a member does not name.
+- `measured`: the [Q3 M2c-2 capture](sources/fc1b-computation-table-probes.md#src-q3-m2c2-capture)'s `QR28` over 44 rows, UTC, one clock, `Refs` and `Slots` keyed by a String, `Holder` by a Number, at most two rows of `Lines` and two of `Slots`. **Unverified:** the three `levels` forms other than `Sum` over a computed `X`, an Enumeration-keyed `nested` pair, more rows, and a frame root beside a root holding a sibling pair are assumed to read alike.
+- `controls`: `QR28`, without `--callbacks`, as Q3 completeness admissions' `controls` state; [`ComputationTableResidueLocks`](../A12Kernel/Reference/Dm/ComputationTableResidueLocks.lean) judges each answer over the captured rows, a row table's answer holding where some searched document has its property at some row. Every other target of the capture the table does not list is one of its own probes, or one of `R28_DM`'s own computations, and has none.
+
+  | Member | Target | `guarded` | `selected` | `overlap(1, 2)` | `gap` | `aborts` |
+  |---|---|---|---|---|---|---|
+  | `keyedRules`, `frameRoots` | `/Join/Lines/Slots/SlT`, `/Join/Lines/Slots/SkT` | true | true, true | true | true | false |
+  | `keyedRules`, `frameRoots`, `computedLevels` | `/Join/GrT` | true | true, true | true | true | false |
+  | `keyedRules` | `/Hold/HoT` | true | true, true | true | true | false |
+  | `keyedRules` | `/IxRoot/IxT` | true | true, true | false | false | false |
+
+  The deciding witnesses: `SlT`'s and `SkT`'s gap lies only at a row of `Slots` without a partner, where a poisoned copy would abort the scan instead; `GrT` sums `Total` over every row of `Slots` in both rows of `Lines`.
+
 <a id="fc9-callbacks"></a>
 ## FC9 custom conditions and validators: `test-data-v9`
 
