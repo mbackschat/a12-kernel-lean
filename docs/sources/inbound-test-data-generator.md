@@ -2,6 +2,15 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-09d"></a>
+## Accepted the 2026-12-09 batch Q3 M2c-2 handback: Q3 residue admissions over a root or fixed index and a one-sided frame land `test-data-v68`
+
+- `source`: Peer handback `a12-dmkits-agent-20261209T174704Z-q3-m2c2-v68-handback`, with its evidence archive, SHA-256 `a6b6466fb5eb383862133a11815e0da7d5aa4c94d52079b75d4a5885fad8af64`, 356 of 356 members verified, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: the full suite's `59b62827168ff9284d9e8cd483977aaef0f1cf87`, a descendant of batch Q3 M2c-1's `7baefc21`; its test-only successor `802dc49676aa03cb4bf1faac905a38b831b73aa5`, which updates one stale `test-data-v67` assertion in `ComputationNestingProfileTest`; and the landing `5680ff41ae8facff4aea20e1fed8cf80eb196f0a`, whose one production change bounds an eligible scale-zero computed Number by the existing exact integer storage bounds, settling two solver timeouts at `/Join/GrT` and `/Hold/HoT`. The pin is a12-kernel-lean `9446e1e12dddcaf9615c00e1fb3672b3bf525609`; the archive's issued proposal, contract and 36 inputs are this repository's bytes.
+- `gates`: as the handback reports them, not re-run here: all 326 targets of the 30 issued calls agreeing with the request at zero budget, `QR28` and `R28_DM` admitting all 57 of theirs; 30 signed answers over `QR28`'s five targets agreeing with the contract's table, 26 `verifiedSat` with each witness replayed on both Kernel strategies and four `solverReportedUnsatWithinBounds`; the interpreter agreeing with the capture's 47 rows; the suite's 3,487 tests with 3 skips and one stale assertion, corrected at the successor. The ruling carries forward the suite's passing classes, the successor's class and the landing's targeted evidence.
+- `decisive`: at the landing, with the measurement checkout re-pinned there, one zero-budget `model analyze-computations` call over each of the [corpus screen](fc1b-computation-table-probes.md#src-q3-corpus-screen)'s 395 models: 28 refuse some target, down from 29, none gains a refusal, and `R28_DM` answers all 11 of its targets. The 28 are the decided-boundary models, each keeping its `test-data-v67` refusals byte for byte. `QR28` answers all 46 of its targets.
+- `waived`: default-budget runs over `R28_DM`, the controls' probe targets, and native, mutation and cumulative solver campaigns, waived at issue.
+
 <a id="src-inbound-2026-12-09c"></a>
 ## Accepted the 2026-12-09 batch Q3 M2c-1 handback: Q3 residue admissions land `test-data-v67`
 
