@@ -1,0 +1,1681 @@
+{
+ "model": "JOutNK.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "none-all",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/Supply/Head"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "none-groups",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand"
+    },
+    {
+     "path": "/P/Supply"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "none-noSD",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand"
+    },
+    {
+     "path": "/P/Supply/Head"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "none-noSH",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "none-noDD",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "none-noDH",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Supply"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "none-allNoOut",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/Supply/Head"
+    }
+   ]
+  },
+  {
+   "name": "none-rows1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Supply",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "d-all",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/Supply/Head"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "d-groups",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand"
+    },
+    {
+     "path": "/P/Supply"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "d-noSD",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand"
+    },
+    {
+     "path": "/P/Supply/Head"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "d-noSH",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "d-noDD",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "d-noDH",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Supply"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "d-allNoOut",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/Supply/Head"
+    }
+   ]
+  },
+  {
+   "name": "d-rows1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Supply",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "ds-all",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/Supply/Head"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "ds-groups",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand"
+    },
+    {
+     "path": "/P/Supply"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "ds-noSD",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand"
+    },
+    {
+     "path": "/P/Supply/Head"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "ds-noSH",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "ds-noDD",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "ds-noDH",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Supply"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "ds-allNoOut",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/Supply/Head"
+    }
+   ]
+  },
+  {
+   "name": "ds-rows1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Supply",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "dsb-all",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "B",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/Supply/Head"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "dsb-groups",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "B",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand"
+    },
+    {
+     "path": "/P/Supply"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "dsb-noSD",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "B",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand"
+    },
+    {
+     "path": "/P/Supply/Head"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "dsb-noSH",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "B",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "dsb-noDD",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "B",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "dsb-noDH",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "B",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Supply"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "dsb-allNoOut",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "B",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/Supply/Head"
+    }
+   ]
+  },
+  {
+   "name": "dsb-rows1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "B",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Supply",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "s-all",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/Supply/Head"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "s-groups",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand"
+    },
+    {
+     "path": "/P/Supply"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "s-noSD",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand"
+    },
+    {
+     "path": "/P/Supply/Head"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "s-noSH",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "s-noDD",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "s-noDH",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Supply"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "s-allNoOut",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/Supply/Head"
+    }
+   ]
+  },
+  {
+   "name": "s-rows1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": 2
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Supply",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "empty-all",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A"
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A"
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/Supply/Head"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "empty-groups",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A"
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A"
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand"
+    },
+    {
+     "path": "/P/Supply"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "empty-noSD",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A"
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A"
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand"
+    },
+    {
+     "path": "/P/Supply/Head"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "empty-noSH",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A"
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A"
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "empty-noDD",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A"
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A"
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "empty-noDH",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A"
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A"
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Supply"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "empty-allNoOut",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A"
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A"
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/Supply/Head"
+    }
+   ]
+  },
+  {
+   "name": "empty-rows1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Demand": [
+      {
+       "Dept": "A"
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A"
+      }
+     ],
+     "N": {
+      "K": "k"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Demand",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Supply",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  }
+ ]
+}
