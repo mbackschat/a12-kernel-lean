@@ -1,6 +1,6 @@
 # Batch Q3 M2c-2: `R28_DM`'s admissions in a12-dmkits' computation-table analysis
 
-> **Status:** temporary upstream proposal for the second batch of `M2c residue` of the [Q3 coverage programme](../PLAN.md#q3-coverage-programme), drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Its entry profile is `test-data-v67`, batch Q3 M2c-1's exit, and its exit profile is `test-data-v68`. Three implementer dry runs reviewed it; the third found no blocker, and its wording fixes changed no gate. It is sent once batch Q3 M2c-1 lands, after a check against that landing. Once a12-dmkits accepts its handback, the durable facts move into their owners, and this file is deleted.
+> **Status:** temporary upstream proposal for the second batch of `M2c residue` of the [Q3 coverage programme](../PLAN.md#q3-coverage-programme), drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Its entry profile is `test-data-v67`, batch Q3 M2c-1's exit, and its exit profile is `test-data-v68`. Three implementer dry runs reviewed it; the third found no blocker, and its wording fixes changed no gate. Batch Q3 M2c-1 [landed](../sources/inbound-test-data-generator.md#src-inbound-2026-12-09c) at `7baefc21bc2ad232647beecd6b7f9a10e37698b5`; there every refusal gate 1 names stands, and a copy of `QR28` without its keyed authored rules draws the refusals the table below names, as at `b627a4c1`. Once a12-dmkits accepts its handback, the durable facts move into their owners, and this file is deleted.
 
 ## Request
 
@@ -9,7 +9,7 @@ The owner, as a12-dmkits' owner, asks for one widening of `model analyze-computa
 | Member | Next refusal once the members above it are admitted | Admitted at `test-data-v68` |
 |---|---|---|
 | `keyedRules` | the whole-model `indexRoles`, no detail, every target of `QR28` and `R28_DM` refusing so at `test-data-v67` | authored rules whose keyed reads select a root or fixed index's one instance |
-| `frameRoots` | by the contract, first FC1b `joins`' `refused` `model`, the whole-model `indexRoles` with no detail, which a12-dmkits at `b627a4c1` does not draw for `QR28`; then, as at that pin, `computationConstruct`, detail `<target>: outside-row read /Join/Refs/<field>` | a root whose only nomination is non-repeatable, and a root holding a one-sided frame join, each judged alone |
+| `frameRoots` | by the contract, first FC1b `joins`' `refused` `model`, the whole-model `indexRoles` with no detail, which a12-dmkits at `b627a4c1` and at `7baefc21` does not draw for `QR28`; then, as at both, `computationConstruct`, detail `<target>: outside-row read /Join/Refs/<field>` | a root whose only nomination is non-repeatable, and a root holding a one-sided frame join, each judged alone |
 | `computedLevels` | `computationConstruct`, detail `<target>: outside-row read /Join/Lines/Slots/Total`, and then FC1b `joins`' `placement` refusal of a target outside the pair reading a joined computed operand | a two-level star over a Number field another admitted table computes, a joined one included |
 
 ## The contract, by pointer
