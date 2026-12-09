@@ -100,4 +100,29 @@ example : (do
       shape true [false, true] false false false, shape true [true] false false false])] := by
   native_decide
 
+/-- The answers of `XTS`, the status table reading a copy's target `XT` by `FieldFilled(XT)` and then
+`FieldNotFilled(XT)`, with no common precondition, from its own value alone: 2 selects the first, 1 the second,
+and no value is a poisoned first read, since the two reads leave no clean gap over a target the copy does not
+make invalid. -/
+private def statusAnswers (all : List (List ComputedOutcome)) (target : String) : Answers :=
+  let states := all.map fun os =>
+    match (os.find? (·.pointer == s!"Probe/{target}S")).map (·.outcome) with
+    | some "value 2" => [PreconditionState.knownTrue, .fallsThrough]
+    | some "value 1" => [.fallsThrough, .knownTrue]
+    | _ => [.poisoned, .poisoned]
+  { guarded := true
+    selected := [states.any (scan · == .selects 1), states.any (scan · == .selects 2)]
+    overlap := states.any (·.all (· == .knownTrue))
+    gap := states.any (scan · == .noSelection)
+    aborts := states.any (scan · == .aborts) }
+
+/-- A table reading an Enumeration copy's target reads a label or an undeclared text copied into it as an
+invalid computed target, so its first read is poisoned and its scan aborts, while the copy's own scan does not. -/
+example : (do
+    let rs ← runs
+    let r ← rs.lookup "QEnumCp"
+    pure [statusAnswers r.searched "EkT", statusAnswers r.searched "FgT"]) ==
+    some (List.replicate 2 (shape true [true, true] false false true)) := by
+  native_decide
+
 end A12Kernel.Dm.ComputationTableResidueLocks

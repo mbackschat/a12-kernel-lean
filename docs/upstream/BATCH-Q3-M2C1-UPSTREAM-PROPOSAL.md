@@ -8,10 +8,10 @@ The owner, as a12-dmkits' owner, asks for one widening of `model analyze-computa
 
 | Member | Refused at `test-data-v66` as | Admitted at `test-data-v67` |
 |---|---|---|
-| `filteredMore` | `computationConstruct`, detail `<target>: row-ranging star beside another field-list operand at <path>` | `MoreThanOneFieldFilled` over one filtered star and one unstarred operand, in either order |
-| `groupLists` | `computationConstruct`, detail `filteredGroupQuantifier`, `row-ranging star <path>` or `row-ranging star beside another field-list operand at <path>` | eleven field and group quantifier forms over a fixed group or one or two group stars beside a filtered or plain field star |
-| `enumCopies` | `computationConstruct`, detail `indexRoles` or `row-ranging star <path>` | a keyed String read and `FirstFilledValue` of a String star copied into a suppressed Enumeration target |
-| `joins` | `computationConstruct`, detail `outside-row read <path>` or `indexRoles` | nominations on several roots judged root by root, a Number-keyed pair, and a group keyed by a non-key String field of the partner |
+| `filteredMore` | `computationConstruct`, detail `<target>: row-ranging star beside another field-list operand at <path>` | `MoreThanOneFieldFilled` over one filtered star and one unstarred operand, in either order, without FC1b `lists`' `alone` condition |
+| `groupLists` | `computationConstruct`, detail `<target>: filteredGroupQuantifier`, `<target>: row-ranging star <path>` or `<target>: row-ranging star beside another field-list operand at <path>` | eleven field and group quantifier forms over a fixed group or one or two group stars beside a filtered or plain field star |
+| `enumCopies` | `computationConstruct`, detail `<target>: indexRoles` or `<target>: row-ranging star <path>` | a keyed String read and `FirstFilledValue` of a String star copied into a suppressed Enumeration target |
+| `joins` | `computationConstruct`, detail `<target>: outside-row read <path>` or `<target>: indexRoles` | nominations on several roots judged root by root, a Number-keyed pair, and a group keyed by a non-key String field of the partner |
 
 ## The contract, by pointer
 
@@ -21,6 +21,7 @@ The owner, as a12-dmkits' owner, asks for one widening of `model analyze-computa
 | The expected answers of the control models | that section's `controls` table | gate 2 |
 | The group-list reading | its `reading`'s `groupLists`, with [spec/02 A.4.9](../../spec/02-logic-and-formal-errors.md#a49-static-admission-of-group-and-field-slot-operands) | gate 2's `QGrpList` answers and gate 3 |
 | Number keys pairing by value | its `reading`'s `joins`, with [spec/09 §5.4](../../spec/09-computations.md#54-parallel-joins) | gate 2's `QJoinMix` answers and gate 3 |
+| A table reading an errored Enumeration copy | its `reading`'s `enumCopies`, with [spec/09 §3.2](../../spec/09-computations.md#32-an-invalidity-clear-poisons) | gate 2's `EkTS` and `FgTS` answers |
 
 ## Responsibilities
 
@@ -34,7 +35,7 @@ The owner, as a12-dmkits' owner, asks for one widening of `model analyze-computa
 Models are named relative to `evidence/kernel-31.3.1/captures/` at the a12-kernel-lean revision the request is sent at. No call takes `--callbacks`.
 
 1. **Admission.** At zero budget:
-   - each target of the three models in `q3-m2c-2026-12-09/` answers no question `unsupported`; at `test-data-v66`, each target the `controls` table lists refuses under the member it controls, and so does each probe holding its refused form;
+   - each target of the three models in `q3-m2c-2026-12-09/` answers no question `unsupported`; at `test-data-v66`, each target the `controls` table lists refuses with its member's refusal, `EkTS` and `FgTS` with the refusal of the copy they read, and so does each probe holding or reading a refused form;
    - each target of these models answers no question `unsupported`, each refused at `test-data-v66`: the six `FiltMoreKeep…` targets of `fc1b-table-star-lists-2026-11-17/QStarLists` under `filteredMore`; the eleven of `fc7-group-list-composition-2026-11-16/model` and the three of `fc7-group-list-empty-row-2026-11-16/model` under `groupLists`; `/Form/OutE` and `/Form/OutG` of `suppressed-enum-calculation-shapes-2026-11-07/SC8R_DM` under `enumCopies`; and the ten of `k22-joined-computations-2026-10-24/K22j_DM` under `joins`;
    - these keep each `test-data-v66` refusal byte for byte:
      - `baseYear outside 1 to 9999` in the 25 models `unrunnable` or `storedYearless` reaches: `fc2-base-year-bounds-2026-11-14/` `BY_m1` and `BY_z`; `fc2b-base-year-carriers-2026-11-18/` `BB_Yld`, `BB_Yldout`, `BB_Ym1`, `BB_Ymax`, `BB_Ymin`, `BB_Ymsok`, `BB_Ymsout`, `BB_Yn5`, `BB_Ynld`, `BB_Ynldout`, `BB_Ynms`, `BB_Ynmsin`, `BB_Ynmsout` and `BB_Yz`; `fc2b-base-year-reads-2026-11-18/` `BM_Yfar`, `BM_Ym1`, `BM_Yn5`, `BS_Yfar`, `BS_Ym1` and `BS_Ymsok`; and `fc2c-stored-yearless-readers-2026-12-05/` `SY_big`, `SY_top` and `SY_z`, whose row-ranging star targets keep theirs too;
