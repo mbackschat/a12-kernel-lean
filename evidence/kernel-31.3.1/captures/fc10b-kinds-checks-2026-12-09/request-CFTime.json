@@ -1,0 +1,715 @@
+{
+ "model": "CFTime.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "dup-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "K": "10:00:00",
+       "Qty": 1
+      },
+      {
+       "K": "10:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "dup-k",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "K": "10:00:00",
+       "Qty": 1
+      },
+      {
+       "K": "10:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    }
+   ]
+  },
+  {
+   "name": "dup-kq",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "K": "10:00:00",
+       "Qty": 1
+      },
+      {
+       "K": "10:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "dup-g",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "K": "10:00:00",
+       "Qty": 1
+      },
+      {
+       "K": "10:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows"
+    }
+   ]
+  },
+  {
+   "name": "dup-r1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "K": "10:00:00",
+       "Qty": 1
+      },
+      {
+       "K": "10:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "dup-r2",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "K": "10:00:00",
+       "Qty": 1
+      },
+      {
+       "K": "10:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "dup-r12",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "K": "10:00:00",
+       "Qty": 1
+      },
+      {
+       "K": "10:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ea-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "Qty": 1
+      },
+      {
+       "K": "10:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "ea-k",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "Qty": 1
+      },
+      {
+       "K": "10:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    }
+   ]
+  },
+  {
+   "name": "ea-kq",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "Qty": 1
+      },
+      {
+       "K": "10:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "ea-g",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "Qty": 1
+      },
+      {
+       "K": "10:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows"
+    }
+   ]
+  },
+  {
+   "name": "ea-r1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "Qty": 1
+      },
+      {
+       "K": "10:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ea-r2",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "Qty": 1
+      },
+      {
+       "K": "10:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ea-r12",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "Qty": 1
+      },
+      {
+       "K": "10:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "xb-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "K": "x",
+       "Qty": 1
+      },
+      {
+       "K": "11:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "xb-k",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "K": "x",
+       "Qty": 1
+      },
+      {
+       "K": "11:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    }
+   ]
+  },
+  {
+   "name": "xb-kq",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "K": "x",
+       "Qty": 1
+      },
+      {
+       "K": "11:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "xb-g",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "K": "x",
+       "Qty": 1
+      },
+      {
+       "K": "11:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows"
+    }
+   ]
+  },
+  {
+   "name": "xb-r1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "K": "x",
+       "Qty": 1
+      },
+      {
+       "K": "11:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "xb-r2",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "K": "x",
+       "Qty": 1
+      },
+      {
+       "K": "11:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "xb-r12",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "K": "x",
+       "Qty": 1
+      },
+      {
+       "K": "11:00:00",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "model": "CFixed.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "eK-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Box": {
+      "Amt": 1
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "eK-k",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Box": {
+      "Amt": 1
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Box/K"
+    }
+   ]
+  },
+  {
+   "name": "eK-q",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Box": {
+      "Amt": 1
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Box/Amt"
+    }
+   ]
+  },
+  {
+   "name": "eK-kq",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Box": {
+      "Amt": 1
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Box/K"
+    },
+    {
+     "path": "/P/Box/Amt"
+    }
+   ]
+  },
+  {
+   "name": "eK-g",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Box": {
+      "Amt": 1
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Box"
+    }
+   ]
+  }
+ ]
+}

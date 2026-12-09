@@ -151,4 +151,85 @@ example : controls.all fun (_, c) => (partialMessages c.model c.request c.artifa
     rows.all fun (_, lean, kernel) => lean == kernel := by
   native_decide
 
+/-! The [generated-check controls](../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/MANIFEST.sha256)
+reuse the forcing models with a duplicated key (`dup`, and `lz` spelling one Number value two ways), an empty key
+before a match (`ea`), a malformed key before a miss (`xb`), and a fixed group holding content beside an empty key
+(`eK`). They separate where `uniqueIndex`, `mandatoryField` and a key's formal finding fire under a partial call,
+which the forcing verdicts cannot, since a decided selection already rejects there. -/
+
+private def checks : List (String × Capture) := [
+  ("CFBool",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/CFBool.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/request-CFBool.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/artifact-CFBool.json" }),
+  ("CFConfirm",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/CFConfirm.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/request-CFConfirm.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/artifact-CFConfirm.json" }),
+  ("CFCustom",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/CFCustom.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/request-CFCustom.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/artifact-CFCustom.json" }),
+  ("CFDate",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/CFDate.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/request-CFDate.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/artifact-CFDate.json" }),
+  ("CFDateTime",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/CFDateTime.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/request-CFDateTime.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/artifact-CFDateTime.json" }),
+  ("CFEnum",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/CFEnum.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/request-CFEnum.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/artifact-CFEnum.json" }),
+  ("CFFrag",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/CFFrag.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/request-CFFrag.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/artifact-CFFrag.json" }),
+  ("CFNum",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/CFNum.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/request-CFNum.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/artifact-CFNum.json" }),
+  ("CFNumLz",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/CFNumLz.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/request-CFNumLz.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/artifact-CFNumLz.json" }),
+  ("CFRange",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/CFRange.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/request-CFRange.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/artifact-CFRange.json" }),
+  ("CFTime",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/CFTime.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/request-CFTime.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/artifact-CFTime.json" }),
+  ("CFixed",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/CFixed.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/request-CFixed.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-kinds-checks-2026-12-09/artifact-CFixed.json" })]
+
+/-- Lean's partial acceptance agrees with the Kernel's on every generated-check row. -/
+example : checks.map (fun (name, c) => (name, acceptedPartial c.model c.request c.artifact)) = [
+    ("CFBool", ["dup-v", "ea-v"]),
+    ("CFConfirm", ["dup-v", "ea-v"]),
+    ("CFCustom", ["dup-v", "ea-v", "xb-v", "xb-r2"]),
+    ("CFDate", ["dup-v", "ea-v", "xb-v", "xb-r2"]),
+    ("CFDateTime", ["dup-v", "ea-v", "xb-v", "xb-r2"]),
+    ("CFEnum", ["dup-v", "ea-v", "xb-v", "xb-r2"]),
+    ("CFFrag", ["dup-v", "ea-v", "xb-v", "xb-r2"]),
+    ("CFNum", ["dup-v", "ea-v", "xb-v", "xb-r2"]),
+    ("CFNumLz", ["dup-v", "ea-v", "xb-v", "xb-r2", "lz-v"]),
+    ("CFRange", ["dup-v", "ea-v", "xb-v", "xb-r2"]),
+    ("CFTime", ["dup-v", "ea-v", "xb-v", "xb-r2"]),
+    ("CFixed", ["eK-v", "eK-k", "eK-q"])].map
+    (fun (name, rows) => (name, some rows)) := by
+  native_decide
+
+/-- Every generated-check row's rule messages and generated findings agree with the Kernel's, and the Kernel reports
+a generated finding on some row of each control, so the agreement holds over present findings. -/
+example : checks.all fun (_, c) =>
+    (partialMessages c.model c.request c.artifact).any (·.all fun (_, lean, kernel) => lean == kernel) &&
+    (partialGeneratedFindings c.model c.request c.artifact).any fun rows =>
+      rows.all (fun (_, lean, kernel) => lean == kernel) && rows.any fun (_, _, kernel) => !kernel.isEmpty := by
+  native_decide
+
 end A12Kernel.Dm.PartialKeyedKindLocks
