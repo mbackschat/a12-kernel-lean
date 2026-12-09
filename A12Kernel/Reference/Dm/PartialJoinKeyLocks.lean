@@ -141,4 +141,51 @@ example : controls.all fun (_, c) => (partialMessages c.model c.request c.artifa
     rows.all fun (_, lean, kernel) => lean == kernel := by
   native_decide
 
+/-! The [generated-check controls](../../../evidence/kernel-31.3.1/captures/fc10b-join-keys-checks-2026-12-09/MANIFEST.sha256) reuse the forcing pair over String, Number, Number allowing leading zeros, Enumeration, Date and custom keys, with one side's key duplicated (`dupD`, `dupS`, and `lzS` spelling one Number value two ways), empty (`eaD`, `eaS`) or malformed (`xaD`, `xaS`) beside a matching row. A duplicated key takes its rows out of the join, so full validation reports only `uniqueIndex`, while a call covering only the first rows sees no duplicate and decides the join; an empty or malformed key's row never pairs, the join deciding over the clean rows once the partner's keys are covered. They separate where each side's `uniqueIndex`, `mandatoryField` and formal findings fire under a partial call, which the forcing verdicts cannot ([checkpoint](../../../docs/sources/fc10b-partial-probes.md#src-fc10b-join-keys-checks)). -/
+
+private def checks : List (String × Capture) := [
+  ("CJCustom",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-join-keys-checks-2026-12-09/CJCustom.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-join-keys-checks-2026-12-09/request-CJCustom.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-join-keys-checks-2026-12-09/artifact-CJCustom.json" }),
+  ("CJDate",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-join-keys-checks-2026-12-09/CJDate.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-join-keys-checks-2026-12-09/request-CJDate.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-join-keys-checks-2026-12-09/artifact-CJDate.json" }),
+  ("CJEnum",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-join-keys-checks-2026-12-09/CJEnum.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-join-keys-checks-2026-12-09/request-CJEnum.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-join-keys-checks-2026-12-09/artifact-CJEnum.json" }),
+  ("CJNum",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-join-keys-checks-2026-12-09/CJNum.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-join-keys-checks-2026-12-09/request-CJNum.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-join-keys-checks-2026-12-09/artifact-CJNum.json" }),
+  ("CJNumLz",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-join-keys-checks-2026-12-09/CJNumLz.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-join-keys-checks-2026-12-09/request-CJNumLz.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-join-keys-checks-2026-12-09/artifact-CJNumLz.json" }),
+  ("CJStr",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-join-keys-checks-2026-12-09/CJStr.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-join-keys-checks-2026-12-09/request-CJStr.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-join-keys-checks-2026-12-09/artifact-CJStr.json" })]
+
+/-- Lean's partial acceptance agrees with the Kernel's on every generated-check row. -/
+example : checks.map (fun (name, c) => (name, acceptedPartial c.model c.request c.artifact)) = [
+    ("CJCustom", ["dupD-noDD", "dupS-noSD", "eaD-noDD", "eaS-noSD", "xaD-noDD", "xaS-noSD"]),
+    ("CJDate", ["dupD-noDD", "dupS-noSD", "eaD-noDD", "eaS-noSD", "xaD-noDD", "xaS-noSD"]),
+    ("CJEnum", ["dupD-noDD", "dupS-noSD", "eaD-noDD", "eaS-noSD", "xaD-noDD", "xaS-noSD"]),
+    ("CJNum", ["dupD-noDD", "dupS-noSD", "eaD-noDD", "eaS-noSD", "xaD-noDD", "xaS-noSD"]),
+    ("CJNumLz", ["dupD-noDD", "dupS-noSD", "eaD-noDD", "eaS-noSD", "xaD-noDD", "xaS-noSD", "lzS-noSD"]),
+    ("CJStr", ["dupD-noDD", "dupS-noSD", "eaD-noDD", "eaS-noSD"])].map
+    (fun (name, rows) => (name, some rows)) := by
+  native_decide
+
+/-- Every generated-check row's rule messages and generated findings agree with the Kernel's, and the Kernel reports
+a generated finding on some row of each control, so the agreement holds over present findings. -/
+example : checks.all fun (_, c) =>
+    (partialMessages c.model c.request c.artifact).any (·.all fun (_, lean, kernel) => lean == kernel) &&
+    (partialGeneratedFindings c.model c.request c.artifact).any fun rows =>
+      rows.all (fun (_, lean, kernel) => lean == kernel) && rows.any fun (_, _, kernel) => !kernel.isEmpty := by
+  native_decide
+
 end A12Kernel.Dm.PartialJoinKeyLocks
