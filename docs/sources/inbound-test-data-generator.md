@@ -47,6 +47,14 @@
 - `decisive`: at the landing, with the measurement checkout re-pinned there, the `--field` call over each of the 8 models FC12's fillability run found refused answers at zero budget, and four controls, `NCxThree`, `R28_DM` and two generator-refused models, keep their `test-data-v62` answers.
 - `waived`: default-budget runs over `BNested`, `LNest`, `NCxSum` and `over-limit-computation-target`'s model, and native, mutation and cumulative solver campaigns, waived at issue.
 
+<a id="src-fc10b-corpus-screen"></a>
+## FC10b corpus screen of 2026-12-09: Q2 under a relevant selection
+
+- `trigger`: the owner chose [FC10b](../PLAN.md#q2-full-coverage-programme) as the next programme on 2026-12-09, returning the relevant-selection calls FC12's `restricted` screen parked to the denominator; that screen's static scan overcounts.
+- `measured`: at a12-dmkits `b627a4c1cb3cff96cf59cf045d9cd0f4dda026e5`, `test-data-v66`, through the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, one zero-budget `generate-test-data` call per model FC12's 2026-12-08 screen admits, 2,404, under a relevant selection holding the model's first field as its instance path, every repeatable segment starred: 646 answer; `partialOutsideFragment` refuses 1,374, its detail naming an index field in 712, a rule in 429, a computation in 231 and nothing in 2; and the whole-model `indexRoles` refuses 280, `nestedRepetition` 65, `contentFreeRepeatableRoot` 38 and `relativeRequiredness` 1, each a model the full call admits.
+- `mechanism`: read in a12-dmkits' source at `7baefc21bc2ad232647beecd6b7f9a10e37698b5` with `git` only, not measured: each Q2 full-call widening since `test-data-v55` answers a partial call with its predecessor's refusal, as each such contract's `partialOutsideFragment` clause states, so a model admitted only by a later widening draws an earlier whole-model refusal under a selection; whether every one of the 384 does so for that reason is **unverified**.
+- `census`: a regular-expression scan, approximate, of the 1,758 refused models: 1,246 hold an index nomination, 742 an unfiltered rule declared in a repeatable group, 350 a computation and 188 nested repetition, most several of these.
+
 <a id="src-fc12-corpus-screen"></a>
 ## FC12 corpus screens of 2026-12-07 and 2026-12-08: the Q2 `finish` measurement
 
