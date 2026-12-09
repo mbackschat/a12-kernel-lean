@@ -9,7 +9,7 @@ The owner, as a12-dmkits' owner, asks for one widening of `model analyze-computa
 | Member | Next refusal once the members above it are admitted | Admitted at `test-data-v68` |
 |---|---|---|
 | `keyedRules` | the whole-model `indexRoles`, no detail, every target of `QR28` and `R28_DM` refusing so at `test-data-v67` | authored rules whose keyed reads select a root or fixed index's one instance |
-| `frameRoots` | `computationConstruct`, detail `<target>: outside-row read /Join/Refs/<field>` | a root whose only nomination is non-repeatable, and a root holding a one-sided frame join, each judged alone |
+| `frameRoots` | `computationConstruct`, detail `<target>: outside-row read /Join/Refs/<field>`; by the contract, FC1b `joins`' whole-model `model` refusal too, which a12-dmkits at `b627a4c1` does not draw for `QR28` | a root whose only nomination is non-repeatable, and a root holding a one-sided frame join, each judged alone |
 | `computedLevels` | `computationConstruct`, detail `<target>: outside-row read /Join/Lines/Slots/Total`, and then FC1b `joins`' `placement` refusal of a target outside the pair reading a joined computed operand | a two-level star over a Number field another admitted table computes, a joined one included |
 
 ## The contract, by pointer
