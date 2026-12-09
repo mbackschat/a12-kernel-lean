@@ -714,6 +714,17 @@
    }
   },
   {
+   "name": "ix:root-neg",
+   "documentInline": {
+    "IxRoot": {
+     "RootKey": "X",
+     "Cover": {
+      "CAmt": -1
+     }
+    }
+   }
+  },
+  {
    "name": "ix:fix-X",
    "documentInline": {
     "IxFix": {
