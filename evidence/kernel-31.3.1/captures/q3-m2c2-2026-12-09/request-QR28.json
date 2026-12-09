@@ -1,0 +1,783 @@
+{
+ "model": "QR28.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "join:rootMissing",
+   "documentInline": {}
+  },
+  {
+   "name": "join:empty",
+   "documentInline": {
+    "Join": {}
+   }
+  },
+  {
+   "name": "join:Lines=[{\"Slots\":[{\"Key\":\"a\"}]}]",
+   "documentInline": {
+    "Join": {
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "join:Lines=[{\"Slots\":[{\"Key\":\"a\"},{\"Key\":\"b\"}]},{\"Slots\":[{\"Key\":\"b\"}]}]",
+   "documentInline": {
+    "Join": {
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "a"
+        },
+        {
+         "Key": "b"
+        }
+       ]
+      },
+      {
+       "Slots": [
+        {
+         "Key": "b"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "join:Lines=[{}]",
+   "documentInline": {
+    "Join": {
+     "Lines": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "join:Lines=[{\"Slots\":[{\"Key\":\"c\"}]}]",
+   "documentInline": {
+    "Join": {
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "c"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "join:Refs=[{\"Key\":\"a\",\"Amount\":7,\"Name\":\"n\",\"On\":\"2026-01-20\",\"Kind\":\"A\"}]",
+   "documentInline": {
+    "Join": {
+     "Refs": [
+      {
+       "Key": "a",
+       "Amount": 7,
+       "Name": "n",
+       "On": "2026-01-20",
+       "Kind": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "join:Refs=[{\"Key\":\"a\",\"Amount\":7,\"Name\":\"n\",\"On\":\"2026-01-20\",\"Kind\":\"A\"}],Lines=[{\"Slots\":[{\"Key\":\"a\"}]}]",
+   "documentInline": {
+    "Join": {
+     "Refs": [
+      {
+       "Key": "a",
+       "Amount": 7,
+       "Name": "n",
+       "On": "2026-01-20",
+       "Kind": "A"
+      }
+     ],
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "join:Refs=[{\"Key\":\"a\",\"Amount\":7,\"Name\":\"n\",\"On\":\"2026-01-20\",\"Kind\":\"A\"}],Lines=[{\"Slots\":[{\"Key\":\"a\"},{\"Key\":\"b\"}]},{\"Slots\":[{\"Key\":\"b\"}]}]",
+   "documentInline": {
+    "Join": {
+     "Refs": [
+      {
+       "Key": "a",
+       "Amount": 7,
+       "Name": "n",
+       "On": "2026-01-20",
+       "Kind": "A"
+      }
+     ],
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "a"
+        },
+        {
+         "Key": "b"
+        }
+       ]
+      },
+      {
+       "Slots": [
+        {
+         "Key": "b"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "join:Refs=[{\"Key\":\"a\",\"Amount\":7,\"Name\":\"n\",\"On\":\"2026-01-20\",\"Kind\":\"A\"}],Lines=[{}]",
+   "documentInline": {
+    "Join": {
+     "Refs": [
+      {
+       "Key": "a",
+       "Amount": 7,
+       "Name": "n",
+       "On": "2026-01-20",
+       "Kind": "A"
+      }
+     ],
+     "Lines": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "join:Refs=[{\"Key\":\"a\",\"Amount\":7,\"Name\":\"n\",\"On\":\"2026-01-20\",\"Kind\":\"A\"}],Lines=[{\"Slots\":[{\"Key\":\"c\"}]}]",
+   "documentInline": {
+    "Join": {
+     "Refs": [
+      {
+       "Key": "a",
+       "Amount": 7,
+       "Name": "n",
+       "On": "2026-01-20",
+       "Kind": "A"
+      }
+     ],
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "c"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "join:Refs=[{\"Key\":\"b\",\"Amount\":1,\"Name\":\"m\",\"On\":\"2026-01-05\",\"Kind\":\"B\"}]",
+   "documentInline": {
+    "Join": {
+     "Refs": [
+      {
+       "Key": "b",
+       "Amount": 1,
+       "Name": "m",
+       "On": "2026-01-05",
+       "Kind": "B"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "join:Refs=[{\"Key\":\"b\",\"Amount\":1,\"Name\":\"m\",\"On\":\"2026-01-05\",\"Kind\":\"B\"}],Lines=[{\"Slots\":[{\"Key\":\"a\"}]}]",
+   "documentInline": {
+    "Join": {
+     "Refs": [
+      {
+       "Key": "b",
+       "Amount": 1,
+       "Name": "m",
+       "On": "2026-01-05",
+       "Kind": "B"
+      }
+     ],
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "join:Refs=[{\"Key\":\"b\",\"Amount\":1,\"Name\":\"m\",\"On\":\"2026-01-05\",\"Kind\":\"B\"}],Lines=[{\"Slots\":[{\"Key\":\"a\"},{\"Key\":\"b\"}]},{\"Slots\":[{\"Key\":\"b\"}]}]",
+   "documentInline": {
+    "Join": {
+     "Refs": [
+      {
+       "Key": "b",
+       "Amount": 1,
+       "Name": "m",
+       "On": "2026-01-05",
+       "Kind": "B"
+      }
+     ],
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "a"
+        },
+        {
+         "Key": "b"
+        }
+       ]
+      },
+      {
+       "Slots": [
+        {
+         "Key": "b"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "join:Refs=[{\"Key\":\"b\",\"Amount\":1,\"Name\":\"m\",\"On\":\"2026-01-05\",\"Kind\":\"B\"}],Lines=[{}]",
+   "documentInline": {
+    "Join": {
+     "Refs": [
+      {
+       "Key": "b",
+       "Amount": 1,
+       "Name": "m",
+       "On": "2026-01-05",
+       "Kind": "B"
+      }
+     ],
+     "Lines": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "join:Refs=[{\"Key\":\"b\",\"Amount\":1,\"Name\":\"m\",\"On\":\"2026-01-05\",\"Kind\":\"B\"}],Lines=[{\"Slots\":[{\"Key\":\"c\"}]}]",
+   "documentInline": {
+    "Join": {
+     "Refs": [
+      {
+       "Key": "b",
+       "Amount": 1,
+       "Name": "m",
+       "On": "2026-01-05",
+       "Kind": "B"
+      }
+     ],
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "c"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "join:Refs=[{\"Key\":\"a\",\"Amount\":7,\"Name\":\"n\",\"On\":\"2026-01-20\",\"Kind\":\"A\"},{\"Key\":\"b\",\"Amount\":1,\"Name\":\"m\",\"On\":\"2026-01-05\",\"Kind\":\"B\"}]",
+   "documentInline": {
+    "Join": {
+     "Refs": [
+      {
+       "Key": "a",
+       "Amount": 7,
+       "Name": "n",
+       "On": "2026-01-20",
+       "Kind": "A"
+      },
+      {
+       "Key": "b",
+       "Amount": 1,
+       "Name": "m",
+       "On": "2026-01-05",
+       "Kind": "B"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "join:Refs=[{\"Key\":\"a\",\"Amount\":7,\"Name\":\"n\",\"On\":\"2026-01-20\",\"Kind\":\"A\"},{\"Key\":\"b\",\"Amount\":1,\"Name\":\"m\",\"On\":\"2026-01-05\",\"Kind\":\"B\"}],Lines=[{\"Slots\":[{\"Key\":\"a\"}]}]",
+   "documentInline": {
+    "Join": {
+     "Refs": [
+      {
+       "Key": "a",
+       "Amount": 7,
+       "Name": "n",
+       "On": "2026-01-20",
+       "Kind": "A"
+      },
+      {
+       "Key": "b",
+       "Amount": 1,
+       "Name": "m",
+       "On": "2026-01-05",
+       "Kind": "B"
+      }
+     ],
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "join:Refs=[{\"Key\":\"a\",\"Amount\":7,\"Name\":\"n\",\"On\":\"2026-01-20\",\"Kind\":\"A\"},{\"Key\":\"b\",\"Amount\":1,\"Name\":\"m\",\"On\":\"2026-01-05\",\"Kind\":\"B\"}],Lines=[{\"Slots\":[{\"Key\":\"a\"},{\"Key\":\"b\"}]},{\"Slots\":[{\"Key\":\"b\"}]}]",
+   "documentInline": {
+    "Join": {
+     "Refs": [
+      {
+       "Key": "a",
+       "Amount": 7,
+       "Name": "n",
+       "On": "2026-01-20",
+       "Kind": "A"
+      },
+      {
+       "Key": "b",
+       "Amount": 1,
+       "Name": "m",
+       "On": "2026-01-05",
+       "Kind": "B"
+      }
+     ],
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "a"
+        },
+        {
+         "Key": "b"
+        }
+       ]
+      },
+      {
+       "Slots": [
+        {
+         "Key": "b"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "join:Refs=[{\"Key\":\"a\",\"Amount\":7,\"Name\":\"n\",\"On\":\"2026-01-20\",\"Kind\":\"A\"},{\"Key\":\"b\",\"Amount\":1,\"Name\":\"m\",\"On\":\"2026-01-05\",\"Kind\":\"B\"}],Lines=[{}]",
+   "documentInline": {
+    "Join": {
+     "Refs": [
+      {
+       "Key": "a",
+       "Amount": 7,
+       "Name": "n",
+       "On": "2026-01-20",
+       "Kind": "A"
+      },
+      {
+       "Key": "b",
+       "Amount": 1,
+       "Name": "m",
+       "On": "2026-01-05",
+       "Kind": "B"
+      }
+     ],
+     "Lines": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "join:Refs=[{\"Key\":\"a\",\"Amount\":7,\"Name\":\"n\",\"On\":\"2026-01-20\",\"Kind\":\"A\"},{\"Key\":\"b\",\"Amount\":1,\"Name\":\"m\",\"On\":\"2026-01-05\",\"Kind\":\"B\"}],Lines=[{\"Slots\":[{\"Key\":\"c\"}]}]",
+   "documentInline": {
+    "Join": {
+     "Refs": [
+      {
+       "Key": "a",
+       "Amount": 7,
+       "Name": "n",
+       "On": "2026-01-20",
+       "Kind": "A"
+      },
+      {
+       "Key": "b",
+       "Amount": 1,
+       "Name": "m",
+       "On": "2026-01-05",
+       "Kind": "B"
+      }
+     ],
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "c"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "hold:empty",
+   "documentInline": {
+    "Hold": {}
+   }
+  },
+  {
+   "name": "hold:Plain={\"PKey\":7}",
+   "documentInline": {
+    "Hold": {
+     "Plain": {
+      "PKey": 7
+     }
+    }
+   }
+  },
+  {
+   "name": "hold:Plain={\"PAlt\":3}",
+   "documentInline": {
+    "Hold": {
+     "Plain": {
+      "PAlt": 3
+     }
+    }
+   }
+  },
+  {
+   "name": "hold:Holder={\"HKey\":7}",
+   "documentInline": {
+    "Hold": {
+     "Holder": {
+      "HKey": 7
+     }
+    }
+   }
+  },
+  {
+   "name": "hold:Holder={\"HKey\":7},Plain={\"PKey\":7}",
+   "documentInline": {
+    "Hold": {
+     "Holder": {
+      "HKey": 7
+     },
+     "Plain": {
+      "PKey": 7
+     }
+    }
+   }
+  },
+  {
+   "name": "hold:Holder={\"HKey\":7},Plain={\"PAlt\":3}",
+   "documentInline": {
+    "Hold": {
+     "Holder": {
+      "HKey": 7
+     },
+     "Plain": {
+      "PAlt": 3
+     }
+    }
+   }
+  },
+  {
+   "name": "hold:Holder={\"HAlt\":7}",
+   "documentInline": {
+    "Hold": {
+     "Holder": {
+      "HAlt": 7
+     }
+    }
+   }
+  },
+  {
+   "name": "hold:Holder={\"HAlt\":7},Plain={\"PKey\":7}",
+   "documentInline": {
+    "Hold": {
+     "Holder": {
+      "HAlt": 7
+     },
+     "Plain": {
+      "PKey": 7
+     }
+    }
+   }
+  },
+  {
+   "name": "hold:Holder={\"HAlt\":7},Plain={\"PAlt\":3}",
+   "documentInline": {
+    "Hold": {
+     "Holder": {
+      "HAlt": 7
+     },
+     "Plain": {
+      "PAlt": 3
+     }
+    }
+   }
+  },
+  {
+   "name": "hold:Holder={\"HKey\":1,\"HAlt\":9}",
+   "documentInline": {
+    "Hold": {
+     "Holder": {
+      "HKey": 1,
+      "HAlt": 9
+     }
+    }
+   }
+  },
+  {
+   "name": "hold:Holder={\"HKey\":1,\"HAlt\":9},Plain={\"PKey\":7}",
+   "documentInline": {
+    "Hold": {
+     "Holder": {
+      "HKey": 1,
+      "HAlt": 9
+     },
+     "Plain": {
+      "PKey": 7
+     }
+    }
+   }
+  },
+  {
+   "name": "hold:Holder={\"HKey\":1,\"HAlt\":9},Plain={\"PAlt\":3}",
+   "documentInline": {
+    "Hold": {
+     "Holder": {
+      "HKey": 1,
+      "HAlt": 9
+     },
+     "Plain": {
+      "PAlt": 3
+     }
+    }
+   }
+  },
+  {
+   "name": "hold:Holder={\"HText\":\"t\"}",
+   "documentInline": {
+    "Hold": {
+     "Holder": {
+      "HText": "t"
+     }
+    }
+   }
+  },
+  {
+   "name": "hold:Holder={\"HText\":\"t\"},Plain={\"PKey\":7}",
+   "documentInline": {
+    "Hold": {
+     "Holder": {
+      "HText": "t"
+     },
+     "Plain": {
+      "PKey": 7
+     }
+    }
+   }
+  },
+  {
+   "name": "hold:Holder={\"HText\":\"t\"},Plain={\"PAlt\":3}",
+   "documentInline": {
+    "Hold": {
+     "Holder": {
+      "HText": "t"
+     },
+     "Plain": {
+      "PAlt": 3
+     }
+    }
+   }
+  },
+  {
+   "name": "ix:root-X",
+   "documentInline": {
+    "IxRoot": {
+     "RootKey": "X",
+     "Note": "n",
+     "Cover": {
+      "CAmt": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "ix:root-Y",
+   "documentInline": {
+    "IxRoot": {
+     "RootKey": "Y",
+     "Note": "n",
+     "Cover": {
+      "CAmt": 1,
+      "Reps": [
+       {
+        "RAmt": 2,
+        "RLab": "l"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "ix:root-nonote",
+   "documentInline": {
+    "IxRoot": {
+     "RootKey": "Y",
+     "Cover": {
+      "CAmt": 0
+     }
+    }
+   }
+  },
+  {
+   "name": "ix:root-amt",
+   "documentInline": {
+    "IxRoot": {
+     "RootKey": "X",
+     "Cover": {
+      "CAmt": 3
+     }
+    }
+   }
+  },
+  {
+   "name": "ix:root-bare",
+   "documentInline": {
+    "IxRoot": {
+     "RootKey": "X"
+    }
+   }
+  },
+  {
+   "name": "ix:fix-X",
+   "documentInline": {
+    "IxFix": {
+     "Note": "n",
+     "Cover": {
+      "CoverKey": "X",
+      "CAmt": 1,
+      "Reps": [
+       {
+        "RAmt": 1,
+        "RLab": "l"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "ix:fix-Y",
+   "documentInline": {
+    "IxFix": {
+     "Note": "n",
+     "Cover": {
+      "CoverKey": "Y",
+      "CAmt": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "ix:all",
+   "documentInline": {
+    "IxRoot": {
+     "RootKey": "Y",
+     "Cover": {
+      "CAmt": 0
+     }
+    },
+    "Join": {
+     "Refs": [
+      {
+       "Key": "a",
+       "Amount": 7,
+       "Name": "n",
+       "On": "2026-01-20",
+       "Kind": "A"
+      }
+     ],
+     "Lines": [
+      {
+       "Slots": [
+        {
+         "Key": "a"
+        }
+       ]
+      }
+     ]
+    },
+    "Hold": {
+     "Holder": {
+      "HKey": 7
+     }
+    }
+   }
+  }
+ ]
+}

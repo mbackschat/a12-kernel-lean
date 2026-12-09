@@ -309,7 +309,8 @@ def protectionConditions (step : CheckedParallelJoinedRowStep model) : List (Opt
     | _ => [alternative.precondition.map (·.protectionView)]
 
 /-- The reads of one joined instance: a field of a joined partner group at the row `partners` binds
-for it, read empty when it binds none, and every other field at the target row. -/
+for it, read empty when it binds none or binds an uninstantiated free row (`freeRowReadAt`), and every
+other field at the target row. -/
 def instanceContext (step : CheckedParallelJoinedRowStep model) (document : CheckedDocument model)
     (world : World) (partners : List (GroupPath × Env)) (target : Env) : ScalarComputationContext :=
   let base := (document.indexedComputationContextAt target).withWorld world
@@ -319,7 +320,7 @@ def instanceContext (step : CheckedParallelJoinedRowStep model) (document : Chec
     | .error _ => none
   { base with
     read := fun field => match placed field with
-      | some (some partner) => (document.computationContextAt partner).read field
+      | some (some partner) => document.freeRowReadAt partner field
       | some none => DocumentComputationReadBack.empty
       | none => base.read field
     storedText := fun field => match placed field with

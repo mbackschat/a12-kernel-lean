@@ -68,20 +68,28 @@ def ParallelNumericGuardContext.joinedScalar (context : ParallelNumericGuardCont
     ScalarComputationContext :=
   { read := context.joinedRead, world := context.ordinary.scalar.world }
 
-/-- The ordinary computation context at one row of `document`, with its own world: a target row, or a partner
-group's row, which is `CheckedDocument.keyOnlyEnvironment?`'s uninstantiated free row where the key matches
-none. A cell of a row the document does not instantiate reads clean empty, the account that free row takes,
-where the document's own read reports it malformed: a leaf keyed by a partner field would then poison where the
-Kernel reads a clean no-match ([Q3 M2 capture](../../docs/sources/fc1b-computation-table-probes.md#src-q3-m2-capture),
-`QJoinThree`'s `Jg`). Only a read already malformed consults the row inventory. -/
+/-- The computation read at one row of `document`: a target row, or a partner group's row, which is
+`CheckedDocument.keyOnlyEnvironment?`'s uninstantiated free row where the key matches none. A cell of a row the
+document does not instantiate reads clean empty, the account that free row takes, where the document's own read
+reports it malformed. Under that malformed read a guard leaf keyed by a partner field poisoned where the Kernel
+reads a clean no-match ([Q3 M2 capture](../../docs/sources/fc1b-computation-table-probes.md#src-q3-m2-capture),
+`QJoinThree`'s `Jg`), and so did a joined String, Date or Enumeration copy of an unmatched partner, which the
+Kernel clears for its readers ([Q3 M2c-2 capture](../../docs/sources/fc1b-computation-table-probes.md#src-q3-m2c2-capture),
+`QR28`'s `Sl` and `Sk`). Only a read already malformed consults the row inventory. -/
+def CheckedDocument.freeRowReadAt (document : CheckedDocument model) (environment : Env) (field : FieldId) :
+    CheckedCell :=
+  let cell := (document.computationContextAt environment).read field
+  if cell == malformedCheckedCell && !document.computationFillContext.rowsPresent environment field then
+    checkAdmittedRawCell .empty
+  else cell
+
+/-- The ordinary computation context at one row of `document`, with its own world, reading through
+`freeRowReadAt`. -/
 def CheckedDocument.parallelGuardContextAt (document : CheckedDocument model) (environment : Env) :
     NumericComputationEvaluationContext :=
   let reads := document.computationFillContext
   let scalar := document.computationContextAt environment
-  { scalar := { scalar with read := fun field =>
-      let cell := scalar.read field
-      if cell == malformedCheckedCell && !reads.rowsPresent environment field then checkAdmittedRawCell .empty
-      else cell }
+  { scalar := { scalar with read := document.freeRowReadAt environment }
     document := reads.document,
     outer := environment
     filterRead := reads.read, filterStoredText := reads.storedText, filterNumberText := reads.numberText

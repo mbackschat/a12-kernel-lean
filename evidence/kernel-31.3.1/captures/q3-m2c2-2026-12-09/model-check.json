@@ -1,0 +1,20 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "b627a4c1cb3cff96cf59cf045d9cd0f4dda026e5",
+   "state": "CLEAN"
+  },
+  "dmtool": "a12-dmkits 0.16.0\n  source: b627a4c1cb3cff96cf59cf045d9cd0f4dda026e5 (clean)\n  kernel: 31.3.1 (built) / 31.3.1 (runtime)\n  A12 Tools distribution: 2026.06-ext2\n  catalog verified against: 31.3.1\n  model version (reference): 29.8.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "QR28.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  }
+ ]
+}

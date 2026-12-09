@@ -145,7 +145,8 @@ Owner direction of 2026-12-08: Q3's `model analyze-computations` admits the clas
   - `split`: by owner direction of 2026-12-09, after a triage sized it at 1.5 to 2 times M2b, in two batches. M2c-1 takes `QStarLists`' filtered `MoreThanOneFieldFilled` pair, the FC7 group-list models' list quantifiers over a filtered or several stars, `SC8R_DM`'s two copies into an Enumeration, and `K22j_DM`, whose Number-keyed `/Jn` pair blocks every join of the model, as zero-budget calls on copies measured, and whose `Out06` guard is keyed by a non-key partner field. M2c-2 then takes `R28_DM`, whose whole-model `indexRoles` comes from its authored keyed reads over a root and a fixed index, as removing them measured, and whose `/Join` targets then refuse joins from rows two levels below the outer group.
   - `captured c`: on 2026-12-09, the [Q3 M2c-1 capture](sources/fc1b-computation-table-probes.md#src-q3-m2c-capture), three models, locked by [`ComputationTableResidueLocks`](../A12Kernel/Reference/Dm/ComputationTableResidueLocks.lean), for every M2c-1 model; `QStarLists` needs none.
   - `sent c`: M2c-1 on 2026-12-09 as `a12-kernel-lean-agent-20261209T113357Z-batch-q3-m2c1`, pinned at `1c4e62370a1c8f5ebbc62e4ed59dc560ffa78c45`, after two dry runs, the second without a blocker.
-  - `next`: accept M2c-1's handback and rescreen Q3 at `test-data-v67`; then capture, lock and send M2c-2.
+  - `captured c2`: on 2026-12-09, the [Q3 M2c-2 capture](sources/fc1b-computation-table-probes.md#src-q3-m2c2-capture), `QR28`, locked by the same module; it also fixed Lean's poisoned read of a nested join's unmatched String, Date and Enumeration copies.
+  - `next`: accept M2c-1's handback and rescreen Q3 at `test-data-v67`; meanwhile specify and dry-run M2c-2's contract, sent after that landing.
 
 <a id="interpreter-verification-checklist"></a>
 ## Interpreter verification checklist

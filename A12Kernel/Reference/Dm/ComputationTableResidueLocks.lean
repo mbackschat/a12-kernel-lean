@@ -11,10 +11,11 @@ public meta import A12Kernel.Reference.Dm.CaptureCodes
 
 /-! # The computation-table controls of Q3's residue models
 
-The [capture](../../../evidence/kernel-31.3.1/captures/q3-m2c-2026-12-09/MANIFEST.sha256) runs the
+The [first](../../../evidence/kernel-31.3.1/captures/q3-m2c-2026-12-09/MANIFEST.sha256) and
+[second](../../../evidence/kernel-31.3.1/captures/q3-m2c2-2026-12-09/MANIFEST.sha256) captures run the
 [control capture](../../../evidence/kernel-31.3.1/captures/q3-controls-2026-11-13)'s probe layout under UTC over
-three models the [remaining classes](ComputationTableRemainingClassesLocks.lean) leave, each table alone in what
-it refuses. Each table `X` computes `XT`; a table declared inside a row declares its probes there, as the
+four models the [remaining classes](ComputationTableRemainingClassesLocks.lean) leave, each refusing as the
+residue model it stands for. Each table `X` computes `XT`; a table declared inside a row declares its probes there, as the
 [completeness controls](ComputationTableCompletenessLocks.lean)' do:
 
 | Model | Table | Alternatives | What it separates |
@@ -23,8 +24,9 @@ it refuses. Each table `X` computes `XT`; a table declared inside a row declares
 | `QEnumCp` | `Ek`, `Fg` | `[A] > 5` → a keyed column copy or the first filled value of a star, `[A] > 0` → a literal, into an Enumeration under the suppressed enumeration gate | a literal-keyed String column copy and a String star copy into an Enumeration |
 | `QJoinMix` | `Sup/Jl`, `Sup/Jb` | `GroupFilled` of a group keyed by a partner field, `[Head] > 0`; `FieldFilled(Head)` → `[/Probe/Dem/Base] + [Head]` | a guard keyed by a non-key partner field inside a String-keyed join |
 | the same | `NA/Nw`, `NA/Nv` | `[/Jn/NB/W] > 5`, `[V] > 0`; `FieldFilled(V)` → `[/Jn/NB/W] + [V]` | a second root whose Number keys of scales 0 and 2 join by numeric value, `1` pairing with `1.00` |
+| `QR28` | `Lines/Slots/Sl`, `Lines/Slots/Sk`, `Gr`, `Ho`, `Ix` | `[Total] > 5`, `FieldFilled(TName)`; `[KindCopy] == "A"`, `DayFromDate(OnNext) > 5`; `[Grand] > 8`, `[Grand] > 5`; `[Out] > 5`, `[Out2] > 5`; `[Cover/CAmt] > 0`, `[Cover/CAmt] == 0` | `R28_DM` under UTC: authored keyed reads over a self-nominating root and a fixed nomination, beside a nested join's copies of each kind and their dependents, a two-level sum over a computed field and a fixed Number-keyed nomination |
 
-`QJoinMix`'s documents fill either root, never both. The documents Q3 searches are those full validation leaves
+`QR28`'s row tables read `Join`'s nested `Slots` rows, `Sk`'s second alternative holding only where a copied day shifted by one day exceeds 5 and `Gr`'s first only where the sum reaches the second `Lines` row. `QJoinMix`'s documents fill either root, never both. The documents Q3 searches are those full validation leaves
 without a finding and whose compute call does not fail as a whole; every row agrees with the Kernel's computed
 outcomes and formal-error channel on both strategies, and with its validation codes, and each answer is then
 judged by Lean alone over the same run. -/
@@ -48,7 +50,11 @@ private def captures : List (String × CaptureCodes.Capture) := [
   capture "QJoinMix"
     (include_str "../../../evidence/kernel-31.3.1/captures/q3-m2c-2026-12-09/QJoinMix.json")
     (include_str "../../../evidence/kernel-31.3.1/captures/q3-m2c-2026-12-09/request-QJoinMix.json")
-    (include_str "../../../evidence/kernel-31.3.1/captures/q3-m2c-2026-12-09/artifact-QJoinMix.json")]
+    (include_str "../../../evidence/kernel-31.3.1/captures/q3-m2c-2026-12-09/artifact-QJoinMix.json"),
+  capture "QR28"
+    (include_str "../../../evidence/kernel-31.3.1/captures/q3-m2c2-2026-12-09/QR28.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/q3-m2c2-2026-12-09/request-QR28.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/q3-m2c2-2026-12-09/artifact-QR28.json")]
 
 private def runs : Option (List (String × CaptureCodes.Run)) :=
   captures.mapM fun (name, c) => do pure (name, ← CaptureCodes.run c)
@@ -70,7 +76,7 @@ private def rowAnswers (outcomes : List (List ComputedOutcome)) (row table : Str
 
 /-- Every row's validation codes agree with the Kernel's, and no compute call fails as a whole. -/
 example : runs.map (·.map fun (name, r) => (name, r.codesAgree, r.raised)) == some [
-    ("QGrpList", true, []), ("QEnumCp", true, []), ("QJoinMix", true, [])] := by
+    ("QGrpList", true, []), ("QEnumCp", true, []), ("QJoinMix", true, []), ("QR28", true, [])] := by
   native_decide
 
 private def shape (guarded : Bool) (selected : List Bool) (overlap gap aborts : Bool) : Answers :=
@@ -88,6 +94,12 @@ example : (do
       | "QGrpList" => answers r [("FA2", 2), ("FN2", 2), ("GN2", 2), ("FA7", 2), ("FN7", 2), ("GA7", 2),
           ("GN7", 2), ("FA8", 2), ("FN8", 2), ("GA8", 2), ("GN8", 2)]
       | "QEnumCp" => answers r [("Ek", 2), ("Fg", 2)]
+      | "QR28" =>
+        let join := underRoot "Join" r.searched
+        let rows := ["Lines/Slots", "Lines/Slots[2]", "Lines[2]/Slots"]
+        do pure ((← rows.mapM (rowAnswers join · "Sl")) ++ (← rows.mapM (rowAnswers join · "Sk")) ++
+          [← answersOver join "Gr" 2, ← answersOver (underRoot "Hold" r.searched) "Ho" 2,
+            ← answersOver (underRoot "IxRoot" r.searched) "Ix" 2])
       | _ =>
         let jn := underRoot "Jn" r.searched
         pure [← rowAnswers r.searched "Sup" "Jl", ← rowAnswers r.searched "Sup" "Jb" 1,
@@ -97,7 +109,12 @@ example : (do
     ("QEnumCp", List.replicate 2 (shape true [true, true] true true false)),
     ("QJoinMix", [shape true [true, true] true true false, shape true [true] false true false,
       shape true [true, true] true true false, shape true [true] false true false,
-      shape true [false, true] false false false, shape true [true] false false false])] := by
+      shape true [false, true] false false false, shape true [true] false false false]),
+    ("QR28", [shape true [true, false] true true false, shape true [false, true] false true false,
+      shape true [false, true] false true false, shape true [true, false] true true false,
+      shape true [false, true] false true false, shape true [false, true] false true false,
+      shape true [true, true] true true false, shape true [true, true] true true false,
+      shape true [true, true] false false false])] := by
   native_decide
 
 /-- The answers of `XTS`, the status table reading a copy's target `XT` by `FieldFilled(XT)` and then
