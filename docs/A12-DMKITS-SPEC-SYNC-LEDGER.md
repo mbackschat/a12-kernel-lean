@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-09-01"></a>
+### SPEC-2026-12-09-01 — A partial call decides keyed reads alike over every key kind and placement, leaves a miss beside a covered malformed key undecided, and reads a fixed nomination's content over covered cells, measured on kernel 31.3.1
+
+- `status`: pending
+- `canonical`: [spec/10 §5.5](../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row), the scalar keyed read row, and [spec/03 B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique), the partial-call paragraph.
+- `delta`: Removes the limit that left the index column's formal availability unmeasured: a no-match is not decided while a covered key in the column is malformed. Extends the partial keyed account from String and Number keys below the root to every key kind and four further placements. Adds that a partial call fires a non-repeatable nomination's `mandatoryField` only where it covers the key and the group's content, reading the content over covered cells only.
+- `basis`: Kernel 31.3.1 at a12-dmkits `7baefc21b`, the [kinds forcing](sources/fc10b-partial-probes.md#src-fc10b-kinds-forcing) and [generated-check](sources/fc10b-partial-probes.md#src-fc10b-kinds-checks) captures.
+- `acceptance`: a12-dmkits' interpreter agrees with both captures' rows, generated findings included, under the request that admits these keyed reads in a partial call.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-08-01"></a>
 ### SPEC-2026-12-08-01 — An era-crossing day or month shift into a Date target renders its year of era and fails the call on a common-year 29 February, measured on kernel 31.3.1
 
