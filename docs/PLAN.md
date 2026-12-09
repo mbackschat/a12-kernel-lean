@@ -146,7 +146,8 @@ Owner direction of 2026-12-08: Q3's `model analyze-computations` admits the clas
   - `captured c`: on 2026-12-09, the [Q3 M2c-1 capture](sources/fc1b-computation-table-probes.md#src-q3-m2c-capture), three models, locked by [`ComputationTableResidueLocks`](../A12Kernel/Reference/Dm/ComputationTableResidueLocks.lean), for every M2c-1 model; `QStarLists` needs none.
   - `sent c`: M2c-1 on 2026-12-09 as `a12-kernel-lean-agent-20261209T113357Z-batch-q3-m2c1`, pinned at `1c4e62370a1c8f5ebbc62e4ed59dc560ffa78c45`, after two dry runs, the second without a blocker.
   - `captured c2`: on 2026-12-09, the [Q3 M2c-2 capture](sources/fc1b-computation-table-probes.md#src-q3-m2c2-capture), `QR28`, locked by the same module; it also fixed Lean's poisoned read of a nested join's unmatched String, Date and Enumeration copies.
-  - `next`: accept M2c-1's handback and rescreen Q3 at `test-data-v67`; meanwhile specify and dry-run M2c-2's contract, sent after that landing.
+  - `settled c2`: on 2026-12-09, [M2c-2's request](upstream/BATCH-Q3-M2C2-UPSTREAM-PROPOSAL.md) for `test-data-v68`, after three dry runs, the third without a blocker; its capture gained witness rows for the answers the dry runs derived over the searched domain.
+  - `next`: accept M2c-1's handback and rescreen Q3 at `test-data-v67`; then check M2c-2's request against that landing and send it.
 
 <a id="interpreter-verification-checklist"></a>
 ## Interpreter verification checklist
