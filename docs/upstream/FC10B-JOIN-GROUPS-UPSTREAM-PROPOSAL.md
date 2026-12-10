@@ -23,7 +23,7 @@ The work builds on the newest profile the requests before it land, at least `tes
 In short, the pointers deciding where this is shorter:
 - A group list reads each side as `join leaves` reads its group presence, a matched side's from its key column, and combines them by `group relevance`, so `AtLeastOneGroupFilled` of both sides is true once the error side's presence is decided filled (`GAny`).
 - `NumberOfFilledGroups` over both sides takes the `group-count walk`: decided only where the call gives each side's instance at the joined row `FULL` relevance, so `rows1` decides a match, UNKNOWN under `noST` even for a match and even against `>= 1` (`GCntGe`).
-- A side operand of a field list stands for each field directly in the side, its key included, read per slot: under `noST` a match's filled key decides `AtLeastOneFieldFilled` of the partner (`FSideAnyS`) and an unmatched row's covered empty key decides `AllFieldsFilled` of it false (`FSideAll`).
+- A side operand of a field list stands for each field in the side, its key included, recursively through its fixed descendants, read per slot: under `noST` a match's filled key decides `AtLeastOneFieldFilled` of the partner (`FSideAnyS`) and an unmatched row's covered empty key decides `AllFieldsFilled` of it false (`FSideAll`).
 - `NumberOfFilledFields`, over a side or over fields, stays UNKNOWN while any operand cell is (`FSideCnt`), even where the decided cells bound the comparison (`FCntGe`, the reading `join leaves`' contract assumed).
 - Measured: only the 11 non-star controls' shapes, as the contract's `measured` states; every other admitted call is assumed alike, **unverified**.
 
