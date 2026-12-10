@@ -6,7 +6,7 @@
 
 The owner, as a12-dmkits' owner, lets Q1's and Q2's operations answer a partial call over a model whose keyed read stands in a rule declared in a repeatable group, in `P` reporting on such a group's field, or in a fixed group, under the profile `test-data-v75` that [FC10b partial keyed reads in rules of a repeatable or fixed group](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed-rows) defines. The full call admits these rules since [FC3c keyed reads](../MODEL-ANALYSIS-CONTRACT.md#fc3c-keyed-reads); this batch admits them under a partial call for the positions and calls a root rule already admits, not a rule placement, nomination or key a later keyed widening adds, nor a keyed read in a filter, which the full call refuses.
 
-At `test-data-v70` each control's partial call refuses under `partialOutsideFragment` with the detail `rule <R's path>`, but `QLen`'s, under `indexRoles` with no detail, while its full call is admitted, measured over `/P/V` and every `L` and `Rows` cell ([keyed-row forcing](../sources/fc10b-partial-probes.md#src-fc10b-keyed-rows-forcing)'s `q2`); the requests `test-data-v71` to `test-data-v74` leave every one in place, `QLen`'s `indexRoles` included, since `test-data-v74` admits its `Length` call only in a root rule.
+At `test-data-v70` each control's partial call refuses under `partialOutsideFragment` with the detail `rule <R's path>`, but `QLen`'s, under `indexRoles` with no detail, while each model's full call is admitted, measured over `/P/V` and every `L` and `Rows` cell ([keyed-row forcing](../sources/fc10b-partial-probes.md#src-fc10b-keyed-rows-forcing)'s `q2`); the requests `test-data-v71` to `test-data-v74` leave every one in place, `QLen`'s `indexRoles` included, since `test-data-v74` admits its `Length` call only in a root rule.
 
 The work builds on the newest profile the requests before it land, at least `test-data-v74`. Everything those requests leave unchanged stays unchanged in meaning here: the relevant-set spelling, the encoder's rows and samples, the solver protocol, model check, value domains, acceptance relations, the world and the interpreter replay among them. The code and the roadmap are a12-dmkits'; this repository supplies the contract and checks the handback.
 
@@ -63,7 +63,7 @@ Relevant sets are written in `--relevant`'s spelling, `[0]` naming every repetit
 | `s1`, `s`, `s1kn`, `skn` | `/P/Rows[1]/S`; `/P/Rows[0]/S`; each beside `vkn`'s two |
 | `k1n1`, `k2n2` | `/P/Rows[1]/K`, `/P/Rows[1]/N`; `/P/Rows[2]/K`, `/P/Rows[2]/N` |
 | `r1`, `r12` | `/P/Rows[1]`; `/P/Rows[1]`, `/P/Rows[2]` |
-| `y`, `yk`, `ykn` | `/P/Fx/Y`; beside `/P/Rows[0]/K`; beside `vkn`'s two |
+| `y`, `yk`, `ykn` | `/P/Fx/Y`; `/P/Fx/Y` beside `/P/Rows[0]/K`; `/P/Fx/Y` beside `vkn`'s two |
 | `g` | `/P/L[0]` and `/P/Rows[0]`, `/P/Rows[0]` alone for `QSelf` and `QOnce`, `/P/Fx` and `/P/Rows[0]` for `QFix` |
 
 The capture's requests name each model's sets in the probe's spelling, which reads an entry without `reps` as every repetition and names the root `1`; gate 2 copies them verbatim.
@@ -82,7 +82,7 @@ The capture's requests name each model's sets in the probe's spelling, which rea
 
    Each answer follows from the capture's rows: under each `verifiedSat` set some listed document fires `R`, and under each `solverReportedUnsatWithinBounds` set none does. Over the whole searched domain the second is derived by hand from measured behaviour: `R` fires at a row only where its error field passes §5.2's gate and its reads are decided, a read of an uncovered cell is UNKNOWN, and under each such set either the error cell is uncovered at every row, or the keyed read is never decided: neither the key column nor the target is covered (`v`, `x1`, `x`, `s1`, `s`, `y`), the key column is covered without the target or the group (`x1k`, `yk`), the target without the key column (`vn`), or the key read from the row is never covered (`QFld` under `x1kn`, `xkn`).
 
-   For each model, one Q2 call, `model generate-test-data` under its default acceptance relation with `g`, reports its answer, with no expected answer: a document leaving `R` silent, such as the capture's `aL0-g` without `L`, need not separate the encoding, which is why gate 1 rests on Q1. Gate 2 checks each Q2 witness.
+   For each model, one Q2 call, `model generate-test-data` under its default acceptance relation with `g`, reports its answer, with no expected answer: a document leaving `R` silent, such as the capture's `aL0-g` without `L` in the models iterating `L`, need not separate the encoding, which is why gate 1 rests on Q1. Gate 2 checks each Q2 witness.
 
    An answer other than gate 1's is reported with its witness or bounds, not failed; the answers the landed implementation returns are the baseline gate 4's mutants are judged against.
 2. **Witness agreement.** Every Q1 witness gate 1 returns fires `R` under the interpreter's `validatePart` with its set and, through the existing `:adapter:kernelProbe` route observing `validatePart` with the capture request's `relevant` entries verbatim, under kernel 31.3.1 at the same clock, both engines agreeing (`enginesAgree`); each Q2 witness is accepted by the model it answers under both.
@@ -96,7 +96,7 @@ The capture's requests name each model's sets in the probe's spelling, which rea
    No gate-1 answer separates these, and gate 2 catches a mutant here only if it changes a witness; the handback names an encoding or admission test of each, with a refused and an admitted input where it is admission:
    - a rule iterating a repeatable group fired, under one pattern naming one row's error field, at another row;
    - a rule iterating the keyed group, `QSelf`'s shape, reading its current row instead of the selected one, and `QOnce`'s rule run per row instead of once;
-   - each admitted read the controls do not measure, including a root-field key in a rule declared in `P`, in a fixed group other than a fixed keyed group or in the keyed repeatable group, the other positions and calls of a root rule with single-cell unkeyed operands, a fixed keyed group, an empty field key, and a relatively spelled path, reachable in this batch only from a rule declared in `P` reporting on a repeatable group's field;
+   - each admitted read the controls do not measure, including a root-field key in a rule declared in `P`, in a fixed group other than a fixed keyed group or in the keyed repeatable group, the other positions and calls of a root rule with literal or single-cell unkeyed operands, a fixed keyed group, an empty field key, and a relatively spelled path, reachable in this batch only from a rule declared in `P` reporting on a repeatable group's field;
    - each shape the contract's first two `refused` bullets name, but a keyed read in a filter, with its `test-data-v74` refusal.
 
 ## Handback
@@ -113,5 +113,5 @@ At that revision every gate of Q2-P9, Q2-P10, Q2-P11, Q3 and each FC request the
 ## Excluded
 
 - The contract section's `refused` list.
-- The later keyed widenings, FC10b's `keyed widenings` batch; multi-cell operands in repeatable-group rules, a keyed call's unkeyed ones included, its `rows` batch; computations and nested repetition, its `computed` batch.
+- The later keyed widenings, FC10b's `keyed widenings` batch; multi-cell operands in rules of a repeatable or fixed group or reporting into one, a keyed call's unkeyed operand spanning several cells included, its `rows` batch; computations and nested repetition, its `computed` batch.
 - Full calls of Q1 and Q2, and Q3, whose answers change only as `unchanged` allows; certified UNSAT.
