@@ -42,7 +42,7 @@ In short, the pointers deciding where this is shorter:
 
 ## Acceptance gates
 
-Models are named relative to `evidence/kernel-31.3.1/captures/fc10b-keyed-rows-forcing-2026-12-10/` at the a12-kernel-lean revision the request is sent at. Each has a root `P` holding a String `V`, `Rows` of capacity two keyed by a String `K` and holding a Number `N` and a String `S`, and `L` of capacity two, not indexed, holding a String `C` and a String `X` required (`absoluteOrRelativeToNextRepAncestor`); `QFix` also holds a fixed `Fx` with a String `Y`. `ReqV` asks `V` filled. One rule `R` conjoins a positive read of its error field, or of `V` in `QOnce`, with a tautology over one keyed read of `Rows`, as the [checkpoint](../sources/fc10b-partial-probes.md#src-fc10b-keyed-rows-forcing)'s `models` lists, so `R` fires at a row wherever both are decided and the first holds:
+Models are named relative to `evidence/kernel-31.3.1/captures/fc10b-keyed-rows-forcing-2026-12-10/` at the a12-kernel-lean revision the request is sent at. Each has a root `P` holding a String `V`, `Rows` of capacity two keyed by a String `K` and holding a Number `N` and a String `S`, and `L` of capacity two, not indexed, holding a String `C` and a String `X` required (`absoluteOrRelativeToNextRepAncestor`); `QFix` also holds a fixed `Fx` with a String `Y`. `ReqV` asks `V` filled. One rule `R` conjoins a read of its error field, or of `V` in `QOnce`, with a tautology over one keyed read of `Rows`; the [checkpoint](../sources/fc10b-partial-probes.md#src-fc10b-keyed-rows-forcing)'s `models` gives each condition:
 
 | Model | `R` declared in, reporting on | Keyed read |
 |---|---|---|
@@ -80,12 +80,12 @@ The capture's requests name each model's sets in the probe's spelling, which rea
    | `QOnce` | `vkn`, `k1n1`, `k2n2`, `r1`, `g` | `v`, `vn` |
    | `QFix` | `ykn`, `g` | `v`, `vkn`, `y`, `yk` |
 
-   Each answer follows from the capture's rows: under each `verifiedSat` set some listed document fires `R`, and under each `solverReportedUnsatWithinBounds` set none does. Over the whole searched domain the second is derived by hand from measured behaviour: `R` fires at a row only where its error field passes §5.2's gate and its reads are decided, a read of an uncovered cell is UNKNOWN, and under each such set either the error cell is uncovered at every row, or the keyed read is never decided: neither the key column nor the target is covered (`v`, `x1`, `x`, `s1`, `s`, `y`), the key column is covered without the target or the group (`x1k`, `yk`), the target without the key column (`vn`), or the key read from the row is never covered (`QFld` under `x1kn`, `xkn`); the searched documents' covered keys are filled and unique under the generated checks, so a covered empty or duplicated key never arises.
+   Each answer follows from the capture's rows: under each `verifiedSat` set some listed document fires `R`, and under each `solverReportedUnsatWithinBounds` set none does. Over the whole searched domain the second is derived by hand from measured behaviour: `R` fires at a row only where its error field passes §5.2's gate and its reads are decided, a read of an uncovered cell is UNKNOWN, and under each such set either the error cell is uncovered at every row, or the keyed read is never decided: neither the key column nor the target is covered (`v`, `x1`, `x`, `s1`, `s`, `y`), the key column is covered without the target or the group (`x1k`, `yk`), the target without the key column (`vn`), or the key read from the row is never covered (`QFld` under `x1kn`, `xkn`).
 
-   For each model, one Q2 call, `model generate-test-data` under its default acceptance relation with `g`, answers `verifiedSat` for `QLit`, `QGrp`, `QLen`, `QFld`, `QRoot` and `QFix`, a document without `L`, or for `QFix` with `Y` empty or `Fx` absent, derived and not captured, leaving `R` silent; and `solverReportedUnsatWithinBounds` for `QSelf` and `QOnce`, derived by hand: under `g` the call overrides the content gate at both `Rows` slots, so `QSelf`'s `R` fires at each whatever `Rows` holds, its covered keys filled and unique, as the capture's `none-g` row shows, and `QOnce`'s fires wherever `V` is filled, `ReqV` firing where it is empty. Beyond that Q2 separates nothing here, which is why gate 1 rests on Q1.
+   For each model, one Q2 call, `model generate-test-data` under its default acceptance relation with `g`, reports its answer, with no expected answer: a document leaving `R` silent, such as the capture's `aL0-g` without `L`, need not separate the encoding, which is why gate 1 rests on Q1. Gate 2 checks each Q2 witness.
 
    An answer other than gate 1's is reported with its witness or bounds, not failed; the answers the landed implementation returns are the baseline gate 4's mutants are judged against.
-2. **Witness agreement.** Every Q1 witness gate 1 returns fires `R` under the interpreter's `validatePart` with its set and, through the existing `:adapter:kernelProbe` route observing `validatePart` with the capture request's `relevant` entries verbatim, under kernel 31.3.1 at the same clock, both engines agreeing (`enginesAgree`); each of the six Q2 witnesses is accepted by the model it answers under both.
+2. **Witness agreement.** Every Q1 witness gate 1 returns fires `R` under the interpreter's `validatePart` with its set and, through the existing `:adapter:kernelProbe` route observing `validatePart` with the capture request's `relevant` entries verbatim, under kernel 31.3.1 at the same clock, both engines agreeing (`enginesAgree`); each Q2 witness is accepted by the model it answers under both.
 3. **Interpreter agreement.** On the capture's 478 rows, the interpreter's full messages and its partial messages under the row's set equal the Kernel's in codes, error fields and multiplicity, the generated `mandatoryField` findings of `aLE` included.
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's admission or encoding and nowhere else, is killed by a gate-1 answer; a kill is any answer other than the expected one, a refusal, `replayRejected` and a failed run included:
    - Admission: a newly admitted rule still refused: killed by each gate-1 call it refuses.
@@ -95,9 +95,9 @@ The capture's requests name each model's sets in the probe's spelling, which rea
 
    No gate-1 answer separates these, and gate 2 catches a mutant here only if it changes a witness; the handback names an encoding or admission test of each, with a refused and an admitted input where it is admission:
    - a rule iterating a repeatable group fired, under one pattern naming one row's error field, at another row;
-   - a rule in the keyed group reading its current row instead of the selected one, and `QOnce`'s rule run per row instead of once;
-   - each admitted read the controls do not measure, including a root-field key in a rule declared in `P`, in a fixed group or in the keyed group, the other positions and calls of a root rule, a fixed keyed group, an empty field key and a relatively spelled path, which this batch reaches only from a rule declared in `P` reporting on a repeatable group's field;
-   - each shape the contract's first two `refused` bullets name, with its `test-data-v74` refusal.
+   - a rule iterating the keyed group, `QSelf`'s shape, reading its current row instead of the selected one, and `QOnce`'s rule run per row instead of once;
+   - each admitted read the controls do not measure, including a root-field key in a rule declared in `P`, in a fixed group other than a fixed keyed group or in the keyed group, the other positions and calls of a root rule, a fixed keyed group, an empty field key, and a relatively spelled path, reachable in this batch only from a rule declared in `P` reporting on a repeatable group's field;
+   - each shape the contract's first two `refused` bullets name, but a keyed read in a filter, with its `test-data-v74` refusal.
 
 ## Handback
 
@@ -112,6 +112,6 @@ At that revision every gate of Q2-P9, Q2-P10, Q2-P11, Q3 and each FC request the
 
 ## Excluded
 
-- The contract section's `refused` list: a keyed read in a rule of a group below a repeatable group or not directly below `P`, in a filter, or through a semantic index; a placement, nomination or key `test-data-v39`'s full call does not admit for the same rule, among them those later keyed widenings add; every construct FC10b `keyed leaves`' `refused` lists that `admitted` does not list.
+- The contract section's `refused` list.
 - The later keyed widenings, FC10b's `keyed widenings` batch; multi-cell operands in repeatable-group rules, its `rows` batch; computations and nested repetition, its `computed` batch.
 - Full calls of Q1 and Q2, and Q3, whose answers change only as `unchanged` allows; certified UNSAT.
