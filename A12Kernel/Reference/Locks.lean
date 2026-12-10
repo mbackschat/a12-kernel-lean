@@ -310,6 +310,7 @@ import A12Kernel.Reference.Dm.PartialExtentControlLocks
 import A12Kernel.Reference.Dm.PartialKeyedControlLocks
 import A12Kernel.Reference.Dm.PartialKeyedKindLocks
 import A12Kernel.Reference.Dm.PartialJoinKeyLocks
+import A12Kernel.Reference.Dm.PartialJoinLeafLocks
 import A12Kernel.Reference.Dm.PartialParallelControlLocks
 import A12Kernel.Reference.Dm.PartialSampleControlLocks
 import A12Kernel.Reference.Dm.PartialStructureControlLocks
