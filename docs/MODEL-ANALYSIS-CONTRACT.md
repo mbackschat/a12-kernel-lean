@@ -2083,6 +2083,30 @@ Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1
 - `constraints`: as FC10b `kinds`'.
 - `controls`: the nine captures of the keyed-nomination checkpoint, locked by [`PartialKeyedNominationLocks`](../A12Kernel/Reference/Dm/PartialKeyedNominationLocks.lean), which judges each row's partial messages and generated findings through the prepared partial call.
 
+<a id="fc10b-keyed-fixed-rows"></a>
+## FC10b partial keyed reads over fixed nominations with a repeatable ancestor: `test-data-v77`
+
+- `profile`: `test-data-v77` is `test-data-v76`, [FC10b partial keyed reads over a non-repeatable root's own nomination](#fc10b-keyed-nominations)' profile, with a partial call of Q1 or Q2 admitting the nominations and keyed reads of a model `admitted` describes, in a model whose full call `test-data-v76` admits. Should another request take `test-data-v77` first, this profile takes the next free number and builds on that request's profile, and every `test-data-v76` here, the comparison base in the proposal's `unchanged` included, then reads the profile this one builds on.
+  - `unblocked`: a partial call over a model `admitted` describes answers as `test-data-v76`'s admission check gives when run in its existing order with the model's index nominations and its admitted keyed reads no longer refused: an answer, or the first refusal later in that order, feature and detail included, such as one a rule shape or computation draws.
+  - `kept`: every call over a model `admitted` does not describe, Q3, and Q1's and Q2's full calls keep their `test-data-v76` bytes as the request's `changed` and `unchanged` allow.
+- `admitted`: a model, decided from the model alone, all of whose index nominations lie below one non-repeatable root `P`, none on `P` itself, and that holds at least one `fixed` nomination:
+  - `fixed`: a non-repeatable group `F` with a repeatable ancestor, every ancestor of finite capacity, nominating a field directly in `F`, spelled as [FC3c nominations at any depth](#fc3c-index-depth) admits it, with a key kind the full call admits there and FC10b `kinds`' `kinds` admits, and without an `sValue`;
+  - every other index nomination is one [FC10b `kinds`](#fc10b-kinds)' `placements` admits;
+  - every keyed read of a `fixed` nomination is one [FC3c keyed reads of a fixed-siblings pair's groups](#fc3c-fixed-siblings)' `reads` admits, of either group `F` of a `fixed siblings` pair in an unindexed repeatable group `U` directly below `P`, the rule declared directly in `U`, iterating `U` alone and reporting on a field directly in `U`, keyed by a literal, in a position FC10b keyed rows' `admitted` admits in a rule of a repeatable group;
+  - every keyed read of another nomination is one `test-data-v76` admits under a partial call in a model holding that nomination without the `fixed` ones.
+
+  A keyed read of a `fixed` nomination anywhere else, in a computation, in a rule declared outside `U` or in a group below it, of a lone fixed group or a `nested` pair's, or by a field key among them, leaves the model outside `admitted`.
+- `reading`: as [spec/10 §5.5](../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row) and [spec/03 B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique) state, the selection level being `F`'s own segment and the rule running at each row of `U` its error field admits:
+  - `match`: a read at row `u` of `U` decided once row `u`'s key and target in `F` are covered, the other rows' cells irrelevant (`NSib` `x1k1n1`);
+  - `miss`: a read at row `u` decided only where row `u`'s key and target are covered with a wildcard at `F`'s segment, row `u` concrete or not; `--relevant` writes `F`'s segment as a wildcard, so in Q1 and Q2 the miss is decided wherever both are covered, an absent `F` included (`NSib` `f0` under `xkn`), and a concrete coordinate at `F` reaches only the interpreter's `validatePart` (`NSibC`);
+  - `invalid key`: where the call reports `mandatoryField` at row `u`'s covered key, the read at row `u` stays silent (`NSib` `eF`); where it reports none, row `u`'s content uncovered, the read is decided as a miss, **unverified**;
+  - `generated`: a `fixed` nomination's `mandatoryField` fires at an empty key in an instance of `F` only where that instance's key and a filled field of it are covered (`NFixU` `kw2`, `NSib` `x1k1n1`, `NPair` `fw1`), never under the key alone (`NFixU` `k`, `NPair` `f`), and an absent `F` draws nothing (`NFixU` `k0`); that the call cannot cover the key in one instance and the content in another to draw it is **unverified**.
+- `measured`: the [keyed-nomination checkpoint](sources/fc10b-partial-probes.md#src-fc10b-keyed-nominations-forcing)'s `NSib`, `NPair` and `NFixU`, with `NSibC`, refused by both calls, measuring the interpreter's reading below a concrete row: String keys, reads by the literal `"a"` of `FieldFilled` with `FieldNotFilled` of a Number, `F` directly in `U` or in a repeatable `R` directly below `P`, spelled bare or `./K`. A read of the other group of a fixed-siblings pair, a `fixed` nomination deeper below its repeatable ancestor or below an indexed one, the other key kinds, positions and calls, and several `fixed` nominations beyond `NSib`'s pair are assumed alike, **unverified**.
+- `refused`: every model `admitted` does not describe, keeping its `test-data-v76` bytes as `kept` states, among them a `fixed` nomination read from `P` or another root, which the full call refuses for a nested pair's fixed group, nominations below two roots or beside a root's own nomination, a keyed read in a computation (FC10b's `computed`), and the placements FC10b's `keyed placements` and `keyed temporal` batches take.
+- `wire` and `world`: as FC10b `keyed`'s; no gate here asks an explanation.
+- `constraints`: as FC10b `kinds`'.
+- `controls`: the keyed-nomination checkpoint's `NSib`, `NPair`, `NFixU` and `NSibC`, locked by [`PartialKeyedNominationLocks`](../A12Kernel/Reference/Dm/PartialKeyedNominationLocks.lean).
+
 <a id="fc11-fillability-entities"></a>
 ## FC11 fillability entities: `test-data-v11`
 
