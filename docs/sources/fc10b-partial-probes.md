@@ -364,3 +364,42 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `q2`: at the same checkout, `generate-test-data` with `--timeout-seconds 0` admits each model's full call and refuses its partial call over `/P/V` under `indexRoles` with no detail, but `LMax`'s, which it answers.
 - `limits`: one capacity, String keys, literal keys, every key unique; `M` always filled, so a list or count over an empty `M`, the other function kinds, field keys, `AllFieldsFilled` of a keyed group and the other group quantifiers are not forced here.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-keyed-leaves-forcing-2026-12-10/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc10b-keyed-leaves-forcing-2026-12-10/MANIFEST.sha256) SHA-256 `52dd769009d060acd2c07f9377a057655d4dde92a937b3555f4a041942fbbef6`.
+
+<a id="src-fc10b-keyed-rows-forcing"></a>
+#### On kernel 31.3.1 a keyed read in a rule iterating a repeatable group is decided per row under a partial call, measured 2026-12-10
+
+- `trigger`: the [`join keys` landing](inbound-test-data-generator.md#src-inbound-2026-12-10a)'s rescreen still refuses, under `partialOutsideFragment` with the detail `rule <path>`, the models whose keyed read stands in a rule declared in a repeatable group, as [FC3c keyed reads](../MODEL-ANALYSIS-CONTRACT.md#fc3c-keyed-reads) admits for the full call; FC10b's `keyed rows` batch needs controls that separate a partial call's row gate from the keyed selection.
+- `producer`: a12-dmkits `e0e5ea97c756d36e399ab2ba2a696d43b2c58f95`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after; 8 `:adapter:kernelProbe` requests of 478 rows observing `validateFull` and `validatePart` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; `dmtool model check` admits all 8 models with no diagnostic, as the capture's `model-check.json` records.
+- `models`: a root `P` holding a String `V`, `Rows` of capacity two keyed by a String `K`, holding a Number `N` and a String `S`, and `L` of capacity two, not indexed, holding a String `C` and a String `X` required relative to its row; `ReqV` asks `V` filled, and one rule `R` conjoins a read of the iterated row with a tautology over one keyed read of `Rows`, `FieldFilled(…) Or FieldNotFilled(…)` unless named:
+  - `QLit`, `QFld`, `QGrp`, `QLen`: declared in `L` and reporting on `X`, `FieldFilled(X) And` the tautology over `/P/Rows/N For "a"`, over `/P/Rows/N For C`, over `GroupFilled` of `/P/Rows For "a"`, or over `Length(/P/Rows/S For "a")` under `> 1` and `<= 1`;
+  - `QRoot`: declared in `P` and reporting on `L/X`, `FieldFilled(/P/L/X) And` the tautology over `/P/Rows/N For "a"`;
+  - `QSelf`: declared in `Rows` and reporting on `S`, a tautology over `S` beside the one over `/P/Rows/N For "a"`;
+  - `QFix`: declared in a fixed group `Fx` directly below `P` and reporting on its String `Y`, `FieldFilled(Y) And` the tautology over `/P/Rows/N For "a"`;
+  - `QOnce`: declared in `Rows` and reporting on `N`, `FieldFilled(/P/V) And` the tautology over `/P/Rows/N For "a"`, so it names its error field only through the keyed read.
+
+  A bare `FieldNotFilled(X)` or `[X] >= 0` in the rules iterating `L` draws `MVK_NEG_CONDITION_IN_ITERATION` from the model check, as [spec/07 §1.8](../../spec/07-repetition-and-iteration.md#18-the-negative-condition-guard) states, so the row read is `FieldFilled(X)`.
+
+  Documents, each with `V` filled:
+  - `none`, `a`, `aE`, `b`, `ba`: `L` holding rows `C` `a` and `C` `b`, each with `X` filled, beside no `Rows` row, one keyed `a` with `N` and `S` filled or with neither, one keyed `b`, or `b` before `a`;
+  - `aL0`, `aLE`: the row keyed `a`, beside no `L` or beside `L`'s two rows with `X` empty.
+
+  Sets beside `/P/V`, written with `1` for the first row:
+  - for `L`'s rules, `v` and `vkn`: nothing more, or `Rows`' `K` and `N` columns.
+  - `x1` and `x`: `X` of row 1, or every `X`; `x1k`, `x1kn` and `xkn` add `K`, or `K` and `N`.
+  - `x1c1kn` and `xckn`: `X` and `C` of row 1, or every `X` and `C`, beside `K` and `N`.
+  - `g`: both groups. `QLen` replaces `N` by `S` (`x1ks`, `xks`) and takes no set naming `C`.
+  - for `QSelf`: `v`, `vkn`; `s1`, `s`, `s1kn`, `skn`: `S` of row 1, or every `S`, alone or beside `K` and `N`; `r1`, `r12`: row 1, or rows 1 and 2; and `g`.
+  - for `QOnce`: `v`, `vn`, `vkn`; `k1n1`, `k2n2`: `K` and `N` of row 1 or of row 2; `r1`; and `g`.
+  - for `QFix`, over the first five documents with `Y` filled: `v`, `vkn`; `y`, `yk`, `ykn`: `Y` alone, beside `K`, or beside `K` and `N`; and `g`, `Fx` and `Rows`.
+- `runtime`: full validation fires `R` at each filled row of the group the rule iterates, once in `QFix`, and accepts `aL0` in the controls iterating `L`. Under a partial call `R` fires at a row exactly where the row's own read and the keyed read are both decided, the second as [spec/10 §5.5](../../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row) states:
+  - `row gate`: a rule iterating `L` fires at row `i` only where `X[i]` is covered, as [§5.2](../../spec/10-validation-and-polarity.md#52-which-rules-run-and-where) item 4 gates it, so `x1kn` fires at row 1 alone and `xkn` at both; declared in `P` and reporting on `L/X` it fires alike.
+  - `literal key`: the keyed read is decided under `K` and `N` wildcards, matched or not, and the key column alone decides nothing (`x1k`); `Length` alike over `K` and `S`.
+  - `field key`: keyed by the row's `C`, the read is decided only where `C[i]` is covered as well (`x1c1kn`, `xckn`), never under `xkn`.
+  - `group`: `GroupFilled` of the keyed group is decided on a match from the key column alone (`x1k`), and on a miss only under the group (`g`), not under `xkn`.
+  - `self`: in `Rows` the read of `Rows For "a"` is decided as in `L`, gated by `S[i]`; a covered row decides a match it holds (`r1` in `a`, `r12` in `ba`), never a miss.
+  - `fixed`: `QFix` fires once, exactly where `Y` is covered and the keyed read is decided, as a root rule does.
+  - `once`: `QOnce` runs once, firing at the selected row's `N`, or at `Rows[-5]/N` on a miss, exactly where the keyed read is decided.
+  - `generated`: an empty required `X` draws `mandatoryField` only at covered cells of filled rows (`aLE`), and nothing beside an absent `L` (`aL0`), where `R` stays silent too.
+- `q2`: at the same checkout, `generate-test-data` with `--timeout-seconds 0` admits each model's full call and refuses its partial call over `/P/V`, every `L` and `Rows` cell under `partialOutsideFragment` with the detail `rule <R's path>`, but `QLen`'s, under `indexRoles` with no detail.
+- `limits`: one capacity per group, String keys, literal and row-field keys, every key unique; a root-field key, another key kind, a nomination elsewhere, a rule over both an `L` row and a `Rows` row beside the keyed read, and the other calls of [FC10b keyed leaves](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed-leaves) are not forced here.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-keyed-rows-forcing-2026-12-10/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc10b-keyed-rows-forcing-2026-12-10/MANIFEST.sha256) SHA-256 `3051d4baa8739f367335c411f5072c20009d8ee02624fe0704cb834e6b40aac2`.
