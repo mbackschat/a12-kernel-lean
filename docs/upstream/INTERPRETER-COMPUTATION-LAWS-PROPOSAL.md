@@ -6,7 +6,7 @@
 
 The owner, as a12-dmkits' owner, asks a12-dmkits to check two more laws this repository proves in Lean as properties of a12-dmkits' interpreter, and to show for each that it catches a seeded defect. They are the two computation laws IV-P8 deferred after implementer dry runs left their hypotheses open; this request states those hypotheses. The properties, scenarios and tests are a12-dmkits'; this repository supplies the laws, their hypotheses and the checks below.
 
-Work starts from a12-dmkits `7048c7a26295e58b198a0b6b68f2af1c510a7b8d` or a successor, beside the four properties IV-P8's handback added at `6e4e02e54`. The interpreter is the `:interpreter` module through its public calls `validate` and `compute` (`DmInterpreter`), on the JVM and on JS, as the existing property pack runs. As for IV-P8, "generated" means curated model scenarios with documents from the pack's deterministic seeds; no model generator or shrinker is requested.
+Work starts from a12-dmkits `6dbe30737df999f82ac40b02743806d567f7f19b` or a successor, beside the IV-P8 properties P1–P4 with their N1 and N2 controls that IV-P8's handback added at `6e4e02e54` (`PartialCompletionLawPropertyTest`, `RuleMetadataLawPropertyTest`, `RequiredComputationLawPropertyTest`). The interpreter is the `:interpreter` module through its public calls `validate`, `compute` and `applyComputations` (`DmInterpreter`), on the JVM and on Kotlin/JS, as the existing property pack runs. As for IV-P8, "generated" means curated model scenarios with documents from the pack's deterministic seeds; no model generator or shrinker is requested.
 
 A passing property is evidence over its samples, not a proof that the interpreter satisfies the law. A law's kernel correspondence is the Lean account's, cited below; this request does not re-measure the kernel.
 
@@ -38,8 +38,8 @@ Each law names its Lean theorems in `A12Kernel/Proofs/` at the revision that car
 
 - **Theorems:** `repeatableNumberPlan_read_pending` and `repeatableNumberPlan_read_completed` (`RepeatableNumberPlan.lean`) for repeatable Number plans, and `scalarComputationRun_documentFor_find_listed` (`ScalarComputationRun.lean`) for scalar runs, where a pending target is absent from the document a later step reads. No single theorem states the end-to-end law; the property is their consequence inside Lean. The account is [spec/09 §3.1](../../spec/09-computations.md#31-a-precondition-clear-cascades-as-empty): a compute call strips every computed field's stored value, which then fills no group and is not counted.
 - **Law:** every computed target's result is unchanged when the stored values of computed targets change.
-- **Result:** the target's typed value after applying `compute(D)`'s outcomes to `D`, as `applyComputations` does: a VALUE action's value, empty after a CLEARED or ERRORED action, and otherwise the stored value, which then equals the computed one by typed equality or is empty beside a clean no value. The change actions themselves are not compared, since they legitimately read the stored value. Values compare by Number value and scale.
-- **Hypotheses:** acyclic computations, which the interpreter admits; only the values of computed target cells change, never which cells or rows are placed, since a placement changes group content, so every group and row is placed explicitly, an absent target cell counts as empty, and no row exists only for its target cell; the stored values range over empty, filled and malformed.
+- **Result:** the target's typed value in `applyComputations(D)`: a retained VALUE action's value, empty after a retained CLEARED or ERRORED action, and otherwise the stored value, which then equals the computed one by typed equality or is empty beside a clean no value. The change actions themselves are not compared, since they legitimately read the stored value. Values compare by Number value and scale.
+- **Hypotheses:** acyclic computations, which the interpreter admits; a computed target cell may vary over absent, empty, filled and malformed, absent counting as empty; no other cell, and no group or row placement, changes between variants, since a placement changes group content, so every group and row is placed explicitly and no row exists only for its target cell.
 - **Scenarios:** producer and consumer chains of Number computations, and at least one consumer that reads group presence beside a producer, such as an alternative whose precondition is `NoGroupFilled` over a fixed group holding only the producer's target, with a fallback alternative, where the producer computes a clean no value, its precondition false, while its stored cell is filled. A value or count consumer such as `NumberOfFilledFields` does not serve: the interpreter reads a cleared producer as empty there whether or not the strip ran, so only a presence read lets a skipped strip show.
 - **Seeded defect:** group-presence consumers see a computed target's stored value: the interpreter skips its step that strips computed target cells before group content is judged (IF332).
 
@@ -54,7 +54,7 @@ Each law names its Lean theorems in `A12Kernel/Proofs/` at the revision that car
 1. C1 and C2 each run as a property over a12-dmkits' deterministic samples on the JVM and on JS and pass at the handback revision.
 2. Each seeded defect, applied in a scratch change that is not committed, turns its property red; the handback records the red run.
 3. The scenarios reach every case the Scenarios lines require.
-4. The existing property pack, IV-P8's four properties and `:interpreter:check` still pass.
+4. The existing property pack, IV-P8's P1–P4, N1 and N2 and `:interpreter:check` still pass.
 
 ## Handback
 
