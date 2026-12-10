@@ -38,7 +38,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 ## Current queue
 
 <a id="spec-2026-12-10-01"></a>
-### SPEC-2026-12-10-01 — A partial call decides a keyed no-match only under a wildcard at the keyed group's own segment, fixed group and non-repeatable root included, and never for a root's own group presence, measured on kernel 31.3.1
+### SPEC-2026-12-10-01 — A partial call decides a keyed no-match only under a wildcard at the keyed group's own segment, fixed group and non-repeatable root included, and not for a root's own group presence under any measured set, measured on kernel 31.3.1
 
 - `status`: pending
 - `canonical`: [spec/10 §5.5](../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row), its no-match and matched-key bullets and the scalar keyed read row, and [spec/03 B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique), the partial-call paragraph.
