@@ -6,7 +6,7 @@
 
 The owner, as a12-dmkits' owner, lets Q1's and Q2's operations answer a partial call over a model whose root rule holds a keyed read inside a function, list or quantifier call, under the profile `test-data-v74` that [FC10b partial keyed reads inside function, list and quantifier calls](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed-leaves) defines. The full call admits these calls since [FC3c keyed value reads](../MODEL-ANALYSIS-CONTRACT.md#fc3c-keyed-values) and [keyed quantifiers](../MODEL-ANALYSIS-CONTRACT.md#fc3c-keyed-quantifiers); this batch admits them under a partial call, not a keyed read in another rule placement or a filter, nor a call shape, nomination or key a later keyed widening adds.
 
-At `test-data-v69` each control's partial call but `LMax`'s refuses under `indexRoles` with no detail, while its full call answers, and `LMax`'s partial call answers ([keyed-leaf forcing](../sources/fc10b-partial-probes.md#src-fc10b-keyed-leaves-forcing)'s `q2`); the join requests `test-data-v70` to `test-data-v73` leave that refusal in place.
+At `test-data-v69` each control's partial call but `LMax`'s refuses under `indexRoles` with no detail, while its full call is admitted, and `LMax`'s partial call answers ([keyed-leaf forcing](../sources/fc10b-partial-probes.md#src-fc10b-keyed-leaves-forcing)'s `q2`); the join requests `test-data-v70` to `test-data-v73` leave that refusal in place.
 
 The work builds on the newest profile the requests before it land, at least `test-data-v73`. Everything those requests leave unchanged stays unchanged in meaning here: the relevant-set spelling, the encoder's rows and samples, the solver protocol, model check, value domains, acceptance relations, the world and the interpreter replay among them. The code and the roadmap are a12-dmkits'; this repository supplies the contract and checks the handback.
 
@@ -25,7 +25,7 @@ In short, the pointers deciding where this is shorter:
 - A function call (`Length`, `AddDays`, `Invalid(Date(…))`) is decided exactly where its keyed read is (`LLen`, `LDate`, `LInv`).
 - `Sum`, `MinValue`, `MaxValue` and `NumberOfFilledFields` take `all-rows`, and operand-list `Max` reads its operands as scalars: each stays UNKNOWN while its keyed operand is (`LSum`, `LMax`, `LCnt`), even where a covered other operand already bounds the result (`LMax`, `LCnt`).
 - `FirstFilledValue` takes `ordered prefix`: a covered filled operand before the keyed one decides it under every set (`LFfvM`), and a keyed operand first must be decided (`LFfv`).
-- Field quantifiers read each keyed field per slot (`LQAny`, `LQAll`); a group quantifier reads the keyed group as filled on a match from the key column alone and as unfilled on a miss only under the column wildcards or the group (`LQGAny`).
+- Field quantifiers read each keyed field per slot (`LQAny`, `LQAll`); a group quantifier reads the keyed group as filled on a match from the key column alone and as unfilled on a miss only under wildcards of the key column and of every field of the group, or the group (`LQGAny`).
 - Measured: only the eleven controls' shapes, as the contract's `measured` states; every other admitted call is assumed alike, **unverified**.
 
 ## Responsibilities
@@ -70,7 +70,7 @@ The capture's requests name them in the probe's spelling, which reads an entry w
 
    Each answer follows from the capture's rows: some listed document is accepted under each `verifiedSat` set and every listed document is rejected under each `solverReportedUnsatWithinBounds` set.
 
-   Over the whole searched domain the second is derived by hand from measured behaviour. `V`, `M` and `W` are required and covered by every set, so a document leaving one empty fires its requiredness rule, and `L` is a tautology wherever its call is decided. A covered key that is empty or duplicated draws `mandatoryField` or `uniqueIndex`, as the [kinds generated-check](../sources/fc10b-partial-probes.md#src-fc10b-kinds-checks) captures measure, and a wholly empty row draws `mandatoryField` at its covered empty key, derived from the key's requiredness and unmeasured under a partial call. Otherwise:
+   Over the whole searched domain the second is derived by hand from measured behaviour. `V`, `M` and `W` are required and covered by every set, so a document leaving one empty fires its requiredness rule, and `L` is a tautology wherever its call is decided. A covered key that is empty or duplicated draws `mandatoryField` or `uniqueIndex`, as the [index forcing](../sources/fc10b-partial-probes.md#src-fc10b-index-forcing) and [kinds generated-check](../sources/fc10b-partial-probes.md#src-fc10b-kinds-checks) captures measure, and a wholly empty row draws `mandatoryField` at its covered empty key, derived from the key's requiredness and unmeasured under a partial call. Otherwise:
    - under `kt`, `g` and, for a call reading only `N` or only `S`, `kn` or `ks`, the key column and the read target are wildcarded, so the keyed read is decided, matched or not;
    - in `LFfvM` the covered filled `M` comes first, so the call is decided under every set;
    - in `LQGAny` under `ktf` and `gf` the keyed group is decided, matched or not, and `F` is covered.
@@ -97,7 +97,7 @@ The capture's requests name them in the probe's spelling, which reads an entry w
 
    No gate-1 answer separates these, and gate 2 catches a mutant here only if it changes a witness; the handback names an encoding or admission test of each, with a refused and an admitted input where it is admission:
    - each admitted call the controls do not measure, including the other functions, `MinValue` and `MaxValue`, `AllFieldsFilled` of a keyed group, the other group quantifiers and a field key;
-   - an admitted call over a nomination of each key kind `test-data-v39` admits it over; and, over a nomination, placement or key `test-data-v39` does not admit it over, a second Date, Time or DateTime nomination and a temporal field key among them, its `test-data-v73` refusal;
+   - an admitted call over a nomination of each key kind `test-data-v39` admits it over; and, over a nomination, placement or key `test-data-v39` does not admit it over, a second Date, Time or DateTime nomination and a temporal field key `test-data-v39` does not admit, such as a DateTime key over a Date index, among them, its `test-data-v73` refusal; and a relatively spelled keyed path, admitted as its absolute spelling;
    - each shape the contract's first two `refused` bullets name, with its `test-data-v73` refusal.
 
 ## Handback
