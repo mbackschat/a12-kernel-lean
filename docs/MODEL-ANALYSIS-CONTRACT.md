@@ -1938,6 +1938,26 @@ Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1
 - `constraints`: a joined side's index declaration stays fixed by admission, as [FC3c keyed joins](#fc3c-index-joins)' `constraints` states, and a further nomination's as FC10b keyed kinds' `constraints` states.
 - `controls`: the 26 captures, locked by [`PartialJoinKeyLocks`](../A12Kernel/Reference/Dm/PartialJoinKeyLocks.lean), which judges each row through the prepared partial call.
 
+<a id="fc10b-join-leaves"></a>
+## FC10b partial joins over leaves of the joined row: `test-data-v71`
+
+- `profile`: `test-data-v71` is `test-data-v70`, [FC10b partial joins over every pair key kind and placement](#fc10b-join-keys)' profile, with a partial call of Q1 or Q2 admitting the joining-rule leaves `admitted` lists, in a model whose full call `test-data-v70` admits and that the partial profiles FC10b join keys' `profile` names, and FC10b join keys' `admitted`, otherwise admit. Should another request take `test-data-v71` first, this profile takes the next free number and builds on that request's profile.
+  - `unblocked`: a partial call `test-data-v70` refuses only for such a leaf answers where no later check refuses it, and otherwise draws the first later refusal with its current detail; a refusal the admitting layer writes without a detail stays without one.
+  - `kept`: Q3, Q1's and Q2's full calls, and every other call `test-data-v70` answers or refuses keep their bytes as the request's `changed` and `unchanged` allow.
+- `admitted`: under a partial call, in a joining rule FC10b join keys admits, beside its `FieldFilled` and `FieldNotFilled` leaves, these leaves of the full call's joining shape, each reading unstarred a field directly in either side, a literal, or a side:
+  - `comparisons`: [FC3c keyed joins over comparisons and further key kinds](#fc3c-index-joins-wide)' `comparing` leaves and [FC3c keyed joins over further leaves and key classes](#fc3c-index-joins-other)' `leaves`, `Length` and the value lists among them;
+  - `fields`: [FC3c keyed joins over group presence, group and field lists and counts](#fc3c-index-joins-lists)' field-list leaves and `NumberOfFilledFields` compared with a number, over fields directly in either side, not over a side;
+  - `groups`: that section's `GroupFilled` and `GroupNotFilled` of either side.
+
+  Each leaf reads the joined row's cells as [spec/10 §5.3](../spec/10-validation-and-polarity.md#53-reading-a-cell-under-a-relevant-set) reads a cell, a cell of an undecided partner reading UNKNOWN, and combines them by its class in [spec/14's partial extent column](../spec/14-operator-reference.md#partial-extent), `per slot` for the field lists, so `AtLeastOneFieldFilled` is true once a covered cell of the error side is filled, the partner's UNKNOWN or not. The partner's group presence is decided from its key column alone, as [FC10b keyed kinds](#fc10b-kinds)' `admitted` decides a keyed group presence; an empty or unmatched operand reads as the full call's [spec/07 §2.4](../spec/07-repetition-and-iteration.md#24-reading-the-joined-row) reads it.
+- `measured`: the [join-leaf forcing](sources/fc10b-partial-probes.md#src-fc10b-join-leaves-forcing) controls: `PFJoinIn`'s String pair directly in `P`, Number and String comparisons between the two sides and a Number one against a literal, five field-list leaves and two counts over the two sides' Number fields, `Length` and a value list over the partner's String, and each side's group presence, each with its complement. Another operand kind, a field list of three or more fields or of one side alone, and any leaf beside FC10b join keys' further key kinds, placements, outside reads or counts are assumed alike, **unverified**.
+- `refused`: these keep their `test-data-v70` refusal:
+  - a group list, a field list or `NumberOfFilledFields` over a side, `NumberOfFilledGroups` over both sides, and the `star` leaves FC3c keyed joins over group presence, group and field lists and counts lists;
+  - every construct FC10b join keys' `refused` lists that `admitted` above does not list.
+- `wire` and `world`: as FC10b `keyed`'s; no gate here asks an explanation.
+- `constraints`: as FC10b join keys'.
+- `controls`: the 13 captures, locked by [`PartialJoinLeafLocks`](../A12Kernel/Reference/Dm/PartialJoinLeafLocks.lean), which judges each row through the prepared partial call.
+
 <a id="fc11-fillability-entities"></a>
 ## FC11 fillability entities: `test-data-v11`
 
@@ -2031,7 +2051,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | custom conditions and validators | admitted, `test-data-v9` | FC9 |
 | a computation reading or writing a Custom field or holding `Valid` or `Invalid` naming a type | admitted, `test-data-v27` | [FC9b](#fc9b-callbacks-in-computations) |
 | partial validation | admitted, `test-data-v10` | FC10 |
-| `partialOutsideFragment` | refused; the multi-cell operands [FC10b partial extents](#fc10b-extents) lists admitted, `test-data-v34`; the index and keyed reads [FC10b partial keyed reads](#fc10b-keyed) lists admitted, `test-data-v35`; the joins, computations, structure and custom conditions [FC10b partial joins, computations, structure and custom conditions](#fc10b-remaining) lists admitted, `test-data-v44`; the key kinds and placements [FC10b partial keyed reads over every key kind and placement](#fc10b-kinds) lists admitted, `test-data-v69`; the joins [FC10b partial joins over every pair key kind and placement](#fc10b-join-keys) lists drafted, `test-data-v70`; parked from FC12's `finish` by owner direction of 2026-12-08 and resumed after Q3 M2c | FC10b |
+| `partialOutsideFragment` | refused; the multi-cell operands [FC10b partial extents](#fc10b-extents) lists admitted, `test-data-v34`; the index and keyed reads [FC10b partial keyed reads](#fc10b-keyed) lists admitted, `test-data-v35`; the joins, computations, structure and custom conditions [FC10b partial joins, computations, structure and custom conditions](#fc10b-remaining) lists admitted, `test-data-v44`; the key kinds and placements [FC10b partial keyed reads over every key kind and placement](#fc10b-kinds) lists admitted, `test-data-v69`; the joins [FC10b partial joins over every pair key kind and placement](#fc10b-join-keys) lists requested, `test-data-v70`; the joining-rule leaves [FC10b partial joins over leaves of the joined row](#fc10b-join-leaves) lists drafted, `test-data-v71`; parked from FC12's `finish` by owner direction of 2026-12-08 and resumed after Q3 M2c | FC10b |
 | field fillability's excluded entities | admitted, `test-data-v11` | FC11 |
 | root iteration | refused | FC15, over the [root-iteration](sources/model-structure-and-declaration-probes.md#src-root-iteration-content) and [dispatch](sources/model-structure-and-declaration-probes.md#src-root-iteration-dispatch) captures |
 | reader differences | refused | none: a safe host boundary, as FC0 keeps it |
