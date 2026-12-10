@@ -2,6 +2,17 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), those from 2026-11-21 through record `2026-11-29d` in [the November shard](inbound-generator-november.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-10d"></a>
+## Accepted the 2026-12-10 FC10b `join stars` handback: partial joins over starred leaves land `test-data-v73`
+
+- `source`: Peer handback `a12-dmkits-agent-20261210T123709Z-fc10b-join-stars-v73-handback`, with its evidence archive, SHA-256 `79bfad794c2ec1ad06b04f20265cc4f9d9c14039857376b2f58eb7e4e43af49e`, 1,267 of 1,267 members verified, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: the landing `3e3ed5860aa4616013dc996a48a9697f9ccfe05d`, two commits on from FC10b `join groups`' `200c97b4`, its interpreter source unchanged from `09a7891b`; its generator corrects a declared empty star scope, which a starred leaf reads as decided. The pin is a12-kernel-lean `d11a02049ad74a418d15f708c50e6fb161c6409e`; the archive's 43 issued proposal, contract, spec, Lean lock and capture files are this repository's bytes.
+- `gates`: as the handback reports them, not re-run here: 108 Q2 calls, 80 `verifiedSat` and 28 `solverReportedUnsatWithinBounds`, and Q1's five calls, two `verifiedSat` and three `solverReportedUnsatWithinBounds`, each matching the [contract](../MODEL-ANALYSIS-CONTRACT.md#fc10b-join-stars)'s answer. All 82 witnesses replayed on the interpreter and both Kernel strategies, the interpreter agreed with 486 capture rows in 972 full and partial observations, seven mutants were killed and 17 named methods passed. The suite ran 3,543 tests with 3 skips and one solver timeout in `TemporalDomainTest`, whose complete class passed on its second rerun; the handback shows that test's submitted solver input byte-identical at `test-data-v72` and `test-data-v73`.
+- `decisive`: at the landing, with the measurement checkout re-pinned there, the [corpus screen](#src-fc10b-corpus-screen)'s 2,404 zero-budget `generate-test-data` calls under the same selections: 1,351 answer, up from 1,311, and none that answered refuses.
+  - All 40 newly answering calls are ones `test-data-v72` refused at a joining rule, 35 in the join-star controls and 5 in the group-list captures' starred models. No call moves to a later refusal, and the other 1,053 keep their `test-data-v72` refusal and detail.
+  - The refusals left are `partialOutsideFragment` at a computation in 278, a field in 222, a rule in 222 and nothing in 2, `indexRoles` in 225, `nestedRepetition` in 65, `contentFreeRepeatableRoot` in 38 and `relativeRequiredness` in 1.
+- `waived`: none at issue; the suite's three skips stand as recorded.
+
 <a id="src-inbound-2026-12-10c"></a>
 ## Accepted the 2026-12-10 FC10b `join groups` handback: partial joins over group lists, side lists and counts land `test-data-v72`
 
