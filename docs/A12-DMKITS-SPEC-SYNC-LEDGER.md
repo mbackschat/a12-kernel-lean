@@ -47,7 +47,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with both captures' rows, partial calls read with the captures' `relevant` entries verbatim and generated findings included, under FC10b `keyed nominations`, whose gate 3 covers both captures.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: handed off in `a12-kernel-lean-agent-20261210T224730Z-fc10b-keyed-nominations`, pinned at `29080ac6f23bcc77edabee9584c22c65999dea1a`; gate 3 is its acceptance.
+- `disposition`: handed off in `a12-kernel-lean-agent-20261210T224730Z-fc10b-keyed-nominations`, re-pinned at `f26e3f8a1bd1e494b3290663c477c6cc9eff7706`; gate 3 is its acceptance.
 
 <a id="spec-2026-12-09-01"></a>
 ### SPEC-2026-12-09-01 — A partial call decides keyed reads alike over every key kind and placement, leaves a miss beside a covered malformed key undecided, and reads a fixed nomination's content over covered cells, measured on kernel 31.3.1
