@@ -1,0 +1,62 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "e0e5ea97c756d36e399ab2ba2a696d43b2c58f95",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.16.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "QFix.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "QFld.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "QGrp.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "QLen.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "QLit.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "QOnce.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "QRoot.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "QSelf.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  }
+ ]
+}
