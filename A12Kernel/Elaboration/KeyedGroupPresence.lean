@@ -103,8 +103,8 @@ def partialGroupState (source : CheckedKeyedEntityExtent model)
         | .single path _ => path.length == 1
         | .repeatable _ => false
       let complete := !rootInstance && source.declarations.all fun declaration =>
-        view.relevance.coversValueListExtent model declaration.path bound
-          (declaration.repeatableScope.drop bound.length) outer
+        view.relevance.coversMissingSelection model declaration.path bound
+          (declaration.repeatableScope.drop bound.length) (source.selection.indexSource.group.path.length - 1) outer
       pure (some {
         content := false, erroneous := false
         relevance := if complete then .fullyRelevant else .partlyRelevant })

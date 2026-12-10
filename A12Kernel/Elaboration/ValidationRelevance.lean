@@ -263,16 +263,19 @@ private def declaredCoverage : List DeclaredCoverageAxis → List (List Relevanc
         (named.length == capacity || declaredCoverage remaining (coverageTails .all patterns))
 
 /-- Group-absence coverage consumes the terminal field's identity, but not its coordinate;
-declared-field coverage retains that coordinate (KF120 fixed-suffix calibration, 2026-10-12). -/
+declared-field coverage retains that coordinate (KF120 fixed-suffix calibration, 2026-10-12).
+`missingSegment` names the keyed group's own segment on a missing selection, which must be wildcarded whether
+the group repeats or not, as `coversMissingSelection` states. -/
 private def coversDeclaredFieldExtentUsing (terminal : DeclaredCoverageAxis) (scope : ValidationRelevanceScope) (model : FlatModel)
     (targetPath : List String) (reopenedLevels : List RepeatableLevel) (outer : Env)
-    (missingParent : Option RepeatableLevel := none) : Except StarAddressingError Bool := do
+    (missingParent : Option RepeatableLevel := none) (missingSegment : Option Nat := none) :
+    Except StarAddressingError Bool := do
   let .partialSet entities := scope | return true
   let mut axes : List DeclaredCoverageAxis := []
   let mut path : GroupPath := []
   for segment in targetPath do
     path := path ++ [segment]
-    let axis ← match model.repeatableGroupAtPath? path with
+    let axis ← if missingSegment == some axes.length then pure .wildcard else match model.repeatableGroupAtPath? path with
       | none => pure (if path == targetPath then terminal else .fixed 1)
       | some group =>
           if missingParent == some group.level then pure .wildcard
@@ -290,8 +293,9 @@ Finite capacity permits concrete coverage; unbounded capacity and a missing sele
 still require wildcard coverage. The partition uses authored patterns rather than declared size. -/
 @[no_expose] def coversDeclaredFieldExtent (scope : ValidationRelevanceScope) (model : FlatModel)
     (targetPath : List String) (reopenedLevels : List RepeatableLevel) (outer : Env)
-    (missingParent : Option RepeatableLevel := none) : Except StarAddressingError Bool :=
-  coversDeclaredFieldExtentUsing (.fixed 1) scope model targetPath reopenedLevels outer missingParent
+    (missingParent : Option RepeatableLevel := none) (missingSegment : Option Nat := none) :
+    Except StarAddressingError Bool :=
+  coversDeclaredFieldExtentUsing (.fixed 1) scope model targetPath reopenedLevels outer missingParent missingSegment
 
 /-- A value count's extent gate, the value-list quantifiers' declared-slot coverage: a column
 wildcard passes beside concrete group rows, and concrete group rows covering a finite capacity pass

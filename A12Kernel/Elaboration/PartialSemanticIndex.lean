@@ -123,23 +123,27 @@ def resolvePartialSelectedExtent
   let selectPartial := match source with
     | .inl selected => selected.selectPartial view outer read
     | .inr selected => selected.selectPartial view outer read
+  -- On a missing selection every target needs a wildcard at the keyed group's own segment, as the index column does.
+  let missingSegment := selection.group.path.length - 1
   let complete (declarations : List FlatFieldDecl) (bound : List RepeatableLevel)
-      (environment : Env) (missingParent : Option RepeatableLevel) : Except CheckedAddressingError Bool :=
+      (environment : Env) (missing : Bool) : Except CheckedAddressingError Bool :=
     declarations.allM fun declaration => do
       let reopened := declaration.repeatableScope.drop bound.length
       match coverage with
       | .consumer test => pure (
-          (missingParent.isNone || view.relevance.coversValueListExtent model declaration.path bound reopened environment) &&
+          (!missing || view.relevance.coversMissingSelection model declaration.path bound reopened missingSegment environment) &&
           test declaration bound reopened environment)
       | .declaredSlots =>
-          view.relevance.coversDeclaredFieldExtent model declaration.path reopened environment missingParent |>.mapError .addressing
+          view.relevance.coversDeclaredFieldExtent model declaration.path reopened environment
+            (if missing then selection.group.level? else none) (if missing then some missingSegment else none)
+            |>.mapError .addressing
   match ← selectPartial with
   | none => pure none
   | some (.unknown cause) => pure (some (.unknown cause))
   | some (.poison cause) => pure (some (.poison cause))
   | some .empty =>
       let declarations := match source with | .inl selected => [selected.targetDeclaration] | .inr selected => selected.declarations
-      if !(← complete declarations selection.parentScope outer selection.group.level?) then return none
+      if !(← complete declarations selection.parentScope outer true) then return none
       let omitted := match source with
         | .inl _ => false
         | .inr selected => match selected.target with | .group _ => true | _ => missingStarIsOmitted
@@ -148,7 +152,7 @@ def resolvePartialSelectedExtent
   | some (.value environment) =>
       let declarations := match source with | .inl selected => [selected.targetDeclaration] | .inr selected => selected.declarations
       let bound := selection.indexDeclaration.repeatableScope
-      let complete ← complete declarations bound environment none
+      let complete ← complete declarations bound environment false
       if requireComplete && !complete then return none
       match source with
       | .inl selected => pure (some (.value { addresses := [(selected.targetDeclaration, environment)], hasUninstantiatedTail := false, extentRelevant := complete }))
