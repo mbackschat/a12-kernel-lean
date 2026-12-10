@@ -1,6 +1,6 @@
 # FC10b partial joins over starred leaves in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the `join stars` batch of item FC10b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule), the partition the review-convergence rule split from `join groups`. Its entry profile is `test-data-v72`, FC10b `join groups`' exit, and its exit profile is `test-data-v73`. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the `join stars` batch of item FC10b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule), the partition the review-convergence rule split from `join groups`. Its entry profile is `test-data-v72`, FC10b `join groups`' exit, and its exit profile is `test-data-v73`. Two implementer dry runs reviewed it; the first found a blocker, a star's decision claimed for every rule shape where only the controls' `And` shape bears it, and the second found none, its wording fixes changing no gate. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
@@ -22,7 +22,7 @@ The work builds on the newest profile the requests before it land, at least `tes
 
 In short, the pointers deciding where this is shorter:
 - A starred leaf ranges over every row of its side, the joined row or not, by its own extent class; `And`-ed with the partner read, as in every control, it decides the rule only where that read is decided.
-- `AtLeastOneGroupFilled` takes `group relevance`: a covered row with a filled key decides it true without the row's `Head` (`SGrpAny` under `noSH`).
+- `AtLeastOneGroupFilled` takes `group relevance`: an instantiated row with a covered field, filled or not, decides it true, so a covered filled key does without the row's `Head` (`SGrpAny` under `noSH`).
 - `NumberOfFilledGroups` takes the `group-count walk`: decided only where every declared row is wholly relevant, by a wildcard or by concrete rows naming every declared row, so `rows12` decides it, the error side's as the partner's, `rows1` leaves it UNKNOWN on either side and `noSH` on the partner (`SGrpCnt`), while `noSH` decides the error side's, which it names (`SGrpOwn`).
 - `AtLeastOneFieldFilled` is read per slot, decided true by a covered filled cell (`SFldAny`, `SFldOwn`), and `NumberOfFilledFields` takes `all-rows`, UNKNOWN under any concrete row (`SFldCnt` under `rows12`).
 - Measured: only the six controls' shapes, as the contract's `measured` states; every other admitted call is assumed alike, **unverified**.
@@ -58,7 +58,7 @@ Relevant sets are written in `--relevant`'s spelling, `[0]` naming every repetit
 | `noSH` | `/P/Demand[0]`, `/P/Supply[0]/Dept`, `/P/Supply[0]/W` |
 | `rows12` | `/P/Demand[1]`, `/P/Demand[2]`, `/P/Supply[1]`, `/P/Supply[2]` |
 
-The join-group capture's requests name the first seven sets and the join-star capture's the last two, in the probe's spelling, `rows1` and `rows12` naming the root concretely there, which reads an entry without `reps` as every repetition, so gate 2 copies them verbatim.
+The join-group capture's requests name the first seven sets and the join-star capture's the last two, in the probe's spelling, which reads an entry without `reps` as every repetition and names the root `1` in `rows1` and `rows12`; gate 2 copies them verbatim.
 
 1. **Controls.** For each of the six models, at the clock `2026-11-14T23:30:00.700Z`, `model generate-test-data` under both acceptance relations with each of the nine sets, with `--max-rows` at its default:
    - `all` and `groups` answer `solverReportedUnsatWithinBounds`, and in `SGrpOwn` and `SFldOwn` also `noSH`;
@@ -68,7 +68,7 @@ The join-group capture's requests name the first seven sets and the join-star ca
 
    Over the whole searched domain the second is derived by hand from measured behaviour: under `all` and `groups` each side is covered by a wildcard of each of its fields or named, so each star's extent and the partner's `W` are decided, matched or not, and a `Demand` row with a clean key and `Head` fires `R`; in `SGrpOwn` and `SFldOwn` under `noSH` the error side is named, so its own star is decided, and the partner's key and `W` are wildcarded, so its `W` is decided, matched or not.
 
-   Otherwise a row with a key and no `Head` fires `HeadReq`, a covered key that is empty or duplicated draws `mandatoryField` or `uniqueIndex`, as the [join-key generated-check](../sources/fc10b-partial-probes.md#src-fc10b-join-keys-checks) captures measure, with no `Demand` row `OneD` or `ReqV` fires, and an empty row draws `mandatoryField` at its covered empty key. An answer other than `solverReportedUnsatWithinBounds` under those sets, or in the three Q1 calls expecting it, is reported with its witness or bounds, not failed; the answers the landed implementation returns are the baseline gate 4's mutants are judged against.
+   Otherwise a row with a key and no `Head` fires `HeadReq`, a covered key that is empty or duplicated draws `mandatoryField` or `uniqueIndex`, as the [join-key generated-check](../sources/fc10b-partial-probes.md#src-fc10b-join-keys-checks) captures measure, with no `Demand` row `OneD` fires, or `ReqV` where `V` is empty, and a wholly empty row draws `mandatoryField` at its covered empty key, derived from the key's requiredness and unmeasured under a partial call; `OneD` itself is admitted by FC10b `extents`. An answer other than `solverReportedUnsatWithinBounds` under those sets, or in the three Q1 calls expecting it, is reported with its witness or bounds, not failed; the answers the landed implementation returns are the baseline gate 4's mutants are judged against.
 
    Five Q1 calls, `model detect-dead-rules --rule /P/Demand/R --relevant`, each at the same clock and default bounds, a newly admitted Q1 partial call:
    - `SGrpAny` with `noSH` answers `verifiedSat`, its witness holding a `Demand` row with a clean key and `Head` and a `Supply` row with a filled key, on which `R` fires;
@@ -79,9 +79,9 @@ The join-group capture's requests name the first seven sets and the join-star ca
 3. **Interpreter agreement.** On the six models' 378 rows of the join-group capture and the 108 rows of the join-star capture, the interpreter's full messages and its partial messages under the row's set equal the Kernel's in codes and multiplicity; these rows hold no generated finding, which the [join-key generated-check](../sources/fc10b-partial-probes.md#src-fc10b-join-keys-checks) captures cover.
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's admission or encoding and nowhere else, is killed by a gate-1 answer; a kill is any answer other than the expected one, a refusal, `replayRejected` and a failed run included:
    - Admission: a newly admitted call still refused: killed by each gate-1 call it refuses.
-   - Encoding: a star left undecided where its side and the partner's `W` are decided: killed by each model holding that star class under `all`, then an answer other than `solverReportedUnsatWithinBounds`.
+   - Encoding: a star left undecided where its side and the partner's `W` are decided: killed by each model holding that star class under `all`, then an answer other than the baseline's, expected `solverReportedUnsatWithinBounds`.
    - Encoding: a starred `AtLeastOneGroupFilled` decided true only by a row every field of which is covered: killed by `SGrpAny`'s Q1 call, then `solverReportedUnsatWithinBounds`.
-   - Encoding: a starred `AtLeastOneFieldFilled` decided without its field covered: killed by `SFldAny`'s Q1 call, then `verifiedSat`.
+   - Encoding: a starred `AtLeastOneFieldFilled` decided true by a filled cell the call does not cover: killed by `SFldAny`'s Q1 call, then `verifiedSat`.
    - Encoding: a starred `NumberOfFilledGroups` decided from the rows' presences without every declared row wholly relevant: killed by `SGrpCnt`'s Q1 call under `noSH`, then `verifiedSat`.
    - Encoding: a starred `NumberOfFilledGroups` decided only under a wildcard of the side: killed by `SGrpCnt`'s Q1 call under `rows12`, then `solverReportedUnsatWithinBounds`.
    - Encoding: a starred `NumberOfFilledFields` decided under concrete rows naming every declared row: killed by `SFldCnt`'s Q1 call, then `verifiedSat`.
@@ -104,6 +104,6 @@ At that revision every gate of Q2-P9, Q2-P10, Q2-P11, Q3 and each FC request the
 
 ## Excluded
 
-- The contract section's `refused` list: starred operands outside `star`, a star over two sides, starred lists beside other operands, a star in a rule reading no field of the error side or none of the partner, and group operands naming a group other than a side, which the full call refuses; every construct FC10b `join groups` keeps refused outside `admitted`.
+- The contract section's `refused` list: starred operands outside `star`, a star over two sides, starred lists beside other operands, and group operands naming a group other than a side, which the full call refuses; a star in a rule reading no field of the error side, which the model check refuses; a star in a rule reading none of the partner, no joining rule, keeping its `test-data-v72` outcome; every construct FC10b `join groups` keeps refused outside `admitted`.
 - Computations and nested repetition under a partial call, FC10b's `computed` batch; multi-cell operands in repeatable-group rules other than the joining-rule leaves the join batches admit, its `rows` batch.
 - Full calls of Q1 and Q2, and Q3, whose answers change only as `unchanged` allows; certified UNSAT.
