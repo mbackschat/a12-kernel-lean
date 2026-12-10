@@ -332,3 +332,34 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
   - `noSH`: the partner's `W` is decided, matched or not, so each star alone decides `R`: `AtLeastOneGroupFilled` of the starred partner is decided true by a covered row whose key is filled, without its `Head` (`SGrpAny` on every document holding a `Supply` row), and UNKNOWN without a `Supply` row (`d`); `AtLeastOneFieldFilled` and `NumberOfFilledFields` of the starred partner's `Head` and `NumberOfFilledGroups` of the starred partner are UNKNOWN everywhere (`SFldAny`, `SFldCnt`, `SGrpCnt`); the error side's stars, the side named, are decided everywhere (`SGrpOwn`, `SFldOwn`).
   - `rows12`: `NumberOfFilledGroups` of a starred side, the partner's (`SGrpCnt`) or the error side's (`SGrpOwn`), is decided wherever the partner is matched, concrete rows naming every declared row standing for the side's wildcard as [spec/10 §5.6](../../spec/10-validation-and-polarity.md#56-group-presence-and-group-counts)'s walk reads; `NumberOfFilledFields` of the starred partner's `Head` is UNKNOWN everywhere (`SFldCnt`), as `all-rows` reads; `AtLeastOneFieldFilled` of it is decided true by a covered filled row (`ds`, `dss`, `dds`) and left UNKNOWN by `dsE`, whose one `Supply` row holds no `Head`, beside its `all-rows` count; an unmatched partner leaves every star control UNKNOWN, its `W` undecided under concrete rows.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-join-stars-forcing-2026-12-10/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc10b-join-stars-forcing-2026-12-10/MANIFEST.sha256) SHA-256 `932aa278a45fe17ea7c105138059cbb2449f28a37afe863605bc77da5a8b8dd3`.
+
+<a id="src-fc10b-keyed-leaves-forcing"></a>
+#### On kernel 31.3.1 a keyed read inside a function, list or quantifier call is decided under a partial call by the call's own extent class, measured 2026-12-10
+
+- `trigger`: the [`kinds` landing](inbound-test-data-generator.md#src-inbound-2026-12-09e)'s rescreen still refuses about 150 models under `indexRoles` whose rules hold a keyed read as the operand of a function, list or quantifier call, the leaves [FC3c keyed value reads](../MODEL-ANALYSIS-CONTRACT.md#fc3c-keyed-values) and [keyed quantifiers](../MODEL-ANALYSIS-CONTRACT.md#fc3c-keyed-quantifiers) admit for the full call; at `test-data-v69` a partial call admits a keyed read as a comparison operand and inside operand-list `Min` and `Max` only. FC10b's `keyed leaves` batch needs controls that separate how each call class reads a keyed operand the set leaves UNKNOWN.
+- `producer`: a12-dmkits `fd41c3f2f732805e219a50208356f83e1d583b23`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after; 11 `:adapter:kernelProbe` requests of 588 rows observing `validateFull` and `validatePart` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; `dmtool model check` admits all 11 models with no diagnostic, as the capture's `model-check.json` records.
+- `models`: a root `P` holding a String `V`, a Number `M`, a Date `W` of format `yyyy-MM-dd`, a fixed `F` holding a String `X`, and `Rows` of capacity two keyed by a String `K`, holding a Number `N`, a String `S`, a Date `D` of `W`'s format and a Number `Mo` from 0 to 12; `ReqV`, `ReqM` and `ReqW` ask `V`, `M` and `W` filled, and one rule `R`, `FieldFilled(V) And (L)`, reports on `V`, `L` a tautology over one call holding `Rows/… For "a"`:
+  - `functions`: `Length` of `S` under `> 1` and `<= 1` (`LLen`); `AddDays` of `D` by 1 under `==` and `!=` against `W`, or `D` not filled (`LDate`); `Invalid(Date("01", Mo, "2024"))`, or `Mo` filled (`LInv`);
+  - `lists`: `Sum(N, M)` (`LSum`), operand-list `Max([N], [M])` (`LMax`), `FirstFilledValue(N, M)` (`LFfv`) and `FirstFilledValue(M, N)` (`LFfvM`), each under `> 5` and `<= 5`, and `NumberOfFilledFields(N, M)` under `>= 1` and `< 1` (`LCnt`);
+  - `quantifiers`: `AtLeastOneFieldFilled` or `NoFieldFilled` of `S` and `N` (`LQAny`), `AllFieldsFilled` or `NotAllFieldsFilled` of them (`LQAll`), and `AtLeastOneGroupFilled` or `NoGroupFilled` of `Rows For "a"` and `F` (`LQGAny`).
+
+  Documents, each with `V`, `M` 10, `W` and `F/X` filled:
+  - `none`: no row;
+  - `a`, `aE`, `aS`: one row keyed `a`, with every target filled, with none, or with `S` alone;
+  - `b`, `ba`: one row keyed `b`, and `b` before `a`.
+
+  Sets beside `/P/V`, `/P/M` and `/P/W`:
+  - `v`, `k`: nothing more, or the key column;
+  - `kn`, `ks`, `kt`: the key column with `N`, with `S`, or with every target;
+  - `g`, `r1`, `r12`: the group, row 1, or rows 1 and 2;
+  - `vf`, `kf`, `ktf`, `gf`: for `LQGAny`, `v`, `k`, `kt` and `g` beside `F`.
+
+  `LQGAny` also reads `none`, `a` and `b` without `F` (`noneF0`, `aF0`, `bF0`).
+- `runtime`: full validation rejects every document. Under a partial call the keyed read is decided as [spec/10 §5.5](../../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row) states, and the call reads it by its [partial extent](../../spec/14-operator-reference.md#partial-extent) class:
+  - `functions`: decided exactly where the read is: a match once the selected row's key and target are covered, by the target's column beside the key column, the group or the row named, and a miss only under the column wildcards or the group.
+  - `strict`: `Sum`, `Max` and `NumberOfFilledFields` stay UNKNOWN while the keyed operand is, though the covered `M` of 10 already bounds `Max` and the count.
+  - `ordered`: `FirstFilledValue(M, N)` is decided by the covered filled `M` under every set, and `FirstFilledValue(N, M)` only where `N` is decided.
+  - `per slot`: a field quantifier is decided by one decided slot whose value settles it: under `kn` a filled `N` decides `AtLeastOneFieldFilled` and an empty `N` `NotAllFieldsFilled`, the uncovered `S` UNKNOWN, and under `ks` likewise by `S`.
+  - `group`: `AtLeastOneGroupFilled` of `Rows For "a"` is decided true on a match from the key column alone (`k`), `F` absent or not; a miss is decided only under the column wildcards or the group, so `NoGroupFilled` fires beside a covered absent `F` under `ktf` and `gf` but not `kf`; a covered filled `X` decides `AtLeastOneGroupFilled` under every set.
+- `limits`: one capacity, String keys, literal keys, every key unique; `M` always filled, so a list or count over an empty `M`, the other function kinds, field keys, `AllFieldsFilled` of a keyed group and the other group quantifiers are not forced here.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-keyed-leaves-forcing-2026-12-10/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc10b-keyed-leaves-forcing-2026-12-10/MANIFEST.sha256) SHA-256 `52dd769009d060acd2c07f9377a057655d4dde92a937b3555f4a041942fbbef6`.
