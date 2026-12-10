@@ -2060,6 +2060,31 @@ Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1
 - `constraints`: as FC10b `kinds`'.
 - `controls`: the eight captures of the keyed-row forcing, locked by [`PartialKeyedRowLocks`](../A12Kernel/Reference/Dm/PartialKeyedRowLocks.lean), which judges each row's partial messages through the prepared partial call.
 
+<a id="fc10b-keyed-nominations"></a>
+## FC10b partial keyed reads over a root's own nomination and nominations with a repeatable ancestor: `test-data-v76`
+
+- `profile`: `test-data-v76` is `test-data-v75`, [FC10b partial keyed reads in rules of a repeatable or fixed group](#fc10b-keyed-rows)' profile, with a partial call of Q1 or Q2 admitting the nominations and keyed reads `admitted` lists, in a model whose full call `test-data-v75` admits and that the partial profiles FC10b keyed rows' `profile` names, and FC10b keyed rows' `admitted`, otherwise admit. Should another request take `test-data-v76` first, this profile takes the next free number and builds on that request's profile.
+  - `unblocked`: a partial call `test-data-v75` refuses only for such a nomination or its keyed reads answers where no later check refuses it, and otherwise draws the first later refusal with its current detail; a refusal the admitting layer writes without a detail stays without one.
+  - `kept`: Q3, Q1's and Q2's full calls, and every other call `test-data-v75` answers or refuses keep their bytes as the request's `changed` and `unchanged` allow.
+- `admitted`: under a partial call, beside the nominations [FC10b `kinds`](#fc10b-kinds)' `placements` admits, each decided from the model:
+  - `root`: a non-repeatable root nominating its own field, as [FC3c index placements](#fc3c-index-placements)' `self` admits it, read or not, and read only by a rule declared in another non-repeatable root `P` and reporting on a field directly in `P`, as [FC3c keyed reads beside every admitted nomination](#fc3c-keyed-beside)' `root` admits it;
+  - `nested`: the repeatable group `R` of an FC3c [second](#fc3c-index-second) `nested` pair, read by such a rule as FC3c keyed reads beside every admitted nomination's `pair` admits it, beside its fixed group's nomination;
+  - `siblings`: either fixed group `F` of an FC3c second `fixed siblings` pair, read by a rule declared in the unindexed repeatable group `U` holding the pair, as [FC3c keyed reads of a fixed-siblings pair's groups](#fc3c-fixed-siblings)' `reads` admits it;
+  - `checks`: a fixed nomination with a repeatable ancestor that [FC3c nominations at any depth](#fc3c-index-depth) admits, such as a fixed group nominating `./K` inside an unindexed repeatable group, with its generated check; a keyed read of it is admitted only as `nested` and `siblings` admit one;
+  - each keyed read in a position, with a key and at a rule placement the full call admits for the same nomination and that FC10b keyed rows' `admitted` admits for a nomination directly below `P`, the rest of the rule admitted as `profile` states.
+- `reading`: as [spec/10 §5.5](../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row) states, at each row a rule runs, the selection level being the keyed group's own path segment, fixed or root alike:
+  - `match`: decided once the selected row's key and target are covered, a nomination below an enclosing repeatable row at that row alone; a root's group presence on a match decided from its key alone;
+  - `miss`: decided only where the key column and the target are covered with a wildcard at the keyed group's own segment, the enclosing repeatable row concrete or not; `--relevant` writes every non-repeatable segment as a wildcard, so this reaches Q1 and Q2 only through the enclosing row, and the interpreter's `validatePart` with a concrete coordinate there;
+  - `root group`: `GroupFilled` and `GroupNotFilled` of a non-repeatable root's own keyed group are never decided on a miss, under any set, though its field reads are; the mechanism is **unverified**;
+  - `generated`: a fixed nomination's `mandatoryField` fires at an empty key, in each instance of its enclosing row, only where the key and a filled field of the same instance are covered, as FC10b `kinds`' non-repeatable bullet reads content over covered cells only; an absent nominated group draws nothing.
+- `measured`: the [keyed-nomination checkpoint](sources/fc10b-partial-probes.md#src-fc10b-keyed-nominations-forcing)'s forcing and wildcard controls: String keys by the literal `"a"`, capacity two, `FieldFilled` with `FieldNotFilled` of the value and `GroupFilled` with `GroupNotFilled` of the root, one placement per model. Field keys, the other key kinds, the other positions and calls, the other group of a `fixed siblings` pair, a fixed nomination deeper below its repeatable ancestor and a relatively spelled path other than `NSib`'s are assumed alike, **unverified**.
+- `refused`: these keep their `test-data-v75` refusal:
+  - a keyed read of a nomination on a group below a root other than `P`, of a `nested` pair's fixed group, which the full call does not admit, and every placement FC10b's `keyed placements` and `keyed temporal` batches take, among them [FC3c keyed reads of a nomination below fixed groups](#fc3c-keyed-depth);
+  - every construct FC10b keyed rows' `refused` lists that `admitted` above does not list.
+- `wire` and `world`: as FC10b `keyed`'s; no gate here asks an explanation.
+- `constraints`: as FC10b `kinds`'.
+- `controls`: the nine captures of the keyed-nomination checkpoint, locked by [`PartialKeyedNominationLocks`](../A12Kernel/Reference/Dm/PartialKeyedNominationLocks.lean), which judges each row's partial messages and generated findings through the prepared partial call.
+
 <a id="fc11-fillability-entities"></a>
 ## FC11 fillability entities: `test-data-v11`
 
