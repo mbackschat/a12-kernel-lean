@@ -2006,6 +2006,33 @@ Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1
 - `constraints`: as FC10b join keys'.
 - `controls`: the six `star` captures of the join-group forcing, locked by [`PartialJoinGroupLocks`](../A12Kernel/Reference/Dm/PartialJoinGroupLocks.lean), and the six of the join-star forcing, locked by [`PartialJoinStarLocks`](../A12Kernel/Reference/Dm/PartialJoinStarLocks.lean), each judging every row through the prepared partial call.
 
+<a id="fc10b-keyed-leaves"></a>
+## FC10b partial keyed reads inside function, list and quantifier calls: `test-data-v74`
+
+- `profile`: `test-data-v74` is `test-data-v73`, [FC10b partial joins over starred leaves](#fc10b-join-stars)' profile, with a partial call of Q1 or Q2 admitting the keyed calls `admitted` lists, in a model whose full call `test-data-v73` admits and that the partial profiles FC10b join stars' `profile` names, and FC10b join stars' `admitted`, otherwise admit. Should another request take `test-data-v74` first, this profile takes the next free number and builds on that request's profile.
+  - `unblocked`: a partial call `test-data-v73` refuses only for such a call answers where no later check refuses it, and otherwise draws the first later refusal with its current detail; a refusal the admitting layer writes without a detail stays without one.
+  - `kept`: Q3, Q1's and Q2's full calls, and every other call `test-data-v73` answers or refuses keep their bytes as the request's `changed` and `unchanged` allow.
+- `admitted`: under a partial call, in a rule declared in a non-repeatable root `P` and reporting on a field of `P`, over a nomination and at a placement [FC10b `kinds`](#fc10b-kinds) admits for a keyed read, wherever `test-data-v73`'s full call admits the same call, a keyed read as the operand of:
+  - `functions`: a function call [FC3c keyed value reads](#fc3c-keyed-values)' `leaves` names: `Length` and the value list of its `String` bullet, the extractors and shifts of its `Date` and `Time` bullets, its `Date Range` calls, its `scalars` other than operand-list `Min` and `Max`, and its `components`;
+  - `lists`: `Sum`, `FirstFilledValue`, `NumberOfFilledFields`, `MinValue` and `MaxValue` as its `lists` bullet names them;
+  - `quantifiers`: the field, group and group-field quantifiers of [FC3c keyed operands of presence quantifiers](#fc3c-keyed-quantifiers).
+
+  A keyed read as one whole side of a comparison and as an operand of operand-list `Min` or `Max` already answers at `test-data-v73` and keeps its answer.
+- `reading`: each keyed read is decided as [spec/10 §5.5](../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row) states and FC10b `keyed` and `kinds` read it, a decided empty read taking the value FC3c keyed value reads' and keyed quantifiers' `reading` give it; the call reads it as one slot, by its class in [spec/14's partial extent column](../spec/14-operator-reference.md#partial-extent):
+  - `functions`: as a scalar read ([spec/10 §5.3](../spec/10-validation-and-polarity.md#53-reading-a-cell-under-a-relevant-set)), decided exactly where the keyed read is;
+  - `Sum`, `MinValue`, `MaxValue` and `NumberOfFilledFields`: by `all-rows`, decided only where every operand is, the keyed one included, though its other operands already bound the result;
+  - `FirstFilledValue`: by `ordered prefix`, decided by a covered filled operand before the keyed one whatever the keyed read, and otherwise only where the keyed read is decided;
+  - field quantifiers: `per slot`, each keyed field one slot decided where its read is, the call decided where its decided slots settle it;
+  - group quantifiers: by `group relevance`, the keyed group filled on a match decided from the key column alone, as FC10b `keyed`'s `GroupFilled`, and unfilled on a miss decided only under wildcards of the key column and of every field of the group, or the group.
+- `measured`: the [keyed-leaf forcing](sources/fc10b-partial-probes.md#src-fc10b-keyed-leaves-forcing): `Rows` of capacity two keyed by a String `K` directly below `P`, literal keys, under `Length`, `AddDays`, `Invalid(Date(…))`, `Sum`, operand-list `Max`, `FirstFilledValue` with the keyed operand first and second, `NumberOfFilledFields`, `AtLeastOneFieldFilled` with `NoFieldFilled`, `AllFieldsFilled` with `NotAllFieldsFilled`, and `AtLeastOneGroupFilled` with `NoGroupFilled` beside a fixed group. The other functions, `MinValue` and `MaxValue`, `AllFieldsFilled` of a keyed group, the other group quantifiers, field keys, a list over an empty other operand, and the key kinds and placements FC10b `kinds` adds are assumed alike, **unverified**.
+- `refused`: these keep their `test-data-v73` refusal:
+  - a keyed read in a rule declared in or reporting on a field of a repeatable group, in a filter or over a nested group, a keyed group as the operand of a count or aggregate, and a semantic-index read;
+  - a keyed read in any form `admitted` does not list, among them each form the full call admits only through a keyed widening after `test-data-v39`;
+  - every construct FC10b join stars' `refused` lists.
+- `wire` and `world`: as FC10b `keyed`'s; no gate here asks an explanation.
+- `constraints`: as FC10b `kinds`'.
+- `controls`: the eleven captures of the keyed-leaf forcing, locked by [`PartialKeyedLeafLocks`](../A12Kernel/Reference/Dm/PartialKeyedLeafLocks.lean), which judges each row through the prepared partial call.
+
 <a id="fc11-fillability-entities"></a>
 ## FC11 fillability entities: `test-data-v11`
 
@@ -2099,7 +2126,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | custom conditions and validators | admitted, `test-data-v9` | FC9 |
 | a computation reading or writing a Custom field or holding `Valid` or `Invalid` naming a type | admitted, `test-data-v27` | [FC9b](#fc9b-callbacks-in-computations) |
 | partial validation | admitted, `test-data-v10` | FC10 |
-| `partialOutsideFragment` | refused; the multi-cell operands [FC10b partial extents](#fc10b-extents) lists admitted, `test-data-v34`; the index and keyed reads [FC10b partial keyed reads](#fc10b-keyed) lists admitted, `test-data-v35`; the joins, computations, structure and custom conditions [FC10b partial joins, computations, structure and custom conditions](#fc10b-remaining) lists admitted, `test-data-v44`; the key kinds and placements [FC10b partial keyed reads over every key kind and placement](#fc10b-kinds) lists admitted, `test-data-v69`; the joins over every pair key kind and placement, over the joined row's leaves and over group lists, side lists and counts and over starred leaves, [requested](#fc10b-join-keys) `test-data-v70`, [requested](#fc10b-join-leaves) `test-data-v71`, [requested](#fc10b-join-groups) `test-data-v72` and [requested](#fc10b-join-stars) `test-data-v73`; parked from FC12's `finish` by owner direction of 2026-12-08 and resumed after Q3 M2c | FC10b |
+| `partialOutsideFragment` | refused; the multi-cell operands [FC10b partial extents](#fc10b-extents) lists admitted, `test-data-v34`; the index and keyed reads [FC10b partial keyed reads](#fc10b-keyed) lists admitted, `test-data-v35`; the joins, computations, structure and custom conditions [FC10b partial joins, computations, structure and custom conditions](#fc10b-remaining) lists admitted, `test-data-v44`; the key kinds and placements [FC10b partial keyed reads over every key kind and placement](#fc10b-kinds) lists admitted, `test-data-v69`; the joins' [keys](#fc10b-join-keys), [leaves](#fc10b-join-leaves), [groups](#fc10b-join-groups) and [stars](#fc10b-join-stars) requested, `test-data-v70` to `test-data-v73`; the keyed reads inside function, list and quantifier calls [drafted](#fc10b-keyed-leaves), `test-data-v74`; parked from FC12's `finish` by owner direction of 2026-12-08 and resumed after Q3 M2c | FC10b |
 | field fillability's excluded entities | admitted, `test-data-v11` | FC11 |
 | root iteration | refused | FC15, over the [root-iteration](sources/model-structure-and-declaration-probes.md#src-root-iteration-content) and [dispatch](sources/model-structure-and-declaration-probes.md#src-root-iteration-dispatch) captures |
 | reader differences | refused | none: a safe host boundary, as FC0 keeps it |
