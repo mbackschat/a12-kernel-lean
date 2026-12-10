@@ -18,7 +18,7 @@ The [join-group forcing controls](../../../evidence/kernel-31.3.1/captures/fc10b
 | FSideAll, FSideAnyS | a field list over the partner, its key included | read per slot: `noST` decides a match by its filled key for `AtLeastOneFieldFilled` and an unmatched row by its empty key for `AllFieldsFilled` |
 | FSideAny | a field list over both sides | the error side's filled `Head` decides it while the partner is UNKNOWN |
 | FSideCnt | `NumberOfFilledFields` over the partner | as `FCntGe` |
-| SGrpCnt, SGrpOwn, SFldCnt | `NumberOfFilledGroups` of a starred side, `NumberOfFilledFields` of its `Head` | decided only under a wildcard of the side: `rows1` leaves them UNKNOWN |
+| SGrpCnt, SGrpOwn, SFldCnt | `NumberOfFilledGroups` of a starred side, `NumberOfFilledFields` of its `Head` | UNKNOWN under `rows1`, which names one of the side's two declared rows |
 | SGrpAny, SFldAny, SFldOwn | `AtLeastOneGroupFilled` of a starred side, `AtLeastOneFieldFilled` of its `Head` | a covered filled row decides them under `rows1`, where the partner is decided |
 -/
 

@@ -6,7 +6,7 @@
 
 The owner, as a12-dmkits' owner, lets Q1's and Q2's operations answer a partial call over a model whose joining rule holds a group list over the sides, a field list or count over a side, `NumberOfFilledGroups` over both sides or a starred leaf, under the profile `test-data-v72` that [FC10b partial joins over group lists, side lists, counts and stars](../MODEL-ANALYSIS-CONTRACT.md#fc10b-join-groups) defines. FC10b `join leaves`' `test-data-v71` admits the leaves reading the joined row's cells and each side's group presence; this batch admits the rest of the full call's [FC3c `lists`](../MODEL-ANALYSIS-CONTRACT.md#fc3c-index-joins-lists), not another pair, placement or rule placement.
 
-At `test-data-v69` each control's partial call refuses under `partialOutsideFragment` with the detail `rule /P/Demand/R`, while its full call answers ([join-group forcing](../sources/fc10b-partial-probes.md#src-fc10b-join-groups-forcing)'s `q2`); `test-data-v70` and `test-data-v71` leave that refusal in place.
+At `test-data-v69` each control's partial call refuses under `partialOutsideFragment` with the detail `rule /P/Demand/R`, while its full call answers ([join-group forcing](../sources/fc10b-partial-probes.md#src-fc10b-join-groups-forcing)'s `q2`); `test-data-v70` and `test-data-v71` leave that refusal in place for each control but `FCntGe`, whose `NumberOfFilledFields` over two fields `test-data-v71` admits; it re-measures the reading `join leaves`' contract assumed, and its answers fall under `unchanged`.
 
 The work builds on the newest profile the requests before it land, at least `test-data-v71`. Everything those requests leave unchanged stays unchanged in meaning here: the relevant-set spelling, the encoder's rows and samples, the solver protocol, model check, value domains, acceptance relations, the world and the interpreter replay among them. The code and the roadmap are a12-dmkits'; this repository supplies the contract and checks the handback.
 
@@ -21,11 +21,11 @@ The work builds on the newest profile the requests before it land, at least `tes
 | Separating controls | the [join-group forcing](../sources/fc10b-partial-probes.md#src-fc10b-join-groups-forcing) checkpoint | the same |
 
 In short, the pointers deciding where this is shorter:
-- A group list reads each side as `join leaves` reads its group presence, a matched side's from its key column, and combines them by `group relevance`, so `AtLeastOneGroupFilled` of both sides is true once the error side's presence is decided (`GAny`).
+- A group list reads each side as `join leaves` reads its group presence, a matched side's from its key column, and combines them by `group relevance`, so `AtLeastOneGroupFilled` of both sides is true once the error side's presence is decided filled (`GAny`).
 - `NumberOfFilledGroups` over both sides takes the `group-count walk`: decided only where the call gives each side `FULL` relevance, UNKNOWN under `noST` even for a match and even against `>= 1` (`GCntGe`).
 - A side operand of a field list stands for each field directly in the side, its key included, read per slot: under `noST` a match's filled key decides `AtLeastOneFieldFilled` of the partner (`FSideAnyS`) and an unmatched row's covered empty key decides `AllFieldsFilled` of it false (`FSideAll`).
-- `NumberOfFilledFields`, over a side or over fields, stays UNKNOWN while any operand cell is, even where the decided cells bound the comparison (`FCntGe`, `FSideCnt`); this measures the reading `join leaves`' contract assumed.
-- A `star` leaf ranges over every row of its side as an ordinary starred operand: its counts are decided only under a wildcard of the side, so `rows1` leaves them UNKNOWN (`SGrpCnt`, `SGrpOwn`, `SFldCnt`), while `AtLeastOneGroupFilled` and `AtLeastOneFieldFilled` are decided true by a covered filled row (`SGrpAny`, `SFldAny`, `SFldOwn`).
+- `NumberOfFilledFields`, over a side or over fields, stays UNKNOWN while any operand cell is (`FSideCnt`), even where the decided cells bound the comparison (`FCntGe`, the reading `join leaves`' contract assumed).
+- A `star` leaf ranges over every row of its side as an ordinary starred operand: `NumberOfFilledGroups` of it is UNKNOWN unless every declared row is wholly relevant, by a wildcard or by concrete rows naming every declared row, and `NumberOfFilledFields` under any concrete rows, so `rows1`, naming one of two declared rows, leaves them UNKNOWN (`SGrpCnt`, `SGrpOwn`, `SFldCnt`), while `AtLeastOneGroupFilled` and `AtLeastOneFieldFilled` are decided true by a covered filled row (`SGrpAny`, `SFldAny`, `SFldOwn`).
 - Measured: only the 17 controls' shapes, as the contract's `measured` states; every other admitted call is assumed alike, **unverified**.
 
 ## Responsibilities
@@ -63,9 +63,11 @@ The captures' requests write the same sets in the probe's spelling, `rows1` nami
 
    Each answer follows from the capture's rows: some listed document is accepted under each `verifiedSat` set and every listed document is rejected under each `solverReportedUnsatWithinBounds` set.
 
-   Over the whole searched domain the second is derived by hand from measured behaviour: under `all` and `groups` each side is covered by a wildcard of each of its fields or named, so a `Demand` row with a clean key and `Head` decides `L`, matched or not, each star's extent and the partner's `W` among it, and `R` fires; in `GAny` and `FSideAny` under `noSD` and `noST` the error side is named and its filled `Head` makes `AtLeastOneGroupFilled` or `AtLeastOneFieldFilled` of both sides true, so `R` fires whatever the partner. Otherwise a row with a key and no `Head` fires `HeadReq`, a covered key that is empty or duplicated draws `mandatoryField` or `uniqueIndex`, and with no filled `Demand` row `OneD` or `ReqV` fires. An answer other than `solverReportedUnsatWithinBounds` under those sets, or in the three Q1 calls expecting it, is reported with its witness or bounds, not failed; the answers the landed implementation returns are the baseline gate 4's mutants are judged against.
+   Over the whole searched domain the second is derived by hand from measured behaviour: under `all` and `groups` each side is covered by a wildcard of each of its fields or named, so a `Demand` row with a clean key and `Head` decides `L`, matched or not, each star's extent and the partner's `W` among it, and `R` fires; in `GAny` and `FSideAny` under `noSD` and `noST` the error side is named and its row's presence (`GAny`) or filled `Head` (`FSideAny`) makes `AtLeastOneGroupFilled` or `AtLeastOneFieldFilled` of both sides true, so `R` fires whatever the partner.
 
-   Six Q1 calls, `model detect-dead-rules --rule /P/Demand/R --relevant`, each at the same clock and default bounds, a newly admitted Q1 partial call:
+   Otherwise a row with a key and no `Head` fires `HeadReq`, a covered key that is empty or duplicated draws `mandatoryField` or `uniqueIndex`, and with no filled `Demand` row `OneD` or `ReqV` fires. An answer other than `solverReportedUnsatWithinBounds` under those sets, or in the three Q1 calls expecting it, is reported with its witness or bounds, not failed; the answers the landed implementation returns are the baseline gate 4's mutants are judged against.
+
+   Six Q1 calls, `model detect-dead-rules --rule /P/Demand/R --relevant`, each at the same clock and default bounds, a newly admitted Q1 partial call but for `FCntGe`'s, which `test-data-v71` already answers:
    - `GAll` with `noST` answers `verifiedSat`, its witness holding a `Demand` row with a clean key and `Head` matched by a `Supply` row, on which `R` fires;
    - `GCntGe` and `FCntGe` with `noST` answer `solverReportedUnsatWithinBounds`: the partner's `Head` and `W` are never covered, so `Supply` is never `FULL` and the partner's `Head` never decided;
    - `FSideAll` with `noST` answers `verifiedSat`, its witness holding a `Demand` row with a clean key and `Head` that no `Supply` row matches, on which `R` fires;
@@ -79,13 +81,13 @@ The captures' requests write the same sets in the probe's spelling, `rows1` nami
    - Encoding: a group list left UNKNOWN while one side is UNKNOWN though the other decides it: killed by `GAny` under `noSD`, then an answer other than `solverReportedUnsatWithinBounds`.
    - Encoding: a group list's partner presence decided only where the partner is `FULL`: killed by `GAll`'s Q1 call, then `solverReportedUnsatWithinBounds`.
    - Encoding: `NumberOfFilledGroups` over both sides decided from the two presences, without `FULL` sides: killed by `GCntGe`'s Q1 call, then `verifiedSat`.
-   - Encoding: `NumberOfFilledFields` decided once its decided cells bound the comparison: killed by `FCntGe`'s Q1 call, then `verifiedSat`.
+   - Encoding: `NumberOfFilledFields` decided once its decided cells bound the comparison, a regression of `test-data-v71`'s count encoding: killed by `FCntGe`'s Q1 call, then `verifiedSat`.
    - Encoding: a side's field list decided only where every field of the side is covered: killed by `FSideAll`'s Q1 call, then `solverReportedUnsatWithinBounds`.
-   - Encoding: a starred count decided under concrete rows covering every held row: killed by `SGrpCnt`'s Q1 call, then `verifiedSat`.
+   - Encoding: a starred count decided under concrete rows covering every held row but not every declared row: killed by `SGrpCnt`'s Q1 call, then `verifiedSat`.
    - Encoding: a starred `AtLeastOneGroupFilled` decided only under a wildcard of its side: killed by `SGrpAny`'s Q1 call, then `solverReportedUnsatWithinBounds`.
 
    No gate-1 answer separates these, and gate 2 catches a mutant here only if it changes a witness; the handback names an encoding or admission test of each, with a refused and an admitted input where it is admission:
-   - each admitted shape the controls do not measure: `MoreThanOneFieldFilled`, `NotExactlyOneFieldFilled` and `FieldsNotCollectivelyFilled` over a side, a group or field list over one side beside another operand, `NoGroupFilled` and `NotAllGroupsFilled` of one side, and each `star` leaf over the error side's `Head` with a count;
+   - each admitted shape the controls do not measure: `MoreThanOneFieldFilled`, `NotExactlyOneFieldFilled` and `FieldsNotCollectivelyFilled` over a side, a group or field list over one side beside another operand, `AllGroupsFilled`, `NotAllGroupsFilled` and `GroupsNotCollectivelyFilled` of one side, `AtLeastOneGroupFilled` of the starred error side, and a starred `NumberOfFilledGroups` under concrete rows naming every declared row, decided by the walk;
    - a side operand over an unmatched side under each list class, and a `star` leaf where the partner is unmatched;
    - each shape the contract's first `refused` bullet names, with its `test-data-v71` refusal.
 
