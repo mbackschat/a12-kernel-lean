@@ -1,10 +1,10 @@
 # FC10b partial keyed reads inside function, list and quantifier calls in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the `keyed leaves` batch of item FC10b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), the first of the `iterated` family, drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Its entry profile is `test-data-v73`, FC10b `join stars`' exit, and its exit profile is `test-data-v74`. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the `keyed leaves` batch of item FC10b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), the first of the `iterated` family, drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Its entry profile is `test-data-v73`, FC10b `join stars`' exit, and its exit profile is `test-data-v74`. Two implementer dry runs added net-new blockers in turn, the second where the first's fix left the request's own boundary behind, so under the review-convergence rule the slice was narrowed to the nominations and keys `test-data-v39` admits, leaving later keyed widenings' nominations and keys to the `keyed widenings` batch. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
-The owner, as a12-dmkits' owner, lets Q1's and Q2's operations answer a partial call over a model whose root rule holds a keyed read inside a function, list or quantifier call, under the profile `test-data-v74` that [FC10b partial keyed reads inside function, list and quantifier calls](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed-leaves) defines. The full call admits these calls since [FC3c keyed value reads](../MODEL-ANALYSIS-CONTRACT.md#fc3c-keyed-values) and [keyed quantifiers](../MODEL-ANALYSIS-CONTRACT.md#fc3c-keyed-quantifiers); this batch admits them under a partial call, not a keyed read in another rule placement, a filter or a later keyed widening's form.
+The owner, as a12-dmkits' owner, lets Q1's and Q2's operations answer a partial call over a model whose root rule holds a keyed read inside a function, list or quantifier call, under the profile `test-data-v74` that [FC10b partial keyed reads inside function, list and quantifier calls](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed-leaves) defines. The full call admits these calls since [FC3c keyed value reads](../MODEL-ANALYSIS-CONTRACT.md#fc3c-keyed-values) and [keyed quantifiers](../MODEL-ANALYSIS-CONTRACT.md#fc3c-keyed-quantifiers); this batch admits them under a partial call, not a keyed read in another rule placement or a filter, nor a call shape, nomination or key a later keyed widening adds.
 
 At `test-data-v69` each control's partial call but `LMax`'s refuses under `indexRoles` with no detail, while its full call answers, and `LMax`'s partial call answers ([keyed-leaf forcing](../sources/fc10b-partial-probes.md#src-fc10b-keyed-leaves-forcing)'s `q2`); the join requests `test-data-v70` to `test-data-v73` leave that refusal in place.
 
@@ -97,7 +97,7 @@ The capture's requests name them in the probe's spelling, which reads an entry w
 
    No gate-1 answer separates these, and gate 2 catches a mutant here only if it changes a witness; the handback names an encoding or admission test of each, with a refused and an admitted input where it is admission:
    - each admitted call the controls do not measure, including the other functions, `MinValue` and `MaxValue`, `AllFieldsFilled` of a keyed group, the other group quantifiers and a field key;
-   - an admitted call over a nomination of each key kind the full call admits it over, and over two nominations where the full call admits them; and, at each placement FC10b `kinds` adds that the full call refuses the call at, its `test-data-v73` refusal;
+   - an admitted call over a nomination of each key kind `test-data-v39` admits it over; and, over a nomination, placement or key `test-data-v39` does not admit it over, a second Date, Time or DateTime nomination and a temporal field key among them, its `test-data-v73` refusal;
    - each shape the contract's first two `refused` bullets name, with its `test-data-v73` refusal.
 
 ## Handback
@@ -113,6 +113,6 @@ At that revision every gate of Q2-P9, Q2-P10, Q2-P11, Q3 and each FC request the
 
 ## Excluded
 
-- The contract section's `refused` list: a keyed read in a rule declared in or reporting on a field of a repeatable group, in a filter or over a nested group, a keyed group counted or aggregated, a semantic-index read, and each form the full call admits only through a keyed widening after `test-data-v39`; every construct FC10b `join stars` keeps refused.
+- The contract section's `refused` list: a keyed read in a rule declared in or reporting on a field of a repeatable group, in a filter or over a nested group, a keyed group counted or aggregated, a semantic-index read, `DateRangesOverlap` and `AtLeastOneDateRangeOverlaps`, and the call shapes, nominations and keys later keyed widenings add; every construct FC10b `join stars`' `refused` lists that `admitted` does not list.
 - Keyed reads in rules of a repeatable group and in filters, FC10b's `keyed rows` batch; the later keyed widenings, its `keyed widenings` batch; multi-cell operands in repeatable-group rules, its `rows` batch; computations and nested repetition, its `computed` batch.
 - Full calls of Q1 and Q2, and Q3, whose answers change only as `unchanged` allows; certified UNSAT.
