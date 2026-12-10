@@ -2,6 +2,18 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), those from 2026-11-21 through record `2026-11-29d` in [the November shard](inbound-generator-november.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-10c"></a>
+## Accepted the 2026-12-10 FC10b `join groups` handback: partial joins over group lists, side lists and counts land `test-data-v72`
+
+- `source`: Peer handback `a12-dmkits-agent-20261210T105458Z-fc10b-join-groups-v72-handback`, with its evidence archive, SHA-256 `4ba6290b664c15f73bc1525223e245f4b12a04d715d36594f5a3dbee2654adf5`, 1,460 of 1,460 members verified, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: the interpreter correction `09a7891ba2b3fe139bbb082878326d294204c983`, which reads a bare side list's fields, its fixed descendants' included, as cells of the selected joined row, as the fixed-child ruling `a12-kernel-lean-agent-20261210T094116Z-fc10b-join-groups-fixed-child-ruled` settles; and the landing `200c97b44cf981691c73a1dd40ace9cb8f445bb7`, four commits on from FC10b `join leaves`' `1c52df0a` and its successor `0d82a2c0`. The pin is a12-kernel-lean `2e6f81a1cbbd8ba19390463954ffced9364a05c4`; of the archive's 37 issued files, 36 are this repository's bytes there and `docs/sources/fc10b-partial-probes.md` its bytes at the request's first pin `1e0df06014b41643fe29dcbb5cecb1997052e768`, the later pin only appending other batches' records.
+- `gates`: as the handback reports them, not re-run here: 154 Q2 calls, 102 `verifiedSat` and 52 `solverReportedUnsatWithinBounds`, and Q1's four calls, two of each, each matching the [contract](../MODEL-ANALYSIS-CONTRACT.md#fc10b-join-groups)'s answer. All 104 witnesses replayed on the interpreter and both Kernel strategies, the interpreter agreed with 693 capture rows in 1,386 full and partial observations and with the fixed-child control's nine rows, seven mutants were killed and 15 named methods passed. The suite ran 3,536 tests with 3 skips and one solver timeout in `PartialComputationValidationTest`, whose complete class passed on rerun.
+- `interpreter`: the correction removes one or both partial `R` findings from twelve rows of `FSideAll` and `FSideAnyS` and a `LIST` finding from three fixed-child rows, each now matching both Kernel strategies; full validation agreed before and after.
+- `decisive`: at the landing, with the measurement checkout re-pinned there, the [corpus screen](#src-fc10b-corpus-screen)'s 2,404 zero-budget `generate-test-data` calls under the same selections: 1,311 answer, up from 1,260, and none that answered refuses.
+  - All 51 newly answering calls are ones `test-data-v71` refused at a joining rule, 40 in the group-list controls and 11 in the group-list captures. No call moves to a later refusal, and the other 1,093 keep their `test-data-v71` refusal and detail.
+  - The refusals left are `partialOutsideFragment` at a computation in 278, a rule in 262, a field in 222 and nothing in 2, `indexRoles` in 225, `nestedRepetition` in 65, `contentFreeRepeatableRoot` in 38 and `relativeRequiredness` in 1.
+- `waived`: none at issue; the suite's three skips stand as recorded.
+
 <a id="src-inbound-2026-12-10b"></a>
 ## Accepted the 2026-12-10 FC10b `join leaves` handback: partial joins over leaves of the joined row land `test-data-v71`
 
