@@ -1,6 +1,6 @@
 # FC10b partial keyed reads inside function, list and quantifier calls in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the `keyed leaves` batch of item FC10b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), the first of the `iterated` family, drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Its entry profile is `test-data-v73`, FC10b `join stars`' exit, and its exit profile is `test-data-v74`. Two implementer dry runs added net-new blockers in turn, the second where the first's fix left the request's own boundary behind, so under the review-convergence rule the slice was narrowed to the nominations and keys `test-data-v39` admits, leaving later keyed widenings' nominations and keys to the `keyed widenings` batch. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the `keyed leaves` batch of item FC10b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), the first of the `iterated` family, drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Its entry profile is `test-data-v73`, FC10b `join stars`' exit, and its exit profile is `test-data-v74`. Four implementer dry runs reviewed it. The first two added net-new blockers in turn, the second where the first's fix left the request's own boundary behind, so under the review-convergence rule the slice was narrowed to the nominations and keys `test-data-v39` admits, leaving later keyed widenings' nominations and keys to the `keyed widenings` batch; the third found a relatively spelled path's admission undecided, and the fourth found no blocker. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
@@ -45,7 +45,7 @@ In short, the pointers deciding where this is shorter:
 
 Models are named relative to `evidence/kernel-31.3.1/captures/fc10b-keyed-leaves-forcing-2026-12-10/` at the a12-kernel-lean revision the request is sent at. Each has a root `P` holding a String `V`, a Number `M`, a Date `W`, a fixed `F` holding a String `X`, and `Rows` of capacity two keyed by a String `K`, holding a Number `N`, a String `S`, a Date `D` and a Number `Mo` from 0 to 12. `ReqV`, `ReqM` and `ReqW` ask `V`, `M` and `W` filled.
 
-One rule `R`, `FieldFilled(V) And (L)`, reports on `V`, `L` a tautology over one call holding `Rows/… For "a"`, as the [checkpoint](../sources/fc10b-partial-probes.md#src-fc10b-keyed-leaves-forcing)'s `models` lists, so `R` fires wherever the call is decided. No call takes `--callbacks`.
+One rule `R`, `FieldFilled(V) And (L)`, reports on `V`, `L` a tautology over one call holding `/P/Rows/… For "a"`, as the [checkpoint](../sources/fc10b-partial-probes.md#src-fc10b-keyed-leaves-forcing)'s `models` lists, so `R` fires wherever the call is decided. No call takes `--callbacks`.
 
 Relevant sets are written in `--relevant`'s spelling, `[0]` naming every repetition. Each holds `/P/V`, `/P/M` and `/P/W` beside:
 
@@ -87,7 +87,7 @@ The capture's requests name them in the probe's spelling, which reads an entry w
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's admission or encoding and nowhere else, is killed by a gate-1 answer; a kill is any answer other than the expected one, a refusal, `replayRejected` and a failed run included:
    - Admission: a newly admitted call still refused: killed by each gate-1 call it refuses.
    - Encoding: a function call decided from the key column without its target covered, on a match alone or on a miss too: killed by `LLen`'s Q1 call under `k`, then `verifiedSat`.
-   - Encoding: an `all-rows` call decided from a bound its covered other operands fix: killed by `LCnt`'s Q1 call, then `verifiedSat`.
+   - Encoding: an `all-rows` call, `NumberOfFilledFields` among them, decided from a bound its covered other operands fix: killed by `LCnt`'s Q1 call, then `verifiedSat`.
    - Encoding: operand-list `Max` decided from a bound its covered other operands fix: killed by `LMax`'s Q1 call, then `verifiedSat`.
    - Encoding: `FirstFilledValue` decided by a filled operand after an undecided keyed one: killed by `LFfv`'s Q1 call, then `verifiedSat`.
    - Encoding: `FirstFilledValue` left undecided by an undecided keyed operand after a covered filled one: killed by `LFfvM` under `v`, then `verifiedSat`.
@@ -97,7 +97,8 @@ The capture's requests name them in the probe's spelling, which reads an entry w
 
    No gate-1 answer separates these, and gate 2 catches a mutant here only if it changes a witness; the handback names an encoding or admission test of each, with a refused and an admitted input where it is admission:
    - each admitted call the controls do not measure, including the other functions, `MinValue` and `MaxValue`, `AllFieldsFilled` of a keyed group, the other group quantifiers and a field key;
-   - an admitted call over a nomination of each key kind `test-data-v39` admits it over; and, over a nomination, placement or key `test-data-v39` does not admit it over, a second Date, Time or DateTime nomination and a temporal field key `test-data-v39` does not admit, such as a DateTime key over a Date index, among them, its `test-data-v73` refusal; and a relatively spelled keyed path, admitted as its absolute spelling;
+   - an admitted call over a nomination of each key kind `test-data-v39` admits it over, and a relatively spelled keyed path, admitted as its absolute spelling;
+   - a call over a nomination, placement or key `test-data-v39` does not admit it over, with its `test-data-v73` refusal, among them a second Date, Time or DateTime nomination and a temporal field key such as a DateTime key over a Date index;
    - each shape the contract's first two `refused` bullets name, with its `test-data-v73` refusal.
 
 ## Handback
