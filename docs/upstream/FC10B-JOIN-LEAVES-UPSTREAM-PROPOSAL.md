@@ -1,6 +1,6 @@
 # FC10b partial joins over leaves of the joined row in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the `join leaves` batch of item FC10b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Its entry profile is `test-data-v70`, FC10b `join keys`' exit, and its exit profile is `test-data-v71`. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the `join leaves` batch of item FC10b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Its entry profile is `test-data-v70`, FC10b `join keys`' exit, and its exit profile is `test-data-v71`. Two implementer dry runs reviewed it; the first found a blocker, an unmatched side's group presence, which a reading from spec/10 §5.6 and §5.7 settled, and the second found none, its wording fixes changing no gate. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
@@ -21,9 +21,9 @@ The work builds on the newest profile the requests before it land, at least `tes
 | Separating controls | the [join-leaf forcing](../sources/fc10b-partial-probes.md#src-fc10b-join-leaves-forcing) checkpoint | the same |
 
 In short, the pointers deciding where this is shorter:
-- A leaf reads the joined row's cells as a partial call reads a cell: covered, or UNKNOWN where uncovered or where the partner is undecided; an empty or unmatched operand reads as the full call reads it.
-- It combines them by its partial extent class, `per slot` for the field lists, so `AtLeastOneFieldFilled` is true once a covered cell of the error side is filled, whatever the partner.
-- A matched partner's group presence is decided from its key column alone, without its targets (`ds-noST`); an unmatched partner's only where the call wildcards its key column and gives the side `FULL` relevance by the group, an ancestor or every field of it, as spec/10 §5.6 and §5.7 state (`d-all` and `d-groups` decided, `d-noST` and `d-noSD` not).
+- A leaf reads the joined row's cells as a partial call reads a cell: covered, or UNKNOWN where uncovered; a partner cell reads UNKNOWN where the partner is undecided; an empty or unmatched operand, once decided, reads as the full call reads it.
+- It combines them by its partial extent class, `per slot` for the field lists, so `AtLeastOneFieldFilled` is true once a covered cell of the error side is filled, whatever the partner; `NumberOfFilledFields` takes `all-rows`, assumed UNKNOWN while one operand cell is, **unverified**.
+- A side's group presence, the partner's or the error side's, is decided from its key column alone where the side is matched, without its targets (`ds-noST`); an unmatched side's only where the call wildcards its key column and gives the side `FULL` relevance by the group, an ancestor or every field of it, as spec/10 §5.6 and §5.7 state (`d-all` and `d-groups` decided, `d-noST` and `d-noSD` not).
 - Measured: only the 13 controls' shapes, as the contract's `measured` states; every other admitted call is assumed alike, **unverified**.
 
 ## Responsibilities
@@ -61,7 +61,7 @@ The captures' requests write the same sets in the probe's spelling, `rows1` nami
 
    Each answer follows from the capture's rows: some listed document is accepted under each `verifiedSat` set and every listed document is rejected under each `solverReportedUnsatWithinBounds` set.
 
-   Over the whole searched domain the second is derived by hand from measured behaviour: under `all` and `groups` both sides' keys and targets are covered, so a `Demand` row with a clean key and `Head` decides `L`, matched or not, and `R` fires; in `LNone` under `noSD` and `noST` the error side's covered filled `Head` makes `AtLeastOneFieldFilled` true, so `R` fires whatever the partner. Otherwise a row with a key and no `Head` fires `HeadReq`, a covered key that is empty or duplicated draws `mandatoryField` or `uniqueIndex`, and with no filled `Demand` row `OneD` or `ReqV` fires. An answer other than `solverReportedUnsatWithinBounds` under those sets is reported with its witness or bounds, not failed; the answers the landed implementation returns are the baseline gate 4's mutants are judged against.
+   Over the whole searched domain the second is derived by hand from measured behaviour: under `all` and `groups` both sides' keys and targets are covered, so a `Demand` row with a clean key and `Head` decides `L`, matched or not, and `R` fires; in `LNone` under `noSD` and `noST` the error side's covered filled `Head` makes `AtLeastOneFieldFilled` true, so `R` fires whatever the partner. Otherwise a row with a key and no `Head` fires `HeadReq`, a covered key that is empty or duplicated draws `mandatoryField` or `uniqueIndex`, and with no filled `Demand` row `OneD` or `ReqV` fires. An answer other than `solverReportedUnsatWithinBounds` under those sets, or in the two Q1 calls expecting it, is reported with its witness or bounds, not failed; the answers the landed implementation returns are the baseline gate 4's mutants are judged against.
 
    Four Q1 calls, `model detect-dead-rules --rule /P/Demand/R --relevant`, each at the same clock and default bounds, a newly admitted Q1 partial call:
    - `LGrp` with `noST` answers `verifiedSat`, its witness holding a `Demand` row with a clean key and `Head` matched by a `Supply` row, on which `R` fires;
@@ -77,8 +77,9 @@ The captures' requests write the same sets in the probe's spelling, `rows1` nami
    - Encoding: a comparison decided without the partner's operand covered: killed by `LNumEq`'s Q1 call under `noST`, then `verifiedSat`.
 
    No gate-1 answer separates these, and gate 2 catches a mutant here only if it changes a witness; the handback names an encoding or admission test of each, with a refused and an admitted input where it is admission:
-   - each admitted operand kind the controls do not measure: Enumeration, Boolean and Date comparisons, two `Length`s, a String comparison against a literal, and a field list of three fields or of one side's fields;
-   - an empty partner operand, as `dsE` holds, and an unmatched one under each leaf class, an unmatched partner's group presence among them;
+   - each admitted operand kind the controls do not measure: Enumeration, Boolean and Date comparisons, two `Length`s, a String comparison against a literal, a field list of three fields, and a field list naming two fields of one side, such as `AtLeastOneFieldFilled(Head, W)`;
+   - an empty partner operand, as `dsE` holds, and an unmatched one under each leaf class, an unmatched side's group presence among them;
+   - `NumberOfFilledFields` with one operand cell UNKNOWN, though the others would decide the comparison, read as the contract assumes;
    - each shape the contract's first two `refused` bullets name, with its `test-data-v70` refusal.
 
 ## Handback
@@ -94,6 +95,6 @@ At that revision every gate of Q2-P9, Q2-P10, Q2-P11, Q3 and each FC request the
 
 ## Excluded
 
-- The contract section's `refused` list: group lists, field lists and counts over a side, `NumberOfFilledGroups` over both sides, and starred leaves, which a later FC10b batch owns; every construct FC10b `join keys` keeps refused.
+- The contract section's `refused` list: group lists, field lists and counts over a side, `NumberOfFilledGroups` over both sides, and starred leaves, which a later FC10b batch owns; comparing, `Length` and value-list leaves reading a field outside both sides; every construct FC10b `join keys` keeps refused.
 - Computations and nested repetition under a partial call, FC10b's `computed` batch; multi-cell operands in repeatable-group rules other than this batch's joining-rule leaves, its `rows` batch.
 - Full calls of Q1 and Q2, and Q3, whose answers change only as `unchanged` allows; certified UNSAT.
