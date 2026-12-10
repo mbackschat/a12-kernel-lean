@@ -17,13 +17,13 @@ The work builds on the newest profile the requests before it land, at least `tes
 | What is admitted, in which model, what stays refused and which refusal a newly unblocked call draws | the contract section's `profile`, `admitted` and `refused` | gate 1 and the handback's admission tests |
 | A keyed read under a partial call | [spec/10 §5.5](../../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row), FC10b `keyed` and `kinds` | [`PartialKeyedKindLocks`](../../A12Kernel/Reference/Dm/PartialKeyedKindLocks.lean) |
 | How each call reads it | the section's `reading`, with [spec/10 §5.3](../../spec/10-validation-and-polarity.md#53-reading-a-cell-under-a-relevant-set), [§5.4](../../spec/10-validation-and-polarity.md#54-the-extent-of-a-multi-cell-operand), [§5.6](../../spec/10-validation-and-polarity.md#56-group-presence-and-group-counts) and [spec/14's partial extent column](../../spec/14-operator-reference.md#partial-extent) | [`PartialKeyedLeafLocks`](../../A12Kernel/Reference/Dm/PartialKeyedLeafLocks.lean) |
-| The calls admitted | the full call's FC3c keyed value reads' `leaves` and keyed quantifiers' `quantifiers` | the same |
+| The calls admitted | the `functions`, `lists` and `quantifiers` of the contract's `admitted`, drawn from the full call's FC3c keyed value reads and keyed quantifiers | the same |
 | Separating controls | the [keyed-leaf forcing](../sources/fc10b-partial-probes.md#src-fc10b-keyed-leaves-forcing) checkpoint | the same |
 
 In short, the pointers deciding where this is shorter:
 - A keyed read is one slot, decided where spec/10 §5.5 decides it: a match once the selected row's key and target are covered, a miss only under wildcards of the key column and the target, or the group.
 - A function call (`Length`, `AddDays`, `Invalid(Date(…))`) is decided exactly where its keyed read is (`LLen`, `LDate`, `LInv`).
-- `Sum`, `MinValue`, `MaxValue` and `NumberOfFilledFields` take `all-rows`, and operand-list `Max` reads its operands as scalars: each stays UNKNOWN while its keyed operand is, though a covered other operand already bounds it (`LSum`, `LMax`, `LCnt`).
+- `Sum`, `MinValue`, `MaxValue` and `NumberOfFilledFields` take `all-rows`, and operand-list `Max` reads its operands as scalars: each stays UNKNOWN while its keyed operand is (`LSum`, `LMax`, `LCnt`), even where a covered other operand already bounds the result (`LMax`, `LCnt`).
 - `FirstFilledValue` takes `ordered prefix`: a covered filled operand before the keyed one decides it under every set (`LFfvM`), and a keyed operand first must be decided (`LFfv`).
 - Field quantifiers read each keyed field per slot (`LQAny`, `LQAll`); a group quantifier reads the keyed group as filled on a match from the key column alone and as unfilled on a miss only under the column wildcards or the group (`LQGAny`).
 - Measured: only the eleven controls' shapes, as the contract's `measured` states; every other admitted call is assumed alike, **unverified**.
@@ -66,27 +66,29 @@ The capture's requests name them in the probe's spelling, which reads an entry w
    - so do `kn` in `LSum`, `LMax`, `LFfv` and `LCnt`, `ks` in `LLen`, every set in `LFfvM`, and `ktf` and `gf` in `LQGAny`;
    - every other set answers `verifiedSat`.
 
-   `LMax`'s calls already answer at `test-data-v73`; a different answer there is reported with the interpreter correction reaching it.
+   `LMax`'s calls already answer at `test-data-v73`; a different answer there is reported with its witness or bounds and the correction it calls for, not failed.
 
    Each answer follows from the capture's rows: some listed document is accepted under each `verifiedSat` set and every listed document is rejected under each `solverReportedUnsatWithinBounds` set.
 
-   Over the whole searched domain the second is derived by hand from measured behaviour. `V`, `M` and `W` are required and covered by every set, so a document leaving one empty fires its requiredness rule, and `L` is a tautology wherever its call is decided. A covered key that is empty or duplicated draws `mandatoryField` or `uniqueIndex`, as the [kinds generated-check](../sources/fc10b-partial-probes.md#src-fc10b-kinds-checks) captures measure. Otherwise:
+   Over the whole searched domain the second is derived by hand from measured behaviour. `V`, `M` and `W` are required and covered by every set, so a document leaving one empty fires its requiredness rule, and `L` is a tautology wherever its call is decided. A covered key that is empty or duplicated draws `mandatoryField` or `uniqueIndex`, as the [kinds generated-check](../sources/fc10b-partial-probes.md#src-fc10b-kinds-checks) captures measure, and a wholly empty row draws `mandatoryField` at its covered empty key, derived from the key's requiredness and unmeasured under a partial call. Otherwise:
    - under `kt`, `g` and, for a call reading only `N` or only `S`, `kn` or `ks`, the key column and the read target are wildcarded, so the keyed read is decided, matched or not;
    - in `LFfvM` the covered filled `M` comes first, so the call is decided under every set;
    - in `LQGAny` under `ktf` and `gf` the keyed group is decided, matched or not, and `F` is covered.
 
-   An answer other than `solverReportedUnsatWithinBounds` under those sets, or in the three Q1 calls expecting it, is reported with its witness or bounds, not failed; the answers the landed implementation returns are the baseline gate 4's mutants are judged against.
-
-   Five Q1 calls, `model detect-dead-rules --rule /P/R --relevant`, each at the same clock and default bounds:
+   Six Q1 calls, `model detect-dead-rules --rule /P/R --relevant`, each at the same clock and default bounds:
    - `LMax`, `LCnt` and `LFfv` with `v` answer `solverReportedUnsatWithinBounds`: no `Rows` cell is covered, so the keyed read is never decided, and each call stays UNKNOWN while it is, whatever `M` holds;
+   - `LLen` with `k` answers `solverReportedUnsatWithinBounds`: `S` is never covered and no target wildcard decides a miss, so the keyed read is never decided;
    - `LQAny` with `kn` answers `verifiedSat`, its witness holding a row keyed `a` with `N` filled, on which `R` fires;
-   - `LQGAny` with `k` answers `verifiedSat`, its witness holding a row keyed `a`, on which `R` fires;
+   - `LQGAny` with `k` answers `verifiedSat`, its witness holding a row keyed `a`, on which `R` fires.
+
+   An answer other than `solverReportedUnsatWithinBounds` under the sets that expect it, or in the four Q1 calls expecting it, is reported with its witness or bounds, not failed; the answers the landed implementation returns are the baseline gate 4's mutants are judged against.
 2. **Witness agreement.** Every Q2 witness gate 1 returns, under either relation, is accepted by the model it answers under the interpreter's `validatePart` with its set and, through the existing `:adapter:kernelProbe` route observing `validatePart` with the capture request's `relevant` entries verbatim, under kernel 31.3.1 at the same clock, both engines agreeing (`enginesAgree`); each Q1 witness instead fires `R` under both.
 3. **Interpreter agreement.** On the capture's 588 rows, the interpreter's full messages and its partial messages under the row's set equal the Kernel's in codes and multiplicity; these rows hold no generated finding, which the kinds generated-check captures cover.
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's admission or encoding and nowhere else, is killed by a gate-1 answer; a kill is any answer other than the expected one, a refusal, `replayRejected` and a failed run included:
    - Admission: a newly admitted call still refused: killed by each gate-1 call it refuses.
-   - Encoding: a function call decided from the key column without its target covered: killed by `LLen` under `k`, then `solverReportedUnsatWithinBounds`.
-   - Encoding: an `all-rows` call or operand-list `Max` decided from a bound its covered other operands fix: killed by the Q1 calls of `LMax` and `LCnt`, then `verifiedSat`.
+   - Encoding: a function call decided from the key column without its target covered, on a match alone or on a miss too: killed by `LLen`'s Q1 call under `k`, then `verifiedSat`.
+   - Encoding: an `all-rows` call decided from a bound its covered other operands fix: killed by `LCnt`'s Q1 call, then `verifiedSat`.
+   - Encoding: operand-list `Max` decided from a bound its covered other operands fix: killed by `LMax`'s Q1 call, then `verifiedSat`.
    - Encoding: `FirstFilledValue` decided by a filled operand after an undecided keyed one: killed by `LFfv`'s Q1 call, then `verifiedSat`.
    - Encoding: `FirstFilledValue` left undecided by an undecided keyed operand after a covered filled one: killed by `LFfvM` under `v`, then `verifiedSat`.
    - Encoding: a field quantifier decided only where every keyed slot is: killed by `LQAny`'s Q1 call, then `solverReportedUnsatWithinBounds`.
@@ -95,7 +97,7 @@ The capture's requests name them in the probe's spelling, which reads an entry w
 
    No gate-1 answer separates these, and gate 2 catches a mutant here only if it changes a witness; the handback names an encoding or admission test of each, with a refused and an admitted input where it is admission:
    - each admitted call the controls do not measure, including the other functions, `MinValue` and `MaxValue`, `AllFieldsFilled` of a keyed group, the other group quantifiers and a field key;
-   - a keyed call over a nomination at each placement and key kind FC10b `kinds` adds;
+   - an admitted call over a nomination of each key kind the full call admits it over, and over two nominations where the full call admits them; and, at each placement FC10b `kinds` adds that the full call refuses the call at, its `test-data-v73` refusal;
    - each shape the contract's first two `refused` bullets name, with its `test-data-v73` refusal.
 
 ## Handback
