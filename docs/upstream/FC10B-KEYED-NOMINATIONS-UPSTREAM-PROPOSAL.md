@@ -1,16 +1,14 @@
-# FC10b partial keyed reads over a root's own nomination, a nested pair and fixed nominations with a repeatable ancestor in a12-dmkits' test data generator
+# FC10b partial keyed reads over a non-repeatable root's own nomination in a12-dmkits' test data generator
 
 > **Status:** temporary upstream proposal, the `keyed nominations` batch of item FC10b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), the first of the `keyed widenings` batches, drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Its entry profile is `test-data-v75`, FC10b `keyed rows`' exit, and its exit profile is `test-data-v76`. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
-The owner, as a12-dmkits' owner, lets Q1's and Q2's operations answer a partial call over a model holding a non-repeatable root nominating its own field, a nested pair, or a fixed nomination with a repeatable ancestor, under the profile `test-data-v76` that [FC10b partial keyed reads over a root's own nomination and nominations with a repeatable ancestor](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed-nominations) defines.
+The owner, as a12-dmkits' owner, lets Q1's and Q2's operations answer a partial call over a model holding a non-repeatable root nominating its own field, unread or read by keyed reads from rules declared directly in another non-repeatable root, as [FC3c keyed reads beside every admitted nomination](../MODEL-ANALYSIS-CONTRACT.md#fc3c-keyed-beside)' `root` admits them under the full call, under the profile `test-data-v76` that [FC10b partial keyed reads over a non-repeatable root's own nomination](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed-nominations) defines. A model holding a fixed nomination with a repeatable ancestor keeps every `test-data-v75` byte; FC10b's later `keyed fixed rows` batch takes it.
 
-It admits the keyed reads the full call admits from a rule declared in a non-repeatable root: of another non-repeatable root's own nomination, as [FC3c keyed reads beside every admitted nomination](../MODEL-ANALYSIS-CONTRACT.md#fc3c-keyed-beside)' `root` admits, and of a nested pair's repeatable group, as its `pair` admits. A fixed nomination with a repeatable ancestor, which [FC3c nominations at any depth](../MODEL-ANALYSIS-CONTRACT.md#fc3c-index-depth) admits, is admitted with its generated check only; a keyed read of one, such as [FC3c keyed reads of a fixed-siblings pair's groups](../MODEL-ANALYSIS-CONTRACT.md#fc3c-fixed-siblings) admits, is FC10b's later `keyed siblings` batch.
+At `test-data-v75` the partial calls of `NRootV`, `NRootG`, `NRootVC` and `NRootGC` refuse under `partialOutsideFragment` with the detail `field /P/K`, naming the root's key, while each model's full call is admitted, measured at zero budget over every field of the model ([keyed-nomination checkpoint](../sources/fc10b-partial-probes.md#src-fc10b-keyed-nominations-forcing)'s `q2`). At that checkout `--relevant` refuses a positive index on a non-repeatable segment, such as `/P[1]/V`, and reads `[0]` there as the wildcard it writes anyway, a reading of its source the `q2` measurement covers for `/P[1]/V` only; so every segment of these models' Q1 and Q2 sets is a wildcard.
 
-At `test-data-v75` each forcing control's partial call refuses under `partialOutsideFragment` with the detail `field <path>`, naming the nominated key: `/P/K` in `NRootV` and `NRootG`, `/P/R/K` in `NPair`, `/P/U/F/FK` in `NSib` and `/P/U/N/K` in `NFixU`, while each model's full call is admitted. The same holds for `NRootVC` and `NRootGC`. `NBoxC`'s partial call already answers, since `test-data-v69` admits its fixed group, and `NSibC` draws `indexRoles` under both calls. Each was measured at zero budget over every field of the model, every repeatable segment written `[0]` ([keyed-nomination checkpoint](../sources/fc10b-partial-probes.md#src-fc10b-keyed-nominations-forcing)'s `q2`). At that checkout `--relevant` refuses a positive index on a non-repeatable segment, such as `/P[1]/V`, and reads `[0]` there as the wildcard it writes anyway, so every non-repeatable segment of a Q1 or Q2 set is a wildcard.
-
-The capture also narrows [spec/10 §5.5](../../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row): a keyed no-match is decided only with a wildcard at the keyed group's own path segment, a fixed group's and a non-repeatable root's included, so a concrete coordinate there leaves it UNKNOWN, as [SPEC-2026-12-10-01](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-12-10-01) records. This reaches a fixed group directly below `P`, which `test-data-v69` already admits, but only through the interpreter's `validatePart`, since `--relevant` writes every non-repeatable segment as a wildcard; gate 3 checks it there.
+The capture also narrows [spec/10 §5.5](../../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row): a keyed no-match is decided only with a wildcard at the keyed group's own path segment, a fixed group's and a non-repeatable root's included, so a concrete coordinate there leaves it UNKNOWN, as [SPEC-2026-12-10-01](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-12-10-01) records. Since `--relevant` writes every non-repeatable segment as a wildcard, a fixed or root keyed group's own segment is a wildcard in every Q1 and Q2 set, so this reaches only the interpreter's `validatePart`; gate 3 checks it there, for the root and for a fixed group directly below `P`, which `test-data-v69` already admits.
 
 The work builds on the newest profile the requests before it land, at least `test-data-v75`. Everything those requests leave unchanged stays unchanged in meaning here: the relevant-set spelling, the encoder's rows and samples, the solver protocol, model check, value domains, acceptance relations, the world and the interpreter replay among them. The code and the roadmap are a12-dmkits'; this repository supplies the contract and checks the handback.
 
@@ -19,14 +17,14 @@ The work builds on the newest profile the requests before it land, at least `tes
 | Item | Owner of the statement | Executable check |
 |---|---|---|
 | What is admitted, in which model, what stays refused and which refusal a newly unblocked call draws | the contract section's `profile`, `admitted` and `refused` | gate 1 and the handback's admission tests |
-| A keyed read and a nomination's generated check under a partial call | [spec/10 §5.5](../../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row), [spec/03 B.4](../../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique) and the section's `reading` | [`PartialKeyedNominationLocks`](../../A12Kernel/Reference/Dm/PartialKeyedNominationLocks.lean) |
+| A keyed read and the root's generated check under a partial call | [spec/10 §5.5](../../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row), [spec/03 B.4](../../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique) and the section's `reading` | [`PartialKeyedNominationLocks`](../../A12Kernel/Reference/Dm/PartialKeyedNominationLocks.lean) |
 | Separating controls | the [keyed-nomination checkpoint](../sources/fc10b-partial-probes.md#src-fc10b-keyed-nominations-forcing) | `PartialKeyedNominationLocks` |
 
 In short, the pointers deciding where this is shorter:
-- A keyed read is decided as FC10b keyed rows reads one: a match once the selected row's key and target are covered (`NRootV`, `NPair`); a miss only under wildcards of the key column and the target at the keyed group's own segment, every enclosing segment concrete or not (`NBoxC`, `NRootVC`, and `NSibC` below a repeatable row).
-- A non-repeatable root's own group presence is decided on a match from its key alone and not on a miss under any measured set (`NRootG`, `NRootGC`); that it stays so under every set, and the mechanism, are **unverified**.
-- A fixed nomination's `mandatoryField` fires at an empty key only where the key and a filled field of its group are covered (`NFixU`, `NPair`, `NSib`, `NRootV`), below a repeatable row per row, a separation across rows **unverified**.
-- Measured: only the nine controls' shapes, as the contract's `measured` states; every other admitted read is assumed alike, **unverified**.
+- A field read of the root's group is decided on a match once the key and the target are covered, and on a miss only under wildcards of both at the root's segment (`NRootV`, `NRootVC`).
+- The root's own group presence is decided on a match from its key alone and not on a miss under any measured set (`NRootG`, `NRootGC`); that it stays so under every set, and the mechanism, are **unverified**.
+- The root's `mandatoryField` fires at an empty key only where the key and a filled field of the root are covered (`NRootV`).
+- Measured: only the four root controls' shapes, as the contract's `measured` states; every other admitted read is assumed alike, **unverified**.
 
 ## Responsibilities
 
@@ -38,55 +36,40 @@ In short, the pointers deciding where this is shorter:
     - every result's `contractRevision` and `computationContractRevision`, each reading the a12-kernel-lean revision the sending message pins, and the schema constants naming them; `reachabilityContractRevision` keeps its pin;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, the profile constant and descriptions in the result schemas, and the CLI's command descriptions, contracts and examples;
     - every Q1 or Q2 partial call newly admitted, now answered or drawing the first refusal later in the order;
-    - every Q1 or Q2 partial call still refused whose `test-data-v75` detail named a nomination `admitted` lists, now naming the first construct it still refuses or drawing the first refusal later in the order.
+    - every Q1 or Q2 partial call still refused whose `test-data-v75` detail named a nomination this profile admits, a `kinds` placement beside `admitted`'s list included, now naming the first construct it still refuses or drawing the first refusal later in the order.
   - `unchanged`: for every other input `test-data-v75` answers or refuses, Q3's included, every byte stays, apart from the `changed` places, run identity, and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
 - **This repository** owns the semantics in `spec/` and the contract, and answers a semantic disagreement through the contract, never through a fixture.
 
 ## Acceptance gates
 
-Models are named relative to `evidence/kernel-31.3.1/captures/fc10b-keyed-nominations-forcing-2026-12-10/` and `evidence/kernel-31.3.1/captures/fc10b-keyed-nominations-wildcards-2026-12-10/` at the a12-kernel-lean revision the request is sent at; the [checkpoint](../sources/fc10b-partial-probes.md#src-fc10b-keyed-nominations-forcing)'s `models` gives each. Every key is a String, every keyed read by the literal `"a"`, every repeatable group of capacity two. In `NRootV`, `NRootG` and `NPair`, one rule `R`, `J` in `NPair`, conjoins a positive read of its error field with a tautology over one keyed read, true wherever that read is decided:
+Models are named relative to `evidence/kernel-31.3.1/captures/fc10b-keyed-nominations-forcing-2026-12-10/` and `evidence/kernel-31.3.1/captures/fc10b-keyed-nominations-wildcards-2026-12-10/` at the a12-kernel-lean revision the request is sent at; the [checkpoint](../sources/fc10b-partial-probes.md#src-fc10b-keyed-nominations-forcing)'s `models` gives each. In `NRootV` and `NRootG` a non-repeatable root `P` nominates its own String `K` beside a Number `N`, and one rule `R`, declared in a second root `Q` and reporting on its `Z`, conjoins `FieldFilled(Z)` with a tautology over one keyed read by the literal `"a"`, true wherever that read is decided: `FieldFilled` with `FieldNotFilled` of `/P/N For "a"` in `NRootV`, `GroupFilled` with `GroupNotFilled` of `/P For "a"` in `NRootG`.
 
-| Model | `R` declared in, reporting on | Keyed read |
-|---|---|---|
-| `NRootV`, `NRootG` | `/Q/R`, `/Q/Z`, beside the root `P` nominating its own `K` | `/P/N For "a"`; `GroupFilled(/P For "a")` with `GroupNotFilled` |
-| `NPair` | `/P/J`, `/P/Z`, beside `R` keyed by `K` holding a fixed `F` nominating `FK` | `/P/R/N For "a"` |
-| `NFixU` | no keyed read: `U` unindexed holding a fixed `N` nominating `./K` | none |
+Relevant sets are written in `--relevant`'s spelling: `z` is `/Q/Z` alone, and `zk`, `zn`, `zkn` and `zp` add `/P/K`, `/P/N`, both, or `/P`. They are the capture's sets of the same names, which its requests write in the probe's spelling; gates 2 and 3 copy the capture's entries verbatim.
 
-Relevant sets are written in `--relevant`'s spelling, `[0]` naming every repetition:
-
-| Model | Name | Set |
-|---|---|---|
-| `NRootV`, `NRootG` | `z`, `zk`, `zn`, `zkn`, `zp` | `/Q/Z` alone; beside `/P/K`; beside `/P/N`; beside both; beside `/P` |
-| `NPair` | `z`, `f`, `fw`, `zkn`, `g` | `/P/Z` alone; beside `/P/R[0]/F/FK`; beside it and `/P/R[0]/F/FW`; beside `/P/R[0]/K`, `/P/R[0]/N`; beside `/P/R[0]` |
-| `NFixU` | `g` | `/P/V` beside `/P/U[0]` |
-
-These sets are the capture's sets of the same names, which its requests write in the probe's spelling, an entry without `reps` naming every instance at every segment; gates 2 and 3 copy the capture's entries verbatim.
-
-1. **Controls.** For `NRootV`, `NRootG` and `NPair`, at the clock `2026-11-14T23:30:00.700Z` and default bounds, `model detect-dead-rules --rule <R's path> --relevant` with each of its sets, 15 calls:
+1. **Controls.** For `NRootV` and `NRootG`, at the clock `2026-11-14T23:30:00.700Z` and default bounds, `model detect-dead-rules --rule /Q/R --relevant` with each of the five sets, 10 calls:
 
    | Model | `verifiedSat` | `solverReportedUnsatWithinBounds` |
    |---|---|---|
    | `NRootV` | `zkn`, `zp` | `z`, `zk`, `zn` |
    | `NRootG` | `zk`, `zkn`, `zp` | `z`, `zn` |
-   | `NPair` | `zkn`, `g` | `z`, `f`, `fw` |
 
-   Each answer follows from the capture's rows: under each `verifiedSat` set some listed document fires `R`, and under each `solverReportedUnsatWithinBounds` set none does. Over the whole searched domain the second is derived by hand from measured behaviour: `R` fires only where its error field passes §5.2's gate and its keyed read is decided, and under each such set the read is never decided: neither the key column nor the target is covered (`z`, `f`, `fw`), the key column without the target (`zk` under `NRootV`), or the target without the key column (`zn`); a root's group presence needs its key on a match and is not decided on a miss.
+   Each answer follows from the capture's rows: under each `verifiedSat` set some listed document fires `R`, and under each `solverReportedUnsatWithinBounds` set none does. Over the whole searched domain the second is derived by hand from measured behaviour: `R` fires only where `Z` passes §5.2's gate and its keyed read is decided, and under each such set the read is never decided: neither the key nor the target is covered (`z`), the key without the target (`zk` under `NRootV`), or the target without the key (`zn`); the root's group presence needs its key on a match and is not decided on a miss.
 
-   For each of the four models, one Q2 call, `model generate-test-data` under its default acceptance relation with its widest set, `zp` for `NRootV` and `NRootG` and `g` for the others, reports its answer, with no expected answer; gate 2 checks each witness.
+   For each model, one Q2 call, `model generate-test-data` under its default acceptance relation with `zp`, reports its answer, with no expected answer; gate 2 checks each witness.
 
    An answer other than gate 1's is reported with its witness or bounds, not failed; the answers the landed implementation returns are the baseline gate 4's mutants are judged against.
 2. **Witness agreement.** Every Q1 witness gate 1 returns fires `R` under the interpreter's `validatePart` with its set and, through the existing `:adapter:kernelProbe` route observing `validatePart` with the capture request's entries for that set verbatim, under kernel 31.3.1 at the same clock, both engines agreeing (`enginesAgree`); each Q2 witness is accepted by the model it answers under both.
-3. **Interpreter agreement.** On the 200 rows of both captures, the interpreter's full messages and its partial messages under the row's `relevant` entries verbatim equal the Kernel's in codes, error fields and multiplicity, the generated `mandatoryField` findings included. The wildcard controls' rows check a concrete coordinate at a fixed group's or the root's own segment, `NSib`'s rows the generated checks of a fixed-siblings pair, whose keyed reads the `keyed siblings` batch will admit, and `NSibC`'s, refused by both calls, the reading of a fixed nomination's miss below a concrete repeatable row.
+3. **Interpreter agreement.** On the 200 rows of both captures, the interpreter's full messages and its partial messages under the row's `relevant` entries verbatim equal the Kernel's in codes, error fields and multiplicity, the generated `mandatoryField` findings included. The wildcard controls' rows check a concrete coordinate at a fixed group's or the root's own segment, and the other models' rows the reading of fixed nominations FC10b's `keyed fixed rows` batch will admit.
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's admission or encoding and nowhere else, is killed by a gate-1 answer; a kill is any answer other than the expected one, a refusal, `replayRejected` and a failed run included:
-   - Admission: a newly admitted nomination still refused: killed by each gate-1 call it refuses.
-   - Encoding: a miss decided from the key column without the target covered: killed by `NRootV` under `zk`, then `verifiedSat` or `replayRejected`.
-   - Encoding: a root's group presence on a match decided only with its fields covered: killed by `NRootG` under `zk`, then `solverReportedUnsatWithinBounds`.
+   - Admission: the root's own nomination still refused: killed by each gate-1 call.
+   - Encoding: a miss decided from the key without the target covered: killed by `NRootV` under `zk`, then `verifiedSat` or `replayRejected`.
+   - Encoding: the root's group presence on a match decided only with its fields covered: killed by `NRootG` under `zk`, then `solverReportedUnsatWithinBounds`.
 
    No gate-1 answer separates these, and gate 2 catches a mutant here only if it changes a witness; the handback names a test of each in the layer given, with a refused and an admitted input where it is admission:
-   - Encoding: a root's own group presence decided on a miss, with `NRootG`'s `b-zkn` and `none-zkn` rows, silent, deciding; and a root's own field read left undecided on a miss, the root-group exception misapplied, with `NRootV`'s `b-zkn` and `none-zkn` rows, firing, deciding;
-   - Encoding: a fixed nomination's `mandatoryField` fired under its key alone, or where the call covers its key in one row and the group's content in another;
-   - Admission: each admitted nomination or read the controls do not measure, including a fixed-siblings pair's nominations, a deeper fixed nomination, a field key and another key kind;
-   - Admission: each shape the contract's `refused` names with its `test-data-v75` refusal, `NSib`'s partial call among them, which keeps `partialOutsideFragment` with the detail `field /P/U/F/FK`, since its `F` is read, and a call holding an admitted nomination beside one still refused, naming the refused one.
+   - Encoding: the root's own group presence decided on a miss, with `NRootG`'s `b-zkn` and `none-zkn` rows, silent, deciding; and a root's own field read left undecided on a miss, the root-group exception misapplied, with `NRootV`'s `b-zkn` and `none-zkn` rows, firing, deciding;
+   - Encoding: the root's `mandatoryField` fired under its key alone;
+   - Admission: each admitted read the controls do not measure, including a field key and another key kind;
+   - Admission: each shape the contract's `refused` names, with the refusal `unblocked` gives; `NPair`, `NSib` and `NFixU`, each holding a fixed nomination with a repeatable ancestor, keep their `test-data-v75` refusal naming `/P/R/K`, `/P/U/F/FK` and `/P/U/N/K`; and a call holding the root's nomination beside one still refused, naming the first construct still refused in the order.
 
 ## Handback
 
@@ -102,5 +85,5 @@ At that revision every gate of Q2-P9, Q2-P10, Q2-P11, Q3 and each FC request the
 ## Excluded
 
 - The contract section's `refused` list.
-- FC10b's later batches: `keyed siblings`, `keyed placements`, `keyed temporal`, `rows` and `computed`.
+- FC10b's later batches: `keyed fixed rows`, `keyed placements`, `keyed temporal`, `rows` and `computed`.
 - Full calls of Q1 and Q2, and Q3, whose answers change only as `unchanged` allows; certified UNSAT.
