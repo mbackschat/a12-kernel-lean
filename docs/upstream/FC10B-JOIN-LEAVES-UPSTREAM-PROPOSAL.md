@@ -23,7 +23,7 @@ The work builds on the newest profile the requests before it land, at least `tes
 In short, the pointers deciding where this is shorter:
 - A leaf reads the joined row's cells as a partial call reads a cell: covered, or UNKNOWN where uncovered or where the partner is undecided; an empty or unmatched operand reads as the full call reads it.
 - It combines them by its partial extent class, `per slot` for the field lists, so `AtLeastOneFieldFilled` is true once a covered cell of the error side is filled, whatever the partner.
-- The partner's group presence is decided from its key column alone, without its targets.
+- A matched partner's group presence is decided from its key column alone, without its targets (`ds-noST`); an unmatched partner's only where the call wildcards its key column and gives the side `FULL` relevance by the group, an ancestor or every field of it, as spec/10 §5.6 and §5.7 state (`d-all` and `d-groups` decided, `d-noST` and `d-noSD` not).
 - Measured: only the 13 controls' shapes, as the contract's `measured` states; every other admitted call is assumed alike, **unverified**.
 
 ## Responsibilities
@@ -53,7 +53,7 @@ Relevant sets are written in `--relevant`'s spelling, `[0]` naming every repetit
 | `noDD`, `noDT` | `/P/Demand[0]/Head`, `/P/Demand[0]/W`, `/P/Supply[0]`; `/P/Demand[0]/Dept`, `/P/Supply[0]` |
 | `rows1` | `/P/Demand[1]`, `/P/Supply[1]` |
 
-The captures' requests write the same sets in the probe's spelling, which reads an entry without `reps` as every repetition, so gate 2 copies them verbatim.
+The captures' requests write the same sets in the probe's spelling, `rows1` naming the root concretely there, which reads an entry without `reps` as every repetition, so gate 2 copies them verbatim.
 
 1. **Controls.** For each of the 13 models, at the clock `2026-11-14T23:30:00.700Z`, `model generate-test-data` under both acceptance relations with each set its request names, with `--max-rows` at its default:
    - `all` and `groups` answer `solverReportedUnsatWithinBounds`, and in `LNone` also `noSD` and `noST`;
@@ -77,9 +77,9 @@ The captures' requests write the same sets in the probe's spelling, which reads 
    - Encoding: a comparison decided without the partner's operand covered: killed by `LNumEq`'s Q1 call under `noST`, then `verifiedSat`.
 
    No gate-1 answer separates these, and gate 2 catches a mutant here only if it changes a witness; the handback names an encoding or admission test of each, with a refused and an admitted input where it is admission:
-   - each admitted operand kind the controls do not measure: Enumeration, Boolean and Date comparisons, two `Length`s, a String literal, and a field list of three fields or of one side's fields;
-   - an empty partner operand, as `dsE` holds, and an unmatched one under each leaf class;
-   - each shape the contract's first `refused` bullet names, with its `test-data-v70` refusal.
+   - each admitted operand kind the controls do not measure: Enumeration, Boolean and Date comparisons, two `Length`s, a String comparison against a literal, and a field list of three fields or of one side's fields;
+   - an empty partner operand, as `dsE` holds, and an unmatched one under each leaf class, an unmatched partner's group presence among them;
+   - each shape the contract's first two `refused` bullets name, with its `test-data-v70` refusal.
 
 ## Handback
 
@@ -95,5 +95,5 @@ At that revision every gate of Q2-P9, Q2-P10, Q2-P11, Q3 and each FC request the
 ## Excluded
 
 - The contract section's `refused` list: group lists, field lists and counts over a side, `NumberOfFilledGroups` over both sides, and starred leaves, which a later FC10b batch owns; every construct FC10b `join keys` keeps refused.
-- Computations and nested repetition under a partial call, FC10b's `computed` batch; multi-cell operands in repeatable-group rules, its `rows` batch.
+- Computations and nested repetition under a partial call, FC10b's `computed` batch; multi-cell operands in repeatable-group rules other than this batch's joining-rule leaves, its `rows` batch.
 - Full calls of Q1 and Q2, and Q3, whose answers change only as `unchanged` allows; certified UNSAT.
