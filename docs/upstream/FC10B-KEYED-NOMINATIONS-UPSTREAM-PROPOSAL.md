@@ -29,19 +29,20 @@ In short, the pointers deciding where this is shorter:
 ## Responsibilities
 
 - **a12-dmkits** admits and encodes each nomination and read the contract's `admitted` lists, in a model `test-data-v75` would admit under a partial call but for them, under spec/10 §5.2 to §5.6 and spec/03 B.4; how it represents them is its choice. Where its interpreter's account differs from the captures, the interpreter is corrected, and every runner's interpreter pin moves to the corrected revision, which the handback names.
-- **Admission.** A partial call is newly admitted exactly when its model's full call is admitted, its nominations and keyed reads are those `admitted` lists or `test-data-v75` admits under a partial call, and the rest is admitted by the profiles the contract's `profile` names. A partial call `test-data-v75` refuses only for such a nomination or read answers where no later check refuses it, and otherwise draws the first later refusal with its current detail; a refusal the admitting layer writes without a detail stays without one. Every other call keeps its `test-data-v75` refusal, feature, detail and place in the order; no token is added. Q1's partial calls, `model detect-dead-rules` with `--relevant`, share Q2's admission.
+- **Admission.** A partial call is newly admitted exactly when its model's full call is admitted, its nominations and keyed reads are those `admitted` lists or `test-data-v75` admits under a partial call, and the rest is admitted by the profiles the contract's `profile` names. A partial call holding such a nomination or read answers as `test-data-v75`'s admission check gives when run in its existing order with these admissions applied: an answer, the first refusal later in that order, or the refusal that check writes for the first construct it still refuses, detail included, as the contract's `unblocked` states; a refusal the admitting layer writes without a detail stays without one. Every other call keeps its `test-data-v75` refusal, feature, detail and place in the order; no token is added. Q1's partial calls, `model detect-dead-rules` with `--relevant`, share Q2's admission.
 - **Profile and bytes.** `test-data-v76` replaces `test-data-v75`, which retires, and `test-data-v76-with-smt2` replaces `test-data-v75-with-smt2`. Should another request take either number first, this batch takes the next free numbers, as the section's `profile` states.
   - `changed`: results change only in these places:
     - the `profile`, which reads `test-data-v76`;
     - every result's `contractRevision` and `computationContractRevision`, each reading the a12-kernel-lean revision the sending message pins, and the schema constants naming them; `reachabilityContractRevision` keeps its pin;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, the profile constant and descriptions in the result schemas, and the CLI's command descriptions, contracts and examples;
-    - every Q1 or Q2 partial call newly admitted, now answered or drawing the first refusal later in the order.
+    - every Q1 or Q2 partial call newly admitted, now answered or drawing the first refusal later in the order;
+    - every Q1 or Q2 partial call still refused whose `test-data-v75` detail named a nomination `admitted` lists, now naming the first construct it still refuses.
   - `unchanged`: for every other input `test-data-v75` answers or refuses, Q3's included, every byte stays, apart from the `changed` places, run identity, and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
 - **This repository** owns the semantics in `spec/` and the contract, and answers a semantic disagreement through the contract, never through a fixture.
 
 ## Acceptance gates
 
-Models are named relative to `evidence/kernel-31.3.1/captures/fc10b-keyed-nominations-forcing-2026-12-10/` and `evidence/kernel-31.3.1/captures/fc10b-keyed-nominations-wildcards-2026-12-10/` at the a12-kernel-lean revision the request is sent at; the [checkpoint](../sources/fc10b-partial-probes.md#src-fc10b-keyed-nominations-forcing)'s `models` gives each. Every key is a String, every keyed read by the literal `"a"`, every repeatable group of capacity two. One rule `R`, `J` in `NPair`, conjoins a positive read of its error field with a tautology over one keyed read, true wherever that read is decided:
+Models are named relative to `evidence/kernel-31.3.1/captures/fc10b-keyed-nominations-forcing-2026-12-10/` and `evidence/kernel-31.3.1/captures/fc10b-keyed-nominations-wildcards-2026-12-10/` at the a12-kernel-lean revision the request is sent at; the [checkpoint](../sources/fc10b-partial-probes.md#src-fc10b-keyed-nominations-forcing)'s `models` gives each. Every key is a String, every keyed read by the literal `"a"`, every repeatable group of capacity two. In each model but `NFixU`, one rule `R`, `J` in `NPair`, conjoins a positive read of its error field with a tautology over one keyed read, true wherever that read is decided:
 
 | Model | `R` declared in, reporting on | Keyed read |
 |---|---|---|
@@ -56,21 +57,21 @@ Relevant sets are written in `--relevant`'s spelling, `[0]` naming every repetit
 |---|---|---|
 | `NRootV`, `NRootG` | `z`, `zk`, `zn`, `zkn`, `zp` | `/Q/Z` alone; beside `/P/K`; beside `/P/N`; beside both; beside `/P` |
 | `NPair` | `z`, `f`, `fw`, `zkn`, `g` | `/P/Z` alone; beside `/P/R[0]/F/FK`; beside it and `/P/R[0]/F/FW`; beside `/P/R[0]/K`, `/P/R[0]/N`; beside `/P/R[0]` |
-| `NSib` | `y`, `x1`, `x`, `x1k1`, `x1k1n1`, `xkn`, `x1f1`, `b1`, `g` | `/P/Y` alone; beside `/P/U[1]/X`; beside `/P/U[0]/X`; `x1` beside `/P/U[1]/F/FK`; that beside `/P/U[1]/F/FN`; `x` beside `/P/U[0]/F/FK`, `/P/U[0]/F/FN`; `x1` beside `/P/U[1]/F`; `/P/Y` beside `/P/U[1]/B/BK`, `/P/U[1]/B/BW`; beside `/P/U[0]` |
+| `NSib` | `y`, `x1`, `x`, `x1k1`, `x1k1n1`, `x2k2n2`, `xkn`, `x1f1`, `b1`, `g` | `/P/Y` alone; beside `/P/U[1]/X`; beside `/P/U[0]/X`; `x1` beside `/P/U[1]/F/FK`; that beside `/P/U[1]/F/FN`; `/P/Y` beside `/P/U[2]/X`, `/P/U[2]/F/FK`, `/P/U[2]/F/FN`; `x` beside `/P/U[0]/F/FK`, `/P/U[0]/F/FN`; `x1` beside `/P/U[1]/F`; `/P/Y` beside `/P/U[1]/B/BK`, `/P/U[1]/B/BW`; beside `/P/U[0]` |
 | `NFixU` | `g` | `/P/V` beside `/P/U[0]` |
 
-The capture's requests name each model's sets in the probe's spelling, which reads an entry without `reps` as every instance at every segment and a `reps` entry per segment, `0` naming every repetition and `1` one instance. `--relevant` writes every non-repeatable segment as a wildcard, so where the capture names a fixed segment concretely, as `NSib`'s `x1k1n1`, `x1f1` and `b1` do at `F` and `B`, the gate-1 set is the wider one; a match the capture decides there stays decided under it. Gate 2 writes each gate-1 set with `0` at every segment `--relevant` wildcards; gate 3 copies the capture's entries verbatim.
+The capture's requests name each model's sets in the probe's spelling, which reads an entry without `reps` as every instance at every segment and a `reps` entry per segment, `0` naming every repetition and `1` one instance. `--relevant` writes every non-repeatable segment as a wildcard, so where the capture names a non-repeatable segment concretely, the root `P` in every `NSib` set holding a row index and `F` or `B` in `x1k1`, `x1k1n1`, `x1f1` and `b1`, the gate-1 set is the wider one. A match the capture decides there stays decided under it, as `NSibC`'s `u1f0` row shows with `F` wildcarded; an UNSAT set's wider form follows the derivation below gate 1's table. `x2k2n2` has no `NSib` row; `NSibC`'s `f0-u2f1` row, the same rule over row 2's `F` without `B`, backs its answer. Gate 2 writes each gate-1 set with `0` at every segment `--relevant` wildcards; gate 3 copies the capture's entries verbatim.
 
-1. **Controls.** For each model with a keyed read, at the clock `2026-11-14T23:30:00.700Z` and default bounds, `model detect-dead-rules --rule <R's path> --relevant` with each of its sets, 24 calls:
+1. **Controls.** For each model with a keyed read, at the clock `2026-11-14T23:30:00.700Z` and default bounds, `model detect-dead-rules --rule <R's path> --relevant` with each of its sets, 25 calls:
 
    | Model | `verifiedSat` | `solverReportedUnsatWithinBounds` |
    |---|---|---|
    | `NRootV` | `zkn`, `zp` | `z`, `zk`, `zn` |
    | `NRootG` | `zk`, `zkn`, `zp` | `z`, `zn` |
    | `NPair` | `zkn`, `g` | `z`, `f`, `fw` |
-   | `NSib` | `x1k1n1`, `xkn`, `x1f1`, `g` | `y`, `x1`, `x`, `x1k1`, `b1` |
+   | `NSib` | `x1k1n1`, `x2k2n2`, `xkn`, `x1f1`, `g` | `y`, `x1`, `x`, `x1k1`, `b1` |
 
-   Each answer follows from the capture's rows: under each `verifiedSat` set some listed document fires `R`, and under each `solverReportedUnsatWithinBounds` set none does. Over the whole searched domain the second is derived by hand from measured behaviour: `R` fires only where its error field passes §5.2's gate and its keyed read is decided, and under each such set either the error cell is uncovered (`b1`), or the read is never decided: neither the key column nor the target is covered (`z`, `f`, `fw`, `y`, `x1`, `x`), the key column without the target (`zk` under `NRootV`, `x1k1`), or the target without the key column (`zn`); a root's group presence needs its key on a match and is never decided on a miss.
+   Each answer follows from the capture's rows: under each `verifiedSat` set some listed document fires `R`, and under each `solverReportedUnsatWithinBounds` set none does. Over the whole searched domain the second is derived by hand from measured behaviour: `R` fires only where its error field passes §5.2's gate and its keyed read is decided, and under each such set either the error cell is uncovered (`y`, `b1`), or the read is never decided: neither the key column nor the target is covered (`z`, `f`, `fw`, `x1`, `x`), the key column without the target (`zk` under `NRootV`, `x1k1`), or the target without the key column (`zn`); a root's group presence needs its key on a match and is never decided on a miss.
 
    For each of the five models, one Q2 call, `model generate-test-data` under its default acceptance relation with its widest set, `zp` for `NRootV` and `NRootG` and `g` for the others, reports its answer, with no expected answer; gate 2 checks each witness.
 
@@ -82,13 +83,14 @@ The capture's requests name each model's sets in the probe's spelling, which rea
    - Encoding: a miss decided from the key column without the target covered: killed by `NRootV` under `zk`, then `verifiedSat` or `replayRejected`.
    - Encoding: a fixed nomination's value read decided from its key without its target covered: killed by `NSib` under `x1k1`, then `verifiedSat` or `replayRejected`.
    - Encoding: a root's group presence on a match decided only with its fields covered: killed by `NRootG` under `zk`, then `solverReportedUnsatWithinBounds`.
+   - Encoding: a fixed nomination below an enclosing repeatable row read at the first row whichever row the rule runs at: killed by `NSib` under `x2k2n2`, then `solverReportedUnsatWithinBounds`.
 
-   No gate-1 answer separates these, and gate 2 catches a mutant here only if it changes a witness; the handback names an encoding or admission test of each, with a refused and an admitted input where it is admission:
-   - a root's own group presence decided on a miss;
-   - a fixed nomination's `mandatoryField` fired under its key alone, or in another instance of its enclosing row than the covered one;
-   - a fixed nomination below an enclosing repeatable row read at another row than the rule's;
-   - each admitted nomination or read the controls do not measure, including the other group of a `fixed siblings` pair, a deeper fixed nomination, a field key and another key kind;
-   - each shape the contract's `refused` names, with its `test-data-v75` refusal.
+   No gate-1 answer separates these, and gate 2 catches a mutant here only if it changes a witness; the handback names a test of each in the layer given, with a refused and an admitted input where it is admission:
+   - Encoding: a root's own group presence decided on a miss, and a root's own field read left undecided on a miss, the root-group exception misapplied, with `NRootV`'s `b-zkn` and `none-zkn` rows deciding;
+   - Encoding: a miss below a concrete enclosing row left undecided, or decided only with the enclosing row wildcarded, with `NSibC`'s `f0-u1f0` and `ac-u2f0` rows, `/P/U[1]/…` and `/P/U[2]/…` under `--relevant`, deciding;
+   - Encoding: a fixed nomination's `mandatoryField` fired under its key alone, or where the call covers its key in one instance and the content in another;
+   - Admission: each admitted nomination or read the controls do not measure, including the other group of a `fixed siblings` pair, a deeper fixed nomination, a field key and another key kind;
+   - Admission: each shape the contract's `refused` names, with its `test-data-v75` refusal, and a call holding an admitted nomination beside one still refused, naming the refused one.
 
 ## Handback
 
