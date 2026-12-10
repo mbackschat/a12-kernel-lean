@@ -2,6 +2,17 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), those from 2026-11-21 through record `2026-11-29d` in [the November shard](inbound-generator-november.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-10f"></a>
+## Accepted the 2026-12-10 FC10b `keyed rows` handback: partial keyed reads in rules of a repeatable or fixed group land `test-data-v75`
+
+- `source`: Peer handback `a12-dmkits-agent-20261210T150215Z-fc10b-keyed-rows-v75-handback`, with its evidence archive, SHA-256 `50c4b5c353422bb434b675facee27773911ad412eb3f26ddcd9531ac7e069c66`, 640 of 640 members verified, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: the landing `1314db4035c406f05507462b35b6a77dc2d89fd6`, descending from FC10b `keyed leaves`' `97be0370`, its interpreter source unchanged from `09a7891b`. The pin is a12-kernel-lean `5ef61cbd0451d76d7f7b1623521bbc29f4336382`; the archive's 28 issued proposal, contract, spec, Lean lock and capture files are this repository's bytes.
+- `gates`: as the handback reports them, not re-run here: Q1's 70 calls, 34 `verifiedSat` and 36 `solverReportedUnsatWithinBounds`, each matching the [contract](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed-rows)'s answer, and eight Q2 calls, six `verifiedSat` and two `solverReportedUnsatWithinBounds`. All 40 witnesses replayed on the interpreter and both Kernel strategies, the interpreter agreed with 478 capture rows in 956 full and partial observations, four mutants were killed and 35 named methods passed. The suite ran 3,567 tests with 3 skips and no failure.
+- `decisive`: at the landing, with the measurement checkout re-pinned there, the [corpus screen](#src-fc10b-corpus-screen)'s 2,404 zero-budget `generate-test-data` calls under the same selections: 1,508 answer, up from 1,498, and none that answered refuses.
+  - All ten newly answering calls are keyed reads in rules of a repeatable group that `test-data-v74` refused, eight at the rule and two at the key field, from the FC3 index-key and FC3c keyed-locus and keyed-force captures. No call moves to a later refusal, and the other 896 keep their `test-data-v74` refusal and detail.
+  - The refusals left are `partialOutsideFragment` at a computation in 278, a field in 220, a rule in 204 and nothing in 2, `indexRoles` in 88, `nestedRepetition` in 65, `contentFreeRepeatableRoot` in 38 and `relativeRequiredness` in 1.
+- `waived`: none at issue; the suite's three skips stand as recorded.
+
 <a id="src-inbound-2026-12-10e"></a>
 ## Accepted the 2026-12-10 FC10b `keyed leaves` handback: partial keyed reads inside function, list and quantifier calls land `test-data-v74`
 
