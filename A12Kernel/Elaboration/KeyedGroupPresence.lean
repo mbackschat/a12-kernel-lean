@@ -95,7 +95,9 @@ def partialGroupState (source : CheckedKeyedEntityExtent model)
   match ← source.selectPartial view outer read with
   | none | some (.unknown _) | some (.poison _) => pure none
   | some .empty =>
-      let bound := source.selection.indexDeclaration.repeatableScope.dropLast
+      -- The rows above the keyed group stay bound: a fixed group's own scope ends at its enclosing row, so
+      -- dropping the last level would reopen that row rather than the group.
+      let bound := source.selection.indexSource.parentScope
       -- A non-repeatable root's own keyed group stays UNKNOWN on a miss under every measured set, its own wildcard
       -- and every field of it included, though its field reads decide there; the mechanism is unverified
       -- ([keyed-nomination checkpoint](../../docs/sources/fc10b-partial-probes.md#src-fc10b-keyed-nominations-forcing)).
