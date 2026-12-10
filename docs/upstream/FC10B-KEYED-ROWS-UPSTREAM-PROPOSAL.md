@@ -6,7 +6,7 @@
 
 The owner, as a12-dmkits' owner, lets Q1's and Q2's operations answer a partial call over a model whose keyed read stands in a rule declared in a repeatable group, in `P` reporting on such a group's field, or in a fixed group, under the profile `test-data-v75` that [FC10b partial keyed reads in rules of a repeatable or fixed group](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed-rows) defines. The full call admits these rules since [FC3c keyed reads](../MODEL-ANALYSIS-CONTRACT.md#fc3c-keyed-reads); this batch admits them under a partial call for the positions and calls a root rule already admits, not a rule placement, nomination or key a later keyed widening adds, nor a keyed read in a filter, which the full call refuses.
 
-At `test-data-v70` each control's partial call refuses under `partialOutsideFragment` with the detail `rule <R's path>`, but `QLen`'s, under `indexRoles` with no detail, while its full call is admitted ([keyed-row forcing](../sources/fc10b-partial-probes.md#src-fc10b-keyed-rows-forcing)'s `q2`); the requests `test-data-v71` to `test-data-v74` leave every one in place, `QLen`'s `indexRoles` included, since `test-data-v74` admits its `Length` call only in a root rule.
+At `test-data-v70` each control's partial call refuses under `partialOutsideFragment` with the detail `rule <R's path>`, but `QLen`'s, under `indexRoles` with no detail, while its full call is admitted, measured over `/P/V` and every `L` and `Rows` cell ([keyed-row forcing](../sources/fc10b-partial-probes.md#src-fc10b-keyed-rows-forcing)'s `q2`); the requests `test-data-v71` to `test-data-v74` leave every one in place, `QLen`'s `indexRoles` included, since `test-data-v74` admits its `Length` call only in a root rule.
 
 The work builds on the newest profile the requests before it land, at least `test-data-v74`. Everything those requests leave unchanged stays unchanged in meaning here: the relevant-set spelling, the encoder's rows and samples, the solver protocol, model check, value domains, acceptance relations, the world and the interpreter replay among them. The code and the roadmap are a12-dmkits'; this repository supplies the contract and checks the handback.
 
@@ -24,7 +24,7 @@ In short, the pointers deciding where this is shorter:
 - A keyed read is decided at each row as in a root rule: a match once the selected row's key and target are covered, a miss only under wildcards of the key column and the target, or the group (`QLit`, `QLen`); a keyed group's presence on a match from the key column alone (`QGrp`).
 - A key read from the iterated row is decided at that row only where its cell is covered (`QFld`).
 - A rule in the keyed group reads the selected row as elsewhere, a covered row deciding a match it holds and never a miss (`QSelf`).
-- A rule whose references are only keyed reads with literal or root-field keys and fields of `P` runs once under §5.2 item 4's gate, which it passes when its error field is relevant at any row, and with its error field a field of the keyed group reports at the selected row or, on a miss, at the unresolved row (`QOnce`); a rule in a fixed group runs once, gated by its error field (`QFix`).
+- A rule whose references are only keyed reads with literal or root-field keys and fields of `P` runs once under §5.2 item 4's gate, which, reporting into a repeatable group it does not iterate, it passes when its error field is relevant at any row, and with its error field a field of the keyed group reports at the selected row or, on a miss, at the unresolved row (`QOnce`); a rule in a fixed group runs once, gated by its error field (`QFix`).
 - Measured: only the eight controls' shapes, as the contract's `measured` states; every other admitted read is assumed alike, **unverified**.
 
 ## Responsibilities
@@ -96,7 +96,7 @@ The capture's requests name each model's sets in the probe's spelling, which rea
    No gate-1 answer separates these, and gate 2 catches a mutant here only if it changes a witness; the handback names an encoding or admission test of each, with a refused and an admitted input where it is admission:
    - a rule iterating a repeatable group fired, under one pattern naming one row's error field, at another row;
    - a rule iterating the keyed group, `QSelf`'s shape, reading its current row instead of the selected one, and `QOnce`'s rule run per row instead of once;
-   - each admitted read the controls do not measure, including a root-field key in a rule declared in `P`, in a fixed group other than a fixed keyed group or in the keyed group, the other positions and calls of a root rule, a fixed keyed group, an empty field key, and a relatively spelled path, reachable in this batch only from a rule declared in `P` reporting on a repeatable group's field;
+   - each admitted read the controls do not measure, including a root-field key in a rule declared in `P`, in a fixed group other than a fixed keyed group or in the keyed repeatable group, the other positions and calls of a root rule with single-cell unkeyed operands, a fixed keyed group, an empty field key, and a relatively spelled path, reachable in this batch only from a rule declared in `P` reporting on a repeatable group's field;
    - each shape the contract's first two `refused` bullets name, but a keyed read in a filter, with its `test-data-v74` refusal.
 
 ## Handback
@@ -113,5 +113,5 @@ At that revision every gate of Q2-P9, Q2-P10, Q2-P11, Q3 and each FC request the
 ## Excluded
 
 - The contract section's `refused` list.
-- The later keyed widenings, FC10b's `keyed widenings` batch; multi-cell operands in repeatable-group rules, its `rows` batch; computations and nested repetition, its `computed` batch.
+- The later keyed widenings, FC10b's `keyed widenings` batch; multi-cell operands in repeatable-group rules, a keyed call's unkeyed ones included, its `rows` batch; computations and nested repetition, its `computed` batch.
 - Full calls of Q1 and Q2, and Q3, whose answers change only as `unchanged` allows; certified UNSAT.
