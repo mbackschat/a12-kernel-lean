@@ -34,7 +34,7 @@ In short, the pointers deciding where this is shorter:
     - the `profile`, which reads `test-data-v77`;
     - every result's `contractRevision` and `computationContractRevision`, each reading the a12-kernel-lean revision the sending message pins, and the schema constants naming them; `reachabilityContractRevision` keeps its pin;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, the profile constant and descriptions in the result schemas, and the CLI's command descriptions, contracts and examples;
-    - every Q1 or Q2 partial call over a model `admitted` describes, now answered or drawing the first refusal later in the order.
+    - every Q1 or Q2 partial call over a model `admitted` describes whose full call `test-data-v76` admits, now answered or drawing the first refusal later in the order.
   - `unchanged`: for every other input `test-data-v76` answers or refuses, Q3's included, every byte stays, apart from the `changed` places, run identity, and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
 - **This repository** owns the semantics in `spec/` and the contract, and answers a semantic disagreement through the contract, never through a fixture.
 
@@ -80,8 +80,8 @@ The capture's requests name each set in the probe's spelling, a `reps` entry giv
    No gate-1 answer separates these, and gate 2 catches a mutant here only if it changes a witness; the handback names a test of each in the layer given:
    - Encoding: a miss below a concrete row of `U` left undecided, or decided only with that row wildcarded, run below admission since `NSibC` is refused, with `NSibC`'s `f0-u1f0` and `ac-u2f0` rows deciding;
    - Encoding: a fixed nomination's `mandatoryField` fired under its key alone, with `NFixU`'s `ke-k` and `NPair`'s `aFE-f` rows, silent, deciding;
-   - Admission: an admitted model the controls do not measure: a read of `NSib`'s `B`, a fixed nomination deeper below its repeatable ancestor, and another key kind; and `NSib` with a group presence read of `F`, refused;
-   - Admission: models `admitted` does not describe, each keeping its `test-data-v76` refusal byte for byte, the handback naming the layer that writes it: `NSibC`, refused under `indexRoles` by both calls as measured; `NSib` with a rule in `P` reporting on `../Y` under `FieldFilled(Y) And (FieldFilled(/P/U/F/FN For "a") Or FieldNotFilled(/P/U/F/FN For "a"))`; `NFixU` with `P` also nominating its own `V`; and `NSib` with a Number computation in `U` computed as `F/FN For "a"`. That the full call admits each of the last three is **unverified**; where it refuses one, the test checks that refusal kept.
+   - Admission: an admitted model the controls do not measure: a read of `NSib`'s `B`, a fixed nomination deeper below its repeatable ancestor, and another key kind;
+   - Admission: models `admitted` does not describe, each keeping its `test-data-v76` refusal byte for byte, the handback naming the layer that writes it: `NSibC`, refused under `indexRoles` by both calls as measured; `NSib` with a rule in `P` reporting on `../Y` under `FieldFilled(Y) And (FieldFilled(/P/U/F/FN For "a") Or FieldNotFilled(/P/U/F/FN For "a"))`; `NFixU` with `P` also nominating its own `V`; `NSib` with a Number computation in `U` computed as `F/FN For "a"`; and `NSib` with `GroupFilled(F For "a") Or GroupNotFilled(F For "a")` in place of `R`'s tautology. The full call refuses the `P`-rule and computation variants, under `indexRoles` or an earlier model check, as FC3c keyed reads of a fixed-siblings pair's groups' `refused` states; that it admits the `NFixU` and group presence variants is **unverified**, and where it refuses one, the test checks that refusal kept.
 
 ## Handback
 
