@@ -1,0 +1,154 @@
+{
+ "header": {
+  "id": "NPair_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "NPair_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/R/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/N",
+           "name": "N",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/R/F",
+           "name": "F",
+           "Group": {
+            "repeatability": 1,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/R/F/FK",
+              "name": "FK",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/R/F/FW",
+              "name": "FW",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             }
+            ],
+            "indexFieldName": "FK"
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/J",
+        "name": "J",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "J",
+         "errorCondition": "FieldFilled(Z) And (FieldFilled(/P/R/N For \"a\") Or FieldNotFilled(/P/R/N For \"a\"))",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "J"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqZ",
+        "name": "ReqZ",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "ReqZ",
+         "errorCondition": "FieldNotFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqZ"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

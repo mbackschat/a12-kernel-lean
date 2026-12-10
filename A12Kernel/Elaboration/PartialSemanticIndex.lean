@@ -47,8 +47,8 @@ def CheckedSemanticIndexSource.selectPartial (source : CheckedSemanticIndexSourc
       let parent ← outer.pathForScope source.parentScope |>.mapError .environment
       let silentlyUnavailable := view.silentlyUnavailable.any fun address =>
         address.field == source.indexDeclaration.id && address.path.take parent.length == parent
-      if silentlyUnavailable || !view.relevance.coversValueListExtent model source.indexDeclaration.path
-          source.parentScope source.group.level?.toList outer then
+      if silentlyUnavailable || !view.relevance.coversMissingSelection model source.indexDeclaration.path
+          source.parentScope source.group.level?.toList (source.group.path.length - 1) outer then
         pure none
       else pure (some .empty)
 
@@ -70,8 +70,8 @@ def CheckedSemanticIndexSource.readPartialDocumentCell (source : CheckedSemantic
   match ← source.selectPartial view outer read with
   | none => pure none
   | some .empty =>
-      if view.relevance.coversValueListExtent model source.targetDeclaration.path
-          source.parentScope source.group.level?.toList outer then
+      if view.relevance.coversMissingSelection model source.targetDeclaration.path
+          source.parentScope source.group.level?.toList (source.group.path.length - 1) outer then
         pure (some .empty)
       else pure none
   | some (.unknown cause) => pure (some (.unknown cause))

@@ -96,7 +96,13 @@ def partialGroupState (source : CheckedKeyedEntityExtent model)
   | none | some (.unknown _) | some (.poison _) => pure none
   | some .empty =>
       let bound := source.selection.indexDeclaration.repeatableScope.dropLast
-      let complete := source.declarations.all fun declaration =>
+      -- A non-repeatable root's own keyed group stays UNKNOWN on a miss under every measured set, its own wildcard
+      -- and every field of it included, though its field reads decide there; the mechanism is unverified
+      -- ([keyed-nomination checkpoint](../../docs/sources/fc10b-partial-probes.md#src-fc10b-keyed-nominations-forcing)).
+      let rootInstance := match source.selection.indexSource.group with
+        | .single path _ => path.length == 1
+        | .repeatable _ => false
+      let complete := !rootInstance && source.declarations.all fun declaration =>
         view.relevance.coversValueListExtent model declaration.path bound
           (declaration.repeatableScope.drop bound.length) outer
       pure (some {

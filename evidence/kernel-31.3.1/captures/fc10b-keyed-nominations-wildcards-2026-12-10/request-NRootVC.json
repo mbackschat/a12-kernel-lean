@@ -1,0 +1,367 @@
+{
+ "model": "NRootVC.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "a-z1kn1",
+   "documentInline": {
+    "P": {
+     "K": "a",
+     "N": 3
+    },
+    "Q": {
+     "Z": "z"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Q/Z",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/K",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/N",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a-z1p1",
+   "documentInline": {
+    "P": {
+     "K": "a",
+     "N": 3
+    },
+    "Q": {
+     "Z": "z"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Q/Z",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P",
+     "reps": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a-z1kn0",
+   "documentInline": {
+    "P": {
+     "K": "a",
+     "N": 3
+    },
+    "Q": {
+     "Z": "z"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Q/Z",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/K",
+     "reps": [
+      0,
+      0
+     ]
+    },
+    {
+     "path": "/P/N",
+     "reps": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a-z1p0",
+   "documentInline": {
+    "P": {
+     "K": "a",
+     "N": 3
+    },
+    "Q": {
+     "Z": "z"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Q/Z",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P",
+     "reps": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "b-z1kn1",
+   "documentInline": {
+    "P": {
+     "K": "b",
+     "N": 3
+    },
+    "Q": {
+     "Z": "z"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Q/Z",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/K",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/N",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "b-z1p1",
+   "documentInline": {
+    "P": {
+     "K": "b",
+     "N": 3
+    },
+    "Q": {
+     "Z": "z"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Q/Z",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P",
+     "reps": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "b-z1kn0",
+   "documentInline": {
+    "P": {
+     "K": "b",
+     "N": 3
+    },
+    "Q": {
+     "Z": "z"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Q/Z",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/K",
+     "reps": [
+      0,
+      0
+     ]
+    },
+    {
+     "path": "/P/N",
+     "reps": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "b-z1p0",
+   "documentInline": {
+    "P": {
+     "K": "b",
+     "N": 3
+    },
+    "Q": {
+     "Z": "z"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Q/Z",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P",
+     "reps": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "none-z1kn1",
+   "documentInline": {
+    "Q": {
+     "Z": "z"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Q/Z",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/K",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/N",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "none-z1p1",
+   "documentInline": {
+    "Q": {
+     "Z": "z"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Q/Z",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P",
+     "reps": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "none-z1kn0",
+   "documentInline": {
+    "Q": {
+     "Z": "z"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Q/Z",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/K",
+     "reps": [
+      0,
+      0
+     ]
+    },
+    {
+     "path": "/P/N",
+     "reps": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "none-z1p0",
+   "documentInline": {
+    "Q": {
+     "Z": "z"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Q/Z",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P",
+     "reps": [
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

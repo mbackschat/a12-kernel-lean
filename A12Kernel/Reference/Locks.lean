@@ -315,6 +315,7 @@ import A12Kernel.Reference.Dm.PartialJoinGroupLocks
 import A12Kernel.Reference.Dm.PartialJoinStarLocks
 import A12Kernel.Reference.Dm.PartialKeyedLeafLocks
 import A12Kernel.Reference.Dm.PartialKeyedRowLocks
+import A12Kernel.Reference.Dm.PartialKeyedNominationLocks
 import A12Kernel.Reference.Dm.PartialParallelControlLocks
 import A12Kernel.Reference.Dm.PartialSampleControlLocks
 import A12Kernel.Reference.Dm.PartialStructureControlLocks

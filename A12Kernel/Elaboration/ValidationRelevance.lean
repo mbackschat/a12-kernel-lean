@@ -216,6 +216,20 @@ def coversValueListExtent (scope : ValidationRelevanceScope) (model : FlatModel)
   | .partialSet entities => entities.any fun entity =>
       entity.coversValueListExtent model targetPath boundLevels reopenedLevels outer
 
+/-- Whether a keyed selection that resolves to no row is definite absence at `targetPath`: one identifier covers the
+target as `coversValueListExtent` requires and wildcards the keyed group's own path segment, at `depth` from the root,
+whether that group repeats or not. Kernel 31.3.1 leaves such a miss UNKNOWN under a concrete coordinate there even for a
+fixed group or a non-repeatable root, where a concrete index is otherwise inert, while the enclosing row may stay
+concrete ([keyed-nomination wildcard checkpoint](../../docs/sources/fc10b-partial-probes.md#src-fc10b-keyed-nominations-forcing), spec/10 §5.5). -/
+def coversMissingSelection (scope : ValidationRelevanceScope) (model : FlatModel)
+    (targetPath : List String) (boundLevels reopenedLevels : List RepeatableLevel) (depth : Nat)
+    (outer : Env) : Bool :=
+  match scope with
+  | .full => true
+  | .partialSet entities => entities.any fun entity =>
+      entity.coversValueListExtent model targetPath boundLevels reopenedLevels outer &&
+        (entity.projectOntoTarget? targetPath).any fun projected => projected.indices[depth]? == some .all
+
 private inductive DeclaredCoverageAxis where
   | ignored
   | fixed (coordinate : Nat)

@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-10-01"></a>
+### SPEC-2026-12-10-01 — A partial call decides a keyed no-match only under a wildcard at the keyed group's own segment, fixed group and non-repeatable root included, and never for a root's own group presence, measured on kernel 31.3.1
+
+- `status`: pending
+- `canonical`: [spec/10 §5.5](../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row), its no-match and matched-key bullets and the scalar keyed read row.
+- `delta`: Narrows the no-match rule: the selected level is the keyed group's own path segment even where the group is fixed or the non-repeatable root, so a concrete coordinate there leaves a no-match UNKNOWN, while an enclosing repeatable row may stay concrete; this also holds for a fixed group directly below the root, a placement `test-data-v69` already admits. Adds that a non-repeatable root's own keyed group presence stays UNKNOWN on a no-match under every measured set, and extends the partial keyed account to a root nominating its own key, a nested pair's repeatable side and a fixed nomination read from its own repeatable row.
+- `basis`: Kernel 31.3.1 at a12-dmkits `200c97b44` and `3e3ed5860`, the [keyed-nomination checkpoint](sources/fc10b-partial-probes.md#src-fc10b-keyed-nominations-forcing)'s forcing and wildcard captures.
+- `acceptance`: a12-dmkits' interpreter agrees with both captures' rows, partial calls read with the captures' `relevant` entries verbatim and generated findings included, under the request that admits these nominations in a partial call.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: pending, to travel with FC10b's `keyed nominations` request.
+
 <a id="spec-2026-12-09-01"></a>
 ### SPEC-2026-12-09-01 — A partial call decides keyed reads alike over every key kind and placement, leaves a miss beside a covered malformed key undecided, and reads a fixed nomination's content over covered cells, measured on kernel 31.3.1
 

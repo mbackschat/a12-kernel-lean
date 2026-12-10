@@ -1,0 +1,1493 @@
+{
+  "schemaVersion" : 2,
+  "producer" : {
+    "dmtoolVersion" : "0.16.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "3e3ed5860aa4616013dc996a48a9697f9ccfe05d",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "NRootGC.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "a-z1kn1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P",
+                    "repetitionIndexes" : [
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P",
+                    "repetitionIndexes" : [
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P",
+                    "repetitionIndexes" : [
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P",
+                    "repetitionIndexes" : [
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "a-z1p1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P",
+                    "repetitionIndexes" : [
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P",
+                    "repetitionIndexes" : [
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P",
+                    "repetitionIndexes" : [
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P",
+                    "repetitionIndexes" : [
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "a-z1kn0",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P",
+                    "repetitionIndexes" : [
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P",
+                    "repetitionIndexes" : [
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P",
+                    "repetitionIndexes" : [
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P",
+                    "repetitionIndexes" : [
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "a-z1p0",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P",
+                    "repetitionIndexes" : [
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P",
+                    "repetitionIndexes" : [
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P",
+                    "repetitionIndexes" : [
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P",
+                    "repetitionIndexes" : [
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/K",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "b-z1kn1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[-5]/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "/P[-5]/K"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P",
+                    "repetitionIndexes" : [
+                      -5
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  },
+                  {
+                    "path" : "/P[-5]/K",
+                    "repetitionIndexes" : [
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  }
+                ],
+                [
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[-5]/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "/P[-5]/K"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P",
+                    "repetitionIndexes" : [
+                      -5
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  },
+                  {
+                    "path" : "/P[-5]/K",
+                    "repetitionIndexes" : [
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  }
+                ],
+                [
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "b-z1p1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[-5]/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "/P[-5]/K"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P",
+                    "repetitionIndexes" : [
+                      -5
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  },
+                  {
+                    "path" : "/P[-5]/K",
+                    "repetitionIndexes" : [
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  }
+                ],
+                [
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[-5]/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "/P[-5]/K"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P",
+                    "repetitionIndexes" : [
+                      -5
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  },
+                  {
+                    "path" : "/P[-5]/K",
+                    "repetitionIndexes" : [
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  }
+                ],
+                [
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "b-z1kn0",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[-5]/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "/P[-5]/K"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P",
+                    "repetitionIndexes" : [
+                      -5
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  },
+                  {
+                    "path" : "/P[-5]/K",
+                    "repetitionIndexes" : [
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  }
+                ],
+                [
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[-5]/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "/P[-5]/K"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P",
+                    "repetitionIndexes" : [
+                      -5
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  },
+                  {
+                    "path" : "/P[-5]/K",
+                    "repetitionIndexes" : [
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  }
+                ],
+                [
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "b-z1p0",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[-5]/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "/P[-5]/K"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P",
+                    "repetitionIndexes" : [
+                      -5
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  },
+                  {
+                    "path" : "/P[-5]/K",
+                    "repetitionIndexes" : [
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  }
+                ],
+                [
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[-5]/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "/P[-5]/K"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P",
+                    "repetitionIndexes" : [
+                      -5
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  },
+                  {
+                    "path" : "/P[-5]/K",
+                    "repetitionIndexes" : [
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  }
+                ],
+                [
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "none-z1kn1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[-5]/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "/P[-5]/K"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P",
+                    "repetitionIndexes" : [
+                      -5
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  },
+                  {
+                    "path" : "/P[-5]/K",
+                    "repetitionIndexes" : [
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  }
+                ],
+                [
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[-5]/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "/P[-5]/K"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P",
+                    "repetitionIndexes" : [
+                      -5
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  },
+                  {
+                    "path" : "/P[-5]/K",
+                    "repetitionIndexes" : [
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  }
+                ],
+                [
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "none-z1p1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[-5]/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "/P[-5]/K"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P",
+                    "repetitionIndexes" : [
+                      -5
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  },
+                  {
+                    "path" : "/P[-5]/K",
+                    "repetitionIndexes" : [
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  }
+                ],
+                [
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[-5]/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "/P[-5]/K"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P",
+                    "repetitionIndexes" : [
+                      -5
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  },
+                  {
+                    "path" : "/P[-5]/K",
+                    "repetitionIndexes" : [
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  }
+                ],
+                [
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "none-z1kn0",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[-5]/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "/P[-5]/K"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P",
+                    "repetitionIndexes" : [
+                      -5
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  },
+                  {
+                    "path" : "/P[-5]/K",
+                    "repetitionIndexes" : [
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  }
+                ],
+                [
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[-5]/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "/P[-5]/K"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P",
+                    "repetitionIndexes" : [
+                      -5
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  },
+                  {
+                    "path" : "/P[-5]/K",
+                    "repetitionIndexes" : [
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  }
+                ],
+                [
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "none-z1p0",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[-5]/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "/P[-5]/K"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P",
+                    "repetitionIndexes" : [
+                      -5
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  },
+                  {
+                    "path" : "/P[-5]/K",
+                    "repetitionIndexes" : [
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  }
+                ],
+                [
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[-5]/K",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "/P[-5]/K"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "/P",
+                    "repetitionIndexes" : [
+                      -5
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  },
+                  {
+                    "path" : "/P[-5]/K",
+                    "repetitionIndexes" : [
+                      -5,
+                      1
+                    ],
+                    "semanticIndexValueForUnknownIndexGroup" : "a"
+                  }
+                ],
+                [
+                  {
+                    "path" : "Q/Z",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    }
+  ]
+}
