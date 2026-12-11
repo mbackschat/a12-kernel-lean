@@ -14,7 +14,7 @@ The generated rule is gated by its target and reads operands, preconditions and 
 |---|---|---|
 | RFix | targets one and two fixed levels below `P`, declared in `P`, in the target's group and two levels down | the target covered by its own path or by any group above it, beside the operand |
 | RRowFix | a target in a fixed group of each row of a repeatable group | each row decided where its own target and operand are covered |
-| RGOwn | `GroupFilled` of a fixed child and of the computation's own root as a precondition | a covered filled field decides the group filled; a group decides it empty only when covered whole |
+| RGOwn | `GroupFilled` of a fixed child and of the computation's own root as a precondition | a covered filled field decides the group filled; a filled group none of whose fields is covered fires nothing |
 | RGRoot | `GroupFilled` of a second root and of its fixed child, a field of the second root, each beside a fallback, and a fixed child's field read | another root's cells and groups read as the computation's own; a fallback alternative fires on its own cells |
 | RTwice, RTwiceRev | a guarded and a plain computation writing one target, in either declaration order | each computation's generated rule judged on its own, whatever the order |
 | FFix, FGrp, FTwice | `RFix`'s, `RGRoot`'s and `RTwice`'s computations with their cells required and the target forbidden its computed value | every document rejected exactly under the sets deciding the generated rule |
