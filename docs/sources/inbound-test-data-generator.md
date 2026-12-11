@@ -2,6 +2,19 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), those from 2026-11-21 through record `2026-11-29d` in [the November shard](inbound-generator-november.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-11d"></a>
+## Accepted the 2026-12-11 FC10b `keyed temporal` handback: temporal key fields and the temporal extractors under a partial call land `test-data-v79`
+
+- `source`: Peer handback `a12-dmkits-agent-20261211T120906Z-fc10b-keyed-temporal-v79-handback`, with its evidence archive, SHA-256 `d7f3f10462497ab78b2819ad3235464886055afa201d5b2e0e8cbc2ce309dd5c`, 528 of 528 members verified, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: production and landing `9c7a4f39f0e495c0eddbf9f15289ce832ca39d42`, tree `69ecd7c9d92c251d1da219d429db6ea023b96abd`, descending from FC10b `keyed placements`' `c652eeaf`, the interpreter source unchanged from `2452b0a2`. The pin is a12-kernel-lean `09914c2a13ebff454616476a51fe127552595c8a`; gate 4's `BDate` control ran at `/P/Echo` under the ruling `a12-kernel-lean-agent-20261211T110626Z-fc10b-keyed-temporal-bdate-selector-ruling`, which corrects the proposal's unavailable `/P/Z`.
+- `gates`: as the handback reports them, not re-run here: Q1's 22 calls each matching the [contract](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed-temporal)'s answer, twelve `verifiedSat` and ten bounded UNSAT, and Q2 answering `TKHC` under `qkn1` and `XDT` under `dkt1`. All 14 witnesses replayed on the interpreter and both Kernel strategies; the interpreter agreed with the checkpoint's 481 rows with no correction.
+  - Five mutants were killed, the format-blind `ddMM`/`MMdd` control among the named tests; the first clean candidate timed out on three extractor calls, and the landing removes a redundant timestamp inverse, after which all three pass under the same budgets; the suite ran 3,632 tests with 3 skips.
+- `decisive`: at the landing, with the measurement checkout re-pinned there, the [corpus screen](#src-fc10b-corpus-screen)'s 2,404 zero-budget `generate-test-data` calls under the same selections: 1,576 answer, up from 1,573, and none that answered refuses.
+  - The three changed calls are exactly the request's: `TK` from `field /P/R/D`, `KLCoKind` from `field /P/R/K` and `KR` from `indexRoles`. The other 2,401 keep their `test-data-v78` refusal and detail.
+  - The checkpoint's eleven models answer both the full call and the partial call over every field.
+  - The refusals left are `partialOutsideFragment` at a computation in 289, a rule in 225 and a field in 141, `indexRoles` in 69, `nestedRepetition` in 65, `contentFreeRepeatableRoot` in 38 and `relativeRequiredness` in 1.
+- `waived`: none at issue; the suite's three skips stand as recorded.
+
 <a id="src-inbound-2026-12-11c"></a>
 ## Accepted the 2026-12-11 FC10b `keyed placements` handback: keyed reads in rules declared or reporting outside the root land `test-data-v78`
 
