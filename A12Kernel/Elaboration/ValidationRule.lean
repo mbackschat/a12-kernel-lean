@@ -101,7 +101,9 @@ count is admitted only beside literals, its other numeric reads unmeasured on a 
 group's presence is measured outside every repeatable level and over a repeatable group, whose target
 reports at row `1` whatever row the key selects
 ([non-repeatable keyed reads](../../docs/sources/fc3c-index-key-probes.md#src-fc3c-keyed-nonrep), `NKeyG`,
-`KR1`, `KR3`). -/
+`KR1`, `KR3`). A keyed field's presence is measured over a fixed nomination directly below the root,
+reported on that group from the root ([keyed placements](../../docs/sources/fc10b-partial-probes.md#src-fc10b-keyed-placements-forcing),
+`PRootFixG`); over a nomination with a repeatable ancestor it is unmeasured and stays refused. -/
 private def ValidationConditionLeaf.supportsGroupTarget : ValidationConditionLeaf model → Bool
   | .flat _ | .repeatableFieldPresence _ _ | .groupPresence _ _ | .orderedNumeric _ _
   | .customCondition _ | .groupList _ _ => true
@@ -109,6 +111,7 @@ private def ValidationConditionLeaf.supportsGroupTarget : ValidationConditionLea
       match source.target with
       | .group _ => true
       | .starredGroup _ | .star _ => false
+  | .indexedFieldPresence _ source => (model.repeatableScopeForGroupPath source.group.path).isEmpty
   -- A `CurrentRepetition` coordinate is measured reporting on a group in its subtree, a fixed
   -- group and a repeatable child, beside a guard
   -- ([checkpoint](../../docs/sources/fc4b-nested-probes.md#src-current-repetition-reference), `GFixed`, `GRep`).

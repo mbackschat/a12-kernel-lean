@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-11-01"></a>
+### SPEC-2026-12-11-01 — A rule declared in the root reporting on a fixed nominated group may read a keyed field of it, fires once at the group in full validation and stays silent under a partial call, measured on kernel 31.3.1
+
+- `status`: pending
+- `canonical`: [spec/07 §1.4](../spec/07-repetition-and-iteration.md#14-the-reference-set), the keyed field presence bullet, and [spec/10 §5.2](../spec/10-validation-and-polarity.md#52-which-rules-run-and-where) item 3.
+- `delta`: Narrows "other leaves over a group target are unmeasured": a keyed field's presence beside the target's own presence is admitted reporting from the root on a fixed group directly below it that nominates the key, and fires once at the bare group, a `VALUE_ERROR` on a filled match and an `OMISSION_ERROR` listing the selected fields on a miss or an empty target, silent where an empty index cell compromises the column. Extends item 3's measured scope to that root-declared rule, silent under every partial set measured, the group's wildcard and concrete spelling included, while the group's generated `mandatoryField` still fires.
+- `basis`: Kernel 31.3.1 at a12-dmkits `01a980ced`, the [keyed placements checkpoint](sources/fc10b-partial-probes.md#src-fc10b-keyed-placements-forcing)'s `PRootFixG`.
+- `acceptance`: a12-dmkits' interpreter agrees with `PRootFixG`'s 20 rows, full and partial messages, generated findings included.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: pending, to travel with FC10b `keyed placements`.
+
 <a id="spec-2026-12-10-01"></a>
 ### SPEC-2026-12-10-01 — A partial call decides a keyed no-match only under a wildcard at the keyed group's own segment, fixed group and non-repeatable root included, and not for a root's own group presence under any measured set, measured on kernel 31.3.1
 
