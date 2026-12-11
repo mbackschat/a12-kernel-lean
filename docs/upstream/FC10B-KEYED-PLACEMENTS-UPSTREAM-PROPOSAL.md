@@ -10,9 +10,9 @@ The owner, as a12-dmkits' owner, lets Q1's and Q2's operations answer a partial 
 - `selected`: a rule reporting on a field of a nominated group whose only reads are keyed reads of that field, firing at the selected instance, now over a fixed nominated group, over a repeatable nomination below a fixed group, or declared in a fixed group; declared in `P` over a repeatable group directly below `P` it is [FC10b keyed rows](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed-rows)' `once`, which `test-data-v77` already answers (`PSelR`);
 - `group target`: a rule whose error entity is a group, which a partial call reports nothing for.
 
-`KR1` and `KR3` refuse at `test-data-v77` from the remaining-validation layer's partial fallback, `partialOutsideFragment` without a detail, which admits their full calls' group-target reads; under `test-data-v78` a group target at `admitted`'s `group target` placement is admitted in that partial call, a model holding another keyed rule `test-data-v77` admits in its full call only staying outside `admitted`, as the contract states; each model's only keyed rule, `RGF` or `TGF`, is such a group target.
+`KR1` and `KR3` refuse at `test-data-v77` from the remaining-validation layer's partial fallback, `partialOutsideFragment` without a detail, which admits their full calls' group-target reads; under `test-data-v78` a group target at `admitted`'s `group target` placement is admitted in that partial call, a model holding another keyed rule that layer admits staying outside `admitted`, as the contract states; each model's only keyed rule, `RGF` or `TGF`, is such a group target.
 
-The nominations, positions and keys stay those `test-data-v77` admits in a rule declared in the root and reporting on a root field. Only a partial call `test-data-v77` refuses changes: every keyed read of an admitted model lies in a rule at these placements, a model also holding one elsewhere, such as a keyed rows rule declared in a repeatable group, staying outside this batch, none of the 30 calls being such a mix. Every call `test-data-v77` answers, and every other model, keeps its `test-data-v77` answer or refusal, apart from `changed`'s places and listed interpreter corrections.
+The nominations, positions and keys stay those `test-data-v77` admits in a rule declared in the root and reporting on a root field. Only a partial call `test-data-v77` refuses changes: every keyed read of an admitted model lies in a rule at these placements, a model also holding one elsewhere, such as a keyed rows rule declared in a repeatable group, or a root rule failing `up`, such as a keyed leaves rule reading an iterated row's field or a join keyed by a repeatable row's field, staying outside this batch, none of the 30 calls being such a mix. Every call `test-data-v77` answers, and every other model, keeps its `test-data-v77` answer or refusal, apart from `changed`'s places and listed interpreter corrections.
 
 At `test-data-v77` 30 partial calls of FC10b's corpus screen refuse for these placements while each model's full call reaches search, measured at zero budget on 2026-12-11 at the `test-data-v77` landing `e6e8b3cc00ecc56a593481f5e46aa71ced1d25c3` and recorded in the [upward checkpoint](../sources/fc10b-partial-probes.md#src-fc10b-keyed-placements-upward)'s `q2`; each `GU` model's `-without-J` variant, lacking the chain's rule, reaches search. Each screen call names one field of the model, given in the table; models are relative to `evidence/kernel-31.3.1/captures/` at the a12-kernel-lean revision the request is sent at:
 
@@ -35,7 +35,7 @@ The work builds on the newest profile the requests before it land, at least `tes
 | A group-target rule reading a key: full firing, partial silence | [spec/07 §1.4](../../spec/07-repetition-and-iteration.md#14-the-reference-set), spec/10 §5.2 item 3, [SPEC-2026-12-11-01](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-12-11-01) | `PartialKeyedPlacementLocks` |
 | Separating controls | the [first](../sources/fc10b-partial-probes.md#src-fc10b-keyed-placements-forcing) and [upward](../sources/fc10b-partial-probes.md#src-fc10b-keyed-placements-upward) keyed placements checkpoints | both locks |
 
-In short, the pointers deciding where this is shorter:
+In short, where the pointers decide:
 - `up`: the rule runs once and reads its keys as a root rule does; a miss of a fixed nomination needs a wildcard at that group's own segment (`PUpF`, `PRootFix`).
 - `selected`: the rule fires at the selected row, a match decided once that row's key and the error field there are covered (`PSelM` `kx2`, not `k1x2`), a miss only under wildcards, firing at the `-5` instance of a repeatable or fixed group (`PSelM`, `PSelN`).
 - `group target`: silent under every set (`PRootFixG`).
@@ -51,7 +51,7 @@ In short, the pointers deciding where this is shorter:
     - every result's `contractRevision` and `computationContractRevision`, each reading the a12-kernel-lean revision the sending message pins, and the schema constants naming them; `reachabilityContractRevision` keeps its pin;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, the profile constant and descriptions in the result schemas, and the CLI's command descriptions, contracts and examples;
     - every Q1 or Q2 partial call `test-data-v77` refuses over a model `admitted` describes whose full call `test-data-v77` admits, now answered or drawing the first refusal later in the order.
-  - `unchanged`: for every other input `test-data-v77` answers or refuses, Q3's included, every byte stays, apart from the `changed` places, run identity, and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
+  - `unchanged`: for every other input `test-data-v77` answers or refuses, Q3's included, every byte stays, apart from the `changed` places, run identity, and an input whose answer changes because an interpreter correction this request requires reaches it, such as a message pointer on a miss of a field in a fixed nomination, among them FC10b keyed rows' `fixed` rule declared in the nominated group, should a12-dmkits' interpreter write it without `-5` today; the handback lists each such input with its correction.
 - **This repository** owns the semantics in `spec/` and the contract, and answers a semantic disagreement through the contract, never through a fixture.
 
 ## Acceptance gates
@@ -104,15 +104,15 @@ The capture's requests name each set in the probe's spelling, a `reps` entry giv
 4. **Seeded mutations.** One mutant at each named seam, planted in the layer its bullet names and nowhere else, is killed by a gate-1 answer; a kill is any answer other than the expected one, a refusal, `replayRejected` and a failed run included:
    - Admission: the placements still refused: killed by each `verifiedSat` call.
    - Encoding: a keyed read decided from its key without its target covered: killed by `PUpR` and `PUpF` under `zk`.
-   - Encoding: a `selected` rule gated at `R`'s first row rather than the selected row: killed by `PSelM` under `kx2`, then `solverReportedUnsatWithinBounds`.
+   - Encoding: a `selected` rule gated at `R`'s first row rather than at any row, as spec/10 §5.2 item 4 states: killed by `PSelM` under `kx2`, then `solverReportedUnsatWithinBounds`.
    - Encoding: a `selected` match decided from one row's key beside another row's error field: killed by `PSelM` under `k1x2`.
    - Encoding: a group-target rule fired under a partial call: killed by `KForceG` under `all`.
 
    No gate-1 answer separates these, and gate 2 catches a mutant here only if it changes a witness; the handback names a test of each in the layer given:
-   - Encoding: an `up` rule's error gate dropped, over a variant of `PUpR` whose `J` is `FieldFilled(/P/Z) Or` the tautology, which passes `dmtool model check` and stays silent under `kn` only by the gate, since every control reads its error field in its condition;
+   - Encoding: an `up` rule's error gate dropped, over a variant of `PUpR` whose `J` is `FieldFilled(/P/Z) Or` the tautology, which passes `dmtool model check` and is expected silent under `kn` by the gate alone, **unverified**, as the contract's `gate` states, since every control reads its error field in its condition;
    - Encoding: a fixed nomination's miss decided under a concrete coordinate at its segment, run below admission since `--relevant` writes none, with `PUpF`'s and `PSelN`'s `zknc`, `zfc`, `kxc` and `gc` rows deciding;
    - Interpreter: a `selected` miss of a fixed group reported at the plain pointer rather than the `-5` instance, with `PSelN`'s `b-kx` row deciding;
-   - Admission: an admitted model the controls do not measure: `KM` with its field key, `KFF` with two nominations, and `KDDInG` with a chain two fixed groups deep;
+   - Admission: an admitted model the controls do not measure, each with the mutant refusing it: `KM` refusing its field key, `KFF` its second nomination, and `KDDInG` its chain two fixed groups deep;
    - Admission: models `admitted` does not describe, or whose full call `test-data-v77` refuses, each keeping its `test-data-v77` refusal byte for byte, the handback naming the layer that writes it: `PChainG` and `PFixRep` as measured, `PRootFixG`, which `admitted` describes, under `indexRoles` from its full call, and `PSelN` with `FieldFilled(/P/N/X) And` prefixed to `J`'s condition, an unkeyed read of the selected field, which passes `dmtool model check` and whose full call reaches search while its partial call refuses with `field /P/N/K` at `test-data-v77`, as the upward checkpoint's `q2` records.
 
 ## Handback
@@ -123,7 +123,7 @@ One message naming:
 - each gate's outcome with counts, waived runs listed apart, the Q1 and Q2 answers, and the mutation kill table with the tests gate 4 names;
 - each input whose answer an interpreter correction changes, with its correction;
 - the 30 screen calls the request names, each with its `test-data-v78` answer or refusal;
-- any default taken where the contract left a choice open, the empty fixed-nomination key `invalid key` marks **unverified** among them, and any answer that differs from gate 1's, with its witness or bounds.
+- any default taken where the contract left a choice open, and any answer that differs from gate 1's, with its witness or bounds.
 
 At that revision every gate of Q2-P9, Q2-P10, Q2-P11, Q3 and each FC request the revision implements still passes, re-pinned only where this request's bytes reach it; a gate or test expecting a refusal for a newly admitted call moves to a shape `refused` keeps, and the handback lists each.
 
