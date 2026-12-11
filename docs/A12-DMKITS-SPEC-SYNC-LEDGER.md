@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-11-05"></a>
+### SPEC-2026-12-11-05 — A `SumOfProducts` key on one side draws `MVK_INVALID_PARAMS_FOR_OP` only on a root group's index, and an unbound indexed level draws the index class, measured on kernel 31.3.1
+
+- `status`: pending
+- `canonical`: [spec/07 §3.8](../spec/07-repetition-and-iteration.md#38-sumofproducts)'s admission paragraph, its table row and its one-key bullet.
+- `delta`: Adds `MVK_INVALID_PARAMS_FOR_OP` for a pair keyed on one side when the key selects a root group's row, fixed or repeatable, from either side, on a rule and a computation, while keys on both sides are admitted; adds that the same one-key pair below a nested group's index is admitted when the declaring group binds the unkeyed operand's rows, its evaluation unmeasured; and states that an unbound level the pair reads draws the walk's class, `MVK_ERROR_FIELD_NO_INDEX` for an indexed level read from a second root, where the clause named only the missing star.
+- `basis`: Kernel 31.3.1 at a12-dmkits `647a90677f15a4e1cb8bf427bb5f31c30e106f13`, the [product root-index key checkpoint](sources/static-admission-and-class-probes.md#src-product-root-index-key): the peer's twelve stored models re-measured and 48 further ones.
+- `acceptance`: a12-dmkits' KF285 and `MVK_INVALID_PARAMS_FOR_OP` reachability rows agree with the checkpoint's 60 rows, the admitted nested one-key pair included, or record per row why their account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-11-04"></a>
 ### SPEC-2026-12-11-04 — Under a partial call a single-cell computation of any target kind is decided where its target and every cell its holding alternatives read are covered, and a Date Range comparison reads its operands as a scalar comparison does, measured on kernel 31.3.1
 

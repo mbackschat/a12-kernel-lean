@@ -56,22 +56,26 @@ inductive NumericProductAggregateElabError where
   | source (error : StarNumberElabError)
   | differentGroups (left right : GroupPath)
   | noWildcard (path : List String)
-  /-- A repeatable level the operand reads per row, from a rule whose error field lies outside the
-  declaring group, so the declaring group binds none of it. -/
-  | levelOutsideRuleGroup (path : List String) (unbound : UnboundOperandLevel)
+  /-- A repeatable level the operand reads per row that nothing binds, carrying the class its placement
+  selects: containment from outside the declaring group, an index gate on a level parallel to the
+  written field's group. -/
+  | unboundLevel (path : List String) (unbound : UnboundOperandLevel)
   | wildcardOnlyAtLowestLevel (path : List String)
   | wildcardAtLowestRepeatableLevelRequired
   | repeatableLevelRequired
+  /-- One operand keyed on a root group's semantic index beside one read unkeyed. -/
+  | rootIndexKeyBesideUnkeyed
   | incompatibleTopology
   | keyed (error : KeyedEntityExtentError)
   deriving Repr, DecidableEq
 
-/-- Exact Kernel class for each measured `SumOfProducts` refusal. Unresolved paths, kind errors, and the defensive topology branch remain deliberately unmapped. -/
+/-- Exact Kernel class for each measured `SumOfProducts` refusal. Unresolved paths, kind errors, and the topology branch, which also holds the unmeasured mixed-key shapes, remain deliberately unmapped. -/
 def NumericProductAggregateElabError.diagnostic? :
     NumericProductAggregateElabError → Option KernelStaticDiagnostic
   | .differentGroups _ _ => some .differentGroups
   | .noWildcard _ => some .noWildcard
-  | .levelOutsideRuleGroup _ unbound => unbound.diagnostic?
+  | .unboundLevel _ unbound => unbound.diagnostic?
+  | .rootIndexKeyBesideUnkeyed => some .invalidParamsForOp
   | .wildcardOnlyAtLowestLevel _ => some .wildcardOnlyAtLowestLevelAllowed
   | .wildcardAtLowestRepeatableLevelRequired => some .wildcardAtLowestRepeatableLevelRequired
   | .repeatableLevelRequired => some .repeatableLevelRequired
@@ -129,18 +133,21 @@ private def NumericProductOperandRead.declaration :
   | .unstarredBound declaration => declaration
   | .starred source _ => source.declaration
 
-/-- Refuse a per-row read by containment when the rule's error field lies outside the declaring
-group: the walk then binds none of the declaring group's levels
-([`unboundReadLevel?`](../Flat/Model.lean)), measured on this operator's pairs
-([inbound](../../../docs/sources/inbound-handbacks.md#inbound-2026-09-25e-sum-of-products-reach)). Inside it the
-declaring group's binding is asked as before. -/
-private def requireReadInsideRuleGroup (model : FlatModel)
+/-- Refuse a per-row read whose first unbound level ([`unboundReadLevel?`](../Flat/Model.lean))
+claims a class of its own: containment when the rule's error field lies outside the declaring group,
+which then binds none of its levels, measured on this operator's pairs
+([inbound](../../../docs/sources/inbound-handbacks.md#inbound-2026-09-25e-sum-of-products-reach)), and
+inside it the index class of a keyed level parallel to the written field's group, measured from a
+second root group ([checkpoint](../../../docs/sources/static-admission-and-class-probes.md#src-product-root-index-key)).
+A level that claims the missing-star class or none is left to the reader's own star question. -/
+private def requireReadLevelsBound (model : FlatModel)
     (declaringGroup writtenGroup : GroupPath) (path : List String) (scope : List RepeatableLevel) :
     Except NumericProductAggregateElabError Unit :=
-  match WrittenFieldPlacement.of declaringGroup writtenGroup,
-      model.unboundReadLevel? declaringGroup writtenGroup scope with
-  | .outside, some unbound => throw (.levelOutsideRuleGroup path unbound)
-  | _, _ => pure ()
+  match model.unboundReadLevel? declaringGroup writtenGroup scope with
+  | some unbound =>
+      if unbound.diagnostic?.any (· != .noWildcard) then throw (.unboundLevel path unbound)
+      else pure ()
+  | none => pure ()
 
 private def readNumericProductOperand (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup writtenGroup : GroupPath) (authored : SurfaceStarFieldPath) :
@@ -160,13 +167,13 @@ private def readNumericProductOperand (model : FlatModel) [FlatModel.Validity mo
           (model.unboundOperandLevel declaringGroup writtenGroup level).writtenBound then
         pure (.unstarredBound declaration)
       else
-        requireReadInsideRuleGroup model declaringGroup writtenGroup declaration.path
+        requireReadLevelsBound model declaringGroup writtenGroup declaration.path
           declaration.repeatableScope
         throw (.noWildcard declaration.path)
   | .error (.iterationBelowWildcard path) => throw (.noWildcard path)
   | .error error => throw (.source (.path error))
   | .ok source =>
-      requireReadInsideRuleGroup model declaringGroup writtenGroup source.declaration.path
+      requireReadLevelsBound model declaringGroup writtenGroup source.declaration.path
         source.bindingScope
       if hBound : source.bindingScope.isPrefixOf
           (model.repeatableScopeForGroupPath declaringGroup) = true then
@@ -210,6 +217,15 @@ private def NumericProductOperandRead.toShape :
               bindingScopeBound := hBound })
           else
             throw (.wildcardOnlyAtLowestLevel source.declaration.path)
+
+/-- The unkeyed operand of a pair whose other operand carries a key, read and gated exactly as an
+operand of an unkeyed pair, the Number question included; answers its owning group. -/
+@[no_expose] def checkUnkeyedNumericProductOperand (model : FlatModel) [FlatModel.Validity model]
+    (declaringGroup writtenGroup : GroupPath) (authored : SurfaceStarFieldPath)
+    (having : Option SurfaceCorrelatedHaving) : Except NumericProductAggregateElabError GroupPath := do
+  let read ← readNumericProductOperand model declaringGroup writtenGroup authored
+  read.requireLowestStar having
+  return (← read.toShape).groupPath
 
 /-- Read both operands, then ask the operator's chain in the Kernel's order: the owning groups, each
 operand's filter and stars from the left, the Number question, and last whether any repeatable level

@@ -69,6 +69,32 @@ private def certifyKeyedProductOperand (source : CheckedKeyedEntityExtent model)
       else throw (.wildcardOnlyAtLowestLevel star.declaration.path)
   | _ => throw .incompatibleTopology
 
+/-- A Number star keyed on its own, gated as one operand of a keyed pair. -/
+private def elaborateKeyedProductOperand (model : FlatModel) [FlatModel.Validity model]
+    (declaringGroup writtenGroup : GroupPath) (star : SurfaceStarFieldPath) (key : SurfaceSemanticIndexKey)
+    (having : Option SurfaceCorrelatedHaving) :
+    Except NumericProductAggregateElabError (CheckedKeyedNumberProductOperand model) := do
+  let source ← elaborateKeyedEntityExtent model declaringGroup { target := .star star, key }
+    (some (model.repeatableScopeForGroupPath writtenGroup)) |>.mapError .keyed
+  if having.isSome then throw .wildcardAtLowestRepeatableLevelRequired
+  requireKeyedProductLowestStar source
+  certifyKeyedProductOperand source
+
+/-- A pair with one operand keyed passes both operands' own gates, from the left, and the owning-group
+gate before the key decides. A key on a root group's semantic index then refuses the pair, measured
+with either side keyed beside a fixed and a repeatable root, on a rule and a computation; a key on a
+nested group's index is admitted by the Kernel when the declaring group binds the unkeyed operand's
+rows, but how that pair evaluates is unmeasured, so it keeps the unmapped topology refusal
+([checkpoint](../../../docs/sources/static-admission-and-class-probes.md#src-product-root-index-key)). -/
+private def refuseMixedKeyProduct (keyed : CheckedKeyedNumberProductOperand model)
+    (keyedLeft : Bool) (unkeyedGroup : GroupPath) : Except NumericProductAggregateElabError α := do
+  let keyedGroup := keyed.star.declaration.groupPath
+  if keyedGroup != unkeyedGroup then
+    if keyedLeft then throw (.differentGroups keyedGroup unkeyedGroup)
+    else throw (.differentGroups unkeyedGroup keyedGroup)
+  if keyed.source.selection.group.path.length == 1 then throw .rootIndexKeyBesideUnkeyed
+  throw .incompatibleTopology
+
 def elaborateNumericProductAggregate (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (authored : SurfaceNumericProductAggregate) (writtenGroup : GroupPath := declaringGroup) :
     Except NumericProductAggregateElabError (CheckedNumericProductAggregate model) := do
@@ -91,7 +117,18 @@ def elaborateNumericProductAggregate (model : FlatModel) [FlatModel.Validity mod
       if hGroup : left.star.declaration.groupPath = right.star.declaration.groupPath then
         pure (.selected { left, right, sameGroup := hGroup })
       else throw (.differentGroups left.star.declaration.groupPath right.star.declaration.groupPath)
-  | _, _ => throw .incompatibleTopology
+  | some leftKey, none => do
+      let left ← elaborateKeyedProductOperand model declaringGroup writtenGroup authored.left leftKey
+        authored.leftHaving
+      let rightGroup ← checkUnkeyedNumericProductOperand model declaringGroup writtenGroup
+        authored.right authored.rightHaving
+      refuseMixedKeyProduct left true rightGroup
+  | none, some rightKey => do
+      let leftGroup ← checkUnkeyedNumericProductOperand model declaringGroup writtenGroup
+        authored.left authored.leftHaving
+      let right ← elaborateKeyedProductOperand model declaringGroup writtenGroup authored.right rightKey
+        authored.rightHaving
+      refuseMixedKeyProduct right false leftGroup
 
 namespace CheckedNumericProductAggregate
 

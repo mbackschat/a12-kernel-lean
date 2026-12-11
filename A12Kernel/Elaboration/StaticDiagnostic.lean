@@ -75,6 +75,8 @@ inductive KernelStaticDiagnostic where
   | duplicateParam2
   /-- The measured `SumOfProducts` pair resolves two Number operand paths whose immediate owning groups differ. This includes a plain field outside the starred owner; sharing a starred ancestor is also insufficient, while two fixed descendants of one owner are admitted. -/
   | differentGroups
+  /-- A `SumOfProducts` pair keys one operand on a root group's semantic index and reads the other unkeyed. Both keyed, with equal or different keys, and both unkeyed are admitted. -/
+  | invalidParamsForOp
   /-- A repeatable group was reached without its required star address, either as an unstarred group operand or below an earlier star. Measured on the group-list quantifiers and, on conditions character-identical apart from the missing `*`, on the shared entity list. -/
   | noWildcard
   /-- The measured `SumOfProducts` operand writes stars at more than one repeatable level. A sole star at the lowest level remains the admitted spelling. -/
@@ -511,6 +513,7 @@ def kernelCode : KernelStaticDiagnostic → String
   | .duplicateParam1 => "MVK_DUPLICATE_PARAM1"
   | .duplicateParam2 => "MVK_DUPLICATE_PARAM2"
   | .differentGroups => "MVK_DIFFERENT_GROUPS"
+  | .invalidParamsForOp => "MVK_INVALID_PARAMS_FOR_OP"
   | .paramSizeInvalid2 => "MVK_PARAMSIZE_INVALID2"
   | .noWildcard => "MVK_NO_WILDCARD"
   | .wildcardOnlyAtLowestLevelAllowed =>
@@ -737,7 +740,7 @@ def all : List KernelStaticDiagnostic :=
     .fieldNotInRuleGroup, .errorFieldNoIndex, .errorFieldInvalidIndex, .errorFieldInvalidIndexType,
     .paramSizeInvalidN, .paramSizeInvalidFN,
     .paramSizeInvalidGN, .paramSizeInvalid1, .paramSizeInvalid2, .duplicateParam1, .duplicateParam2,
-    .differentGroups, .noWildcard, .wildcardOnlyAtLowestLevelAllowed,
+    .differentGroups, .invalidParamsForOp, .noWildcard, .wildcardOnlyAtLowestLevelAllowed,
     .wildcardAtLowestRepeatableLevelRequired, .wildcardAtLowestLevelRequired, .noIterationForLowestWildcard,
     .repeatableLevelRequired, .invalidWildcard, .noWildcardsGAllowed, .noWildcardsAllowed,
     .noGroupsAllowed, .noStringOrEnumOrExtEnum, .noEmpty, .dateFormatsNotCompatible,

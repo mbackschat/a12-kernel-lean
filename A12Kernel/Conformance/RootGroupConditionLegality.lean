@@ -64,8 +64,9 @@ example :
       List.replicate 6 RootGroupConditionRefusal.unexpectedToken := by
   native_decide
 
-/- Five distinct keys, of which an A12 model can draw two. The three it cannot are named so a consumer
-   implementing this surface knows the vocabulary is larger than what it will observe. -/
+/- Five distinct keys, of which this surface can draw two on an A12 model. The three it cannot are named so a
+   consumer implementing this surface knows the vocabulary is larger than what it will observe;
+   `MVK_INVALID_PARAMS_FOR_OP` still reaches an A12 model through a `SumOfProducts` key (`ProductKeyAdmissionLocks`). -/
 example :
     (RootGroupConditionRefusal.all.map (·.catalogKey)).eraseDups.length = 5 ∧
       RootGroupConditionRefusal.reachableFromA12.length = 2 ∧

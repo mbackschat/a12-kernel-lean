@@ -249,6 +249,7 @@ import A12Kernel.Reference.Dm.DateLiteralLocks
 import A12Kernel.Reference.Dm.ConstructedDateValidityLocks
 import A12Kernel.Reference.Dm.BooleanComparisonLocks
 import A12Kernel.Reference.Dm.ModelRootWalkLocks
+import A12Kernel.Reference.Dm.ProductKeyAdmissionLocks
 import A12Kernel.Reference.Dm.PossibleCauseFilterLocks
 import A12Kernel.Reference.Dm.NumberRenderCapLocks
 import A12Kernel.Reference.Dm.ComputationErrorCodeLocks
