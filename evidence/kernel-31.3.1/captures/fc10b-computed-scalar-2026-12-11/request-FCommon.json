@@ -1,0 +1,441 @@
+{
+ "model": "FCommon.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "highOk-n",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "B": 1,
+     "N": 9
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "highOk-na",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "B": 1,
+     "N": 9
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/A"
+    }
+   ]
+  },
+  {
+   "name": "highOk-nb",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "B": 1,
+     "N": 9
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/B"
+    }
+   ]
+  },
+  {
+   "name": "highOk-nab",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "B": 1,
+     "N": 9
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/A"
+    },
+    {
+     "path": "/P/B"
+    }
+   ]
+  },
+  {
+   "name": "highOk-root",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "B": 1,
+     "N": 9
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "highMiss-n",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "B": 1,
+     "N": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "highMiss-na",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "B": 1,
+     "N": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/A"
+    }
+   ]
+  },
+  {
+   "name": "highMiss-nb",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "B": 1,
+     "N": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/B"
+    }
+   ]
+  },
+  {
+   "name": "highMiss-nab",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "B": 1,
+     "N": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/A"
+    },
+    {
+     "path": "/P/B"
+    }
+   ]
+  },
+  {
+   "name": "highMiss-root",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "B": 1,
+     "N": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "lowOk-n",
+   "documentInline": {
+    "P": {
+     "A": 2,
+     "B": 1,
+     "N": 0
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "lowOk-na",
+   "documentInline": {
+    "P": {
+     "A": 2,
+     "B": 1,
+     "N": 0
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/A"
+    }
+   ]
+  },
+  {
+   "name": "lowOk-nb",
+   "documentInline": {
+    "P": {
+     "A": 2,
+     "B": 1,
+     "N": 0
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/B"
+    }
+   ]
+  },
+  {
+   "name": "lowOk-nab",
+   "documentInline": {
+    "P": {
+     "A": 2,
+     "B": 1,
+     "N": 0
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/A"
+    },
+    {
+     "path": "/P/B"
+    }
+   ]
+  },
+  {
+   "name": "lowOk-root",
+   "documentInline": {
+    "P": {
+     "A": 2,
+     "B": 1,
+     "N": 0
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "lowMiss-n",
+   "documentInline": {
+    "P": {
+     "A": 2,
+     "B": 1,
+     "N": 4
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "lowMiss-na",
+   "documentInline": {
+    "P": {
+     "A": 2,
+     "B": 1,
+     "N": 4
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/A"
+    }
+   ]
+  },
+  {
+   "name": "lowMiss-nb",
+   "documentInline": {
+    "P": {
+     "A": 2,
+     "B": 1,
+     "N": 4
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/B"
+    }
+   ]
+  },
+  {
+   "name": "lowMiss-nab",
+   "documentInline": {
+    "P": {
+     "A": 2,
+     "B": 1,
+     "N": 4
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/A"
+    },
+    {
+     "path": "/P/B"
+    }
+   ]
+  },
+  {
+   "name": "lowMiss-root",
+   "documentInline": {
+    "P": {
+     "A": 2,
+     "B": 1,
+     "N": 4
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "off-n",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "N": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "off-na",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "N": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/A"
+    }
+   ]
+  },
+  {
+   "name": "off-nb",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "N": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/B"
+    }
+   ]
+  },
+  {
+   "name": "off-nab",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "N": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/A"
+    },
+    {
+     "path": "/P/B"
+    }
+   ]
+  },
+  {
+   "name": "off-root",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "N": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ]
+}

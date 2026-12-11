@@ -1,0 +1,239 @@
+{
+ "model": "SDate.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "ok-t",
+   "documentInline": {
+    "P": {
+     "D": "2020-01-02",
+     "T": "2020-01-03"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "ok-d",
+   "documentInline": {
+    "P": {
+     "D": "2020-01-02",
+     "T": "2020-01-03"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/D"
+    }
+   ]
+  },
+  {
+   "name": "ok-dt",
+   "documentInline": {
+    "P": {
+     "D": "2020-01-02",
+     "T": "2020-01-03"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/D"
+    },
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "ok-root",
+   "documentInline": {
+    "P": {
+     "D": "2020-01-02",
+     "T": "2020-01-03"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "bad-t",
+   "documentInline": {
+    "P": {
+     "D": "2020-01-02",
+     "T": "2020-01-09"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "bad-d",
+   "documentInline": {
+    "P": {
+     "D": "2020-01-02",
+     "T": "2020-01-09"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/D"
+    }
+   ]
+  },
+  {
+   "name": "bad-dt",
+   "documentInline": {
+    "P": {
+     "D": "2020-01-02",
+     "T": "2020-01-09"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/D"
+    },
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "bad-root",
+   "documentInline": {
+    "P": {
+     "D": "2020-01-02",
+     "T": "2020-01-09"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "tE-t",
+   "documentInline": {
+    "P": {
+     "D": "2020-01-02"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "tE-d",
+   "documentInline": {
+    "P": {
+     "D": "2020-01-02"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/D"
+    }
+   ]
+  },
+  {
+   "name": "tE-dt",
+   "documentInline": {
+    "P": {
+     "D": "2020-01-02"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/D"
+    },
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "tE-root",
+   "documentInline": {
+    "P": {
+     "D": "2020-01-02"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "dE-t",
+   "documentInline": {
+    "P": {
+     "T": "2020-01-09"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "dE-d",
+   "documentInline": {
+    "P": {
+     "T": "2020-01-09"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/D"
+    }
+   ]
+  },
+  {
+   "name": "dE-dt",
+   "documentInline": {
+    "P": {
+     "T": "2020-01-09"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/D"
+    },
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "dE-root",
+   "documentInline": {
+    "P": {
+     "T": "2020-01-09"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ]
+}

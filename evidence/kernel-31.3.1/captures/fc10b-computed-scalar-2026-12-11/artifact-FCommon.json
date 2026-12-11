@@ -1,0 +1,2905 @@
+{
+  "schemaVersion" : 2,
+  "producer" : {
+    "dmtoolVersion" : "0.16.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "9c7a4f39f0e495c0eddbf9f15289ce832ca39d42",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "FCommon.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "highOk-n",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "f1",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f1",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "f1",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f1",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "highOk-na",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "f1",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f1",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "f1",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f1",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "f1",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f1",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "f1",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f1",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "highOk-nb",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "f1",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f1",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "f1",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f1",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "highOk-nab",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "f1",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f1",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "f1",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f1",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "f1",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f1",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "f1",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f1",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "highOk-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "f1",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f1",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "f1",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f1",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "f1",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f1",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "f1",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f1",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "highMiss-n",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "highMiss-na",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "highMiss-nb",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "highMiss-nab",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "highMiss-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "lowOk-n",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "f2",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f2",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "f2",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f2",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "lowOk-na",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "f2",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f2",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "f2",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f2",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "f2",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f2",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "f2",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f2",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "lowOk-nb",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "f2",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f2",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "f2",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f2",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "lowOk-nab",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "f2",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f2",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "f2",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f2",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "f2",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f2",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "f2",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f2",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "lowOk-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "f2",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f2",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "f2",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f2",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "f2",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f2",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "f2",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "f2",
+              "referenced" : [
+                "P/A",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "lowMiss-n",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "lowMiss-na",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "lowMiss-nb",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "lowMiss-nab",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "lowMiss-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cN",
+              "referenced" : [
+                "P/A",
+                "P/B",
+                "P/N"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "off-n",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/B",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/B"
+              ],
+              "fillToFix" : [
+                "P/B"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/B",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/B"
+              ],
+              "fillToFix" : [
+                "P/B"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "off-na",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/B",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/B"
+              ],
+              "fillToFix" : [
+                "P/B"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/B",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/B"
+              ],
+              "fillToFix" : [
+                "P/B"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "off-nb",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/B",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/B"
+              ],
+              "fillToFix" : [
+                "P/B"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/B",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/B"
+              ],
+              "fillToFix" : [
+                "P/B"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/B",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/B"
+              ],
+              "fillToFix" : [
+                "P/B"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/B",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/B"
+              ],
+              "fillToFix" : [
+                "P/B"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "off-nab",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/B",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/B"
+              ],
+              "fillToFix" : [
+                "P/B"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/B",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/B"
+              ],
+              "fillToFix" : [
+                "P/B"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/B",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/B"
+              ],
+              "fillToFix" : [
+                "P/B"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/B",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/B"
+              ],
+              "fillToFix" : [
+                "P/B"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "off-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/B",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/B"
+              ],
+              "fillToFix" : [
+                "P/B"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/B",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/B"
+              ],
+              "fillToFix" : [
+                "P/B"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/B",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/B"
+              ],
+              "fillToFix" : [
+                "P/B"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/B",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/B"
+              ],
+              "fillToFix" : [
+                "P/B"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/B",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

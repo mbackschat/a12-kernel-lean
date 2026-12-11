@@ -1,0 +1,183 @@
+{
+ "model": "SFix.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "ok-n",
+   "documentInline": {
+    "P": {
+     "N": 3,
+     "G": {
+      "X": 2
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "ok-nx",
+   "documentInline": {
+    "P": {
+     "N": 3,
+     "G": {
+      "X": 2
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/G/X"
+    }
+   ]
+  },
+  {
+   "name": "ok-ng",
+   "documentInline": {
+    "P": {
+     "N": 3,
+     "G": {
+      "X": 2
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/G"
+    }
+   ]
+  },
+  {
+   "name": "ok-x",
+   "documentInline": {
+    "P": {
+     "N": 3,
+     "G": {
+      "X": 2
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/G/X"
+    }
+   ]
+  },
+  {
+   "name": "ok-root",
+   "documentInline": {
+    "P": {
+     "N": 3,
+     "G": {
+      "X": 2
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "bad-n",
+   "documentInline": {
+    "P": {
+     "N": 9,
+     "G": {
+      "X": 2
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "bad-nx",
+   "documentInline": {
+    "P": {
+     "N": 9,
+     "G": {
+      "X": 2
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/G/X"
+    }
+   ]
+  },
+  {
+   "name": "bad-ng",
+   "documentInline": {
+    "P": {
+     "N": 9,
+     "G": {
+      "X": 2
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/G"
+    }
+   ]
+  },
+  {
+   "name": "bad-x",
+   "documentInline": {
+    "P": {
+     "N": 9,
+     "G": {
+      "X": 2
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/G/X"
+    }
+   ]
+  },
+  {
+   "name": "bad-root",
+   "documentInline": {
+    "P": {
+     "N": 9,
+     "G": {
+      "X": 2
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ]
+}

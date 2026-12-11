@@ -1,0 +1,153 @@
+{
+ "header": {
+  "id": "FCommon_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "FCommon_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         },
+         "requirednessConfig": {
+          "mode": "absoluteOrRelativeToNextRepAncestor"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/B",
+        "name": "B",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         },
+         "requirednessConfig": {
+          "mode": "absoluteOrRelativeToNextRepAncestor"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/N",
+        "name": "N",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         },
+         "requirednessConfig": {
+          "mode": "absoluteOrRelativeToNextRepAncestor"
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/cN",
+        "name": "cN",
+        "Computation": {
+         "computedFieldRelPath": "../N",
+         "computationAlternatives": [
+          {
+           "operation": "[A]",
+           "precondition": "[A] > 5"
+          },
+          {
+           "operation": "0",
+           "precondition": "[A] <= 5"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "cN"
+          }
+         ],
+         "roundingMode": "Exact",
+         "commonPrecondition": "FieldFilled(B)"
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/f1",
+        "name": "f1",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "f1",
+         "errorCondition": "[A] > 5 And [N] == [A]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "f1"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/f2",
+        "name": "f2",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "f2",
+         "errorCondition": "[A] <= 5 And [N] == 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "f2"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,2473 @@
+{
+  "schemaVersion" : 2,
+  "producer" : {
+    "dmtoolVersion" : "0.16.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "9c7a4f39f0e495c0eddbf9f15289ce832ca39d42",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "FDate.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "match-t",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "fT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "fT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "match-d",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "fT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "fT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "match-dt",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "fT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "fT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "fT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "fT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "match-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "fT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "fT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "fT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "fT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "miss-t",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "miss-d",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "miss-dt",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "miss-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cT",
+              "referenced" : [
+                "P/D",
+                "P/T"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "empty-t",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "empty-d",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "empty-dt",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "empty-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "tOnly-t",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "tOnly-d",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "tOnly-dt",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "tOnly-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/D",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/D"
+              ],
+              "fillToFix" : [
+                "P/D"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "dOnly-t",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "dOnly-d",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "dOnly-dt",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "dOnly-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/T",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

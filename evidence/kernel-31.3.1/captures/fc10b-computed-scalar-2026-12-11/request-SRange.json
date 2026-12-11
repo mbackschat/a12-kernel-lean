@@ -1,0 +1,185 @@
+{
+ "model": "SRange.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "ok-rg",
+   "documentInline": {
+    "P": {
+     "S": "2020-01-02",
+     "E": "2020-01-05",
+     "Rg": "2020-01-02/2020-01-05"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Rg"
+    }
+   ]
+  },
+  {
+   "name": "ok-rgs",
+   "documentInline": {
+    "P": {
+     "S": "2020-01-02",
+     "E": "2020-01-05",
+     "Rg": "2020-01-02/2020-01-05"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Rg"
+    },
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "ok-rge",
+   "documentInline": {
+    "P": {
+     "S": "2020-01-02",
+     "E": "2020-01-05",
+     "Rg": "2020-01-02/2020-01-05"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Rg"
+    },
+    {
+     "path": "/P/E"
+    }
+   ]
+  },
+  {
+   "name": "ok-rgse",
+   "documentInline": {
+    "P": {
+     "S": "2020-01-02",
+     "E": "2020-01-05",
+     "Rg": "2020-01-02/2020-01-05"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Rg"
+    },
+    {
+     "path": "/P/S"
+    },
+    {
+     "path": "/P/E"
+    }
+   ]
+  },
+  {
+   "name": "ok-root",
+   "documentInline": {
+    "P": {
+     "S": "2020-01-02",
+     "E": "2020-01-05",
+     "Rg": "2020-01-02/2020-01-05"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "bad-rg",
+   "documentInline": {
+    "P": {
+     "S": "2020-01-02",
+     "E": "2020-01-05",
+     "Rg": "2020-01-02/2020-01-09"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Rg"
+    }
+   ]
+  },
+  {
+   "name": "bad-rgs",
+   "documentInline": {
+    "P": {
+     "S": "2020-01-02",
+     "E": "2020-01-05",
+     "Rg": "2020-01-02/2020-01-09"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Rg"
+    },
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "bad-rge",
+   "documentInline": {
+    "P": {
+     "S": "2020-01-02",
+     "E": "2020-01-05",
+     "Rg": "2020-01-02/2020-01-09"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Rg"
+    },
+    {
+     "path": "/P/E"
+    }
+   ]
+  },
+  {
+   "name": "bad-rgse",
+   "documentInline": {
+    "P": {
+     "S": "2020-01-02",
+     "E": "2020-01-05",
+     "Rg": "2020-01-02/2020-01-09"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Rg"
+    },
+    {
+     "path": "/P/S"
+    },
+    {
+     "path": "/P/E"
+    }
+   ]
+  },
+  {
+   "name": "bad-root",
+   "documentInline": {
+    "P": {
+     "S": "2020-01-02",
+     "E": "2020-01-05",
+     "Rg": "2020-01-02/2020-01-09"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ]
+}

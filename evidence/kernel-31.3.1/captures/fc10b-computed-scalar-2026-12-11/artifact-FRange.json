@@ -1,0 +1,2059 @@
+{
+  "schemaVersion" : 2,
+  "producer" : {
+    "dmtoolVersion" : "0.16.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "9c7a4f39f0e495c0eddbf9f15289ce832ca39d42",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "FRange.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "match-r2",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "fRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "fRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "match-r",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "fRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "fRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "match-rr2",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "fRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "fRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "fRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "fRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "match-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "fRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "fRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "fRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "fRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "miss-r2",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "miss-r",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "miss-rr2",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "miss-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cRg2",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cRg2",
+              "referenced" : [
+                "P/Rg",
+                "P/Rg2"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "empty-r2",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg2"
+              ],
+              "fillToFix" : [
+                "P/Rg2"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg2"
+              ],
+              "fillToFix" : [
+                "P/Rg2"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg2"
+              ],
+              "fillToFix" : [
+                "P/Rg2"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg2"
+              ],
+              "fillToFix" : [
+                "P/Rg2"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "empty-r",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg2"
+              ],
+              "fillToFix" : [
+                "P/Rg2"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg2"
+              ],
+              "fillToFix" : [
+                "P/Rg2"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "empty-rr2",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg2"
+              ],
+              "fillToFix" : [
+                "P/Rg2"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg2"
+              ],
+              "fillToFix" : [
+                "P/Rg2"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg2"
+              ],
+              "fillToFix" : [
+                "P/Rg2"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg2"
+              ],
+              "fillToFix" : [
+                "P/Rg2"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "empty-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg2"
+              ],
+              "fillToFix" : [
+                "P/Rg2"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg2"
+              ],
+              "fillToFix" : [
+                "P/Rg2"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg2"
+              ],
+              "fillToFix" : [
+                "P/Rg2"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg2",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg2"
+              ],
+              "fillToFix" : [
+                "P/Rg2"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg2",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "r2Only-r2",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "r2Only-r",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "r2Only-rr2",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "r2Only-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/Rg",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rg"
+              ],
+              "fillToFix" : [
+                "P/Rg"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/Rg",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,487 @@
+{
+ "model": "SRowFix.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "bad1-t1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "R": [
+      {
+       "T": 9,
+       "H": {
+        "X": 2
+       }
+      },
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/T",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bad1-t1x1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "R": [
+      {
+       "T": 9,
+       "H": {
+        "X": 2
+       }
+      },
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/T",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/H/X",
+     "reps": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bad1-t1x2",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "R": [
+      {
+       "T": 9,
+       "H": {
+        "X": 2
+       }
+      },
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/T",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/H/X",
+     "reps": [
+      1,
+      2,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bad1-t1h1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "R": [
+      {
+       "T": 9,
+       "H": {
+        "X": 2
+       }
+      },
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/T",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/H",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bad1-tx",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "R": [
+      {
+       "T": 9,
+       "H": {
+        "X": 2
+       }
+      },
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/T"
+    },
+    {
+     "path": "/P/R/H/X"
+    }
+   ]
+  },
+  {
+   "name": "bad1-g",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "R": [
+      {
+       "T": 9,
+       "H": {
+        "X": 2
+       }
+      },
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "bad1-root",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "R": [
+      {
+       "T": 9,
+       "H": {
+        "X": 2
+       }
+      },
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "ok-t1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "R": [
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      },
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/T",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ok-t1x1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "R": [
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      },
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/T",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/H/X",
+     "reps": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ok-t1x2",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "R": [
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      },
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/T",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/H/X",
+     "reps": [
+      1,
+      2,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ok-t1h1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "R": [
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      },
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/T",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/H",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ok-tx",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "R": [
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      },
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/T"
+    },
+    {
+     "path": "/P/R/H/X"
+    }
+   ]
+  },
+  {
+   "name": "ok-g",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "R": [
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      },
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "ok-root",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "R": [
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      },
+      {
+       "T": 3,
+       "H": {
+        "X": 2
+       }
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "model": "SEnum.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "ok-e",
+   "documentInline": {
+    "P": {
+     "X": 1,
+     "E": "A"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/E"
+    }
+   ]
+  },
+  {
+   "name": "ok-x",
+   "documentInline": {
+    "P": {
+     "X": 1,
+     "E": "A"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/X"
+    }
+   ]
+  },
+  {
+   "name": "ok-ex",
+   "documentInline": {
+    "P": {
+     "X": 1,
+     "E": "A"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/E"
+    },
+    {
+     "path": "/P/X"
+    }
+   ]
+  },
+  {
+   "name": "ok-root",
+   "documentInline": {
+    "P": {
+     "X": 1,
+     "E": "A"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "bad-e",
+   "documentInline": {
+    "P": {
+     "X": 1,
+     "E": "B"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/E"
+    }
+   ]
+  },
+  {
+   "name": "bad-x",
+   "documentInline": {
+    "P": {
+     "X": 1,
+     "E": "B"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/X"
+    }
+   ]
+  },
+  {
+   "name": "bad-ex",
+   "documentInline": {
+    "P": {
+     "X": 1,
+     "E": "B"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/E"
+    },
+    {
+     "path": "/P/X"
+    }
+   ]
+  },
+  {
+   "name": "bad-root",
+   "documentInline": {
+    "P": {
+     "X": 1,
+     "E": "B"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "off-e",
+   "documentInline": {
+    "P": {
+     "X": 0,
+     "E": "B"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/E"
+    }
+   ]
+  },
+  {
+   "name": "off-x",
+   "documentInline": {
+    "P": {
+     "X": 0,
+     "E": "B"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/X"
+    }
+   ]
+  },
+  {
+   "name": "off-ex",
+   "documentInline": {
+    "P": {
+     "X": 0,
+     "E": "B"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/E"
+    },
+    {
+     "path": "/P/X"
+    }
+   ]
+  },
+  {
+   "name": "off-root",
+   "documentInline": {
+    "P": {
+     "X": 0,
+     "E": "B"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ]
+}

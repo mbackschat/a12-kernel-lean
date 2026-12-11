@@ -1,0 +1,243 @@
+{
+ "model": "SStr.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "pos-s",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "S": "pos"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "pos-a",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "S": "pos"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/A"
+    }
+   ]
+  },
+  {
+   "name": "pos-sa",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "S": "pos"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    },
+    {
+     "path": "/P/A"
+    }
+   ]
+  },
+  {
+   "name": "pos-root",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "S": "pos"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "posBad-s",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "S": "neg"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "posBad-a",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "S": "neg"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/A"
+    }
+   ]
+  },
+  {
+   "name": "posBad-sa",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "S": "neg"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    },
+    {
+     "path": "/P/A"
+    }
+   ]
+  },
+  {
+   "name": "posBad-root",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "S": "neg"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "negBad-s",
+   "documentInline": {
+    "P": {
+     "A": 0,
+     "S": "pos"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "negBad-a",
+   "documentInline": {
+    "P": {
+     "A": 0,
+     "S": "pos"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/A"
+    }
+   ]
+  },
+  {
+   "name": "negBad-sa",
+   "documentInline": {
+    "P": {
+     "A": 0,
+     "S": "pos"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    },
+    {
+     "path": "/P/A"
+    }
+   ]
+  },
+  {
+   "name": "negBad-root",
+   "documentInline": {
+    "P": {
+     "A": 0,
+     "S": "pos"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "sE-s",
+   "documentInline": {
+    "P": {
+     "A": 1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "sE-a",
+   "documentInline": {
+    "P": {
+     "A": 1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/A"
+    }
+   ]
+  },
+  {
+   "name": "sE-sa",
+   "documentInline": {
+    "P": {
+     "A": 1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    },
+    {
+     "path": "/P/A"
+    }
+   ]
+  },
+  {
+   "name": "sE-root",
+   "documentInline": {
+    "P": {
+     "A": 1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ]
+}

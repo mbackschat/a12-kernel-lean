@@ -1,0 +1,185 @@
+{
+ "model": "SNest.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "ok-n",
+   "documentInline": {
+    "P": {
+     "D": "2020-12-30",
+     "K": 5,
+     "N": 2021
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "ok-nd",
+   "documentInline": {
+    "P": {
+     "D": "2020-12-30",
+     "K": 5,
+     "N": 2021
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/D"
+    }
+   ]
+  },
+  {
+   "name": "ok-nk",
+   "documentInline": {
+    "P": {
+     "D": "2020-12-30",
+     "K": 5,
+     "N": 2021
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/K"
+    }
+   ]
+  },
+  {
+   "name": "ok-ndk",
+   "documentInline": {
+    "P": {
+     "D": "2020-12-30",
+     "K": 5,
+     "N": 2021
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/D"
+    },
+    {
+     "path": "/P/K"
+    }
+   ]
+  },
+  {
+   "name": "ok-root",
+   "documentInline": {
+    "P": {
+     "D": "2020-12-30",
+     "K": 5,
+     "N": 2021
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "bad-n",
+   "documentInline": {
+    "P": {
+     "D": "2020-12-30",
+     "K": 5,
+     "N": 2020
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "bad-nd",
+   "documentInline": {
+    "P": {
+     "D": "2020-12-30",
+     "K": 5,
+     "N": 2020
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/D"
+    }
+   ]
+  },
+  {
+   "name": "bad-nk",
+   "documentInline": {
+    "P": {
+     "D": "2020-12-30",
+     "K": 5,
+     "N": 2020
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/K"
+    }
+   ]
+  },
+  {
+   "name": "bad-ndk",
+   "documentInline": {
+    "P": {
+     "D": "2020-12-30",
+     "K": 5,
+     "N": 2020
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/D"
+    },
+    {
+     "path": "/P/K"
+    }
+   ]
+  },
+  {
+   "name": "bad-root",
+   "documentInline": {
+    "P": {
+     "D": "2020-12-30",
+     "K": 5,
+     "N": 2020
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ]
+}

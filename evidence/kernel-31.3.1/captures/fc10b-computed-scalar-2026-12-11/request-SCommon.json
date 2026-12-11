@@ -1,0 +1,267 @@
+{
+ "model": "SCommon.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "onOk-n",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "B": 1,
+     "N": 9
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "onOk-na",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "B": 1,
+     "N": 9
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/A"
+    }
+   ]
+  },
+  {
+   "name": "onOk-nb",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "B": 1,
+     "N": 9
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/B"
+    }
+   ]
+  },
+  {
+   "name": "onOk-nab",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "B": 1,
+     "N": 9
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/A"
+    },
+    {
+     "path": "/P/B"
+    }
+   ]
+  },
+  {
+   "name": "onOk-root",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "B": 1,
+     "N": 9
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "onBad-n",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "B": 1,
+     "N": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "onBad-na",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "B": 1,
+     "N": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/A"
+    }
+   ]
+  },
+  {
+   "name": "onBad-nb",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "B": 1,
+     "N": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/B"
+    }
+   ]
+  },
+  {
+   "name": "onBad-nab",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "B": 1,
+     "N": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/A"
+    },
+    {
+     "path": "/P/B"
+    }
+   ]
+  },
+  {
+   "name": "onBad-root",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "B": 1,
+     "N": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "off-n",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "N": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "off-na",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "N": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/A"
+    }
+   ]
+  },
+  {
+   "name": "off-nb",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "N": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/B"
+    }
+   ]
+  },
+  {
+   "name": "off-nab",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "N": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    },
+    {
+     "path": "/P/A"
+    },
+    {
+     "path": "/P/B"
+    }
+   ]
+  },
+  {
+   "name": "off-root",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "N": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ]
+}

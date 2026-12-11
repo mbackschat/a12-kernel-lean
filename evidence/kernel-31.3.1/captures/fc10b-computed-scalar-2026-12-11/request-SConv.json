@@ -1,0 +1,129 @@
+{
+ "model": "SConv.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "ok-t",
+   "documentInline": {
+    "P": {
+     "PD": "2020-03-00",
+     "T": "2020-03-01"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "ok-pd",
+   "documentInline": {
+    "P": {
+     "PD": "2020-03-00",
+     "T": "2020-03-01"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/PD"
+    }
+   ]
+  },
+  {
+   "name": "ok-tpd",
+   "documentInline": {
+    "P": {
+     "PD": "2020-03-00",
+     "T": "2020-03-01"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/PD"
+    }
+   ]
+  },
+  {
+   "name": "ok-root",
+   "documentInline": {
+    "P": {
+     "PD": "2020-03-00",
+     "T": "2020-03-01"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "bad-t",
+   "documentInline": {
+    "P": {
+     "PD": "2020-03-00",
+     "T": "2020-03-09"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "bad-pd",
+   "documentInline": {
+    "P": {
+     "PD": "2020-03-00",
+     "T": "2020-03-09"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/PD"
+    }
+   ]
+  },
+  {
+   "name": "bad-tpd",
+   "documentInline": {
+    "P": {
+     "PD": "2020-03-00",
+     "T": "2020-03-09"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/PD"
+    }
+   ]
+  },
+  {
+   "name": "bad-root",
+   "documentInline": {
+    "P": {
+     "PD": "2020-03-00",
+     "T": "2020-03-09"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ]
+}

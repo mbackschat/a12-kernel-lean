@@ -1,0 +1,131 @@
+{
+ "model": "SConst.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "ok-v",
+   "documentInline": {
+    "P": {
+     "N": 5,
+     "D": "2026-11-15",
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "ok-n",
+   "documentInline": {
+    "P": {
+     "N": 5,
+     "D": "2026-11-15",
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "ok-d",
+   "documentInline": {
+    "P": {
+     "N": 5,
+     "D": "2026-11-15",
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/D"
+    }
+   ]
+  },
+  {
+   "name": "ok-root",
+   "documentInline": {
+    "P": {
+     "N": 5,
+     "D": "2026-11-15",
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "bad-v",
+   "documentInline": {
+    "P": {
+     "N": 6,
+     "D": "2026-11-14",
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "bad-n",
+   "documentInline": {
+    "P": {
+     "N": 6,
+     "D": "2026-11-14",
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "bad-d",
+   "documentInline": {
+    "P": {
+     "N": 6,
+     "D": "2026-11-14",
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/D"
+    }
+   ]
+  },
+  {
+   "name": "bad-root",
+   "documentInline": {
+    "P": {
+     "N": 6,
+     "D": "2026-11-14",
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ]
+}

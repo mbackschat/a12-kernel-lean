@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-11-04"></a>
+### SPEC-2026-12-11-04 — Under a partial call a single-cell computation of any target kind is decided where its target and every cell its holding alternatives read are covered, and a Date Range comparison reads its operands as a scalar comparison does, measured on kernel 31.3.1
+
+- `status`: pending
+- `canonical`: [spec/09 §1](../spec/09-computations.md)'s generated-rule clause and [spec/10 §5.3](../spec/10-validation-and-polarity.md#53-reading-a-cell-under-a-relevant-set)'s Date Range comparison clause.
+- `delta`: Widens the measured partial account of a computation's generated rule from Number `+`, `Sum` and preconditions to Date, String, Enumeration and Date Range targets, date functions, extractors and arithmetic, constants and `Today` decided by the target alone, overlapping alternatives each decided over its own cells, a common precondition, and an operand in a fixed group of the target's row; adds that a Date Range stored equality, endpoint bound or endpoint pair is decided only where every range it reads is covered.
+- `basis`: Kernel 31.3.1 at a12-dmkits `9c7a4f39`, the [computed scalar checkpoint](sources/fc10b-partial-probes.md#src-fc10b-computed-scalar).
+- `acceptance`: a12-dmkits' interpreter agrees with the checkpoint's 306 rows, full and partial messages with their pointers, generated findings included.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-11-03"></a>
 ### SPEC-2026-12-11-03 — Under a partial call a temporal key decides as a String key does, and the temporal extractors decide where their keyed read does, measured on kernel 31.3.1
 

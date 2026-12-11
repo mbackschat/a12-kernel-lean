@@ -76,6 +76,13 @@ def _root_.A12Kernel.NumericComparisonOf.toOrdered (comparison : NumericComparis
   { op := comparison.op, left := comparison.left.map .ordinary, right := comparison.right.map .ordinary
     suppressExactScaleWarning := comparison.suppressExactScaleWarning }
 
+/-- Whether a Date Range condition reads only direct operands at the caller's row, which a partial call reads as a
+scalar temporal comparison's: neither an overlap with its own extent, nor a filtered operand, nor a selected
+endpoint (FC10b computed scalar checkpoint, kernel 31.3.1, 2026-12-11). -/
+def _root_.A12Kernel.IteratedDateRangeCondition.readsAtCallerRow (condition : IteratedDateRangeCondition model) : Bool :=
+  condition.overlapShape?.isNone && condition.filters.isEmpty &&
+    !condition.constructionEndpoints.any (·.selection?.isSome)
+
 /-- Whether a leaf has an exact partial addressed interpretation. `false` is structural unsupported information and must not be converted to semantic UNKNOWN. -/
 def supportsAddressedPartial : ValidationConditionLeaf model → Bool
   | .fieldFill _ source => !source.hasHaving
@@ -99,7 +106,7 @@ def supportsAddressedPartial : ValidationConditionLeaf model → Bool
   | .customCondition _ | .customFieldValidity _ | .indexedCustomFieldValidity _ | .stringPattern _ | .indexedStringPattern _ => true
   | .guardedRootCurrentRepetition _ _ _ => false
   | .guardedRepeatableCurrentRepetition _ _ _ => false
-  | _ => false
+  | .iteratedDateRange condition => condition.readsAtCallerRow
 
 /-- Select component cells at the current row before invoking the shared constructor. Partial
 unavailability retains a separate relevance bit: the empty placeholder permits later eager argument
@@ -485,6 +492,15 @@ spec/10 §5). The two passes retain the Kernel's reached-read order. -/
             else
               .error (.repetitionNotUniqueResult context.outer)
         | none => pure .unknown)
+  -- An uncovered operand leaves the comparison UNKNOWN, as a scalar temporal comparison's does (spec/10 §5.3).
+  | .iteratedDateRange condition =>
+      if !condition.readsAtCallerRow then none
+      else match context.input with
+        | .legacy _ _ => none
+        | .checked document _ | .partialView document _ => some do
+            if condition.operandDeclarations.all (isRelevant ·.id) then
+              condition.verdictOf document context.outer (world := context.scalar.fields.world)
+            else pure .unknown
   | _ => none
 
 def evalFirstFilledComparisonAddressedResult (context : AddressedValidationEvaluationContext model)

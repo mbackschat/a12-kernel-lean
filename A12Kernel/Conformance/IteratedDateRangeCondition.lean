@@ -182,6 +182,36 @@ example :
         { field := rowRange.id, path := [1] }), none, none, none, none] := by
   native_decide
 
+private def partialRowVerdicts? (covered : List FlatFieldDecl) :
+    Option (List (Env × Option Verdict)) := do
+  let checked ← (condition? ["Form", "Rows"] rowRangePath existingPath).toOption
+  let rule ← (assembleResolvedValidationRule model checked rowRange.id
+    "iteratedDateRangeEquality" .error { parts := [] }).toOption
+  let prepared ← (prepareFlatStringContext { now := { epochMillis := 0 } }
+    builtinStringPatternCompiler model).toOption
+  let document ← (checkDocument prepared "en_US" twoRowData).toOption
+  let scope := ValidationRelevanceScope.partialSet
+    (covered.map fun field => RelevantEntityPattern.allInstances field.path)
+  match ← (rule.evalOrdinaryRepeatablePartial document scope).toOption with
+  | .skipped => none
+  | .evaluated rows => pure (rows.map fun (row, outcome) =>
+      (row, match outcome with
+        | .skipped => none
+        | .evaluated outcome => some outcome.verdict))
+
+/- Under a partial call the comparison is decided only where both operands are covered: with the
+scalar peer uncovered every row stays UNKNOWN, and with it covered the matching row fires as under
+full validation. The kernel's generated rule of a Date Range computation answers this way
+([spec/10 §5.3](../../spec/10-validation-and-polarity.md#53-reading-a-cell-under-a-relevant-set),
+`SRange` and `SRangeRead` of the FC10b computed scalar checkpoint). -/
+example :
+    partialRowVerdicts? [rowRange] =
+      some ([1, 2, 3, 4, 5].map fun row => ([(10, row)], some .unknown)) ∧
+    partialRowVerdicts? [rowRange, existing] =
+      some [([(10, 1)], some (.fired .value)), ([(10, 2)], some .notFired), ([(10, 3)], some .notFired),
+        ([(10, 4)], some .notFired), ([(10, 5)], some .notFired)] := by
+  native_decide
+
 /-! ## Selected endpoints read at the iterating row -/
 
 private def june1 : FullDate :=
