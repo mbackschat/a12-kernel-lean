@@ -68,7 +68,7 @@ Relevant sets are written in `--relevant`'s spelling, `[0]` naming every repetit
 | Model | Name | Set beside `/P/V` |
 |---|---|---|
 | `TKHH`, `TKHC`, `TKHS`, `TKDT` | `qkn`, `qkn1`, `qk`, `kn` | `/P/Q`, `/P/Rows[0]/K`, `/P/Rows[0]/N`; `/P/Q`, `/P/Rows[1]/K`, `/P/Rows[1]/N`; `/P/Q`, `/P/Rows[0]/K`; `/P/Rows[0]/K`, `/P/Rows[0]/N` |
-| `TK2` | `r`, `h`, `r1h1` | `/P/QS`, `/P/QC` beside `/P/Rows[0]/K`, `/P/Rows[0]/N`; beside `/P/Hours[0]/T`, `/P/Hours[0]/N`; beside `/P/Rows[1]/K`, `/P/Rows[1]/N`, `/P/Hours[1]/T`, `/P/Hours[1]/N` |
+| `TK2` | `r`, `h`, `r1h1` | `/P/QS`, `/P/QC`, `/P/Rows[0]/K`, `/P/Rows[0]/N`; `/P/QS`, `/P/QC`, `/P/Hours[0]/T`, `/P/Hours[0]/N`; `/P/QS`, `/P/QC`, `/P/Rows[1]/K`, `/P/Rows[1]/N`, `/P/Hours[1]/T`, `/P/Hours[1]/N` |
 | `XDT` | `dkt`, `dkt1`, `dt`, `kt` | `/P/D2`, `/P/Rows[0]/K`, `/P/Rows[0]/DT`; `/P/D2`, `/P/Rows[1]/K`, `/P/Rows[1]/DT`; `/P/D2`, `/P/Rows[0]/DT`; `/P/Rows[0]/K`, `/P/Rows[0]/DT` |
 | `XRgq` | `dkt`, `nq` | `/P/Q`, `/P/D2`, `/P/Rows[0]/K`, `/P/Rows[0]/Rg`; the same without `/P/Q` |
 
@@ -87,9 +87,9 @@ The capture's requests name each set in the probe's spelling, a `reps` entry giv
    | `XDT` | `/P/J` | `dkt`, `dkt1` | `dt`, `kt` |
    | `XRgq` | `/P/J` | `dkt` | `nq` |
 
-   Each `verifiedSat` answer follows from the captures' rows, some listed document firing the rule under that set or under its spelling with the root concrete, which covers less. Over the whole searched domain the `solverReportedUnsatWithinBounds` answers are derived by hand from measured behaviour: a rule fires only where its keyed read is decided and every other operand it compares with is covered, and under each such set either the target or the index column is uncovered (`qk`, `kn` for the key field, `dt`, `nq` for the key field, `h` for `J1`, `r` for `J2`), the root operand is uncovered (`kt`), or the key's text is one no index cell of that type and format can store, so the read is a miss on every document and no wildcard covers it (`qkn1` of `TKHS` and `TKDT`, `r1h1` of `J1`).
+   Each `verifiedSat` answer follows from the captures' rows, some listed document firing the rule under that set or under its spelling with the root concrete, which covers less. Over the whole searched domain the `solverReportedUnsatWithinBounds` answers are derived by hand from measured behaviour: a rule fires only where its keyed read is decided and every other operand it compares with is covered, and under each such set the target, the index column or the key field is uncovered (`qk`, `dt`, `h` for `J1`, `r` for `J2`; the key field in `kn` and `nq`), the root operand is uncovered (`kt`), or the key's text is one no index cell of that type and format can store, so the read is a miss on every document and no wildcard covers it (`qkn1` of `TKHS` and `TKDT`, `r1h1` of `J1`).
 
-   For `TKHC` with `qkn` and `XDT` with `dkt`, one Q2 call each, `model generate-test-data` under its default acceptance relation, reports its answer, with no expected answer; gate 2 checks each witness.
+   For `TKHC` with `qkn1` and `XDT` with `dkt1`, one Q2 call each, sets under which only a matching row decides the read, `model generate-test-data` under its default acceptance relation, reports its answer, with no expected answer; gate 2 checks each witness.
 
    An answer other than gate 1's is reported with its witness or bounds, not failed; the answers the landed implementation returns are the baseline gate 4's mutants are judged against.
 2. **Witness agreement.** Every Q1 witness gate 1 returns fires its rule under the interpreter's `validatePart` with its set and, through the existing `:adapter:kernelProbe` route observing `validatePart` with the set written as the paragraph above gate 1 states, under kernel 31.3.1 at the same clock, both engines agreeing (`enginesAgree`); each Q2 witness is accepted by the model it answers under both.
@@ -102,6 +102,7 @@ The capture's requests name each set in the probe's spelling, a `reps` entry giv
    - Encoding: an extractor decided without its index column covered: killed by `XDT` under `dt`.
 
    No gate-1 answer separates these, and gate 2 catches a mutant here only if it changes a witness; the handback names a test of each in the layer given:
+   - Encoding: a Date key of another format never matching whatever its spelling, with a variant of `TKHC` whose key is a `ddMM` Date over an `MMdd` Date index, both stored `0102`, deciding a match, as spec/08 §4 measures in validation;
    - Encoding: an empty key field decided as a match or under the row's coordinates, with the rows `qe-qkn1` silent and `qe-qkn` firing in each key control deciding;
    - Admission: an admitted model the controls do not measure, each with the mutant refusing it: `TK`'s `yyyyMMdd` key in `RN`, `KLCoKind`'s group presences and `KR`'s `dtR` beside its other keyed calls;
    - Admission: models `admitted` does not describe, each keeping its `test-data-v78` refusal byte for byte, the handback naming the layer that writes it: `fc3c-beside-computations-2026-12-04/BDate.json` over `/P/Z`, refused under `partialOutsideFragment` with `computation /P/N/cC`, and `fc4b-compositions-2026-12-04/NCxDate.json`, refused under `nestedRepetition`, as the `v78` rescreen records.
