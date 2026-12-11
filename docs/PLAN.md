@@ -114,8 +114,8 @@ Owner direction of 2026-11-13: Q2's three operations, `model generate-test-data`
     - `custom types`, at most 32: measured by the [custom checkpoint](sources/fc10b-partial-probes.md#src-fc10b-partial-custom).
     - `Valid and Invalid`, 28: no partial kernel observation among the FC10b records, a checkpoint item.
     - below ten: root iteration 13 (FC15), relative requiredness 9, multi-field predicates 4, and the `DateRangesOverlap` calls, none alone, which wait for spec/14; 13 custom-condition models refuse only because the screen registers no callback.
-  - `drafted computed scalar`: 2026-12-11, over the [computed scalar checkpoint](sources/fc10b-partial-probes.md#src-fc10b-computed-scalar), [contract](MODEL-ANALYSIS-CONTRACT.md#fc10b-computed-scalar) and [proposal](upstream/FC10B-COMPUTED-SCALAR-UPSTREAM-PROPOSAL.md) for `test-data-v80`.
-  - `next`: dry-run and send `computed scalar`; accept the handback as it lands, rescreening, then triage the remaining refusals under `checkpoint`.
+  - `requested computed scalar`: sent 2026-12-11 as `a12-kernel-lean-agent-20261211T151237Z-fc10b-computed-scalar`, pinned at `df390a42167ae9245392b12d84b4c5797b431628`, after two scoped dry runs, the second because the first's fixes changed admission, over the [computed scalar checkpoint](sources/fc10b-partial-probes.md#src-fc10b-computed-scalar), [contract](MODEL-ANALYSIS-CONTRACT.md#fc10b-computed-scalar) and [proposal](upstream/FC10B-COMPUTED-SCALAR-UPSTREAM-PROPOSAL.md) for `test-data-v80`.
+  - `next`: accept the `computed scalar` handback as it lands, rescreening against the proposal's prediction, then triage the remaining refusals under `checkpoint`.
   - `index detail`: at `test-data-v33` the index refusal's `field` detail names the group's own `K` for `R/K` in `R`, as [spec/01](../spec/01-data-model.md#index-and-sort-nomination-admission) does, and the spelling resolved from its group in a nested, `GENERAL`-placed or further-key-kind model, as the [FC10b keyed](MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed) contract's `index detail` states.
 
 <a id="q3-coverage-programme"></a>
