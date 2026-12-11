@@ -6,13 +6,13 @@
 
 The owner, as a12-dmkits' owner, lets Q1's and Q2's operations answer a partial call over a model whose keyed reads lie in a rule declared or reporting outside its root, under the profile `test-data-v78` that [FC10b partial keyed reads in rules declared or reporting outside the root](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed-placements) defines; the contract section's `admitted` decides the model. Three placements are new:
 
-- `up`: a rule declared in a fixed group below the root, or in a nominated group whose parent is such a group, reporting on a field of the root or of such a group;
-- `selected`: a rule reporting on a field of a nominated group that only its keyed reads name, firing at the selected instance, now over a fixed nominated group or declared in a fixed group; declared in `P` over a repeatable group directly below `P` it is [FC10b keyed rows](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed-rows)' `once`, which `test-data-v77` already answers (`PSelR`);
+- `up`: a rule declared in a group of the root's region, the root and the groups reached from it through non-repeatable groups, or in a nominated group whose parent lies there, reporting on a field of the region;
+- `selected`: a rule reporting on a field of a nominated group whose only reads are keyed reads of that field, firing at the selected instance, now over a fixed nominated group or declared in a fixed group; declared in `P` over a repeatable group directly below `P` it is [FC10b keyed rows](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed-rows)' `once`, which `test-data-v77` already answers (`PSelR`);
 - `group target`: a rule whose error entity is a group, which a partial call reports nothing for.
 
 The nominations, positions and keys stay those `test-data-v77` admits in a rule declared in the root and reporting on a root field. Every other model keeps its `test-data-v77` answer or refusal, apart from `changed`'s places and listed interpreter corrections.
 
-At `test-data-v77` 30 partial calls of FC10b's corpus screen refuse for these placements while each model's full call reaches search, measured at zero budget on 2026-12-11 at the `test-data-v77` landing `e6e8b3cc00ecc56a593481f5e46aa71ced1d25c3`. Each screen call names one field of the model, given in the table; models are relative to `evidence/kernel-31.3.1/captures/` at the a12-kernel-lean revision the request is sent at:
+At `test-data-v77` 30 partial calls of FC10b's corpus screen refuse for these placements while each model's full call reaches search, measured at zero budget on 2026-12-11 at the `test-data-v77` landing `e6e8b3cc00ecc56a593481f5e46aa71ced1d25c3` and recorded in the [upward checkpoint](../sources/fc10b-partial-probes.md#src-fc10b-keyed-placements-upward)'s `q2`; each depth model's `-without-J` variant, lacking the chain's rule, reaches search. Each screen call names one field of the model, given in the table; models are relative to `evidence/kernel-31.3.1/captures/` at the a12-kernel-lean revision the request is sent at:
 
 | Capture | Models | Field | `test-data-v77` partial refusal |
 |---|---|---|---|
@@ -78,7 +78,7 @@ Relevant sets are written in `--relevant`'s spelling, `[0]` naming every repetit
 | `PChainA` | `y`, `yk`, `ykn` | `/P/A/Y`; beside `/P/A/G[0]/K`; beside that and `/P/A/G[0]/N` |
 | `KForceG` | `all` | `/P/Z`, `/P/N/K`, `/P/N/V` |
 
-The capture's requests name each set in the probe's spelling, a `reps` entry giving each segment, `0` every instance and `1` one; `--relevant` writes every non-repeatable segment as a wildcard. Gate 2 writes each gate-1 set in the probe's spelling with `0` at every segment `--relevant` wildcards; `KForceG` has no partial capture, and gate 2 replays its witnesses only if gate 1 returns one.
+The capture's requests name each set in the probe's spelling, a `reps` entry giving one coordinate per path part, `0` every instance and `n ≥ 1` one, an omitted `reps` wildcarding every part; `--relevant` writes every non-repeatable segment as a wildcard, so a gate-1 set naming a row covers that row under every fixed segment, where the capture's set names the root and fixed segments concretely. Gate 2 writes each gate-1 set in the probe's spelling with `0` at every segment `--relevant` wildcards; `KForceG` has no partial capture, and gate 2 replays its witnesses only if gate 1 returns one.
 
 1. **Controls.** At the clock `2026-11-14T23:30:00.700Z` and default bounds, `model detect-dead-rules --rule <path> --relevant` with each set, 24 calls:
 
@@ -92,9 +92,9 @@ The capture's requests name each set in the probe's spelling, a `reps` entry giv
    | `PChainA` | `ykn` | `y`, `yk` |
    | `KForceG` | — | `all` |
 
-   Each `verifiedSat` answer follows from the captures' rows, some listed document firing the rule under that set. Over the whole searched domain the `solverReportedUnsatWithinBounds` answers are derived by hand from measured behaviour: a rule fires only where its error gate passes and its keyed read is decided, and under each such set either the error field is uncovered (`kn`), or the read is never decided: the target is uncovered (`z`, `zk`, `k`, `w`, `wk`, `y`, `yk`), the key is uncovered (`zn`, `x`), or the selected row's key and target are never both covered and no wildcard covers a miss (`k1x2`); a group-target rule reports nothing (`all`).
+   Each `verifiedSat` answer follows from the captures' rows, some listed document firing the rule under that set or under its spelling with the root and fixed segments concrete, which covers less. Over the whole searched domain the `solverReportedUnsatWithinBounds` answers are derived by hand from measured behaviour: a rule fires only where its error gate passes and its keyed read is decided, and under each such set either the error field is uncovered and the condition reads it (`kn`), or the read is never decided: the target is uncovered (`z`, `zk`, `k`, `w`, `wk`, `y`, `yk`), the key is uncovered (`zn`, `x`), or the selected row's key and target are never both covered and no wildcard covers a miss (`k1x2`); a group-target rule reports nothing (`all`).
 
-   For `PUpR`, `PSelM` and `PSelN`, one Q2 call, `model generate-test-data` under its default acceptance relation with `zkn` and `kx` respectively, reports its answer, with no expected answer; gate 2 checks each witness.
+   For `PUpR` with `zkn`, and `PSelM` and `PSelN` each with `kx`, one Q2 call, `model generate-test-data` under its default acceptance relation, reports its answer, with no expected answer; gate 2 checks each witness.
 
    An answer other than gate 1's is reported with its witness or bounds, not failed; the answers the landed implementation returns are the baseline gate 4's mutants are judged against.
 2. **Witness agreement.** Every Q1 witness gate 1 returns fires its rule under the interpreter's `validatePart` with its set and, through the existing `:adapter:kernelProbe` route observing `validatePart` with the set written as the paragraph above gate 1 states, under kernel 31.3.1 at the same clock, both engines agreeing (`enginesAgree`); each Q2 witness is accepted by the model it answers under both.
@@ -102,16 +102,16 @@ The capture's requests name each set in the probe's spelling, a `reps` entry giv
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's admission or encoding and nowhere else, is killed by a gate-1 answer; a kill is any answer other than the expected one, a refusal, `replayRejected` and a failed run included:
    - Admission: the placements still refused: killed by each `verifiedSat` call.
    - Encoding: a keyed read decided from its key without its target covered: killed by `PUpR` and `PUpF` under `zk`.
-   - Encoding: an `up` rule's error gate dropped, the rule firing without its error field covered: killed by `PUpR` and `PUpF` under `kn`.
    - Encoding: a `selected` rule gated at `R`'s first row rather than the selected row: killed by `PSelM` under `kx2`, then `solverReportedUnsatWithinBounds`.
    - Encoding: a `selected` match decided from one row's key beside another row's error field: killed by `PSelM` under `k1x2`.
    - Encoding: a group-target rule fired under a partial call: killed by `KForceG` under `all`.
 
    No gate-1 answer separates these, and gate 2 catches a mutant here only if it changes a witness; the handback names a test of each in the layer given:
+   - Encoding: an `up` rule's error gate dropped, over a variant of `PUpR` whose `J` is the tautology alone on `Z`, deciding under `kn`, since every control reads its error field in its condition;
    - Encoding: a fixed nomination's miss decided under a concrete coordinate at its segment, run below admission since `--relevant` writes none, with `PUpF`'s and `PSelN`'s `zknc`, `zfc`, `kxc` and `gc` rows deciding;
    - Interpreter: a `selected` miss of a fixed group reported at the plain pointer rather than the `-5` instance, with `PSelN`'s `b-kx` row deciding;
    - Admission: an admitted model the controls do not measure: `KM` with its field key, `KFF` with two nominations, and `KDDInG` with a chain two fixed groups deep;
-   - Admission: models `admitted` does not describe, each keeping its `test-data-v77` refusal byte for byte, the handback naming the layer that writes it: `PChainG` and `PFixRep` as measured, `PRootFixG` under `indexRoles` from its full call, and `PSelN` with `FieldFilled(/P/N/X) And` prefixed to `J`'s condition, an unkeyed read of the selected field.
+   - Admission: models `admitted` does not describe, each keeping its `test-data-v77` refusal byte for byte, the handback naming the layer that writes it: `PChainG` and `PFixRep` as measured, `PRootFixG` under `indexRoles` from its full call, and `PSelN` with `FieldFilled(/P/N/X) And` prefixed to `J`'s condition, an unkeyed read of the selected field, which passes `dmtool model check` and whose full call reaches search while its partial call refuses with `field /P/N/K` at `test-data-v77`, measured 2026-12-11.
 
 ## Handback
 
