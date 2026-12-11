@@ -4,7 +4,7 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, lets Q1's and Q2's operations answer a partial call over a model whose computations write below fixed groups, read `GroupFilled` or read another non-repeatable root, under the profile `test-data-v81` that [FC10b partial calls over computations writing below fixed groups and reading group presence and other roots](../MODEL-ANALYSIS-CONTRACT.md#fc10b-computed-reach) defines; the contract section's `admitted` decides the model. `test-data-v80`'s partial profile admits single-cell computations whose target lies directly in the non-repeatable root `P` or directly in a repeatable group `R` of finite capacity below `P`, reading cells of `P` and its fixed groups or of the target's own row. This batch widens it by three:
+The owner, as a12-dmkits' owner, lets Q1's and Q2's operations answer a partial call over a model whose computations write below fixed groups, read `GroupFilled` or read another non-repeatable root, under the profile `test-data-v81` that [FC10b partial calls over computations writing below fixed groups and reading group presence and other roots](../MODEL-ANALYSIS-CONTRACT.md#fc10b-computed-reach) defines; the contract section's `admitted` decides the model. `test-data-v80`'s partial profile admits single-cell computations whose target lies directly in the non-repeatable root `P` or directly in a repeatable group `R` of finite capacity directly below `P`, reading cells of `P` and its fixed groups or of the target's own row. This batch widens it by three:
 
 - `targets`: a target in a group reached from `P`, or from a row of `R`, through fixed groups only;
 - `roots`: single-cell reads of every other non-repeatable root and of the groups reached from one through fixed groups only;
@@ -33,11 +33,11 @@ The work builds on the newest profile the requests before it land, at least `tes
 | Separating controls | the [computed reach checkpoint](../sources/fc10b-partial-probes.md#src-fc10b-computed-reach) | the lock |
 
 In short, where the pointers decide:
-- A target below fixed groups is covered by its own path or by any group above it, and decides only beside every cell its holding alternatives read (`RFix` `badC-ca`, `badC-na`, `badE-fa`; silent under `badC-c` and `badC-fa`); in a row, per row (`RRowFix` `bad1-c1a1`, silent under `bad1-c1a2`).
+- A target below fixed groups is covered by its own path or by any group above it, and decides only beside every cell its holding alternatives read (`RFix` `badC-ca`, `badC-na`, `badE-fa`; silent under `badC-c` and `badC-fa`); in a row, per row, the row's fixed group covering it too (`RRowFix` `bad1-c1a1`, `bad1-h1a1`, silent under `bad1-c1a2`).
 - `GroupFilled` is decided true once one covered field of the group is filled (`RGRoot` `eBad-ey`, `RGOwn` `t2Bad-t2`) and decides nothing while none of the group's fields is covered (`RGRoot` `e3Bad-e3`); with no holding alternative nothing is checked (`RGOwn` `xOff`).
 - Another root's cells read as the computation's own root's do (`RGRoot` `e2Bad-e2y`, `e4Bad-e4w`).
-- Two computations of one target keep one generated rule each, under their own code and in either order (`RTwice`, `RTwiceRev` `on-y`). `test-data-v80` already admits them under a partial call, so this item asks only that the interpreter agree.
-- Measured: only the controls' shapes, as the contract's `measured` states; `GroupNotFilled`, deeper fixed levels and a group predicate in a row target's computation are assumed alike, **unverified**.
+- Two computations of one target keep one generated rule each, under their own code and in either order (`RTwice`, `RTwiceRev` `on-y`). `test-data-v80` already admits them under a partial call, so this item asks only that the interpreter and the encoder agree; a correction either needs is listed as `unchanged` states.
+- Measured: only the controls' shapes, as the contract's `measured` states; `GroupNotFilled`, which no control reads, and deeper fixed levels are assumed alike, **unverified**; that an uncovered group is never decided false rests on spec/10 §5.6, the controls separating only that it is never decided true.
 
 ## Responsibilities
 
@@ -49,7 +49,7 @@ In short, where the pointers decide:
     - every result's `contractRevision` and `computationContractRevision`, each reading the a12-kernel-lean revision the sending message pins, and the schema constants naming them; `reachabilityContractRevision` keeps its pin;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, the profile constant and descriptions in the result schemas, and the CLI's command descriptions, contracts and examples;
     - every Q1 or Q2 partial call `test-data-v80` refuses over a model `admitted` describes whose full call `test-data-v80` admits, now answered or drawing the first refusal later in the order.
-  - `unchanged`: for every other input `test-data-v80` answers or refuses, Q3's included, every byte stays, apart from the `changed` places, run identity, and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
+  - `unchanged`: for every other input `test-data-v80` answers or refuses, Q3's included, every byte stays, apart from the `changed` places, run identity, and an input whose answer changes because an interpreter or encoder correction this request requires reaches it; the handback lists each such input with its correction.
 - **This repository** owns the semantics in `spec/` and the contract, rescreens the corpus at the landing, and answers a semantic disagreement through the contract, never through a fixture.
 
 ## Acceptance gates
@@ -72,7 +72,7 @@ Relevant sets, in `--relevant`'s spelling, every field written by its path: `FFi
    | `FGrp` | `e3`, `w`, `root` | `e3s`, `e3w`, `both` |
    | `FTwice` | `a` | `y`, `ya`, `root` |
 
-   Each `verifiedSat` answer follows from the capture's rows, some listed document accepted under that set. Each `solverReportedUnsatWithinBounds` answer is derived by hand over the whole searched domain from measured behaviour: under that set the target and every cell and group the deciding alternatives read are covered and required, so a document either leaves a required cell empty, matches its computed value and draws a forbidding rule, or mismatches and draws a generated rule. Under `FGrp`'s `e3w` the required `W` makes `GroupFilled(/Q/S)` true; under `FTwice`'s `y` `YPlain` decides `Y` over its target alone, so `Y` at `3` draws it whatever `A` holds and `Y` at `2` draws the forbidding rule; every listed document is rejected under each such set.
+   Each `verifiedSat` answer follows from the capture's rows, some listed document accepted under that set. Each `solverReportedUnsatWithinBounds` answer is derived by hand over the whole searched domain from measured behaviour: under that set the target and every cell and group the deciding alternatives read are covered and required, so a document either leaves a required cell empty, matches its computed value and draws a forbidding rule, or mismatches and draws a generated rule; `FGrp`'s `e3w` and `FTwice`'s `y` reach this as follows. Under `FGrp`'s `e3w` the required `W` makes `GroupFilled(/Q/S)` true; under `FTwice`'s `y` `YPlain` decides `Y` over its target alone, so `Y` at `3` draws it whatever `A` holds and `Y` at `2` draws the forbidding rule; every listed document is rejected under each such set.
 
    An answer other than gate 1's is reported with its witness or bounds, not failed; the answers the landed implementation returns are the baseline gate 4's mutants are judged against.
 2. **Witness agreement.** Every witness gate 1 returns, under either relation, is accepted by the model it answers under the interpreter's `validatePart` with its set and, through the existing `:adapter:kernelProbe` route observing `validatePart` with the set's request spelling, under kernel 31.3.1 at the same clock, both engines agreeing (`enginesAgree`).
@@ -84,8 +84,8 @@ Relevant sets, in `--relevant`'s spelling, every field written by its path: `FFi
    - Encoding: two computations of one target merged into one generated rule following the first-selected table: killed by `FTwice` under `y`.
 
    No gate-1 answer separates these, and gate 2 catches a mutant here only if it changes a witness; the handback names a test of each in the layer given:
-   - Encoding: `GroupFilled` decided false while none of the group's fields is covered, judged by gate 3's `RGRoot` rows under `e3`;
-   - Encoding: another root's cell read as covered by the computation's own root, judged by gate 3's `RGRoot` rows under `e2`, `e4` and the root;
+   - Encoding: `GroupFilled` decided from the document while none of the group's fields is covered, judged by gate 3's `RGRoot` `e3Bad-e3` and `RGOwn` `t1Bad-t1`, where the filled group would make the mutant fire;
+   - Encoding: another root's cell read as covered by the computation's own root, judged by gate 3's `RGRoot` rows under `root`: `eBad-root`, `e2Bad-root` and `e4Bad-root`;
    - Encoding: a row target's fixed group read at another row, judged by gate 3's `RRowFix` rows under `c1a2`;
    - Admission: an admitted model the controls do not measure, each with the mutant refusing it: the four screen calls the request names;
    - Admission: models `admitted` does not describe, each keeping its `test-data-v80` refusal byte for byte, the handback naming the layer that writes it: a computation reading a repeatable group other than its target's row, one holding `AtLeastOneGroupFilled`, and a target below a second repeatable level.
@@ -96,7 +96,7 @@ One message naming:
 
 - the landing revision and the one command that runs gates 1 to 4;
 - each gate's outcome with counts, waived runs listed apart, the Q1 and Q2 answers, and the mutation kill table with the tests gate 4 names;
-- each input whose answer an interpreter correction changes, with its correction;
+- each input whose answer an interpreter or encoder correction changes, with its correction;
 - the four screen calls the request names, each with its `test-data-v81` answer or refusal;
 - any default taken where the contract left a choice open, and any answer that differs from gate 1's, with its witness or bounds.
 
