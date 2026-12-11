@@ -2,6 +2,20 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), those from 2026-11-21 through record `2026-11-29d` in [the November shard](inbound-generator-november.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-11"></a>
+## Accepted the 2026-12-10 FC10b `keyed nominations` handback: a non-repeatable root's own nomination and the full-admission repair land `test-data-v76`
+
+- `source`: Peer handback `a12-dmkits-agent-20261210T235119Z-fc10b-keyed-nominations-v76-handback`, with its evidence archive, SHA-256 `926b9863612a770062172c7a9daee2f069c710535542f3f46db37c74cb5d1a34`, 483 of 483 members verified, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: the landing `01a980ced067499c6d2145d95063c387b0079cba`, eleven commits on from FC10b `keyed rows`' `1314db40`; its interpreter source changes only at `2452b0a2f9cea35f230b2473bf3a8dab5665c4d6`, which keeps a root's own keyed group presence undecided on a partial miss. The pin is a12-kernel-lean `f26e3f8a1bd1e494b3290663c477c6cc9eff7706`; the archive's 36 issued proposal, contract, spec, Lean lock and capture files are this repository's bytes.
+- `gates`: as the handback reports them, not re-run here: Q1's ten calls, `NRootV` SAT under `zkn` and `zp` and `NRootG` under `zk`, `zkn` and `zp`, the other five `solverReportedUnsatWithinBounds`, and Q2 under `zp`, `NRootV` `solverReportedUnsatWithinBounds` and `NRootG` `verifiedSat`, each matching the [contract](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed-nominations)'s answer. All six witnesses replayed on the interpreter and both Kernel strategies; the interpreter agreed with both captures' 200 rows in 400 full and partial observations, generated `mandatoryField` included, after its correction changed eight partial observations of `NRootG` and `NRootGC` where it had fired against both strategies.
+  - All 22 calls over the seven excluded shapes kept their result, five mutants were killed and 39 cases in 20 methods passed.
+  - The suite ran 3,613 tests with 3 skips and four solver timeouts in `KeyedKindEncodingTest` and `TemporalSampleControlTest`, whose 83 tests passed on their same-revision rerun.
+- `decisive`: at the landing, with the measurement checkout re-pinned there, the [corpus screen](#src-fc10b-corpus-screen)'s 2,404 zero-budget `generate-test-data` calls under the same selections: 1,525 answer, up from 1,508, and none that answered refuses.
+  - All 21 changed calls are models whose root `P` nominates its own `K`, which `test-data-v75` refused at `field /P/K`, from the FC3c keyed-beside, beside-computation and placement captures: 17 now answer and four reach the existing refusal at `computation /P/cE`. The other 2,383 keep their `test-data-v75` refusal and detail, as the handback's attribution table states call by call.
+  - The refusals left are `partialOutsideFragment` at a computation in 282, a field in 199, a rule in 204 and nothing in 2, `indexRoles` in 88, `nestedRepetition` in 65, `contentFreeRepeatableRoot` in 38 and `relativeRequiredness` in 1.
+- `partial rule shape`: the defect reported against `test-data-v74` is repaired: the same checkout's `abs` and `addition` probe models now refuse their partial call under `indexRoles` with no detail, as their full call does, and the handback reports that all eleven partial Q1 and eleven partial Q2 arithmetic and direct-read calls echo the full refusal.
+- `waived`: none at issue; the suite's three skips stand as recorded.
+
 <a id="src-inbound-2026-12-10f"></a>
 ## Accepted the 2026-12-10 FC10b `keyed rows` handback: partial keyed reads in rules of a repeatable or fixed group land `test-data-v75`
 

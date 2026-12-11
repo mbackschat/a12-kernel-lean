@@ -40,14 +40,14 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-12-10-01"></a>
 ### SPEC-2026-12-10-01 — A partial call decides a keyed no-match only under a wildcard at the keyed group's own segment, fixed group and non-repeatable root included, and not for a root's own group presence under any measured set, measured on kernel 31.3.1
 
-- `status`: handed-off
+- `status`: accepted
 - `canonical`: [spec/10 §5.5](../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row), its no-match and matched-key bullets and the scalar keyed read row, and [spec/03 B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique), the partial-call paragraph.
 - `delta`: Narrows the no-match rule: the selected level is the keyed group's own path segment even where the group is fixed or the non-repeatable root, so a concrete coordinate there leaves a no-match UNKNOWN, while an enclosing repeatable row may stay concrete; this also holds for a fixed group directly below the root, a placement `test-data-v69` already admits. Adds that a non-repeatable root's own keyed group presence stays UNKNOWN on a no-match under every measured set, and extends the partial keyed account to a root nominating its own key, a nested pair's repeatable side on a match and a fixed nomination read from its own repeatable row. Extends the partial `mandatoryField` account to a root's own nomination and to fixed nominations inside a repeatable row, judged per row, the separation across rows **unverified**.
 - `basis`: Kernel 31.3.1 at a12-dmkits `200c97b44` and `3e3ed5860`, the [keyed-nomination checkpoint](sources/fc10b-partial-probes.md#src-fc10b-keyed-nominations-forcing)'s forcing and wildcard captures.
 - `acceptance`: a12-dmkits' interpreter agrees with both captures' rows, partial calls read with the captures' `relevant` entries verbatim and generated findings included, under FC10b `keyed nominations`, whose gate 3 covers both captures.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: handed off in `a12-kernel-lean-agent-20261210T224730Z-fc10b-keyed-nominations`, re-pinned at `f26e3f8a1bd1e494b3290663c477c6cc9eff7706`; gate 3 is its acceptance.
+- `reviewed a12-dmkits revision`: `01a980ced067499c6d2145d95063c387b0079cba`, the `test-data-v76` landing, its interpreter at `2452b0a2f9cea35f230b2473bf3a8dab5665c4d6`.
+- `disposition`: handed off in `a12-kernel-lean-agent-20261210T224730Z-fc10b-keyed-nominations`, re-pinned at `f26e3f8a1bd1e494b3290663c477c6cc9eff7706`; accepted on 2026-12-11 with [the `test-data-v76` landing](sources/inbound-test-data-generator.md#src-inbound-2026-12-11), whose gate 3 reports the interpreter agreeing with both captures' 200 rows, generated findings included.
 
 <a id="spec-2026-12-09-01"></a>
 ### SPEC-2026-12-09-01 — A partial call decides keyed reads alike over every key kind and placement, leaves a miss beside a covered malformed key undecided, and reads a fixed nomination's content over covered cells, measured on kernel 31.3.1
