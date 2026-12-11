@@ -14,7 +14,7 @@ The owner, as a12-dmkits' owner, lets Q1's and Q2's operations answer a partial 
 
 The nominations, positions and keys stay those `test-data-v77` admits in a rule declared in the root and reporting on a root field. Every keyed read of an admitted model lies in a rule at these placements; a model also holding one at a placement only an earlier profile admits, such as a keyed rows rule declared in a repeatable group, stays outside this batch, none of the 30 calls being such a mix. Every other model keeps its `test-data-v77` answer or refusal, apart from `changed`'s places and listed interpreter corrections.
 
-At `test-data-v77` 30 partial calls of FC10b's corpus screen refuse for these placements while each model's full call reaches search, measured at zero budget on 2026-12-11 at the `test-data-v77` landing `e6e8b3cc00ecc56a593481f5e46aa71ced1d25c3` and recorded in the [upward checkpoint](../sources/fc10b-partial-probes.md#src-fc10b-keyed-placements-upward)'s `q2`; each depth model's `-without-J` variant, lacking the chain's rule, reaches search. Each screen call names one field of the model, given in the table; models are relative to `evidence/kernel-31.3.1/captures/` at the a12-kernel-lean revision the request is sent at:
+At `test-data-v77` 30 partial calls of FC10b's corpus screen refuse for these placements while each model's full call reaches search, measured at zero budget on 2026-12-11 at the `test-data-v77` landing `e6e8b3cc00ecc56a593481f5e46aa71ced1d25c3` and recorded in the [upward checkpoint](../sources/fc10b-partial-probes.md#src-fc10b-keyed-placements-upward)'s `q2`; each `GU` model's `-without-J` variant, lacking the chain's rule, reaches search. Each screen call names one field of the model, given in the table; models are relative to `evidence/kernel-31.3.1/captures/` at the a12-kernel-lean revision the request is sent at:
 
 | Capture | Models | Field | `test-data-v77` partial refusal |
 |---|---|---|---|
@@ -109,11 +109,11 @@ The capture's requests name each set in the probe's spelling, a `reps` entry giv
    - Encoding: a group-target rule fired under a partial call: killed by `KForceG` under `all`.
 
    No gate-1 answer separates these, and gate 2 catches a mutant here only if it changes a witness; the handback names a test of each in the layer given:
-   - Encoding: an `up` rule's error gate dropped, over a variant of `PUpR` whose `J` is the tautology alone on `Z`, deciding under `kn`, since every control reads its error field in its condition;
+   - Encoding: an `up` rule's error gate dropped, over a variant of `PUpR` whose `J` is `FieldFilled(/P/Z) Or` the tautology, which passes `dmtool model check` and stays silent under `kn` only by the gate, since every control reads its error field in its condition;
    - Encoding: a fixed nomination's miss decided under a concrete coordinate at its segment, run below admission since `--relevant` writes none, with `PUpF`'s and `PSelN`'s `zknc`, `zfc`, `kxc` and `gc` rows deciding;
    - Interpreter: a `selected` miss of a fixed group reported at the plain pointer rather than the `-5` instance, with `PSelN`'s `b-kx` row deciding;
    - Admission: an admitted model the controls do not measure: `KM` with its field key, `KFF` with two nominations, and `KDDInG` with a chain two fixed groups deep;
-   - Admission: models `admitted` does not describe, each keeping its `test-data-v77` refusal byte for byte, the handback naming the layer that writes it: `PChainG` and `PFixRep` as measured, `PRootFixG` under `indexRoles` from its full call, and `PSelN` with `FieldFilled(/P/N/X) And` prefixed to `J`'s condition, an unkeyed read of the selected field, which passes `dmtool model check` and whose full call reaches search while its partial call refuses with `field /P/N/K` at `test-data-v77`, as the upward checkpoint's `q2` records.
+   - Admission: models `admitted` does not describe, or whose full call `test-data-v77` refuses, each keeping its `test-data-v77` refusal byte for byte, the handback naming the layer that writes it: `PChainG` and `PFixRep` as measured, `PRootFixG`, which `admitted` describes, under `indexRoles` from its full call, and `PSelN` with `FieldFilled(/P/N/X) And` prefixed to `J`'s condition, an unkeyed read of the selected field, which passes `dmtool model check` and whose full call reaches search while its partial call refuses with `field /P/N/K` at `test-data-v77`, as the upward checkpoint's `q2` records.
 
 ## Handback
 
@@ -123,7 +123,7 @@ One message naming:
 - each gate's outcome with counts, waived runs listed apart, the Q1 and Q2 answers, and the mutation kill table with the tests gate 4 names;
 - each input whose answer an interpreter correction changes, with its correction;
 - the 30 screen calls the request names, each with its `test-data-v78` answer or refusal;
-- any default taken where the contract left a choice open, and any answer that differs from gate 1's, with its witness or bounds.
+- any default taken where the contract left a choice open, the empty fixed-nomination key `invalid key` marks **unverified** among them, and any answer that differs from gate 1's, with its witness or bounds.
 
 At that revision every gate of Q2-P9, Q2-P10, Q2-P11, Q3 and each FC request the revision implements still passes, re-pinned only where this request's bytes reach it; a gate or test expecting a refusal for a newly admitted call moves to a shape `refused` keeps, and the handback lists each.
 
