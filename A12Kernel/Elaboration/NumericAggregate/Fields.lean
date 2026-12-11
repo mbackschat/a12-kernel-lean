@@ -219,13 +219,17 @@ private def NumericProductOperandRead.toShape :
             throw (.wildcardOnlyAtLowestLevel source.declaration.path)
 
 /-- The unkeyed operand of a pair whose other operand carries a key, read and gated exactly as an
-operand of an unkeyed pair, the Number question included; answers its owning group. -/
+operand of an unkeyed pair, the Number question included; answers a field on no repeatable level or
+the certified star. -/
 @[no_expose] def checkUnkeyedNumericProductOperand (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup writtenGroup : GroupPath) (authored : SurfaceStarFieldPath)
-    (having : Option SurfaceCorrelatedHaving) : Except NumericProductAggregateElabError GroupPath := do
+    (having : Option SurfaceCorrelatedHaving) :
+    Except NumericProductAggregateElabError (FlatFieldDecl ⊕ CheckedStarNumberSource model) := do
   let read ← readNumericProductOperand model declaringGroup writtenGroup authored
   read.requireLowestStar having
-  return (← read.toShape).groupPath
+  match ← read.toShape with
+  | .fixed declaration => pure (.inl declaration)
+  | .starred checked => pure (.inr checked.source)
 
 /-- Read both operands, then ask the operator's chain in the Kernel's order: the owning groups, each
 operand's filter and stars from the left, the Number question, and last whether any repeatable level
@@ -303,7 +307,7 @@ def evaluateAt (checked : CheckedRowNumericProductAggregate model)
   pure (evalNumericProductAggregate (checked.selectedSideAt phase resolved read))
 
 /-- Classify one product operand from the immutable checked input while retaining path-owned over-repetition. -/
-private def checkedDocumentValueListCellAt
+def checkedDocumentValueListCellAt
     (source : CheckedStarNumberSource model) (phase : Phase)
     (document : CheckedDocument model) (environment : Env) :
     Except CheckedAddressingError (ValueListCell .number) := do

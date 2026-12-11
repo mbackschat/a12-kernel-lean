@@ -1,0 +1,26 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "647a90677f15a4e1cb8bf427bb5f31c30e106f13",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.16.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "NMix2.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "NMix4.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  }
+ ]
+}

@@ -1,0 +1,1785 @@
+{
+ "model": "NMix2.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "agree-root",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Pickup",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 31,
+       "BothPickup": 31,
+       "LeftPickup": 31,
+       "RightPickup": 31,
+       "Distinct": 91
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 434,
+       "BothPickup": 31,
+       "LeftPickup": 91,
+       "RightPickup": 146,
+       "Distinct": 91
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order"
+    }
+   ]
+  },
+  {
+   "name": "agree-l1",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Pickup",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 31,
+       "BothPickup": 31,
+       "LeftPickup": 31,
+       "RightPickup": 31,
+       "Distinct": 91
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 434,
+       "BothPickup": 31,
+       "LeftPickup": 91,
+       "RightPickup": 146,
+       "Distinct": 91
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "agree-l2",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Pickup",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 31,
+       "BothPickup": 31,
+       "LeftPickup": 31,
+       "RightPickup": 31,
+       "Distinct": 91
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 434,
+       "BothPickup": 31,
+       "LeftPickup": 91,
+       "RightPickup": 146,
+       "Distinct": 91
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines",
+     "reps": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "agree-l2t",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Pickup",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 31,
+       "BothPickup": 31,
+       "LeftPickup": 31,
+       "RightPickup": 31,
+       "Distinct": 91
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 434,
+       "BothPickup": 31,
+       "LeftPickup": 91,
+       "RightPickup": 146,
+       "Distinct": 91
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines/Threshold",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "agree-l2ts",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Pickup",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 31,
+       "BothPickup": 31,
+       "LeftPickup": 31,
+       "RightPickup": 31,
+       "Distinct": 91
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 434,
+       "BothPickup": 31,
+       "LeftPickup": 91,
+       "RightPickup": 146,
+       "Distinct": 91
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines/Threshold",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/Order/Lines/Sub",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "agree-l2tl1",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Pickup",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 31,
+       "BothPickup": 31,
+       "LeftPickup": 31,
+       "RightPickup": 31,
+       "Distinct": 91
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 434,
+       "BothPickup": 31,
+       "LeftPickup": 91,
+       "RightPickup": 146,
+       "Distinct": 91
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines/Threshold",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/Order/Lines",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "off-root",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Pickup",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 32,
+       "BothPickup": 32,
+       "LeftPickup": 32,
+       "RightPickup": 32,
+       "Distinct": 92
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 435,
+       "BothPickup": 32,
+       "LeftPickup": 92,
+       "RightPickup": 147,
+       "Distinct": 92
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order"
+    }
+   ]
+  },
+  {
+   "name": "off-l1",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Pickup",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 32,
+       "BothPickup": 32,
+       "LeftPickup": 32,
+       "RightPickup": 32,
+       "Distinct": 92
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 435,
+       "BothPickup": 32,
+       "LeftPickup": 92,
+       "RightPickup": 147,
+       "Distinct": 92
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "off-l2",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Pickup",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 32,
+       "BothPickup": 32,
+       "LeftPickup": 32,
+       "RightPickup": 32,
+       "Distinct": 92
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 435,
+       "BothPickup": 32,
+       "LeftPickup": 92,
+       "RightPickup": 147,
+       "Distinct": 92
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines",
+     "reps": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "off-l2t",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Pickup",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 32,
+       "BothPickup": 32,
+       "LeftPickup": 32,
+       "RightPickup": 32,
+       "Distinct": 92
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 435,
+       "BothPickup": 32,
+       "LeftPickup": 92,
+       "RightPickup": 147,
+       "Distinct": 92
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines/Threshold",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "off-l2ts",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Pickup",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 32,
+       "BothPickup": 32,
+       "LeftPickup": 32,
+       "RightPickup": 32,
+       "Distinct": 92
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 435,
+       "BothPickup": 32,
+       "LeftPickup": 92,
+       "RightPickup": 147,
+       "Distinct": 92
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines/Threshold",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/Order/Lines/Sub",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "off-l2tl1",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Pickup",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 32,
+       "BothPickup": 32,
+       "LeftPickup": 32,
+       "RightPickup": 32,
+       "Distinct": 92
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 435,
+       "BothPickup": 32,
+       "LeftPickup": 92,
+       "RightPickup": 147,
+       "Distinct": 92
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines/Threshold",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/Order/Lines",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rag-root",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Pickup",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 31,
+       "BothPickup": 31,
+       "LeftPickup": 31,
+       "RightPickup": 31,
+       "Distinct": 91
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        },
+        {
+         "X": 23,
+         "Y": 29
+        }
+       ],
+       "BothCurrent": 1101,
+       "BothPickup": 31,
+       "LeftPickup": 91,
+       "RightPickup": 146,
+       "Distinct": 91
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order"
+    }
+   ]
+  },
+  {
+   "name": "rag-l1",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Pickup",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 31,
+       "BothPickup": 31,
+       "LeftPickup": 31,
+       "RightPickup": 31,
+       "Distinct": 91
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        },
+        {
+         "X": 23,
+         "Y": 29
+        }
+       ],
+       "BothCurrent": 1101,
+       "BothPickup": 31,
+       "LeftPickup": 91,
+       "RightPickup": 146,
+       "Distinct": 91
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rag-l2",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Pickup",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 31,
+       "BothPickup": 31,
+       "LeftPickup": 31,
+       "RightPickup": 31,
+       "Distinct": 91
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        },
+        {
+         "X": 23,
+         "Y": 29
+        }
+       ],
+       "BothCurrent": 1101,
+       "BothPickup": 31,
+       "LeftPickup": 91,
+       "RightPickup": 146,
+       "Distinct": 91
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines",
+     "reps": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rag-l2t",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Pickup",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 31,
+       "BothPickup": 31,
+       "LeftPickup": 31,
+       "RightPickup": 31,
+       "Distinct": 91
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        },
+        {
+         "X": 23,
+         "Y": 29
+        }
+       ],
+       "BothCurrent": 1101,
+       "BothPickup": 31,
+       "LeftPickup": 91,
+       "RightPickup": 146,
+       "Distinct": 91
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines/Threshold",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rag-l2ts",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Pickup",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 31,
+       "BothPickup": 31,
+       "LeftPickup": 31,
+       "RightPickup": 31,
+       "Distinct": 91
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        },
+        {
+         "X": 23,
+         "Y": 29
+        }
+       ],
+       "BothCurrent": 1101,
+       "BothPickup": 31,
+       "LeftPickup": 91,
+       "RightPickup": 146,
+       "Distinct": 91
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines/Threshold",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/Order/Lines/Sub",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rag-l2tl1",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Pickup",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 31,
+       "BothPickup": 31,
+       "LeftPickup": 31,
+       "RightPickup": 31,
+       "Distinct": 91
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": 100,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        },
+        {
+         "X": 23,
+         "Y": 29
+        }
+       ],
+       "BothCurrent": 1101,
+       "BothPickup": 31,
+       "LeftPickup": 91,
+       "RightPickup": 146,
+       "Distinct": 91
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines/Threshold",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/Order/Lines",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "miss-root",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Other",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 31,
+       "BothPickup": 0,
+       "LeftPickup": 0,
+       "RightPickup": 0,
+       "Distinct": 0
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 434,
+       "BothPickup": 0,
+       "LeftPickup": 0,
+       "RightPickup": 0,
+       "Distinct": 0
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order"
+    }
+   ]
+  },
+  {
+   "name": "miss-l1",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Other",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 31,
+       "BothPickup": 0,
+       "LeftPickup": 0,
+       "RightPickup": 0,
+       "Distinct": 0
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 434,
+       "BothPickup": 0,
+       "LeftPickup": 0,
+       "RightPickup": 0,
+       "Distinct": 0
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "miss-l2",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Other",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 31,
+       "BothPickup": 0,
+       "LeftPickup": 0,
+       "RightPickup": 0,
+       "Distinct": 0
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 434,
+       "BothPickup": 0,
+       "LeftPickup": 0,
+       "RightPickup": 0,
+       "Distinct": 0
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines",
+     "reps": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "miss-l2t",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Other",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 31,
+       "BothPickup": 0,
+       "LeftPickup": 0,
+       "RightPickup": 0,
+       "Distinct": 0
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 434,
+       "BothPickup": 0,
+       "LeftPickup": 0,
+       "RightPickup": 0,
+       "Distinct": 0
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines/Threshold",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "miss-l2ts",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Other",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 31,
+       "BothPickup": 0,
+       "LeftPickup": 0,
+       "RightPickup": 0,
+       "Distinct": 0
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 434,
+       "BothPickup": 0,
+       "LeftPickup": 0,
+       "RightPickup": 0,
+       "Distinct": 0
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines/Threshold",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/Order/Lines/Sub",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "miss-l2tl1",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Other",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 31,
+       "BothPickup": 0,
+       "LeftPickup": 0,
+       "RightPickup": 0,
+       "Distinct": 0
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 434,
+       "BothPickup": 0,
+       "LeftPickup": 0,
+       "RightPickup": 0,
+       "Distinct": 0
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines/Threshold",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/Order/Lines",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "missOff-root",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Other",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 32,
+       "BothPickup": 1,
+       "LeftPickup": 1,
+       "RightPickup": 1,
+       "Distinct": 1
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 435,
+       "BothPickup": 1,
+       "LeftPickup": 1,
+       "RightPickup": 1,
+       "Distinct": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order"
+    }
+   ]
+  },
+  {
+   "name": "missOff-l1",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Other",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 32,
+       "BothPickup": 1,
+       "LeftPickup": 1,
+       "RightPickup": 1,
+       "Distinct": 1
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 435,
+       "BothPickup": 1,
+       "LeftPickup": 1,
+       "RightPickup": 1,
+       "Distinct": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "missOff-l2",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Other",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 32,
+       "BothPickup": 1,
+       "LeftPickup": 1,
+       "RightPickup": 1,
+       "Distinct": 1
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 435,
+       "BothPickup": 1,
+       "LeftPickup": 1,
+       "RightPickup": 1,
+       "Distinct": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines",
+     "reps": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "missOff-l2t",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Other",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 32,
+       "BothPickup": 1,
+       "LeftPickup": 1,
+       "RightPickup": 1,
+       "Distinct": 1
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 435,
+       "BothPickup": 1,
+       "LeftPickup": 1,
+       "RightPickup": 1,
+       "Distinct": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines/Threshold",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "missOff-l2ts",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Other",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 32,
+       "BothPickup": 1,
+       "LeftPickup": 1,
+       "RightPickup": 1,
+       "Distinct": 1
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 435,
+       "BothPickup": 1,
+       "LeftPickup": 1,
+       "RightPickup": 1,
+       "Distinct": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines/Threshold",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/Order/Lines/Sub",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "missOff-l2tl1",
+   "documentInline": {
+    "Order": {
+     "Lines": [
+      {
+       "Key": "Other",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 2,
+         "Y": 5
+        },
+        {
+         "X": 3,
+         "Y": 7
+        }
+       ],
+       "BothCurrent": 32,
+       "BothPickup": 1,
+       "LeftPickup": 1,
+       "RightPickup": 1,
+       "Distinct": 1
+      },
+      {
+       "Key": "Delivery",
+       "Threshold": -1,
+       "Sub": [
+        {
+         "X": 11,
+         "Y": 17
+        },
+        {
+         "X": 13,
+         "Y": 19
+        }
+       ],
+       "BothCurrent": 435,
+       "BothPickup": 1,
+       "LeftPickup": 1,
+       "RightPickup": 1,
+       "Distinct": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Order/Lines/Threshold",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/Order/Lines",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

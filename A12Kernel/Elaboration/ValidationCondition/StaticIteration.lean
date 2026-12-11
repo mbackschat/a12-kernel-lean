@@ -301,6 +301,9 @@ private def orderedNumericAtomIterationScope :
       mergeIterationScopes
         (checkedStarBindingScope source.left.source)
         (checkedStarBindingScope source.right.source)
+  | .sumOfProducts (.mixed source) => do
+      mergeIterationScopes (← selectedIterationScope (.inr source.keyed.source))
+        (checkedStarBindingScope source.current.source)
   -- A starred entity binds no level, and an unstarred upper level the rule binds is a reference to
   -- it, as a starred field's binding prefix is.
   | .sumOfTerms source => do

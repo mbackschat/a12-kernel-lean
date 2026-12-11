@@ -187,6 +187,9 @@ end CheckedValueListCondition
 def CheckedNumericProductAggregate.fieldIds : CheckedNumericProductAggregate model → List FieldId
   | .row source => [source.left.field.id, source.right.field.id]
   | .selected source => source.left.source.fieldIds ++ source.right.source.fieldIds
+  | .mixed source =>
+      let (left, right) := source.ordered source.keyed.source.fieldIds [source.current.field.id]
+      left ++ right
 
 theorem CheckedNumericProductAggregate.referencesField_eq_fieldIds (source : CheckedNumericProductAggregate model)
     (field : FieldId) : source.referencesField field = source.fieldIds.contains field := by
@@ -194,6 +197,10 @@ theorem CheckedNumericProductAggregate.referencesField_eq_fieldIds (source : Che
   | row source => simp [referencesField, fieldIds, FieldId.beq_eq_decide_symm]
   | selected source =>
       simp only [referencesField, fieldIds, List.contains_append, CheckedKeyedEntityExtent.referencesField_eq_fieldIds]
+  | mixed source =>
+      cases h : source.keyedLeft <;>
+        simp [referencesField, fieldIds, CheckedMixedNumericProductAggregate.ordered, h,
+          CheckedKeyedEntityExtent.referencesField_eq_fieldIds, FieldId.beq_eq_decide_symm, Bool.or_comm]
 
 /-- The fields a group-count operand reads: its group's subtree, as a reference to that group reads it. -/
 def CheckedGroupCountOperand.fieldIds (operand : CheckedGroupCountOperand model) (model' : FlatModel) : List FieldId :=

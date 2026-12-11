@@ -277,6 +277,10 @@ def CheckedNumericProductAggregate.referencePointers
   match checked with
   | .selected source => pure ((← source.left.source.referencePointers environment inputs) ++
       (← source.right.source.referencePointers environment inputs))
+  | .mixed source =>
+      let (left, right) := source.ordered (source.keyed.source.referencePointers environment inputs)
+        ((starFieldPointer source.current.source environment).map ([·]))
+      pure ((← left) ++ (← right))
   | .row checked => pure [← starFieldPointer checked.left.source environment,
       ← starFieldPointer checked.right.source environment]
 

@@ -118,13 +118,12 @@ example :
   native_decide
 
 /- Below a nested index the unkeyed operand's unstarred `Lines` answers from `R`. Read from `Lines` the
-   Kernel admits all five; the two one-key rows stay refused here with no class, because how such a pair
-   evaluates is unmeasured (SG29). -/
+   Kernel admits all five, the one-key pairs evaluating as `ProductNestedMixedKeyLocks` shows. -/
 example :
     row nestedModel ["R"] "Lines/Sub*/X" "Lines/Sub*/Y" =
       [noWildcard, admitted, noWildcard, noWildcard, admitted] ∧
     row nestedModel ["R", "Lines"] "Sub*/X" "Sub*/Y" =
-      [admitted, admitted, some "unclassified", some "unclassified", admitted] := by
+      [admitted, admitted, admitted, admitted, admitted] := by
   native_decide
 
 end A12Kernel.Dm.ProductKeyAdmissionLocks

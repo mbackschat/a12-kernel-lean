@@ -84,6 +84,9 @@ private def productReferenceScopes :
   | .selected source => [source.left.source.bindingScopes.flatten,
       source.right.source.bindingScopes.flatten]
   | .row source => [source.left.source.bindingScope, source.right.source.bindingScope]
+  | .mixed source =>
+      let (left, right) := source.ordered source.keyed.source.bindingScopes.flatten source.current.source.bindingScope
+      [left, right]
 
 /-- Whether a count compared with a positive literal leaves its iteration unguarded: an upper bound
 or an inequality, read from the count's side. -/

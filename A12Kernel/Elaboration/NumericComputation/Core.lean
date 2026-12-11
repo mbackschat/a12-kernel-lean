@@ -447,6 +447,8 @@ def FlatModel.requireOperandLevelsBound (model : FlatModel)
         | .row source =>
             model.requireOperandLevelsBound declaringGroup targetGroup
               [source.left.source.bindingScope, source.right.source.bindingScope]
+        | .mixed source =>
+            model.requireOperandLevelsBound declaringGroup targetGroup [source.current.source.bindingScope]
         | .selected _ => pure ()
         pure (.sumOfProducts checked)
     | .sumOfTerms source => do

@@ -44,9 +44,21 @@ structure CheckedSelectedNumericProductAggregate (model : FlatModel) where
   right : CheckedKeyedNumberProductOperand model
   sameGroup : left.star.declaration.groupPath = right.star.declaration.groupPath
 
+/-- A key on one side below a nested group's index: the keyed operand reads its selected row's list
+and the unkeyed one the caller's own rows, the two lists paired by position as two keyed lists are,
+measured on kernel 31.3.1 with even and ragged lists and a missed key
+([checkpoint](../../../docs/sources/static-admission-and-class-probes.md#src-product-nested-mixed-key)).
+`keyedLeft` keeps the authored side, which fixes the scan order. -/
+structure CheckedMixedNumericProductAggregate (model : FlatModel) where
+  keyed : CheckedKeyedNumberProductOperand model
+  current : CheckedStarNumberSource model
+  keyedLeft : Bool
+  sameGroup : keyed.star.declaration.groupPath = current.source.declaration.groupPath
+
 inductive CheckedNumericProductAggregate (model : FlatModel) where
   | row (source : CheckedRowNumericProductAggregate model)
   | selected (source : CheckedSelectedNumericProductAggregate model)
+  | mixed (source : CheckedMixedNumericProductAggregate model)
 
 private def requireKeyedProductLowestStar (source : CheckedKeyedEntityExtent model) :
     Except NumericProductAggregateElabError Unit :=
@@ -83,17 +95,26 @@ private def elaborateKeyedProductOperand (model : FlatModel) [FlatModel.Validity
 /-- A pair with one operand keyed passes both operands' own gates, from the left, and the owning-group
 gate before the key decides. A key on a root group's semantic index then refuses the pair, measured
 with either side keyed beside a fixed and a repeatable root, on a rule and a computation; a key on a
-nested group's index is admitted by the Kernel when the declaring group binds the unkeyed operand's
-rows, but how that pair evaluates is unmeasured, so it keeps the unmapped topology refusal
+nested group's index is admitted when the declaring group binds the unkeyed operand's rows
 ([checkpoint](../../../docs/sources/static-admission-and-class-probes.md#src-product-root-index-key)). -/
-private def refuseMixedKeyProduct (keyed : CheckedKeyedNumberProductOperand model)
-    (keyedLeft : Bool) (unkeyedGroup : GroupPath) : Except NumericProductAggregateElabError α := do
+private def elaborateMixedKeyProduct (keyed : CheckedKeyedNumberProductOperand model)
+    (keyedLeft : Bool) (unkeyed : FlatFieldDecl ⊕ CheckedStarNumberSource model) :
+    Except NumericProductAggregateElabError (CheckedMixedNumericProductAggregate model) := do
   let keyedGroup := keyed.star.declaration.groupPath
+  let unkeyedGroup := match unkeyed with
+    | .inl declaration => declaration.groupPath
+    | .inr current => current.source.declaration.groupPath
   if keyedGroup != unkeyedGroup then
     if keyedLeft then throw (.differentGroups keyedGroup unkeyedGroup)
     else throw (.differentGroups unkeyedGroup keyedGroup)
   if keyed.source.selection.group.path.length == 1 then throw .rootIndexKeyBesideUnkeyed
-  throw .incompatibleTopology
+  match unkeyed with
+  -- A field on no repeatable level cannot share the keyed star's repeatable group; kept total.
+  | .inl _ => throw .incompatibleTopology
+  | .inr current =>
+      if hGroup : keyed.star.declaration.groupPath = current.source.declaration.groupPath then
+        pure { keyed, current, keyedLeft, sameGroup := hGroup }
+      else throw .incompatibleTopology
 
 def elaborateNumericProductAggregate (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (authored : SurfaceNumericProductAggregate) (writtenGroup : GroupPath := declaringGroup) :
@@ -120,32 +141,72 @@ def elaborateNumericProductAggregate (model : FlatModel) [FlatModel.Validity mod
   | some leftKey, none => do
       let left ← elaborateKeyedProductOperand model declaringGroup writtenGroup authored.left leftKey
         authored.leftHaving
-      let rightGroup ← checkUnkeyedNumericProductOperand model declaringGroup writtenGroup
+      let right ← checkUnkeyedNumericProductOperand model declaringGroup writtenGroup
         authored.right authored.rightHaving
-      refuseMixedKeyProduct left true rightGroup
+      .mixed <$> elaborateMixedKeyProduct left true right
   | none, some rightKey => do
-      let leftGroup ← checkUnkeyedNumericProductOperand model declaringGroup writtenGroup
+      let left ← checkUnkeyedNumericProductOperand model declaringGroup writtenGroup
         authored.left authored.leftHaving
       let right ← elaborateKeyedProductOperand model declaringGroup writtenGroup authored.right rightKey
         authored.rightHaving
-      refuseMixedKeyProduct right false leftGroup
+      .mixed <$> elaborateMixedKeyProduct right false left
+
+namespace CheckedMixedNumericProductAggregate
+
+/-- The two sides in authored order. -/
+def ordered (source : CheckedMixedNumericProductAggregate model) (keyed current : α) : α × α :=
+  if source.keyedLeft then (keyed, current) else (current, keyed)
+
+/-- Pair the two read sides in authored order, each keeping its own declaration's signedness. -/
+def evaluateSides (source : CheckedMixedNumericProductAggregate model)
+    (keyed current : ResolvedValueListSide .number) : NumericOperand :=
+  let (left, right) := source.ordered keyed current
+  let (leftSigned, rightSigned) := source.ordered source.keyed.field.info.signed source.current.field.info.signed
+  evalIndependentNumericProductAggregate left right leftSigned rightSigned
+
+/-- The unkeyed side: the caller's own in-capacity rows of the star, an open declared tail kept. -/
+def currentSideAt (source : CheckedMixedNumericProductAggregate model) (phase : Phase)
+    (document : Document) (outer : Env) (read : Env → FieldId → CheckedCell) :
+    Except StarAddressingError (ResolvedValueListSide .number) := do
+  let resolved ← source.current.source.path.resolveInCapacity document outer
+  pure { cells := resolved.environments.map (source.current.checkedValueListCellAt phase read)
+         hasUninstantiatedTail := resolved.domain.hasOpenTail, hasHaving := false }
+
+def currentSideIn (source : CheckedMixedNumericProductAggregate model) (phase : Phase)
+    (document : CheckedDocument model) (outer : Env) :
+    Except CheckedAddressingError (ResolvedValueListSide .number) := do
+  let resolved ← source.current.source.path.resolveInCapacity document.source.toDocument outer
+    |>.mapError .addressing
+  let cells ← resolved.environments.mapM
+    (CheckedRowNumericProductAggregate.checkedDocumentValueListCellAt source.current phase document)
+  pure { cells, hasUninstantiatedTail := resolved.domain.hasOpenTail, hasHaving := false }
+
+end CheckedMixedNumericProductAggregate
 
 namespace CheckedNumericProductAggregate
 
 def bindingScopes : CheckedNumericProductAggregate model → List (List RepeatableLevel)
   | .row source => [source.left.source.bindingScope, source.right.source.bindingScope]
   | .selected source => source.left.source.bindingScopes ++ source.right.source.bindingScopes
+  | .mixed source =>
+      let (left, right) := source.ordered source.keyed.source.bindingScopes [source.current.source.bindingScope]
+      left ++ right
 
 def scaleSummary : CheckedNumericProductAggregate model → NumericScaleSummary
   | .row source => source.scaleSummary
   | .selected source => NumericScaleSummary.binary .multiply
       source.left.field.info.staticSummary
       source.right.field.info.staticSummary
+  | .mixed source =>
+      let (left, right) := source.ordered source.keyed.field.info.staticSummary
+        source.current.field.info.staticSummary
+      NumericScaleSummary.binary .multiply left right
 
 def referencesField (source : CheckedNumericProductAggregate model) (field : FieldId) : Bool :=
   match source with
   | .row source => source.left.field.id == field || source.right.field.id == field
   | .selected source => source.left.source.referencesField field || source.right.source.referencesField field
+  | .mixed source => source.keyed.source.referencesField field || source.current.field.id == field
 
 def evaluateAt (source : CheckedNumericProductAggregate model) (phase : Phase)
     (document : Document) (outer : Env) (read : Env → FieldId → CheckedCell)
@@ -158,6 +219,13 @@ def evaluateAt (source : CheckedNumericProductAggregate model) (phase : Phase)
       let left ← selectedRead source.left
       let right ← selectedRead source.right
       pure (evalIndependentNumericProductAggregate left right source.left.field.info.signed source.right.field.info.signed)
+  | .mixed source =>
+      if source.keyedLeft then
+        let keyed ← selectedRead source.keyed
+        pure (source.evaluateSides keyed (← source.currentSideAt phase document outer read))
+      else
+        let current ← source.currentSideAt phase document outer read
+        pure (source.evaluateSides (← selectedRead source.keyed) current)
 
 def evaluateCheckedDocumentAt (source : CheckedNumericProductAggregate model) (phase : Phase)
     (document : CheckedDocument model) (outer : Env)
@@ -169,6 +237,13 @@ def evaluateCheckedDocumentAt (source : CheckedNumericProductAggregate model) (p
       let left ← source.left.sideIn phase document outer selected
       let right ← source.right.sideIn phase document outer selected
       pure (evalIndependentNumericProductAggregate left right source.left.field.info.signed source.right.field.info.signed)
+  | .mixed source =>
+      if source.keyedLeft then
+        let keyed ← source.keyed.sideIn phase document outer selected
+        pure (source.evaluateSides keyed (← source.currentSideIn phase document outer))
+      else
+        let current ← source.currentSideIn phase document outer
+        pure (source.evaluateSides (← source.keyed.sideIn phase document outer selected) current)
 
 def evaluateValidation (source : CheckedNumericProductAggregate model)
     (document : Document) (outer : Env) (read : Env → FieldId → RawCell) :
@@ -176,6 +251,7 @@ def evaluateValidation (source : CheckedNumericProductAggregate model)
   match source with
   | .row source => source.evaluateValidation document outer read
   | .selected source => .error (.unsupportedGroupOperand source.left.source.groupPath)
+  | .mixed source => .error (.unsupportedGroupOperand source.keyed.source.groupPath)
 
 def evaluatePartial (source : CheckedNumericProductAggregate model)
     (document : Document) (outer : Env) (scope : ValidationRelevanceScope)
@@ -183,6 +259,7 @@ def evaluatePartial (source : CheckedNumericProductAggregate model)
   match source with
   | .row source => source.evaluatePartial document outer scope read
   | .selected source => .error (.unsupportedGroupOperand source.left.source.groupPath)
+  | .mixed source => .error (.unsupportedGroupOperand source.keyed.source.groupPath)
 
 private def partialProductCell (read : Env → FieldId → Except CheckedAddressingError (Option CheckedCell))
     (environment : Env) (field : FieldId) : Except CheckedAddressingError (ValueListCell .number) := do
@@ -253,6 +330,25 @@ def evaluatePartialDocument (source : CheckedNumericProductAggregate model)
       let some right ← partialSelectedProductSide source.right document view scope outer read | return .nonRelevant
       pure (.evaluated (evalIndependentNumericProductAggregate left right
         source.left.field.info.signed source.right.field.info.signed))
+  | .mixed source =>
+      -- Each side as its own product form reads it: the keyed side through its selection, the
+      -- unkeyed side over its declared extent at the caller's row; the left side first.
+      let keyedSide : Except CheckedAddressingError (Option (ResolvedValueListSide .number)) := do
+        let view ← document.applyPartialGeneratedPreliminaryForScope scope |>.mapError .indexPreliminary
+        partialSelectedProductSide source.keyed document view scope outer read
+      let currentSide : Except CheckedAddressingError (Option (ResolvedValueListSide .number)) := do
+        if !(← source.current.source.productExtentRelevant scope outer |>.mapError .addressing) then
+          return none
+        let resolved ← source.current.source.path.resolveInCapacity document.source.toDocument outer
+          |>.mapError .addressing
+        let cells ← partialProductCells read source.current.field.id resolved.environments
+        pure (some { cells, hasUninstantiatedTail := resolved.domain.hasOpenTail, hasHaving := false })
+      let (first, second) := source.ordered keyedSide currentSide
+      let some firstSide ← first | return .nonRelevant
+      if let .error cause := firstSide.available then return .evaluated (.unknown cause)
+      let some secondSide ← second | return .nonRelevant
+      let (keyed, current) := if source.keyedLeft then (firstSide, secondSide) else (secondSide, firstSide)
+      pure (.evaluated (source.evaluateSides keyed current))
 
 end CheckedNumericProductAggregate
 end A12Kernel

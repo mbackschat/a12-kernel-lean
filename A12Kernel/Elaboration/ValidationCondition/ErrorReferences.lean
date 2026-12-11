@@ -276,6 +276,9 @@ private def orderedNumericAtomReferenceAt? (field : FieldId) (query : ReferenceQ
   | .sumOfProducts (.row source) => some (
       (source.left.field.id == field && query.binds source.left.source.bindingScope) ||
       (source.right.field.id == field && query.binds source.right.source.bindingScope))
+  | .sumOfProducts (.mixed source) => some (
+      selectedReferenceAt field query (.inr source.keyed.source) ||
+      (source.current.field.id == field && query.binds source.current.source.bindingScope))
   -- The group the entity names is referenced at its lowest level and nothing above it, so the
   -- binding scope is the entity's own, as a starred field operand's is; its filter's marked reads are
   -- judged as a starred field's filter is.

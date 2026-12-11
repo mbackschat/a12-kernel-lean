@@ -1,0 +1,365 @@
+{
+ "header": {
+  "id": "NMix4_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "NMix4_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Order",
+     "name": "Order",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Group",
+        "id": "/Order/Lines",
+        "name": "Lines",
+        "Group": {
+         "repeatability": 4,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Order/Lines/Key",
+           "name": "Key",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Order/Lines/Threshold",
+           "name": "Threshold",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Order/Lines/BothCurrent",
+           "name": "BothCurrent",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Order/Lines/BothPickup",
+           "name": "BothPickup",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Order/Lines/LeftPickup",
+           "name": "LeftPickup",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Order/Lines/RightPickup",
+           "name": "RightPickup",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Order/Lines/Distinct",
+           "name": "Distinct",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/Order/Lines/Sub",
+           "name": "Sub",
+           "Group": {
+            "repeatability": 5,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/Order/Lines/Sub/X",
+              "name": "X",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0
+                }
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/Order/Lines/Sub/Y",
+              "name": "Y",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0
+                }
+               }
+              }
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/Order/Lines/P_BothCurrent",
+           "name": "P_BothCurrent",
+           "Rule": {
+            "errorEntityRelPath": "../Threshold",
+            "errorCode": "P_BothCurrent",
+            "errorCondition": "SumOfProducts(Sub*/X, Sub*/Y) > [Threshold]",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "P_BothCurrent"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Order/Lines/CalcBothCurrent",
+           "name": "CalcBothCurrent",
+           "Computation": {
+            "computedFieldRelPath": "../BothCurrent",
+            "roundingMode": "Exact",
+            "computationAlternatives": [
+             {
+              "operation": "SumOfProducts(Sub*/X, Sub*/Y)"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "CalcBothCurrent"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/Order/Lines/P_BothPickup",
+           "name": "P_BothPickup",
+           "Rule": {
+            "errorEntityRelPath": "../Threshold",
+            "errorCode": "P_BothPickup",
+            "errorCondition": "SumOfProducts(Sub*/X For \"Pickup\", Sub*/Y For \"Pickup\") > [Threshold]",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "P_BothPickup"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Order/Lines/CalcBothPickup",
+           "name": "CalcBothPickup",
+           "Computation": {
+            "computedFieldRelPath": "../BothPickup",
+            "roundingMode": "Exact",
+            "computationAlternatives": [
+             {
+              "operation": "SumOfProducts(Sub*/X For \"Pickup\", Sub*/Y For \"Pickup\")"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "CalcBothPickup"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/Order/Lines/P_LeftPickup",
+           "name": "P_LeftPickup",
+           "Rule": {
+            "errorEntityRelPath": "../Threshold",
+            "errorCode": "P_LeftPickup",
+            "errorCondition": "SumOfProducts(Sub*/X For \"Pickup\", Sub*/Y) > [Threshold]",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "P_LeftPickup"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Order/Lines/CalcLeftPickup",
+           "name": "CalcLeftPickup",
+           "Computation": {
+            "computedFieldRelPath": "../LeftPickup",
+            "roundingMode": "Exact",
+            "computationAlternatives": [
+             {
+              "operation": "SumOfProducts(Sub*/X For \"Pickup\", Sub*/Y)"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "CalcLeftPickup"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/Order/Lines/P_RightPickup",
+           "name": "P_RightPickup",
+           "Rule": {
+            "errorEntityRelPath": "../Threshold",
+            "errorCode": "P_RightPickup",
+            "errorCondition": "SumOfProducts(Sub*/X, Sub*/Y For \"Pickup\") > [Threshold]",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "P_RightPickup"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Order/Lines/CalcRightPickup",
+           "name": "CalcRightPickup",
+           "Computation": {
+            "computedFieldRelPath": "../RightPickup",
+            "roundingMode": "Exact",
+            "computationAlternatives": [
+             {
+              "operation": "SumOfProducts(Sub*/X, Sub*/Y For \"Pickup\")"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "CalcRightPickup"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/Order/Lines/P_Distinct",
+           "name": "P_Distinct",
+           "Rule": {
+            "errorEntityRelPath": "../Threshold",
+            "errorCode": "P_Distinct",
+            "errorCondition": "SumOfProducts(Sub*/X For \"Pickup\", Sub*/Y For \"Delivery\") > [Threshold]",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "P_Distinct"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Order/Lines/CalcDistinct",
+           "name": "CalcDistinct",
+           "Computation": {
+            "computedFieldRelPath": "../Distinct",
+            "roundingMode": "Exact",
+            "computationAlternatives": [
+             {
+              "operation": "SumOfProducts(Sub*/X For \"Pickup\", Sub*/Y For \"Delivery\")"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "CalcDistinct"
+             }
+            ]
+           }
+          }
+         ],
+         "indexFieldName": "Key"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
