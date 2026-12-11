@@ -7,7 +7,7 @@
 The owner, as a12-dmkits' owner, lets Q1's and Q2's operations answer a partial call over a model whose keyed reads lie in a rule declared or reporting outside its root, under the profile `test-data-v78` that [FC10b partial keyed reads in rules declared or reporting outside the root](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed-placements) defines; the contract section's `admitted` decides the model. Three placements are new:
 
 - `up`: a rule declared in a fixed group below the root, or in a nominated group whose parent is such a group, reporting on a field of the root or of such a group;
-- `selected`: a rule reporting on a field of a nominated group that only its keyed reads name, firing at the selected instance;
+- `selected`: a rule reporting on a field of a nominated group that only its keyed reads name, firing at the selected instance, now over a fixed nominated group or declared in a fixed group; declared in `P` over a repeatable group directly below `P` it is [FC10b keyed rows](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed-rows)' `once`, which `test-data-v77` already answers (`PSelR`);
 - `group target`: a rule whose error entity is a group, which a partial call reports nothing for.
 
 The nominations, positions and keys stay those `test-data-v77` admits in a rule declared in the root and reporting on a root field. Every other model keeps its `test-data-v77` answer or refusal, apart from `changed`'s places and listed interpreter corrections.
@@ -35,7 +35,7 @@ The work builds on the newest profile the requests before it land, at least `tes
 
 In short, the pointers deciding where this is shorter:
 - `up`: the rule runs once and reads its keys as a root rule does; a miss of a fixed nomination needs a wildcard at that group's own segment (`PUpF`, `PRootFix`).
-- `selected`: the rule fires at the selected row, a match decided once that row's key and the error field there are covered (`PSelR` `kx2`, not `k1x2`), a miss only under wildcards, firing at the `-5` instance of a repeatable or fixed group (`PSelR`, `PSelN`).
+- `selected`: the rule fires at the selected row, a match decided once that row's key and the error field there are covered (`PSelM` `kx2`, not `k1x2`), a miss only under wildcards, firing at the `-5` instance of a repeatable or fixed group (`PSelM`, `PSelN`).
 - `group target`: silent under every set (`PRootFixG`).
 - Measured: only the controls' shapes, as the contract's `measured` states; the corpus's field keys, comparisons, deeper chains and keyed group presences are assumed alike, **unverified**.
 
@@ -54,13 +54,13 @@ In short, the pointers deciding where this is shorter:
 
 ## Acceptance gates
 
-Controls are named relative to `evidence/kernel-31.3.1/captures/fc10b-keyed-placements-forcing-2026-12-11/` (`PChainA`, `PRootFix`) and `evidence/kernel-31.3.1/captures/fc10b-keyed-placements-upward-2026-12-11/` (`PUpR`, `PUpF`, `PSelR`, `PSelN`), with `KForceG` from `evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/`; the two checkpoints' `models` give each. Every key is a String, every keyed read by the literal `"a"`, every repeatable group of capacity two, and every message of severity `ERROR`:
+Controls are named relative to `evidence/kernel-31.3.1/captures/fc10b-keyed-placements-forcing-2026-12-11/` (`PChainA`, `PRootFix`) and `evidence/kernel-31.3.1/captures/fc10b-keyed-placements-upward-2026-12-11/` (`PUpR`, `PUpF`, `PSelM`, `PSelN`), with `KForceG` from `evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/`; the two checkpoints' `models` give each. Every key is a String, every keyed read by the literal `"a"`, every repeatable group of capacity two, and every message of severity `ERROR`:
 
 | Model | Shape | Rule under test |
 |---|---|---|
 | `PUpR` | a chain `/P/C/R`, `C` fixed, `R` keyed by `K` holding a Number `N`; a root `Z` | `/P/C/R/J` in `R` on `../../../Z`: `FieldFilled(/P/Z)` with a tautology over `/P/C/R/N For "a"` |
 | `PUpF` | the same with a fixed `F` keyed by `K` in place of `R` | `/P/C/F/J` in `F` on `Z`, over `/P/C/F/N For "a"` |
-| `PSelR` | `/P/R` keyed by `K` holding a Number `X` | `/P/J` in `P` on `../R/X`: a tautology over `/P/R/X For "a"` alone |
+| `PSelM` | `/P/R` keyed by `K` holding a Number `X`, beside a fixed `/P/M` | `/P/M/J` in `M` on `../../R/X`: a tautology over `/P/R/X For "a"` alone |
 | `PSelN` | the same with a fixed `/P/N` | `/P/J` in `P` on `../N/X`, over `/P/N/X For "a"` |
 | `PRootFix` | a fixed `/P/N` keyed by `K` beside `W` and a Number `M` | `/P/R` in `P` on `../N/W`: `FieldFilled(/P/N/W)` with a tautology over `/P/N/M For "a"` |
 | `PChainA` | a chain `/P/A/G`, `A` fixed holding `Y`, `G` keyed by `K` holding a Number `N` | `/P/A/R` in `A` on `../Y`, over `/P/A/G/N For "a"` |
@@ -72,7 +72,7 @@ Relevant sets are written in `--relevant`'s spelling, `[0]` naming every repetit
 |---|---|---|
 | `PUpR` | `z`, `zk`, `zkn`, `zkn1`, `kn` | `/P/Z`; beside `/P/C/R[0]/K`; beside that and `/P/C/R[0]/N`; `/P/Z` beside `/P/C/R[1]/K`, `/P/C/R[1]/N`; `/P/C/R[0]/K`, `/P/C/R[0]/N` without `/P/Z` |
 | `PUpF` | `zk`, `zn`, `zkn`, `kn` | `/P/Z` beside `/P/C/F/K`; beside `/P/C/F/N`; beside both; both without `/P/Z` |
-| `PSelR` | `x`, `k`, `kx`, `kx2`, `k1x2` | `/P/R[0]/X`; `/P/R[0]/K`; both; `/P/R[2]/K`, `/P/R[2]/X`; `/P/R[1]/K`, `/P/R[2]/X` |
+| `PSelM` | `x`, `k`, `kx`, `kx2`, `k1x2` | `/P/R[0]/X`; `/P/R[0]/K`; both; `/P/R[2]/K`, `/P/R[2]/X`; `/P/R[1]/K`, `/P/R[2]/X` |
 | `PSelN` | `x`, `k`, `kx` | `/P/N/X`; `/P/N/K`; both |
 | `PRootFix` | `w`, `wk`, `wkm` | `/P/N/W`; beside `/P/N/K`; beside that and `/P/N/M` |
 | `PChainA` | `y`, `yk`, `ykn` | `/P/A/Y`; beside `/P/A/G[0]/K`; beside that and `/P/A/G[0]/N` |
@@ -86,7 +86,7 @@ The capture's requests name each set in the probe's spelling, a `reps` entry giv
    |---|---|---|
    | `PUpR` | `zkn`, `zkn1` | `z`, `zk`, `kn` |
    | `PUpF` | `zkn` | `zk`, `zn`, `kn` |
-   | `PSelR` | `kx`, `kx2` | `x`, `k`, `k1x2` |
+   | `PSelM` | `kx`, `kx2` | `x`, `k`, `k1x2` |
    | `PSelN` | `kx` | `x`, `k` |
    | `PRootFix` | `wkm` | `w`, `wk` |
    | `PChainA` | `ykn` | `y`, `yk` |
@@ -94,7 +94,7 @@ The capture's requests name each set in the probe's spelling, a `reps` entry giv
 
    Each `verifiedSat` answer follows from the captures' rows, some listed document firing the rule under that set. Over the whole searched domain the `solverReportedUnsatWithinBounds` answers are derived by hand from measured behaviour: a rule fires only where its error gate passes and its keyed read is decided, and under each such set either the error field is uncovered (`kn`), or the read is never decided: the target is uncovered (`z`, `zk`, `k`, `w`, `wk`, `y`, `yk`), the key is uncovered (`zn`, `x`), or the selected row's key and target are never both covered and no wildcard covers a miss (`k1x2`); a group-target rule reports nothing (`all`).
 
-   For `PUpR`, `PSelR` and `PSelN`, one Q2 call, `model generate-test-data` under its default acceptance relation with `zkn` and `kx` respectively, reports its answer, with no expected answer; gate 2 checks each witness.
+   For `PUpR`, `PSelM` and `PSelN`, one Q2 call, `model generate-test-data` under its default acceptance relation with `zkn` and `kx` respectively, reports its answer, with no expected answer; gate 2 checks each witness.
 
    An answer other than gate 1's is reported with its witness or bounds, not failed; the answers the landed implementation returns are the baseline gate 4's mutants are judged against.
 2. **Witness agreement.** Every Q1 witness gate 1 returns fires its rule under the interpreter's `validatePart` with its set and, through the existing `:adapter:kernelProbe` route observing `validatePart` with the set written as the paragraph above gate 1 states, under kernel 31.3.1 at the same clock, both engines agreeing (`enginesAgree`); each Q2 witness is accepted by the model it answers under both.
@@ -103,15 +103,15 @@ The capture's requests name each set in the probe's spelling, a `reps` entry giv
    - Admission: the placements still refused: killed by each `verifiedSat` call.
    - Encoding: a keyed read decided from its key without its target covered: killed by `PUpR` and `PUpF` under `zk`.
    - Encoding: an `up` rule's error gate dropped, the rule firing without its error field covered: killed by `PUpR` and `PUpF` under `kn`.
-   - Encoding: a `selected` rule gated at the rule's own first row of `R` rather than the selected row: killed by `PSelR` under `kx2`, then `solverReportedUnsatWithinBounds`.
-   - Encoding: a `selected` match decided from one row's key beside another row's error field: killed by `PSelR` under `k1x2`.
+   - Encoding: a `selected` rule gated at `R`'s first row rather than the selected row: killed by `PSelM` under `kx2`, then `solverReportedUnsatWithinBounds`.
+   - Encoding: a `selected` match decided from one row's key beside another row's error field: killed by `PSelM` under `k1x2`.
    - Encoding: a group-target rule fired under a partial call: killed by `KForceG` under `all`.
 
    No gate-1 answer separates these, and gate 2 catches a mutant here only if it changes a witness; the handback names a test of each in the layer given:
    - Encoding: a fixed nomination's miss decided under a concrete coordinate at its segment, run below admission since `--relevant` writes none, with `PUpF`'s and `PSelN`'s `zknc`, `zfc`, `kxc` and `gc` rows deciding;
    - Interpreter: a `selected` miss of a fixed group reported at the plain pointer rather than the `-5` instance, with `PSelN`'s `b-kx` row deciding;
    - Admission: an admitted model the controls do not measure: `KM` with its field key, `KFF` with two nominations, and `KDDInG` with a chain two fixed groups deep;
-   - Admission: models `admitted` does not describe, each keeping its `test-data-v77` refusal byte for byte, the handback naming the layer that writes it: `PChainG` and `PFixRep` as measured, `PRootFixG` under `indexRoles` from its full call, and `PSelR` with `FieldFilled(/P/R/X) And` prefixed to `J`'s condition, an unkeyed read of the selected field.
+   - Admission: models `admitted` does not describe, each keeping its `test-data-v77` refusal byte for byte, the handback naming the layer that writes it: `PChainG` and `PFixRep` as measured, `PRootFixG` under `indexRoles` from its full call, and `PSelN` with `FieldFilled(/P/N/X) And` prefixed to `J`'s condition, an unkeyed read of the selected field.
 
 ## Handback
 
