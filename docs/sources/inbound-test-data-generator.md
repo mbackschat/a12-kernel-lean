@@ -2,6 +2,19 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), those from 2026-11-21 through record `2026-11-29d` in [the November shard](inbound-generator-november.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-11c"></a>
+## Accepted the 2026-12-11 FC10b `keyed placements` handback: keyed reads in rules declared or reporting outside the root land `test-data-v78`
+
+- `source`: Peer handback `a12-dmkits-agent-20261211T071854Z-fc10b-keyed-placements-v78-handback`, with its evidence archive, SHA-256 `896ef0e682e9cda48d022f231046f0c8511349a3f1bf5218745d60d142e17516`, 707 of 707 members verified, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: production `7375b6e83652efef3171669f7d345a2947ea4b40`, tree `9c257cf87bdf13f38886e42d715b4a2c7cadee4d`, and the landing `c652eeaf849053e64b0e50add9d021b9a5ad1368`, tree `515f87954588702ba8cd9a629f88268cad8db820`, a test-only successor changing one assertion of `KeyedDepthTest`, both descending from FC10b `keyed fixed rows`' `e6e8b3cc`, the interpreter source unchanged from `2452b0a2`. The pin is a12-kernel-lean `c3756a5d0f65680491aade0efeb3ad47c945c31d`; the archive's six issued proposal, contract, ledger, source-record and Lean lock files and seven gate models are this repository's bytes.
+- `gates`: as the handback reports them, not re-run here: Q1's 24 calls each matching the [contract](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed-placements)'s answer, eight `verifiedSat` and 16 bounded UNSAT, and Q2 answering `PUpR` under `zkn` and bounded UNSAT for `PSelM` and `PSelN` under `kx`, for which the request expected no answer. All nine witnesses replayed on the interpreter and both Kernel strategies, `PSelN`'s pointer at the unresolved fixed group included; the interpreter agreed with both checkpoints' 494 rows with no correction.
+  - Five mutants were killed; the clean suite's one failure was `KeyedDepthTest`'s `test-data-v77` expectation for a newly admitted upward rule, which the successor updates, the class then passing; the suite ran 3,629 tests with 3 skips.
+- `decisive`: at the landing, with the measurement checkout re-pinned there, the [corpus screen](#src-fc10b-corpus-screen)'s 2,404 zero-budget `generate-test-data` calls under the same selections: 1,573 answer, up from 1,543, and none that answered refuses.
+  - The 30 changed calls are exactly the request's: the 18 `fc3c-keyed-depth` models from `indexRoles`, `fc3c-keyed-force`'s six, `NKey` and `NKeyG` from `field /P/N/K`, `KFF` from `field /P/R/K`, `KM` from `rule /P/M/MSel`, and `KR1` and `KR3` from the detail-less refusal. The other 2,374 keep their `test-data-v77` refusal and detail.
+  - Both checkpoints' twelve models answer as the contract states: `PChainG` and `PFixRep` keep their partial refusals, `PRootFixG` its full `indexRoles`, and the others reach search under both calls; `NSibC` keeps `indexRoles`.
+  - The refusals left are `partialOutsideFragment` at a computation in 289, a rule in 225 and a field in 143, `indexRoles` in 70, `nestedRepetition` in 65, `contentFreeRepeatableRoot` in 38 and `relativeRequiredness` in 1.
+- `waived`: none at issue; the suite's three skips stand as recorded.
+
 <a id="src-inbound-2026-12-11b"></a>
 ## Accepted the 2026-12-11 FC10b `keyed fixed rows` handback: fixed nominations with a repeatable ancestor and their keyed reads land `test-data-v77`
 

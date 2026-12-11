@@ -40,26 +40,26 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-12-11-02"></a>
 ### SPEC-2026-12-11-02 — On a no-match a keyed read of an error field in a fixed group or a non-repeatable root reports at that group's unresolved instance, measured on kernel 31.3.1
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/08 §4.3](../spec/08-paths-and-references.md#43-selected-references-in-validation-messages), the single-instance bullet, and [spec/10 §5.5](../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row)'s scalar keyed read row.
 - `delta`: Extends the reanchoring account to a single instance: where every selection of the error field reads the field itself, a no-match writes `-5` at the fixed group or root and `[1]` at every other nonrepeatable level, as `/P[1]/N[-5]/X`, a match keeping the plain address, under full and partial validation; the keyed presence of the group holding the error field keeps the plain address, and a mixture of the two, or an unkeyed read of the error field beside its keyed read, is unmeasured. Adds to spec/10 that a keyed read in a rule declared in a fixed group of the nomination's chain reporting on a root field or a field of that group, in a rule declared in the nominated group reporting on a root field, in a rule declared in a fixed sibling of a repeatable keyed group, or in the root, reporting on a field of the keyed group only the keyed read names, and in a root rule reporting on a fixed nominated group's field it reads unkeyed beside a keyed read of another of its fields, decide under a partial call as a root rule's read does.
 - `basis`: Kernel 31.3.1 at a12-dmkits `e6e8b3cc`, the [keyed placements upward checkpoint](sources/fc10b-partial-probes.md#src-fc10b-keyed-placements-upward) and, for `PChainA` and `PRootFix`, the [first keyed placements checkpoint](sources/fc10b-partial-probes.md#src-fc10b-keyed-placements-forcing) at a12-dmkits `01a980ce`; the retained `NIn`, `NKey` and `KSel` full-validation pointers.
 - `acceptance`: a12-dmkits' interpreter agrees with the upward checkpoint's 325 rows and the first checkpoint's `PChainA` and `PRootFix` rows, full and partial messages with their pointers, generated findings included.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: pending, to travel with FC10b `keyed placements`.
+- `reviewed a12-dmkits revision`: `c652eeaf849053e64b0e50add9d021b9a5ad1368`, the `test-data-v78` landing, its interpreter at `2452b0a2f9cea35f230b2473bf3a8dab5665c4d6`.
+- `disposition`: handed off in `a12-kernel-lean-agent-20261211T054753Z-fc10b-keyed-placements`, pinned at `c3756a5d0f65680491aade0efeb3ad47c945c31d`; accepted on 2026-12-11 with [the `test-data-v78` landing](sources/inbound-test-data-generator.md#src-inbound-2026-12-11c), whose gate 3 reports the interpreter agreeing with both checkpoints' 494 rows, pointers and generated findings included, with no correction.
 
 <a id="spec-2026-12-11-01"></a>
 ### SPEC-2026-12-11-01 — A rule declared in the root reporting on a fixed nominated group may read a keyed field of it, fires once at the group in full validation and stays silent under a partial call, measured on kernel 31.3.1
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/07 §1.4](../spec/07-repetition-and-iteration.md#14-the-reference-set), the keyed field presence bullet, and [spec/10 §5.2](../spec/10-validation-and-polarity.md#52-which-rules-run-and-where) item 3.
 - `delta`: Narrows "other leaves over a group target are unmeasured": a keyed field's presence beside the target's own presence is admitted reporting from the root on a fixed group directly below it that nominates the key, and fires once at the bare group, a `VALUE_ERROR` on a filled match and an `OMISSION_ERROR` listing the selected fields on a miss or an empty target, silent where an empty index cell compromises the column. Extends item 3's measured scope to that root-declared rule, silent under every partial set measured, the group's wildcard and concrete spelling included, while the group's generated `mandatoryField` still fires.
 - `basis`: Kernel 31.3.1 at a12-dmkits `01a980ced`, the [keyed placements checkpoint](sources/fc10b-partial-probes.md#src-fc10b-keyed-placements-forcing)'s `PRootFixG`.
 - `acceptance`: a12-dmkits' interpreter agrees with `PRootFixG`'s 20 rows, full and partial messages, generated findings included.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: pending, to travel with FC10b `keyed placements`.
+- `reviewed a12-dmkits revision`: `c652eeaf849053e64b0e50add9d021b9a5ad1368`, the `test-data-v78` landing, its interpreter at `2452b0a2f9cea35f230b2473bf3a8dab5665c4d6`.
+- `disposition`: handed off in `a12-kernel-lean-agent-20261211T054753Z-fc10b-keyed-placements`, pinned at `c3756a5d0f65680491aade0efeb3ad47c945c31d`; accepted on 2026-12-11 with [the `test-data-v78` landing](sources/inbound-test-data-generator.md#src-inbound-2026-12-11c), whose gate 3 reports the interpreter agreeing with both checkpoints' 494 rows, pointers and generated findings included, with no correction.
 
 <a id="spec-2026-12-10-01"></a>
 ### SPEC-2026-12-10-01 — A partial call decides a keyed no-match only under a wildcard at the keyed group's own segment, fixed group and non-repeatable root included, and not for a root's own group presence under any measured set, measured on kernel 31.3.1
