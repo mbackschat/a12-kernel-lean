@@ -38,7 +38,7 @@ example :
      roundTrips .english "[Kind -> Code] == \"A\" And [Rate For \"de\"] < 3",
      roundTrips .english "NumberOfValueInFields(A, B In \"x\", \"y\" @From ../Rows) == 1",
      roundTrips .english "@SuppressWarning(MVK_X) [Start] < Date(2020, 1, 1)",
-     roundTrips .english "['And'] == 1 And ['9a'] == 2",
+     roundTrips .english "['And'] == 1 And [9a] == 2",
      roundTrips .german "FeldAngegeben(A) Und [Wert] WieMuster \"[0-9]+\""].all id := by
   native_decide
 

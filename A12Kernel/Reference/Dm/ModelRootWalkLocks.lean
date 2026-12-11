@@ -138,6 +138,38 @@ names no root draws the root class. -/
 example : inLines "../../Code" = some "MVK_INVALID_ROOT_GROUP" ∧
     inOrder "../Code" = some "MVK_INVALID_ROOT_GROUP" := by native_decide
 
+/-! ## Named turning points
+
+The [named ancestor controls](../../../docs/sources/path-resolution-class-probes.md#src-named-ancestor-controls)'
+rows on `Depot/Bay/Bin`, here `Library/Loans/Shelf`: a label is compared by its first dotted word as the
+step completes, ahead of its star and of any later token. -/
+
+private def inLoans (path : String) : Option String :=
+  ruleClass ["Library", "Loans"] "../Due" s!"FieldFilled(Due) And FieldFilled({path})"
+
+example : inLoans "..Library/Title" = none ∧ inLoans "..'Library'/Title" = none ∧
+    inLoans "..Loans/Title" = some "MVK_INVALID_ENTITY" ∧ inLoans "..library/Title" = some "MVK_INVALID_ENTITY" ∧
+    ruleClass ["Library"] "../Title" "FieldFilled(Title) And FieldFilled(..Library/Title)" =
+      some "MVK_INVALID_ENTITY" := by native_decide
+
+/-- The label answers before its star, before a misplaced second run and before a stray `.*`. -/
+example : inLoans "..Library*/Title" = some "MVK_INVALID_WILDCARD_REL" ∧
+    inLoans "..Loans*/Title" = some "MVK_INVALID_ENTITY" ∧
+    inLoans "..Loans/..Library/Title" = some "MVK_INVALID_ENTITY" ∧
+    inLoans "..Library.*/Title" = some "MVK_UNEXPECTED_TOKEN" ∧
+    inLoans "..Loans.*/Title" = some "MVK_INVALID_ENTITY" ∧
+    ruleClass ["Library", "Loans", "Shelf"] "../Row" "FieldFilled(Row) And FieldFilled(../..Library*/Title)" =
+      some "MVK_INVALID_WILDCARD_REL" ∧
+    ruleClass ["Library", "Loans", "Shelf"] "../Row" "FieldFilled(Row) And FieldFilled(../..Loans*/Title)" =
+      some "MVK_INVALID_ENTITY" := by native_decide
+
+/-- Dotted words after the label are read and dropped; a quoted name holding a dot fails lexically. -/
+example : inLoans "..Library.x/Title" = none ∧ inLoans "..'Library'.x/Title" = none ∧
+    inLoans "..Loans.x/Title" = some "MVK_INVALID_ENTITY" ∧
+    inLoans "..Library.x*/Title" = some "MVK_INVALID_WILDCARD_REL" ∧
+    inLoans "..Loans.x*/Title" = some "MVK_INVALID_ENTITY" ∧
+    inLoans "..'Library.x'/Title" = some "MVK_LEXER_STANDARD_ERROR" := by native_decide
+
 /-! ## Error and computed targets -/
 
 /-- An error target climbing through the model root names the sibling root's field, and one naming nothing

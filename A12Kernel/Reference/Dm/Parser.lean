@@ -161,9 +161,20 @@ private partial def segments (header : Path) : P (List Segment) := do
     return first :: (← segments header)
   else return [first]
 
+/-- The dotted words continuing a turning point after its first word, each a `.` and a name that is quoted
+or starts with no digit; the first word alone labels the step ([named ancestor controls](../../../docs/sources/path-resolution-class-probes.md#src-named-ancestor-controls)). -/
+private partial def skipDottedWords : P Unit := do
+  if (← peek) != some (.symbol ".") then return
+  match ← peekAt 1 with
+  | some (.name word quoted) =>
+      if quoted || !(word.front.isDigit) then advance; advance; skipDottedWords
+  | _ => pure ()
+
 /-- An up-run after `taken` steps: each `..` climbs one level, and a name written directly after the last
-one is its turning-point label rather than a descent, which needs the `/`. A `*` on a step fails there, so
-nothing after it is read (spec/10 §1). -/
+one is its turning-point label rather than a descent, which needs the `/`. A `*` on an unlabelled step fails
+there, so nothing after it is read (spec/10 §1). A label completes the step with its dotted words and an
+optional `*`, and is checked as the step completes, before the star's class or any later token's ([named
+ancestor controls](../../../docs/sources/path-resolution-class-probes.md#src-named-ancestor-controls)). -/
 private partial def upRun (taken : Nat) : P (Nat × Option String) := do
   if (← peek) != some (.symbol "..") then return (taken, none)
   advance
@@ -177,7 +188,14 @@ private partial def upRun (taken : Nat) : P (Nat × Option String) := do
         advance
         upRun step
       else return (step, none)
-  | some (.name label _) => advance; return (step, some label)
+  | some (.name label _) =>
+      advance
+      skipDottedWords
+      record (.openPath { ups := step, turningPoint := some label, segments := [] })
+      if (← peek) == some (.symbol "*") then
+        let offset := ((← read)[← get]?.map (·.offset)).getD 0
+        throw { errorClass := .starredUpStep step, offset }
+      return (step, some label)
   | _ => return (step, none)
 
 /-- A path; once it closes, its steps are no longer open. -/
@@ -190,6 +208,9 @@ private def path : P Path := do
   let segments ← if ups == 0 then segments header
     else if ← acceptSymbol "/" then segments header else pure []
   modifyThe (Array RecordedEvent) (·.shrink opened)
+  -- A run with no segment leaves no reference to resolve, so its label's check stays recorded for a
+  -- token defect that follows it (`..Bay.*`).
+  if segments.isEmpty && header.turningPoint.isSome then record (.openPath header)
   return { header with segments }
 
 /-- Run `grammar`, dropping the reads it records whether or not it fails. -/

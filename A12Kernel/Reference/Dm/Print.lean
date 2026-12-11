@@ -26,11 +26,11 @@ def keywordSpelling (language : Language) (id : String) : String :=
   | none, some base => "Non" ++ base
   | none, none => id
 
-/-- A name, quoted when bare spelling would lex as something else: a keyword, a number, or a word
-holding a character no name may. -/
+/-- A name, quoted when bare spelling would lex as something else: a keyword or a word holding a
+character no name may. A digit-initial name stays bare, a digit run included, which the grammar reads as
+a name where it expects one, since a quoted name may not begin with a digit (spec/12 §1). -/
 def printName (language : Language) (name : String) : String :=
-  let bare := !name.isEmpty && name.all isNameChar && !(name.front.isDigit) &&
-    (keywordId? language name).isNone
+  let bare := !name.isEmpty && name.all isNameChar && (keywordId? language name).isNone
   if bare then name else "'" ++ name ++ "'"
 
 def printPath (language : Language) (path : Path) : String :=

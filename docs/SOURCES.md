@@ -144,7 +144,7 @@ These links open the detailed source owners directly. Search their `src-` anchor
 - [Group-count topology and declared extent](sources/group-count-topology.md), including [reviewed inbound fixed-suffix coverage](sources/group-count-topology.md#src-group-fixed-suffix-coverage) and the [Enumeration literal gate](sources/group-count-topology.md#src-group-value-count-literal-domain).
 - [Group-operand inbound evidence](sources/inbound-group-operand-batches.md)
 - [Over-repetition](sources/over-repetition-probes.md)
-- [Path resolution and literal index-key fitting](sources/path-resolution-class-probes.md), including the [reviewed one-pass and custom-bound controls](sources/path-resolution-class-probes.md#src-index-key-literal-fitting).
+- [Path resolution and literal index-key fitting](sources/path-resolution-class-probes.md), including the [reviewed one-pass and custom-bound controls](sources/path-resolution-class-probes.md#src-index-key-literal-fitting) and a12-dmkits' inbound kernel 31.3.1 [named ancestor controls](sources/path-resolution-class-probes.md#src-named-ancestor-controls) at `9c7a4f39f0e495c0eddbf9f15289ce832ca39d42`.
 - [Static admission and classes](sources/static-admission-and-class-probes.md)
 - [Field-value read gates](sources/field-value-read-probes.md)
 - [Diagnostic vocabulary and sweeps](sources/diagnostic-class-vocabulary-and-sweeps.md)

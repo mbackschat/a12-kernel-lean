@@ -60,10 +60,17 @@ def valueReadClass? (model : FlatModel) (group bindingGroup : GroupPath) (refere
 
 /-- The class of the first step of a path left open that names nothing. Only a walked path checks its
 steps: one that is `$`-marked, opens with an up-run, or has read a starred step (spec/12 §3.1); a step
-is judged by its name alone, its star aside. -/
+is judged by its name alone, its star aside. A turning point naming another group than its run reaches
+answers first, the model root included; one on a run climbing past the model root is left to the run's
+own class. -/
 @[no_expose] def openPathClass? (model : FlatModel) (group : GroupPath) (path : Path) :
     Option KernelStaticDiagnostic :=
   if !(path.correlated || 0 < path.ups || path.segments.any (·.star)) then none else
+  let turningPointClass? := path.turningPoint.bind fun _ =>
+    match GroupPath.walkUp group path.ups with
+    | .ok base => if base.matchesTurningPoint path.turningPoint then none else some .invalidEntity
+    | .error _ => none
+  turningPointClass?.orElse fun _ =>
   (List.range path.segments.length).findSome? fun index =>
     let steps := path.segments.take (index + 1)
     let step : SurfaceFieldPath := {

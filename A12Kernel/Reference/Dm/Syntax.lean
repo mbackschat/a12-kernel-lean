@@ -226,11 +226,15 @@ that character when there is one. -/
       let charAt (offset : Nat) : Option Char := chars[offset]?
       if c == ';' && charAt (index + 1) == some ';' then
         emit .comment (takeWhile (fun c => c != '\r' && c != '\n') chars index)
-      else if c == '"' || c == '\'' then
+      else if c == '"' then
         let stop := takeWhile (· != c) chars (index + 1)
-        if stop < chars.size then
-          let body := slice chars (index + 1) stop
-          emit (if c == '"' then .string body else .name body true) (stop + 1)
+        if stop < chars.size then emit (.string (slice chars (index + 1) stop)) (stop + 1) else fail
+      -- A quoted name holds name characters only, its first no digit, so `'Depot.x'` fails at its
+      -- opening quote ([named ancestor controls](../../../docs/sources/path-resolution-class-probes.md#src-named-ancestor-controls)).
+      else if c == '\'' then
+        let stop := takeWhile isNameChar chars (index + 1)
+        if stop > index + 1 && !(chars[index + 1]!).isDigit && charAt stop == some '\'' then
+          emit (.name (slice chars (index + 1) stop) true) (stop + 1)
         else fail
       else if c.isDigit then
         let integer := takeWhile Char.isDigit chars index

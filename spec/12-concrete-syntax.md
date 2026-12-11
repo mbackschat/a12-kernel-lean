@@ -32,7 +32,7 @@ Any other casing is not that keyword: `fieldfilled`, `FIELDFILLED` and `aNd` are
 **Names.**
 
 - **A name is a run of name characters:** ASCII letters, ASCII digits, `_`, `:` and the German letters `ÄÖÜäöüß`. An unquoted name may begin with a digit, `_` or `:` and may consist of digits only. Hyphen, dot, slash and whitespace are not name characters. Field and group names are case-sensitive. Measured scope: custom-condition names ([§14](11-messages-and-custom.md#part-b--14-customcondition--the-escape-hatch)) and message parameters ([§13 A.3](11-messages-and-custom.md#a3-the-parameter-grammar)); that a condition's path segments share the alphabet is unmeasured.
-- **A name that collides with a keyword must be single-quoted** where it stands in a path: `Order/'Date'` names a field called `Date`. A quoted name begins with a non-digit name character and otherwise uses the same alphabet; it is lexed as one unit, so an illegal character inside it is a lexical defect, `MVK_LEXER_STANDARD_ERROR` (measured in message parameters, [§13 A.3](11-messages-and-custom.md#a3-the-parameter-grammar)).
+- **A name that collides with a keyword must be single-quoted** where it stands in a path: `Order/'Date'` names a field called `Date`. A quoted name begins with a non-digit name character and otherwise uses the same alphabet; it is lexed as one unit, so an illegal character inside it is a lexical defect, `MVK_LEXER_STANDARD_ERROR` (measured in message parameters, [§13 A.3](11-messages-and-custom.md#a3-the-parameter-grammar), and for a dotted quoted turning point `..'Depot.x'/Stock` in a condition, which fails at its opening quote, [named ancestor controls](../docs/sources/path-resolution-class-probes.md#src-named-ancestor-controls); a condition's other quoted forms, such as `'a b'` and `''`, are source-read).
 - **Where a position takes only some names, its own rule says so.** The suppress-warning preamble's name position is one: a digit-initial name there, `7_DAYS`, is refused `MVK_UNEXPECTED_TOKEN` (measured; concrete syntax §4).
 
 **Whitespace and comments.**
@@ -134,7 +134,8 @@ havingFilter     = "Having" , condition ;                            (* filters 
 path             = [ "$" ] , ( absolutePath | relativePath | namePath ) ;   (* choice; "$" correlates, only inside a Having filter *)
 absolutePath     = "/" , segment , { "/" , segment } ;
 relativePath     = upRun , [ "/" , segment , { "/" , segment } ] ;
-upRun            = ".." , { "/" , ".." } , [ name ] ;                 (* a name written directly after the last ".." is its turning point: ..Name/rest *)
+upRun            = ".." , { "/" , ".." } , [ turningPoint ] ;         (* written directly after the last "..": ..Name/rest *)
+turningPoint     = name , { "." , word } , [ "*" ] ;                 (* word: a quoted name or one starting with no digit; the first name is the label, checked as the step completes, §10 §2 *)
 namePath         = segment , { "/" , segment } ;                     (* from the rule's group; a single segment may be a short name, §10 §1 *)
 segment          = ( name | "'" , name , "'" ) , [ "*" | ".*" ] ;      (* ".*" is the H-model spelling, refused MVK_POINT_IN_A12_MODEL *)
 ```
