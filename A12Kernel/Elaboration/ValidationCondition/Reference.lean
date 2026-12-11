@@ -94,7 +94,7 @@ Structural references and keyed row parameters use the same admitted association
 /-- A single instance is named when its stored index equals the query key and is otherwise
 unresolved, the empty key included ([runtime open cells](../../../docs/sources/model-structure-and-declaration-probes.md#src-runtime-open-cells),
 `ixroot-match`, `ixroot-other`). -/
-private def MessageReferenceInputs.resolveSingleIndex (inputs : MessageReferenceInputs)
+@[no_expose] def MessageReferenceInputs.resolveSingleIndex (inputs : MessageReferenceInputs)
     (indexDeclaration : FlatFieldDecl) (key : CheckedSemanticIndexKey) (environment : Env) :
     Except ReferenceProjectionError (List Nat × Bool × List MessagePointer) := do
   let path ← (environment.pathForScope indexDeclaration.repeatableScope).mapError .binding

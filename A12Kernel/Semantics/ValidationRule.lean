@@ -146,19 +146,23 @@ repeatable level the entity's path carries, its own level included for a repeati
 structure RulePointer where
   entity : RuleErrorEntity
   coordinates : List MessageRepetitionCoordinate
+  /-- The root or fixed group whose one instance the error field's key selection failed to select, as
+  `MessagePointer.unresolvedInstance` names it for a reference. -/
+  unresolvedInstance : Option GroupPath := none
   deriving Repr, DecidableEq
 
 /-- A field pointer is the field-entity rule pointer, so every formal-message channel's field
 address is also a rule address. -/
 instance : Coe MessagePointer RulePointer where
-  coe pointer := { entity := .field pointer.field, coordinates := pointer.coordinates }
+  coe pointer := { entity := .field pointer.field, coordinates := pointer.coordinates
+                   unresolvedInstance := pointer.unresolvedInstance }
 
 namespace RulePointer
 
 /-- The field pointer of a field entity; a group entity has none. -/
 def field? (pointer : RulePointer) : Option MessagePointer :=
   match pointer.entity with
-  | .field field => some { field, coordinates := pointer.coordinates }
+  | .field field => some { field, coordinates := pointer.coordinates, unresolvedInstance := pointer.unresolvedInstance }
   | .group _ => none
 
 /-- Recover an exact document address for a field entity whose coordinates are all concrete. -/

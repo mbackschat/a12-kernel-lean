@@ -414,14 +414,21 @@ def reanchorSelectedError (rule : CheckedResolvedValidationRule model)
   let .fired message := outcome | return outcome
   if message.origin == .runtimeFailure then return outcome
   let some errorField := rule.errorField? | return outcome
-  let some (selection, group) := rule.condition.core.uniqueErrorSelection? errorField
+  let some selection := rule.condition.core.uniqueErrorSelection? errorField
       (rule.iterationScope.getD []) | return outcome
   let inputs ← inputs ()
-  let (_, coordinate, _) ← inputs.resolveIndex group selection.indexDeclaration
-    selection.key environment |>.mapError .messageReference
-  let position := selection.indexDeclaration.repeatableScope.length - 1
-  pure (.fired { message with errorAddress := { message.errorAddress with
-    coordinates := message.errorAddress.coordinates.set position coordinate } })
+  match selection.group with
+  | .repeatable group =>
+      let (_, coordinate, _) ← inputs.resolveIndex group selection.indexDeclaration
+        selection.key environment |>.mapError .messageReference
+      let position := selection.indexDeclaration.repeatableScope.length - 1
+      pure (.fired { message with errorAddress := { message.errorAddress with
+        coordinates := message.errorAddress.coordinates.set position coordinate } })
+  | .single path _ =>
+      let (_, named, _) ← inputs.resolveSingleIndex selection.indexDeclaration selection.key environment
+        |>.mapError .messageReference
+      if named then return outcome
+      pure (.fired { message with errorAddress := { message.errorAddress with unresolvedInstance := some path } })
 
 private def fullMessageReferenceInputs (input : FullValidationInput model) :
     Except OrdinaryRepeatableRuleEvaluationError MessageReferenceInputs :=

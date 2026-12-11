@@ -1,0 +1,754 @@
+{
+ "model": "PSelN.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "a-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "a",
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "a-x",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "a",
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N/X"
+    }
+   ]
+  },
+  {
+   "name": "a-k",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "a",
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "a-kx",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "a",
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N/K"
+    },
+    {
+     "path": "/P/N/X"
+    }
+   ]
+  },
+  {
+   "name": "a-kxc",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "a",
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/N/X",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a-g",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "a",
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "a-gc",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "a",
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "aE-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "a"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "aE-x",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "a"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N/X"
+    }
+   ]
+  },
+  {
+   "name": "aE-k",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "a"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "aE-kx",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "a"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N/K"
+    },
+    {
+     "path": "/P/N/X"
+    }
+   ]
+  },
+  {
+   "name": "aE-kxc",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "a"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/N/X",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "aE-g",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "a"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "aE-gc",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "a"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "b-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "b",
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "b-x",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "b",
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N/X"
+    }
+   ]
+  },
+  {
+   "name": "b-k",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "b",
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "b-kx",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "b",
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N/K"
+    },
+    {
+     "path": "/P/N/X"
+    }
+   ]
+  },
+  {
+   "name": "b-kxc",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "b",
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/N/X",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "b-g",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "b",
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "b-gc",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "K": "b",
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "e-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "e-x",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N/X"
+    }
+   ]
+  },
+  {
+   "name": "e-k",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "e-kx",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N/K"
+    },
+    {
+     "path": "/P/N/X"
+    }
+   ]
+  },
+  {
+   "name": "e-kxc",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/N/X",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "e-g",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "e-gc",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": {
+      "X": 3
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "none-v",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "none-x",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N/X"
+    }
+   ]
+  },
+  {
+   "name": "none-k",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "none-kx",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N/K"
+    },
+    {
+     "path": "/P/N/X"
+    }
+   ]
+  },
+  {
+   "name": "none-kxc",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/N/X",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "none-g",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "none-gc",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

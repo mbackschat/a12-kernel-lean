@@ -218,7 +218,7 @@ def renderFieldPointer (model : FlatModel) (pointer : MessagePointer) : String :
   renderPointer model pointer pointer.unresolvedInstance
 
 def observe (model : FlatModel) (message : FlatRuleMessage) : ObservedMessage :=
-  { code := message.errorCode, pointer := renderPointer model message.errorAddress
+  { code := message.errorCode, pointer := renderPointer model message.errorAddress message.errorAddress.unresolvedInstance
     messageType := match message.messageType with
       | .value => "VALUE_ERROR"
       | .omission => "OMISSION_ERROR"

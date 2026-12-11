@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-11-02"></a>
+### SPEC-2026-12-11-02 — On a no-match a keyed read of an error field in a fixed group or a non-repeatable root reports at that group's unresolved instance, measured on kernel 31.3.1
+
+- `status`: pending
+- `canonical`: [spec/08 §4.3](../spec/08-paths-and-references.md#43-selected-references-in-validation-messages), the single-instance bullet, and [spec/10 §5.5](../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row)'s scalar keyed read row.
+- `delta`: Extends the reanchoring account to a single instance: where every selection of the error field reads the field itself, a no-match writes `-5` at the fixed group or root and `[1]` at every other nonrepeatable level, as `/P[1]/N[-5]/X`, a match keeping the plain address, under full and partial validation; the keyed presence of the group holding the error field keeps the plain address. Adds to spec/10 that a keyed read in a rule declared in a fixed group of the nomination's chain, in the nominated group or a fixed sibling, reporting on a root field or a field only the keyed read names, decides under a partial call as a root rule's read does.
+- `basis`: Kernel 31.3.1 at a12-dmkits `e6e8b3cc`, the [keyed placements upward checkpoint](sources/fc10b-partial-probes.md#src-fc10b-keyed-placements-upward); the retained `NIn`, `NKey` and `KSel` full-validation pointers.
+- `acceptance`: a12-dmkits' interpreter agrees with the checkpoint's 325 rows, full and partial messages with their pointers, generated findings included.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: pending, to travel with FC10b `keyed placements`.
+
 <a id="spec-2026-12-11-01"></a>
 ### SPEC-2026-12-11-01 — A rule declared in the root reporting on a fixed nominated group may read a keyed field of it, fires once at the group in full validation and stays silent under a partial call, measured on kernel 31.3.1
 

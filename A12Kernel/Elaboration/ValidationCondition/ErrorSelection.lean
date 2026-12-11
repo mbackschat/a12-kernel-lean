@@ -15,6 +15,8 @@ structure SelectedErrorReference where
   group : SemanticIndexGroup
   indexDeclaration : FlatFieldDecl
   key : CheckedSemanticIndexKey
+  /-- Whether the selection reads the error field itself rather than a keyed extent holding it. -/
+  fieldRead : Bool
 
 namespace SelectedErrorReference
 
@@ -43,7 +45,8 @@ private def selectedErrorReference (field : FieldId)
     | .inl source => [source.targetDeclaration]
     | .inr source => source.declarations
   if declarations.any (·.id == field) then
-    [{ group := selection.group, indexDeclaration := selection.indexDeclaration, key := selection.key }]
+    [{ group := selection.group, indexDeclaration := selection.indexDeclaration, key := selection.key
+       fieldRead := source.isLeft }]
   else []
 
 private def shapeErrorSelections (field : FieldId) (shape : CheckedFieldEntityShape model) :
@@ -176,23 +179,35 @@ cannot introduce semantic-index operands; their marked ordinary reads own no sel
   | .leaf leaf => leafErrorSelections field leaf
   | .and left right | .or left right => errorSelections left field ++ errorSelections right field
 
+/-- The error field's selections when they all name one group by one key. -/
+private def soleSelection? (condition : ValidationCondition model) (field : FieldId) :
+    Option SelectedErrorReference := do
+  let selections := condition.errorSelections field
+  let first ← selections.head?
+  if selections.all first.sameKey then some first else none
+
 /-- The error field's selections when they all name one repeatable group by one key. -/
 private def soleErrorSelection? (condition : ValidationCondition model) (field : FieldId) :
     Option (SelectedErrorReference × RepeatableGroupDecl) := do
-  let selections := condition.errorSelections field
-  let first ← selections.head?
+  let first ← condition.soleSelection? field
   let .repeatable group := first.group | none
-  if selections.all first.sameKey then some (first, group) else none
+  some (first, group)
 
-/-- A unique authored selection reanchors only a repeatable level outside the rule's ordinary
-iteration, returned with the selection. A single instance has no level to reanchor, so its error
-address stays the rule's own
+/-- A unique authored selection reanchors the error address: a repeatable level outside the rule's
+ordinary iteration takes the selected row, and a root's or fixed group's one instance is named
+unresolved when the key selects nothing. A single instance reanchors only when every selection reads
+the error field itself: a keyed read of the field fires at the unresolved instance
+([keyed placements](../../../docs/sources/fc10b-partial-probes.md#src-fc10b-keyed-placements-upward), `PSelN`;
+[keyed loci](../../../docs/sources/fc3c-index-key-probes.md#src-fc3c-keyed-loci), `NIn`), while the
+keyed presence of the group holding it keeps the rule's own address
 ([single-instance key](../../../docs/sources/model-structure-and-declaration-probes.md#src-single-instance-key), rule `LG4`).
 The parallel evaluator owns its separate iteration domain and never calls this ordinary selector. -/
 @[no_expose] def uniqueErrorSelection? (condition : ValidationCondition model) (field : FieldId)
-    (iterated : List RepeatableLevel) : Option (SelectedErrorReference × RepeatableGroupDecl) := do
-  let (first, group) ← condition.soleErrorSelection? field
-  if iterated.contains group.level then none else some (first, group)
+    (iterated : List RepeatableLevel) : Option SelectedErrorReference := do
+  let first ← condition.soleSelection? field
+  match first.group with
+  | .repeatable group => if iterated.contains group.level then none else some first
+  | .single _ _ => if (condition.errorSelections field).all (·.fieldRead) then some first else none
 
 /-- Whether a leaf without any semantic-index selection iterates `level`. Its scope comes from
 unkeyed reads alone, so its derived iteration scope answers exactly, field-free reads such as a
