@@ -2,6 +2,19 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), those from 2026-11-21 through record `2026-11-29d` in [the November shard](inbound-generator-november.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-11b"></a>
+## Accepted the 2026-12-11 FC10b `keyed fixed rows` handback: fixed nominations with a repeatable ancestor and their keyed reads land `test-data-v77`
+
+- `source`: Peer handback `a12-dmkits-agent-20261211T010913Z-fc10b-keyed-fixed-rows-v77-handback`, with its evidence archive, SHA-256 `3cba18b60ef4b3d4a0f3b518474b2344a74dcca978dcd34b342a92b3c22bb0b8`, 355 of 355 members verified, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: the landing `e6e8b3cc00ecc56a593481f5e46aa71ced1d25c3`, one commit on from FC10b `keyed nominations`' `01a980ce`, its interpreter source unchanged from `2452b0a2`. The pin is a12-kernel-lean `6f511a2cdb1316c7af428fa37a8b0a95cb678313`; the archive's 35 issued proposal, contract, spec, Lean lock and capture files are this repository's bytes.
+- `gates`: as the handback reports them, not re-run here: Q1's 15 calls, `NSib` SAT under `x1k1n1`, `x2k2n2`, `xkn`, `x1f1` and `g` and `NPair` under `zkn` and `g`, the other eight `solverReportedUnsatWithinBounds`, each matching the [contract](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed-fixed-rows)'s answer, and Q2 under `g`, `NSib` and `NFixU` SAT and `NPair` bounded UNSAT, for which the request expected no answer. All nine witnesses replayed on the interpreter and both Kernel strategies; the interpreter's agreement with both captures' 200 rows carries from `test-data-v76` unchanged.
+  - Three mutants were killed and the 78 tests of the four named admission and encoding classes passed; the suite ran 3,621 tests with 3 skips and no failure.
+  - The 20 exclusion calls kept their `test-data-v76` bytes. Among them, `NSib` with a keyed read in a computation of `U` reaches search under the full call and refuses its partial call under `indexRoles`: the proposal had predicted a full refusal there, overlooking [FC1b keyed tables](../MODEL-ANALYSIS-CONTRACT.md#fc1b-keyed-tables)' admission of that computation, so the kept bytes, not the prediction, stand.
+- `decisive`: at the landing, with the measurement checkout re-pinned there, the [corpus screen](#src-fc10b-corpus-screen)'s 2,404 zero-budget `generate-test-data` calls under the same selections: 1,543 answer, up from 1,525, and none that answered refuses.
+  - All 47 changed calls are models `test-data-v76` refused at a fixed nomination's key with a repeatable ancestor, from the FC1b index-layout and keyed-table and the FC3, FC3c depth, fixed-siblings, keyed-beside, placement, second-nomination and spelling captures: 18 now answer, 22 reach a later rule refusal and seven a computation refusal, the computations reading the key directly, not by key. The other 2,357 keep their `test-data-v76` refusal and detail.
+  - The refusals left are `partialOutsideFragment` at a computation in 289, a rule in 226, a field in 152 and nothing in 2, `indexRoles` in 88, `nestedRepetition` in 65, `contentFreeRepeatableRoot` in 38 and `relativeRequiredness` in 1.
+- `waived`: none at issue; the suite's three skips stand as recorded.
+
 <a id="src-inbound-2026-12-11"></a>
 ## Accepted the 2026-12-10 FC10b `keyed nominations` handback: a non-repeatable root's own nomination and the full-admission repair land `test-data-v76`
 
