@@ -2,6 +2,20 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), those from 2026-11-21 through record `2026-11-29d` in [the November shard](inbound-generator-november.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-11e"></a>
+## Accepted the 2026-12-11 FC10b `computed scalar` handback: single-cell computations under a partial call land `test-data-v80`
+
+- `source`: Peer handback `a12-dmkits-agent-20261211T171530Z-fc10b-computed-scalar-v80-handback`, with its evidence archive, SHA-256 `e7a806b94a9dc9f459ca242792ddb36f890ba23a0b8c67436db9a2f8808ba029`, 548 of 548 members verified, its copies of the pinned contract, proposal, lock and captures byte-identical to the pin's, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: production and landing `647a90677f15a4e1cb8bf427bb5f31c30e106f13`, tree `ac43b86eb23b4e7eeba56f2a60f50e871b8a3570`, descending from FC10b `keyed temporal`'s `9c7a4f39`, the interpreter source unchanged from `2452b0a2`. The pin is a12-kernel-lean `df390a42167ae9245392b12d84b4c5797b431628`.
+- `gates`: as the handback reports them, not re-run here: Q2's 36 signed calls over `FDate`, `FAlt`, `FCommon` and `FRange` each matching the [contract](../MODEL-ANALYSIS-CONTRACT.md#fc10b-computed-scalar)'s answer under both acceptances, 18 witnesses replayed on the interpreter and both Kernel strategies, and the interpreter agreeing with the checkpoint's 306 rows with no correction.
+  - Four physical plants were killed over 48 comparisons; the suite ran 3,642 tests with 3 skips and one `TDateComp` full-call solver timeout, after which the unchanged class passed all 78 tests at the same revision and budgets, as the `test-data-v74` landing's recovery did.
+- `decisive`: at the landing, with the measurement checkout re-pinned there, the [corpus screen](#src-fc10b-corpus-screen)'s 2,404 zero-budget `generate-test-data` calls under the same selections: 1,690 answer, up from 1,576, and none that answered refuses.
+  - The 114 calls that now answer, over 99 base models, are exactly the proposal's prediction. Six `fc2b-base-year` calls move from a computation to an overlap rule's refusal, as predicted.
+  - `IndexedTime_DM` moves from `computation /Form/NumberOneAfterComp` to `computation /Form/NumberOneComp`, unpredicted: its `…AfterComp` computations are single-cell ones `admitted` describes and its keyed `Time` computations pass `test-data-v79`'s computation gate, so the call is unblocked and reaches the keyed `Time` computation's generated check, as `unblocked` states. Kept as a scratch copy's only computation, `NumberOneAfterComp` passes and the call refuses at the authored rule `RULE_NumberOne`. The other 2,283 calls keep their `test-data-v79` answer, or their refusal and detail.
+  - The checkpoint's 20 models answer both the full call and the partial call over every field.
+  - The refusals left are `partialOutsideFragment` at a rule in 231, a computation in 169 and a field in 141, `indexRoles` in 69, `nestedRepetition` in 65, `contentFreeRepeatableRoot` in 38 and `relativeRequiredness` in 1.
+- `waived`: none at issue; the suite's three skips stand as recorded.
+
 <a id="src-inbound-2026-12-11d"></a>
 ## Accepted the 2026-12-11 FC10b `keyed temporal` handback: temporal key fields and the temporal extractors under a partial call land `test-data-v79`
 
