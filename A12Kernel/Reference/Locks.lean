@@ -318,6 +318,7 @@ import A12Kernel.Reference.Dm.PartialKeyedRowLocks
 import A12Kernel.Reference.Dm.PartialKeyedNominationLocks
 import A12Kernel.Reference.Dm.PartialKeyedPlacementLocks
 import A12Kernel.Reference.Dm.PartialKeyedPlacementUpLocks
+import A12Kernel.Reference.Dm.PartialKeyedTemporalLocks
 import A12Kernel.Reference.Dm.PartialParallelControlLocks
 import A12Kernel.Reference.Dm.PartialSampleControlLocks
 import A12Kernel.Reference.Dm.PartialStructureControlLocks

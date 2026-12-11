@@ -1,0 +1,806 @@
+{
+ "model": "TK2.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "m-q",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00",
+     "Rows": [
+      {
+       "K": "02.01.2020",
+       "N": 3
+      }
+     ],
+     "Hours": [
+      {
+       "T": "10:00:00",
+       "N": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    }
+   ]
+  },
+  {
+   "name": "m-r",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00",
+     "Rows": [
+      {
+       "K": "02.01.2020",
+       "N": 3
+      }
+     ],
+     "Hours": [
+      {
+       "T": "10:00:00",
+       "N": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    },
+    {
+     "path": "/P/Rows/K"
+    },
+    {
+     "path": "/P/Rows/N"
+    }
+   ]
+  },
+  {
+   "name": "m-h",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00",
+     "Rows": [
+      {
+       "K": "02.01.2020",
+       "N": 3
+      }
+     ],
+     "Hours": [
+      {
+       "T": "10:00:00",
+       "N": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    },
+    {
+     "path": "/P/Hours/T"
+    },
+    {
+     "path": "/P/Hours/N"
+    }
+   ]
+  },
+  {
+   "name": "m-rh",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00",
+     "Rows": [
+      {
+       "K": "02.01.2020",
+       "N": 3
+      }
+     ],
+     "Hours": [
+      {
+       "T": "10:00:00",
+       "N": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    },
+    {
+     "path": "/P/Rows/K"
+    },
+    {
+     "path": "/P/Rows/N"
+    },
+    {
+     "path": "/P/Hours/T"
+    },
+    {
+     "path": "/P/Hours/N"
+    }
+   ]
+  },
+  {
+   "name": "m-r1h1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00",
+     "Rows": [
+      {
+       "K": "02.01.2020",
+       "N": 3
+      }
+     ],
+     "Hours": [
+      {
+       "T": "10:00:00",
+       "N": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/N",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Hours/T",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Hours/N",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "m-rg",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00",
+     "Rows": [
+      {
+       "K": "02.01.2020",
+       "N": 3
+      }
+     ],
+     "Hours": [
+      {
+       "T": "10:00:00",
+       "N": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    },
+    {
+     "path": "/P/Rows"
+    }
+   ]
+  },
+  {
+   "name": "m-hg",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00",
+     "Rows": [
+      {
+       "K": "02.01.2020",
+       "N": 3
+      }
+     ],
+     "Hours": [
+      {
+       "T": "10:00:00",
+       "N": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    },
+    {
+     "path": "/P/Hours"
+    }
+   ]
+  },
+  {
+   "name": "b-q",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00",
+     "Rows": [
+      {
+       "K": "03.01.2020",
+       "N": 3
+      }
+     ],
+     "Hours": [
+      {
+       "T": "11:00:00",
+       "N": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    }
+   ]
+  },
+  {
+   "name": "b-r",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00",
+     "Rows": [
+      {
+       "K": "03.01.2020",
+       "N": 3
+      }
+     ],
+     "Hours": [
+      {
+       "T": "11:00:00",
+       "N": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    },
+    {
+     "path": "/P/Rows/K"
+    },
+    {
+     "path": "/P/Rows/N"
+    }
+   ]
+  },
+  {
+   "name": "b-h",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00",
+     "Rows": [
+      {
+       "K": "03.01.2020",
+       "N": 3
+      }
+     ],
+     "Hours": [
+      {
+       "T": "11:00:00",
+       "N": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    },
+    {
+     "path": "/P/Hours/T"
+    },
+    {
+     "path": "/P/Hours/N"
+    }
+   ]
+  },
+  {
+   "name": "b-rh",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00",
+     "Rows": [
+      {
+       "K": "03.01.2020",
+       "N": 3
+      }
+     ],
+     "Hours": [
+      {
+       "T": "11:00:00",
+       "N": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    },
+    {
+     "path": "/P/Rows/K"
+    },
+    {
+     "path": "/P/Rows/N"
+    },
+    {
+     "path": "/P/Hours/T"
+    },
+    {
+     "path": "/P/Hours/N"
+    }
+   ]
+  },
+  {
+   "name": "b-r1h1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00",
+     "Rows": [
+      {
+       "K": "03.01.2020",
+       "N": 3
+      }
+     ],
+     "Hours": [
+      {
+       "T": "11:00:00",
+       "N": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/N",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Hours/T",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Hours/N",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "b-rg",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00",
+     "Rows": [
+      {
+       "K": "03.01.2020",
+       "N": 3
+      }
+     ],
+     "Hours": [
+      {
+       "T": "11:00:00",
+       "N": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    },
+    {
+     "path": "/P/Rows"
+    }
+   ]
+  },
+  {
+   "name": "b-hg",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00",
+     "Rows": [
+      {
+       "K": "03.01.2020",
+       "N": 3
+      }
+     ],
+     "Hours": [
+      {
+       "T": "11:00:00",
+       "N": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    },
+    {
+     "path": "/P/Hours"
+    }
+   ]
+  },
+  {
+   "name": "none-q",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    }
+   ]
+  },
+  {
+   "name": "none-r",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    },
+    {
+     "path": "/P/Rows/K"
+    },
+    {
+     "path": "/P/Rows/N"
+    }
+   ]
+  },
+  {
+   "name": "none-h",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    },
+    {
+     "path": "/P/Hours/T"
+    },
+    {
+     "path": "/P/Hours/N"
+    }
+   ]
+  },
+  {
+   "name": "none-rh",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    },
+    {
+     "path": "/P/Rows/K"
+    },
+    {
+     "path": "/P/Rows/N"
+    },
+    {
+     "path": "/P/Hours/T"
+    },
+    {
+     "path": "/P/Hours/N"
+    }
+   ]
+  },
+  {
+   "name": "none-r1h1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/N",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Hours/T",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Hours/N",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "none-rg",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    },
+    {
+     "path": "/P/Rows"
+    }
+   ]
+  },
+  {
+   "name": "none-hg",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "QS": "2020-01-02T10:00:00",
+     "QC": "10:00:00"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/QS"
+    },
+    {
+     "path": "/P/QC"
+    },
+    {
+     "path": "/P/Hours"
+    }
+   ]
+  }
+ ]
+}

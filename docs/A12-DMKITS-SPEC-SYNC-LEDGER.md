@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-11-03"></a>
+### SPEC-2026-12-11-03 — Under a partial call a temporal key decides as a String key does, and the temporal extractors decide where their keyed read does, measured on kernel 31.3.1
+
+- `status`: pending
+- `canonical`: [spec/10 §5.5](../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row)'s scalar keyed read row.
+- `delta`: Adds that under a partial call a root key field of another temporal format or kind than the index decides as a String key does, a key whose text no index cell can store reading as a miss on every document, that two temporal nominations side by side decide each at its own segment, and that `DateFromDateTime` of a keyed DateTime and `StartOfDateRange` of a keyed Date Range decide on a match where the keyed read does.
+- `basis`: Kernel 31.3.1 at a12-dmkits `c652eeaf`, the [keyed temporal checkpoint](sources/fc10b-partial-probes.md#src-fc10b-keyed-temporal).
+- `acceptance`: a12-dmkits' interpreter agrees with the checkpoint's 481 rows, full and partial messages with their pointers, generated findings included.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-11-02"></a>
 ### SPEC-2026-12-11-02 — On a no-match a keyed read of an error field in a fixed group or a non-repeatable root reports at that group's unresolved instance, measured on kernel 31.3.1
 
