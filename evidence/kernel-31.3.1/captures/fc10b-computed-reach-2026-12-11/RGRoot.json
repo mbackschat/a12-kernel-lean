@@ -1,0 +1,247 @@
+{
+ "header": {
+  "id": "RGRoot_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "RGRoot_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/E",
+        "name": "E",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/E2",
+        "name": "E2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/E3",
+        "name": "E3",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/E4",
+        "name": "E4",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/cE",
+        "name": "cE",
+        "Computation": {
+         "computedFieldRelPath": "../E",
+         "roundingMode": "Exact",
+         "computationAlternatives": [
+          {
+           "operation": "1",
+           "precondition": "GroupFilled(/Q)"
+          },
+          {
+           "operation": "2",
+           "precondition": "[Z] >= 0"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "cE"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/cE2",
+        "name": "cE2",
+        "Computation": {
+         "computedFieldRelPath": "../E2",
+         "roundingMode": "Exact",
+         "computationAlternatives": [
+          {
+           "operation": "1",
+           "precondition": "[/Q/Y] >= 1"
+          },
+          {
+           "operation": "2",
+           "precondition": "[Z] >= 0"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "cE2"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/cE3",
+        "name": "cE3",
+        "Computation": {
+         "computedFieldRelPath": "../E3",
+         "roundingMode": "Exact",
+         "computationAlternatives": [
+          {
+           "operation": "1",
+           "precondition": "GroupFilled(/Q/S)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "cE3"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/cE4",
+        "name": "cE4",
+        "Computation": {
+         "computedFieldRelPath": "../E4",
+         "roundingMode": "Exact",
+         "computationAlternatives": [
+          {
+           "operation": "[/Q/S/W] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "cE4"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "type": "Group",
+     "id": "/Q",
+     "name": "Q",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Q/Y",
+        "name": "Y",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Q/S",
+        "name": "S",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Q/S/W",
+           "name": "W",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

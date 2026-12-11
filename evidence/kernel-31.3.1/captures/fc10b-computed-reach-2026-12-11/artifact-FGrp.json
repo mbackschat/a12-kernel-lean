@@ -1,0 +1,1893 @@
+{
+  "schemaVersion" : 2,
+  "producer" : {
+    "dmtoolVersion" : "0.16.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "647a90677f15a4e1cb8bf427bb5f31c30e106f13",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "FGrp.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "match-e3",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "match-e3s",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "match-e3w",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "match-w",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "match-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "match-both",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "fE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "fE3",
+              "referenced" : [
+                "P/E3"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "miss-e3",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE3",
+              "referenced" : [
+                "P/E3",
+                "Q/S/W"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/S",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE3",
+              "referenced" : [
+                "P/E3",
+                "Q/S/W"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/S",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "miss-e3s",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE3",
+              "referenced" : [
+                "P/E3",
+                "Q/S/W"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/S",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE3",
+              "referenced" : [
+                "P/E3",
+                "Q/S/W"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/S",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE3",
+              "referenced" : [
+                "P/E3",
+                "Q/S/W"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/S",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE3",
+              "referenced" : [
+                "P/E3",
+                "Q/S/W"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/S",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "miss-e3w",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE3",
+              "referenced" : [
+                "P/E3",
+                "Q/S/W"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/S",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE3",
+              "referenced" : [
+                "P/E3",
+                "Q/S/W"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/S",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE3",
+              "referenced" : [
+                "P/E3",
+                "Q/S/W"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/S",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE3",
+              "referenced" : [
+                "P/E3",
+                "Q/S/W"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/S",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "miss-w",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE3",
+              "referenced" : [
+                "P/E3",
+                "Q/S/W"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/S",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE3",
+              "referenced" : [
+                "P/E3",
+                "Q/S/W"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/S",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "miss-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE3",
+              "referenced" : [
+                "P/E3",
+                "Q/S/W"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/S",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE3",
+              "referenced" : [
+                "P/E3",
+                "Q/S/W"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/S",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "miss-both",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE3",
+              "referenced" : [
+                "P/E3",
+                "Q/S/W"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/S",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE3",
+              "referenced" : [
+                "P/E3",
+                "Q/S/W"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/S",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE3",
+              "referenced" : [
+                "P/E3",
+                "Q/S/W"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/S",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cE3",
+              "field" : "P/E3",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE3",
+              "referenced" : [
+                "P/E3",
+                "Q/S/W"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/E3",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "Q/S",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "qEmpty-e3",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "Q/S/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/S/W"
+              ],
+              "fillToFix" : [
+                "Q/S/W"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "Q/S/W",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "Q/S/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/S/W"
+              ],
+              "fillToFix" : [
+                "Q/S/W"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "Q/S/W",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "qEmpty-e3s",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "Q/S/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/S/W"
+              ],
+              "fillToFix" : [
+                "Q/S/W"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "Q/S/W",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "Q/S/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/S/W"
+              ],
+              "fillToFix" : [
+                "Q/S/W"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "Q/S/W",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "Q/S/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/S/W"
+              ],
+              "fillToFix" : [
+                "Q/S/W"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "Q/S/W",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "Q/S/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/S/W"
+              ],
+              "fillToFix" : [
+                "Q/S/W"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "Q/S/W",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "qEmpty-e3w",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "Q/S/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/S/W"
+              ],
+              "fillToFix" : [
+                "Q/S/W"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "Q/S/W",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "Q/S/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/S/W"
+              ],
+              "fillToFix" : [
+                "Q/S/W"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "Q/S/W",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "Q/S/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/S/W"
+              ],
+              "fillToFix" : [
+                "Q/S/W"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "Q/S/W",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "Q/S/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/S/W"
+              ],
+              "fillToFix" : [
+                "Q/S/W"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "Q/S/W",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "qEmpty-w",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "Q/S/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/S/W"
+              ],
+              "fillToFix" : [
+                "Q/S/W"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "Q/S/W",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "Q/S/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/S/W"
+              ],
+              "fillToFix" : [
+                "Q/S/W"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "Q/S/W",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "Q/S/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/S/W"
+              ],
+              "fillToFix" : [
+                "Q/S/W"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "Q/S/W",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "Q/S/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/S/W"
+              ],
+              "fillToFix" : [
+                "Q/S/W"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "Q/S/W",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "qEmpty-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "Q/S/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/S/W"
+              ],
+              "fillToFix" : [
+                "Q/S/W"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "Q/S/W",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "Q/S/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/S/W"
+              ],
+              "fillToFix" : [
+                "Q/S/W"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "Q/S/W",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "qEmpty-both",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "Q/S/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/S/W"
+              ],
+              "fillToFix" : [
+                "Q/S/W"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "Q/S/W",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "Q/S/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/S/W"
+              ],
+              "fillToFix" : [
+                "Q/S/W"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "Q/S/W",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "Q/S/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/S/W"
+              ],
+              "fillToFix" : [
+                "Q/S/W"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "Q/S/W",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "Q/S/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/S/W"
+              ],
+              "fillToFix" : [
+                "Q/S/W"
+              ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "Q/S/W",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+ "header": {
+  "id": "RTwiceRev_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "RTwiceRev_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Y",
+        "name": "Y",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/YPlain",
+        "name": "YPlain",
+        "Computation": {
+         "computedFieldRelPath": "../Y",
+         "roundingMode": "Exact",
+         "computationAlternatives": [
+          {
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "YPlain"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/YGuarded",
+        "name": "YGuarded",
+        "Computation": {
+         "computedFieldRelPath": "../Y",
+         "roundingMode": "Exact",
+         "computationAlternatives": [
+          {
+           "operation": "3",
+           "precondition": "[A] > 0"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "YGuarded"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

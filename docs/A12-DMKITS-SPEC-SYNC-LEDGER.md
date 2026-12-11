@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-11-06"></a>
+### SPEC-2026-12-11-06 — Under a partial call a computation writing below fixed groups or reading group presence or another root is decided as its generated rule, and two computations of one target keep a generated rule each, measured on kernel 31.3.1
+
+- `status`: pending
+- `canonical`: [spec/09 §1](../spec/09-computations.md#1-the-ground-rules)'s generated-rule clause and [§5.3](../spec/09-computations.md#53-selection-across-alternatives-and-declarations)'s table clause.
+- `delta`: Widens the measured partial account of a computation's generated rule to Number targets one and two fixed levels below the root and in a fixed group of a row, `GroupFilled` of a fixed group, of the own root, of a second root and of its fixed group, and a second root's fields; adds that two computations writing one target keep one generated rule each under their own code, in either declaration order, while the computed value still follows the first-selected table.
+- `basis`: Kernel 31.3.1 at a12-dmkits `647a90677f15a4e1cb8bf427bb5f31c30e106f13`, the [computed reach checkpoint](sources/fc10b-partial-probes.md#src-fc10b-computed-reach).
+- `acceptance`: a12-dmkits' interpreter agrees with the checkpoint's 295 rows, full and partial messages with their pointers, generated findings included.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-11-05"></a>
 ### SPEC-2026-12-11-05 — A `SumOfProducts` key on one side draws `MVK_INVALID_PARAMS_FOR_OP` only on a root group's index, and an unbound indexed level draws the index class, measured on kernel 31.3.1
 

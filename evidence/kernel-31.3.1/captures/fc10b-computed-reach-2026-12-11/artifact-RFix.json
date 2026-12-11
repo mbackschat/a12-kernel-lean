@@ -1,0 +1,3183 @@
+{
+  "schemaVersion" : 2,
+  "producer" : {
+    "dmtoolVersion" : "0.16.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "647a90677f15a4e1cb8bf427bb5f31c30e106f13",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "RFix.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "ok-a",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "ok-c",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "ok-ca",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "ok-d",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "ok-da",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "ok-e",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "ok-ea",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "ok-na",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "ok-fa",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "ok-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badC-a",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badC-c",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badC-ca",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "badC-d",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badC-da",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badC-e",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badC-ea",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badC-na",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "badC-fa",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badC-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cC",
+              "field" : "P/N/C",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cC",
+              "referenced" : [
+                "P/A",
+                "P/N/C"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/C",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "badD-a",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badD-c",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badD-ca",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badD-d",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badD-da",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "badD-e",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badD-ea",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badD-na",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "badD-fa",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badD-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cD",
+              "field" : "P/N/D",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cD",
+              "referenced" : [
+                "P/A",
+                "P/N/D"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/N/D",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "badE-a",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badE-c",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badE-ca",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badE-d",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badE-da",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badE-e",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badE-ea",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "badE-na",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "badE-fa",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "badE-root",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cE",
+              "field" : "P/F/M/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "cE",
+              "referenced" : [
+                "P/A",
+                "P/F/M/E"
+              ],
+              "fillToFix" : [ ],
+              "possiblyCausing" : [
+                [
+                  {
+                    "path" : "P/A",
+                    "repetitionIndexes" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path" : "P/F/M/E",
+                    "repetitionIndexes" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

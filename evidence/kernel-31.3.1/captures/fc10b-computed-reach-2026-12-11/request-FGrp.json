@@ -1,0 +1,344 @@
+{
+ "model": "FGrp.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "match-e3",
+   "documentInline": {
+    "P": {
+     "E3": 1
+    },
+    "Q": {
+     "Y": 1,
+     "S": {
+      "W": 1
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/E3"
+    }
+   ]
+  },
+  {
+   "name": "match-e3s",
+   "documentInline": {
+    "P": {
+     "E3": 1
+    },
+    "Q": {
+     "Y": 1,
+     "S": {
+      "W": 1
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/E3"
+    },
+    {
+     "path": "/Q/S"
+    }
+   ]
+  },
+  {
+   "name": "match-e3w",
+   "documentInline": {
+    "P": {
+     "E3": 1
+    },
+    "Q": {
+     "Y": 1,
+     "S": {
+      "W": 1
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/E3"
+    },
+    {
+     "path": "/Q/S/W"
+    }
+   ]
+  },
+  {
+   "name": "match-w",
+   "documentInline": {
+    "P": {
+     "E3": 1
+    },
+    "Q": {
+     "Y": 1,
+     "S": {
+      "W": 1
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Q/S/W"
+    }
+   ]
+  },
+  {
+   "name": "match-root",
+   "documentInline": {
+    "P": {
+     "E3": 1
+    },
+    "Q": {
+     "Y": 1,
+     "S": {
+      "W": 1
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "match-both",
+   "documentInline": {
+    "P": {
+     "E3": 1
+    },
+    "Q": {
+     "Y": 1,
+     "S": {
+      "W": 1
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    },
+    {
+     "path": "/Q"
+    }
+   ]
+  },
+  {
+   "name": "miss-e3",
+   "documentInline": {
+    "P": {
+     "E3": 5
+    },
+    "Q": {
+     "Y": 1,
+     "S": {
+      "W": 1
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/E3"
+    }
+   ]
+  },
+  {
+   "name": "miss-e3s",
+   "documentInline": {
+    "P": {
+     "E3": 5
+    },
+    "Q": {
+     "Y": 1,
+     "S": {
+      "W": 1
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/E3"
+    },
+    {
+     "path": "/Q/S"
+    }
+   ]
+  },
+  {
+   "name": "miss-e3w",
+   "documentInline": {
+    "P": {
+     "E3": 5
+    },
+    "Q": {
+     "Y": 1,
+     "S": {
+      "W": 1
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/E3"
+    },
+    {
+     "path": "/Q/S/W"
+    }
+   ]
+  },
+  {
+   "name": "miss-w",
+   "documentInline": {
+    "P": {
+     "E3": 5
+    },
+    "Q": {
+     "Y": 1,
+     "S": {
+      "W": 1
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Q/S/W"
+    }
+   ]
+  },
+  {
+   "name": "miss-root",
+   "documentInline": {
+    "P": {
+     "E3": 5
+    },
+    "Q": {
+     "Y": 1,
+     "S": {
+      "W": 1
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "miss-both",
+   "documentInline": {
+    "P": {
+     "E3": 5
+    },
+    "Q": {
+     "Y": 1,
+     "S": {
+      "W": 1
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    },
+    {
+     "path": "/Q"
+    }
+   ]
+  },
+  {
+   "name": "qEmpty-e3",
+   "documentInline": {
+    "P": {
+     "E3": 5
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/E3"
+    }
+   ]
+  },
+  {
+   "name": "qEmpty-e3s",
+   "documentInline": {
+    "P": {
+     "E3": 5
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/E3"
+    },
+    {
+     "path": "/Q/S"
+    }
+   ]
+  },
+  {
+   "name": "qEmpty-e3w",
+   "documentInline": {
+    "P": {
+     "E3": 5
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/E3"
+    },
+    {
+     "path": "/Q/S/W"
+    }
+   ]
+  },
+  {
+   "name": "qEmpty-w",
+   "documentInline": {
+    "P": {
+     "E3": 5
+    }
+   },
+   "relevant": [
+    {
+     "path": "/Q/S/W"
+    }
+   ]
+  },
+  {
+   "name": "qEmpty-root",
+   "documentInline": {
+    "P": {
+     "E3": 5
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "qEmpty-both",
+   "documentInline": {
+    "P": {
+     "E3": 5
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    },
+    {
+     "path": "/Q"
+    }
+   ]
+  }
+ ]
+}

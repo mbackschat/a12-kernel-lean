@@ -1,0 +1,216 @@
+{
+ "header": {
+  "id": "FFix_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "FFix_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         },
+         "requirednessConfig": {
+          "mode": "absoluteOrRelativeToNextRepAncestor"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/N",
+        "name": "N",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/N/C",
+           "name": "C",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            },
+            "requirednessConfig": {
+             "mode": "absoluteOrRelativeToNextRepAncestor"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/N/D",
+           "name": "D",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            },
+            "requirednessConfig": {
+             "mode": "absoluteOrRelativeToNextRepAncestor"
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/P/N/cD",
+           "name": "cD",
+           "Computation": {
+            "computedFieldRelPath": "../D",
+            "roundingMode": "Exact",
+            "computationAlternatives": [
+             {
+              "operation": "[/P/A] + 2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "cD"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/F",
+        "name": "F",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Group",
+           "id": "/P/F/M",
+           "name": "M",
+           "Group": {
+            "repeatability": 1,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/F/M/E",
+              "name": "E",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0
+                }
+               },
+               "requirednessConfig": {
+                "mode": "absoluteOrRelativeToNextRepAncestor"
+               }
+              }
+             },
+             {
+              "type": "Computation",
+              "id": "/P/F/M/cE",
+              "name": "cE",
+              "Computation": {
+               "computedFieldRelPath": "../E",
+               "roundingMode": "Exact",
+               "computationAlternatives": [
+                {
+                 "operation": "[/P/A] + 3"
+                }
+               ],
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "cE"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/cC",
+        "name": "cC",
+        "Computation": {
+         "computedFieldRelPath": "../N/C",
+         "roundingMode": "Exact",
+         "computationAlternatives": [
+          {
+           "operation": "[A] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "cC"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/fC",
+        "name": "fC",
+        "Rule": {
+         "errorEntityRelPath": "../N/C",
+         "errorCode": "fC",
+         "errorCondition": "FieldFilled(N/C) And [N/C] == [A] + 1",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "fC"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

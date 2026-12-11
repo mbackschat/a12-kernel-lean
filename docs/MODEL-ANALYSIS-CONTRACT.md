@@ -2181,6 +2181,29 @@ Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1
 - `constraints`: as FC10b `kinds`'.
 - `controls`: the 20 models, locked by [`PartialComputedScalarLocks`](../A12Kernel/Reference/Dm/PartialComputedScalarLocks.lean), which judges every row's partial messages, pointers included, and generated findings through the prepared partial call.
 
+<a id="fc10b-computed-reach"></a>
+## FC10b partial calls over computations writing below fixed groups and reading group presence and other roots: `test-data-v81`
+
+- `profile`: `test-data-v81` is `test-data-v80`, [FC10b partial calls over single-cell computations of every scalar target kind](#fc10b-computed-scalar)' profile, with a partial call of Q1 or Q2 that `test-data-v80` refuses admitting the computations `admitted` describes, in a model whose full call `test-data-v80` admits; a call `test-data-v80` answers keeps its bytes, apart from an interpreter correction the request lists. Should another request take `test-data-v81` first, this profile takes the next free number and builds on that request's profile, and every `test-data-v80` here, the comparison base in the proposal's `unchanged` included, then reads the profile this one builds on.
+  - `unblocked`: a partial call `test-data-v80` refuses over a model `admitted` describes answers as `test-data-v80`'s admission check gives when run in its existing order with the model's admitted computations no longer refused: an answer, or the first refusal later in that order, feature and detail included.
+  - `kept`: every call `test-data-v80` answers, every call over a model `admitted` does not describe, Q3, and Q1's and Q2's full calls keep their `test-data-v80` bytes as the request's `changed` and `unchanged` allow.
+- `admitted`: a model, decided from the model alone, whose every computation is one `test-data-v80`'s partial profile admits or one that [`test-data-v80`'s `admitted`](#fc10b-computed-scalar) describes once these three widenings apply:
+  - `targets`: the target may also lie in a group reached from the non-repeatable root `P` through fixed groups only, or from a row of `R` through fixed groups only, wherever the full call admits the computation's declaration;
+  - `roots`: `cells` also admits fields of every other non-repeatable root and of groups reached from one through fixed groups only, each by a single-cell read;
+  - `groups`: `GroupFilled` and `GroupNotFilled` of a non-repeatable root, the computation's own included, or of a group reached from one through fixed groups only, in a precondition or an operation.
+
+  A model holding another computation that `test-data-v80`'s partial profile refuses, or holding nested repetition, is outside `admitted`; a later batch may join it.
+- `reading`: each computation's generated rule answers the call as `test-data-v80`'s `reading` states, its target gating it and every cell and group it reads read as [spec/10 §5.3](../spec/10-validation-and-polarity.md#53-reading-a-cell-under-a-relevant-set) and [§5.6](../spec/10-validation-and-polarity.md#56-group-presence-and-group-counts) state:
+  - `targets`: a target below fixed groups is covered by its own path or by any group above it, and decides only beside every cell the holding alternatives read (`RFix` `badC-ca`, `badC-na`, `badE-fa`, silent under `badC-c` and `badC-fa`); in a row it is decided per row (`RRowFix` `bad1-c1a1`, `bad1-h1a1`, silent under `bad1-c1a2`);
+  - `groups`: `GroupFilled` is decided true once one covered field of the group is filled, the computation's own root included (`RGRoot` `eBad-ey`, `RGOwn` `t2Bad-t2`), and is not decided while none of its fields is covered, whatever the document holds (`RGRoot` `e3Bad-e3`, silent where `e3Bad-e3w` fires); a computation none of whose alternatives holds checks nothing (`RGOwn` `xOff`);
+  - `roots`: another root's field and group are read as the computation's own root's are (`RGRoot` `e2Bad-e2y`, `e4Bad-e4w`), and a fallback alternative fires on its own cells whatever the first one reads (`RGRoot` `ok-ez`);
+  - `twice`: two computations writing one target, which `test-data-v80` already admits, keep one generated rule each, reporting under its own code, in either declaration order, so the unguarded one fires on the value the guarded one computes (`RTwice` and `RTwiceRev` `on-y`).
+- `measured`: the [computed reach checkpoint](sources/fc10b-partial-probes.md#src-fc10b-computed-reach)'s nine models, computations in a non-repeatable root `P`, a second root `Q` and a repeatable group of capacity two below `P`, three of them forcing controls. `GroupNotFilled`, a target more than two fixed levels down, another root's group more than one fixed level down and a group predicate in a row target's computation are assumed alike, **unverified**.
+- `refused`: every model `admitted` does not describe, keeping its `test-data-v80` bytes as `kept` states, among them a computation whose target is a Time, DateTime, Boolean or Confirm field or lies below a second repeatable level, one reading a repeatable root or a repeatable group other than its target's own row, one holding a group-list quantifier, a star, a count or an aggregate, one holding an operation `test-data-v80`'s `operations` names as not among them, and every computation of a model holding nested repetition.
+- `wire` and `world`: as FC10b `computed scalar`'s.
+- `constraints`: as FC10b `kinds`'.
+- `controls`: the nine models, locked by [`PartialComputedReachLocks`](../A12Kernel/Reference/Dm/PartialComputedReachLocks.lean), which judges every row's partial messages, pointers included, and generated findings through the prepared partial call.
+
 <a id="fc11-fillability-entities"></a>
 ## FC11 fillability entities: `test-data-v11`
 

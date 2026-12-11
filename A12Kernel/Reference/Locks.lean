@@ -321,6 +321,7 @@ import A12Kernel.Reference.Dm.PartialKeyedPlacementLocks
 import A12Kernel.Reference.Dm.PartialKeyedPlacementUpLocks
 import A12Kernel.Reference.Dm.PartialKeyedTemporalLocks
 import A12Kernel.Reference.Dm.PartialComputedScalarLocks
+import A12Kernel.Reference.Dm.PartialComputedReachLocks
 import A12Kernel.Reference.Dm.PartialParallelControlLocks
 import A12Kernel.Reference.Dm.PartialSampleControlLocks
 import A12Kernel.Reference.Dm.PartialStructureControlLocks
