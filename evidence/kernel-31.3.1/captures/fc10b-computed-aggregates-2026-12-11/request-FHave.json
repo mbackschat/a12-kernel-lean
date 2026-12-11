@@ -1,0 +1,1517 @@
+{
+ "model": "FHave.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "neg-t",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "neg-tr",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "neg-ta",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/A"
+    }
+   ]
+  },
+  {
+   "name": "neg-tab",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/A"
+    },
+    {
+     "path": "/P/R/B"
+    }
+   ]
+  },
+  {
+   "name": "neg-t1",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "neg-t12",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R",
+     "reps": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "neg-ta12",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/A",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/A",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/B",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/B",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "neg-r",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "neg-root",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "pos-t",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": 5
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "pos-tr",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": 5
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "pos-ta",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": 5
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/A"
+    }
+   ]
+  },
+  {
+   "name": "pos-tab",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": 5
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/A"
+    },
+    {
+     "path": "/P/R/B"
+    }
+   ]
+  },
+  {
+   "name": "pos-t1",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": 5
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pos-t12",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": 5
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R",
+     "reps": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pos-ta12",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": 5
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/A",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/A",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/B",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/B",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pos-r",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": 5
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "pos-root",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": 5
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "one-t",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "one-tr",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "one-ta",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/A"
+    }
+   ]
+  },
+  {
+   "name": "one-tab",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/A"
+    },
+    {
+     "path": "/P/R/B"
+    }
+   ]
+  },
+  {
+   "name": "one-t1",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "one-t12",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R",
+     "reps": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "one-ta12",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/A",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/A",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/B",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/B",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "one-r",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "one-root",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "tE-t",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "tE-tr",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "tE-ta",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/A"
+    }
+   ]
+  },
+  {
+   "name": "tE-tab",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/A"
+    },
+    {
+     "path": "/P/R/B"
+    }
+   ]
+  },
+  {
+   "name": "tE-t1",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tE-t12",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R",
+     "reps": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tE-ta12",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/A",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/A",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/B",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/B",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tE-r",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "tE-root",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": 2,
+       "B": 3
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "none0-t",
+   "documentInline": {
+    "P": {
+     "R": [],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "none0-tr",
+   "documentInline": {
+    "P": {
+     "R": [],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "none0-ta",
+   "documentInline": {
+    "P": {
+     "R": [],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/A"
+    }
+   ]
+  },
+  {
+   "name": "none0-tab",
+   "documentInline": {
+    "P": {
+     "R": [],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/A"
+    },
+    {
+     "path": "/P/R/B"
+    }
+   ]
+  },
+  {
+   "name": "none0-t1",
+   "documentInline": {
+    "P": {
+     "R": [],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "none0-t12",
+   "documentInline": {
+    "P": {
+     "R": [],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R",
+     "reps": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "none0-ta12",
+   "documentInline": {
+    "P": {
+     "R": [],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/A",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/A",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/B",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/B",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "none0-r",
+   "documentInline": {
+    "P": {
+     "R": [],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "none0-root",
+   "documentInline": {
+    "P": {
+     "R": [],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "aNeg-t",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": -2,
+       "B": 7
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "aNeg-tr",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": -2,
+       "B": 7
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "aNeg-ta",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": -2,
+       "B": 7
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/A"
+    }
+   ]
+  },
+  {
+   "name": "aNeg-tab",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": -2,
+       "B": 7
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/A"
+    },
+    {
+     "path": "/P/R/B"
+    }
+   ]
+  },
+  {
+   "name": "aNeg-t1",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": -2,
+       "B": 7
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R",
+     "reps": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "aNeg-t12",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": -2,
+       "B": 7
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R",
+     "reps": [
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R",
+     "reps": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "aNeg-ta12",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": -2,
+       "B": 7
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/A",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/A",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/B",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/B",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "aNeg-r",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": -2,
+       "B": 7
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "aNeg-root",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "A": -2,
+       "B": 7
+      },
+      {
+       "A": 5,
+       "B": 7
+      }
+     ],
+     "T": -1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ]
+}

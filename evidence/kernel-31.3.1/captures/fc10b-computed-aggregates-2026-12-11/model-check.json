@@ -1,0 +1,86 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "647a90677f15a4e1cb8bf427bb5f31c30e106f13",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.16.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "ACount.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "AFirst.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "AGroups.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "AHave.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "APre.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "AProd.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "ATerms.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "ATermsH.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FCount.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FFirst.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FHave.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "FProd.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  }
+ ]
+}

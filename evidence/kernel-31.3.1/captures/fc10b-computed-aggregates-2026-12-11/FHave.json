@@ -1,0 +1,170 @@
+{
+ "header": {
+  "id": "FHave_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "FHave_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/T",
+        "name": "T",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         },
+         "requirednessConfig": {
+          "mode": "absoluteOrRelativeToNextRepAncestor"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/R/A",
+           "name": "A",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            },
+            "requirednessConfig": {
+             "mode": "absoluteOrRelativeToNextRepAncestor"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/B",
+           "name": "B",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            },
+            "requirednessConfig": {
+             "mode": "absoluteOrRelativeToNextRepAncestor"
+            }
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/R/NegA",
+           "name": "NegA",
+           "Rule": {
+            "errorEntityRelPath": "../A",
+            "errorCode": "NegA",
+            "errorCondition": "FieldFilled(A) And [A] < 0",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NegA"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/cT",
+        "name": "cT",
+        "Computation": {
+         "computedFieldRelPath": "../T",
+         "roundingMode": "Exact",
+         "computationAlternatives": [
+          {
+           "operation": "Sum(R*/A Having [R/B] > 5)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "cT"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/Forbid",
+        "name": "Forbid",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "Forbid",
+         "errorCondition": "FieldFilled(T) And [T] >= 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Forbid"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

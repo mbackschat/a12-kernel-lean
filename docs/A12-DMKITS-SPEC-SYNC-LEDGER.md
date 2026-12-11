@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-11-07"></a>
+### SPEC-2026-12-11-07 — Under a partial call a computation aggregating a repeatable group reads each extent as an authored rule does, and a filtered operand skips its generated rule, measured on kernel 31.3.1
+
+- `status`: pending
+- `canonical`: [spec/09 §1](../spec/09-computations.md#1-the-ground-rules)'s generated-rule clause.
+- `delta`: Widens the measured partial account of a computation's generated rule to Number targets in the root aggregating a repeatable group directly below it by `SumOfProducts`, `NumberOfFilledFields`, `NumberOfFilledGroups`, `FirstFilledValue` and `SumOfTerms`, each under the operator's own extent predicate; states that a computation whose operand holds `Having` generates a filtered rule, skipped under every partial call while full validation checks it.
+- `basis`: Kernel 31.3.1 at a12-dmkits `647a90677f15a4e1cb8bf427bb5f31c30e106f13`, the [computed aggregates checkpoint](sources/fc10b-partial-probes.md#src-fc10b-computed-aggregates).
+- `acceptance`: a12-dmkits' interpreter agrees with the checkpoint's 575 rows, full and partial messages with their pointers, generated findings included.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-11-06"></a>
 ### SPEC-2026-12-11-06 — Under a partial call a computation writing below fixed groups or reading group presence or another root is decided as its generated rule, and two computations of one target keep a generated rule each, measured on kernel 31.3.1
 
