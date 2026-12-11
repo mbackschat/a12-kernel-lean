@@ -115,7 +115,7 @@ Owner direction of 2026-11-13: Q2's three operations, `model generate-test-data`
     - `custom types`, at most 32: measured by the [custom checkpoint](sources/fc10b-partial-probes.md#src-fc10b-partial-custom); 13 custom-condition models refuse only because the screen registers no callback.
     - `Valid and Invalid`, 28: 13 by rules and 15 by computations; no partial kernel observation among the FC10b records, a checkpoint item.
     - below ten or owned elsewhere: root iteration 13 (FC15), relative requiredness 9, Time, DateTime, Boolean and Confirm computation targets 2 and 8, and the `DateRangesOverlap` calls 6, which wait for spec/14.
-  - `next`: send `computed reach` after its one scoped dry run, then split `rows` by mechanism.
+  - `next`: `computed reach` sent on 2026-12-11 pinned at `253e176f10cbc6ef92a452b65d434fbcf3eeb482`, after one scoped dry run whose two gate-4 blockers were fixed; accept its handback and rescreen, and meanwhile split `rows` by mechanism.
   - `index detail`: at `test-data-v33` the index refusal's `field` detail names the group's own `K` for `R/K` in `R`, as [spec/01](../spec/01-data-model.md#index-and-sort-nomination-admission) does, and the spelling resolved from its group in a nested, `GENERAL`-placed or further-key-kind model, as the [FC10b keyed](MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed) contract's `index detail` states.
 
 <a id="q3-coverage-programme"></a>
