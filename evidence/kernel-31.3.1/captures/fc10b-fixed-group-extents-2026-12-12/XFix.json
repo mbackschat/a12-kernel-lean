@@ -1,0 +1,186 @@
+{
+ "header": {
+  "id": "XFix_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "XFix_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/F",
+        "name": "F",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Group",
+           "id": "/P/F/R",
+           "name": "R",
+           "Group": {
+            "repeatability": 2,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/F/R/A",
+              "name": "A",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0
+                }
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/F/R/B",
+              "name": "B",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/fFF",
+        "name": "fFF",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "fFF",
+         "errorCondition": "FieldFilled(Z) And NumberOfFilledFields(F/R*/A) > 1",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "fFF"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/fNG",
+        "name": "fNG",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "fNG",
+         "errorCondition": "FieldFilled(Z) And NumberOfFilledGroups(F/R*) > 1",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "fNG"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/fSum",
+        "name": "fSum",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "fSum",
+         "errorCondition": "FieldFilled(Z) And Sum(F/R*/A) > 3",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "fSum"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/fSop",
+        "name": "fSop",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "fSop",
+         "errorCondition": "FieldFilled(Z) And SumOfProducts(F/R*/A, F/R*/B) > 3",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "fSop"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/fFirst",
+        "name": "fFirst",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "fFirst",
+         "errorCondition": "FieldFilled(Z) And FirstFilledValue(F/R*/A) > 1",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "fFirst"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

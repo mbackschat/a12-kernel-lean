@@ -1,0 +1,356 @@
+{
+ "header": {
+  "id": "XOps_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "XOps_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/R/A",
+           "name": "A",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/B",
+           "name": "B",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/R/N",
+           "name": "N",
+           "Group": {
+            "repeatability": 1,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/R/N/W",
+              "name": "W",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/F",
+        "name": "F",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Group",
+           "id": "/P/F/Q",
+           "name": "Q",
+           "Group": {
+            "repeatability": 2,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/F/Q/A",
+              "name": "A",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/G",
+        "name": "G",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Group",
+           "id": "/P/G/S",
+           "name": "S",
+           "Group": {
+            "repeatability": 2,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/G/S/C",
+              "name": "C",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0
+                }
+               }
+              }
+             },
+             {
+              "type": "Group",
+              "id": "/P/G/S/M",
+              "name": "M",
+              "Group": {
+               "repeatability": 1,
+               "elements": [
+                {
+                 "type": "Field",
+                 "id": "/P/G/S/M/W",
+                 "name": "W",
+                 "Field": {
+                  "fieldType": {
+                   "type": "NumberType",
+                   "NumberType": {
+                    "maxFractionalDigits": 0
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/oVal",
+        "name": "oVal",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "oVal",
+         "errorCondition": "FieldFilled(Z) And NumberOfValueInFields(2 In R*/N/W) > 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "oVal"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/oAny",
+        "name": "oAny",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "oAny",
+         "errorCondition": "FieldFilled(Z) And AtLeastOneFieldFilled(R*/N/W)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "oAny"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/oNone",
+        "name": "oNone",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "oNone",
+         "errorCondition": "FieldFilled(Z) And NoFieldFilled(R*/N/W)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "oNone"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/oFirst",
+        "name": "oFirst",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "oFirst",
+         "errorCondition": "FieldFilled(Z) And FirstFilledValue(R*/N/W) > 1",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "oFirst"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/qVal",
+        "name": "qVal",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "qVal",
+         "errorCondition": "FieldFilled(Z) And NumberOfValueInFields(2 In F/Q*/A) > 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "qVal"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/qAny",
+        "name": "qAny",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "qAny",
+         "errorCondition": "FieldFilled(Z) And AtLeastOneFieldFilled(F/Q*/A)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "qAny"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/qNone",
+        "name": "qNone",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "qNone",
+         "errorCondition": "FieldFilled(Z) And NoFieldFilled(F/Q*/A)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "qNone"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/gFF",
+        "name": "gFF",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "gFF",
+         "errorCondition": "FieldFilled(Z) And NumberOfFilledFields(G/S*/M/W) > 1",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "gFF"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/gNG",
+        "name": "gNG",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "gNG",
+         "errorCondition": "FieldFilled(Z) And NumberOfFilledGroups(G/S*) > 1",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "gNG"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

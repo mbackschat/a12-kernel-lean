@@ -1,0 +1,233 @@
+{
+ "header": {
+  "id": "XSub_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "XSub_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/R/A",
+           "name": "A",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/B",
+           "name": "B",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/R/N",
+           "name": "N",
+           "Group": {
+            "repeatability": 1,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/R/N/W",
+              "name": "W",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/sFF",
+        "name": "sFF",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "sFF",
+         "errorCondition": "FieldFilled(Z) And NumberOfFilledFields(R*/N/W) > 1",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "sFF"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/sNG",
+        "name": "sNG",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "sNG",
+         "errorCondition": "FieldFilled(Z) And NumberOfFilledGroups(R*) > 1",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "sNG"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/sNo",
+        "name": "sNo",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "sNo",
+         "errorCondition": "FieldFilled(Z) And NoGroupFilled(R*/N)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "sNo"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/sSum",
+        "name": "sSum",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "sSum",
+         "errorCondition": "FieldFilled(Z) And Sum(R*/A) > 3",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "sSum"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/sSumW",
+        "name": "sSumW",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "sSumW",
+         "errorCondition": "FieldFilled(Z) And Sum(R*/N/W) > 3",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "sSumW"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/sSop",
+        "name": "sSop",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "sSop",
+         "errorCondition": "FieldFilled(Z) And SumOfProducts(R*/A, R*/B) > 3",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "sSop"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/sSot",
+        "name": "sSot",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "sSot",
+         "errorCondition": "FieldFilled(Z) And SumOfTerms(R*, [R/A] + 1) > 3",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "sSot"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

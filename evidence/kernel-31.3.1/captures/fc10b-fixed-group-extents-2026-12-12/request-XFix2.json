@@ -1,0 +1,347 @@
+{
+ "model": "XFix2.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "full-z",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "F": {
+      "G": {
+       "R": [
+        {
+         "A": 2
+        },
+        {
+         "A": 5
+        }
+       ]
+      }
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    }
+   ]
+  },
+  {
+   "name": "full-f",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "F": {
+      "G": {
+       "R": [
+        {
+         "A": 2
+        },
+        {
+         "A": 5
+        }
+       ]
+      }
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/F"
+    }
+   ]
+  },
+  {
+   "name": "full-fgr",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "F": {
+      "G": {
+       "R": [
+        {
+         "A": 2
+        },
+        {
+         "A": 5
+        }
+       ]
+      }
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/F/G/R"
+    }
+   ]
+  },
+  {
+   "name": "full-fgra",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "F": {
+      "G": {
+       "R": [
+        {
+         "A": 2
+        },
+        {
+         "A": 5
+        }
+       ]
+      }
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/F/G/R/A"
+    }
+   ]
+  },
+  {
+   "name": "full-fgr12",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "F": {
+      "G": {
+       "R": [
+        {
+         "A": 2
+        },
+        {
+         "A": 5
+        }
+       ]
+      }
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/F/G/R",
+     "reps": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/F/G/R",
+     "reps": [
+      1,
+      1,
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "full-root",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "F": {
+      "G": {
+       "R": [
+        {
+         "A": 2
+        },
+        {
+         "A": 5
+        }
+       ]
+      }
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "one-z",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "F": {
+      "G": {
+       "R": [
+        {
+         "A": 2
+        }
+       ]
+      }
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    }
+   ]
+  },
+  {
+   "name": "one-f",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "F": {
+      "G": {
+       "R": [
+        {
+         "A": 2
+        }
+       ]
+      }
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/F"
+    }
+   ]
+  },
+  {
+   "name": "one-fgr",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "F": {
+      "G": {
+       "R": [
+        {
+         "A": 2
+        }
+       ]
+      }
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/F/G/R"
+    }
+   ]
+  },
+  {
+   "name": "one-fgra",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "F": {
+      "G": {
+       "R": [
+        {
+         "A": 2
+        }
+       ]
+      }
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/F/G/R/A"
+    }
+   ]
+  },
+  {
+   "name": "one-fgr12",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "F": {
+      "G": {
+       "R": [
+        {
+         "A": 2
+        }
+       ]
+      }
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/F/G/R",
+     "reps": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/F/G/R",
+     "reps": [
+      1,
+      1,
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "one-root",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "F": {
+      "G": {
+       "R": [
+        {
+         "A": 2
+        }
+       ]
+      }
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ]
+}
