@@ -288,6 +288,14 @@ category = "probe-tooling"
 reason = "Re-runs the retained Kernel evidence on a new kernel through the pinned measurement checkout, and makes the sdkman JDK visible to that checkout's build"
 
 [[rules]]
+id = "fc10b-tooling"
+match = ["scripts/fc10b/*.py"]
+kind = ["source"]
+purpose = "production"
+category = "probe-tooling"
+reason = "Screens, predicts, captures and locks FC10b partial-validation batches through the pinned measurement checkout; retained under the owner's parking rule of 2026-12-11 so the paused programme resumes from the repository"
+
+[[rules]]
 id = "report-tooling"
 match = ["scripts/report-conformance-coverage.sh"]
 kind = ["source"]
