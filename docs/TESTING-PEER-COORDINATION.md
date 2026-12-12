@@ -1,6 +1,6 @@
 # Peer-session coordination
 
-Read the applicable sections when coordinating an authorized peer handoff or reconciling a returned result. These procedures belong to the [testing methodology](TESTING.md); its [command ladder](TESTING.md#command-ladder), [assurance cadence](TESTING.md#default-assurance-cadence) and [tier gates](TESTING.md#tier-gates) remain authoritative. Reading this guide does not itself trigger its commands or authorize external actions.
+Read this whole document before a session's first exchange with a12-dmkits through any channel: sending, answering, accepting a handback or ruling on one. These procedures belong to the [testing methodology](TESTING.md); its [command ladder](TESTING.md#command-ladder), [assurance cadence](TESTING.md#default-assurance-cadence) and [tier gates](TESTING.md#tier-gates) remain authoritative. Reading this guide does not itself trigger its commands or authorize external actions.
 
 ### Peer-session coordination
 

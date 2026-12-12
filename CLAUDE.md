@@ -15,6 +15,7 @@ Use these task routes; [`docs/README.md`](docs/README.md) is the full documentat
 | Change semantic or proof architecture | [`docs/PROJECT-DESIGN.md`](docs/PROJECT-DESIGN.md), [`docs/LEAN-FORMALIZATION.md`](docs/LEAN-FORMALIZATION.md), and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
 | Implement a capsule | [Consumer hypothesis](docs/TESTING.md#pre-implementation-consumer-hypothesis), [applicable test procedures](docs/TESTING.md#read-only-the-sections-your-task-triggers), and [Tier 1 scope](docs/SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#tier-1--semantic-development) |
 | Edit documentation | [`docs/DOC-DISCIPLINE.md`](docs/DOC-DISCIPLINE.md) and [canonical ownership](docs/README.md#canonical-ownership-registry) |
+| Exchange anything with a12-dmkits through any channel: send, answer, accept or rule on a message, request, handback or letter | All of [`docs/TESTING-PEER-COORDINATION.md`](docs/TESTING-PEER-COORDINATION.md), before the session's first exchange |
 | Explore a consumer | [`docs/USE-CASES.md`](docs/USE-CASES.md), then [`docs/IMPLEMENTER-GUIDE.md`](docs/IMPLEMENTER-GUIDE.md); read [`docs/PROTOCOL.md`](docs/PROTOCOL.md) only if the task consumes the normalized process |
 
 ## Goal & role

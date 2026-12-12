@@ -16,7 +16,7 @@ Use the headings to select a bounded section; do not read this document or every
 | Closure or a triggered review | [Same-context assessment](#same-context-capsule-closure-assessment) and [cold-review triggers](#trigger-based-cold-review) |
 | Decide whether population replay is due | [Population-replay cadence](#population-replay-cadence) |
 | Prepare or interpret a kernel measurement | [Kernel measurement procedures](TESTING-KERNEL-PROBES.md); select the relevant source, runtime, static or instrument section |
-| An authorized peer handoff or returned result | [Peer-session coordination](TESTING-PEER-COORDINATION.md#peer-session-coordination) |
+| Any exchange with a12-dmkits: a message, request, handback, letter or ruling | All of [peer coordination](TESTING-PEER-COORDINATION.md) |
 | Public-process, candidate, shipment or release work | [Public-process and candidate testing](TESTING-PROCESS.md) |
 
 The compatibility headings below preserve existing links to specialized procedures. Their linked files own the full instructions.
@@ -380,7 +380,7 @@ When preparing or interpreting a kernel measurement, read [Structured dmtool pro
 
 ### Peer-session coordination
 
-When coordinating an authorized peer handoff or reconciling a returned result, read [Peer-session coordination](TESTING-PEER-COORDINATION.md#peer-session-coordination).
+Before any exchange with a12-dmkits, read all of [peer coordination](TESTING-PEER-COORDINATION.md).
 
 ## Tier gates
 
