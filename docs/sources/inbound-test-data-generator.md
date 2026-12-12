@@ -2,6 +2,19 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), those from 2026-11-21 through record `2026-11-29d` in [the November shard](inbound-generator-november.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-12d"></a>
+## Accepted the 2026-12-12 FC10b `fixed-group extents` handback: partial extents reached through fixed groups land `test-data-v84`
+
+- `source`: Peer handback `a12-dmkits-agent-20261212T101446Z-fc10b-fixed-group-extents-v84-handback`, with its evidence archive, SHA-256 `c94b7c4a3cc8d261938ee206453641ad6ffc25779391d61f5320fffcf7dc2c17`, 615 of 615 members verified, its 74 copies of the pinned contract, proposal, lock and captures byte-identical to the pin's, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: production `3fdce0f9c6bb4c5311f670352e2f146e714a26b6`, tree `2562cec5a9ceed1634376118f279900bc44d1b69`, descending from the `test-data-v83` landing `3d48e1af`, the range changing no interpreter source, which stays at `bfb29f10398ed98a3e717d26ad807334c7b1a844`. The landing is the test-only `056bec09607ba196ba6a8b8fd5a83c307505cf3d`, which changes only `PartialJoinKeyAdmissionTest` from production. The pin is a12-kernel-lean `b4263231c30d5a723bbc9b2d1693c03b0bf534c5`.
+- `gates`: as the handback reports them, not re-run here: the 42 signed answers each matching the [contract](../MODEL-ANALYSIS-CONTRACT.md#fc10b-fixed-group-extents)'s table, 20 witnesses replayed on the interpreter and both Kernel strategies, and the interpreter agreeing with the checkpoint's 236 rows and the retained 118 `custom types` rows, with no correction.
+  - Four physical plants were killed over 54 comparisons; the tests gate 4 names guard the per-slot, value-count and ordered-prefix predicates, and a product over fields in a fixed child keeps its refusal.
+  - The production suite ran 3,689 tests with the same 3 skips as `test-data-v83`'s and one failure, a test expecting the refusal `test-data-v84` lifts; the test-only `8fd9b800` and `056bec09` move it to `NoGroupFilled`, the class passing at each.
+- `decisive`: at the landing, with the measurement checkout re-pinned there, the [corpus screen](#src-fc10b-corpus-screen)'s 2,404 zero-budget `generate-test-data` calls under the same selections: 1,845 answer, up from 1,800, and none that answered refuses.
+  - The 45 calls that change are exactly the proposal's prediction, each refused at a rule before and now reaching search; the other 2,359 calls keep their `test-data-v83` answer, or their refusal and detail, the 31 refused at an Enumeration index key with a default included.
+  - The refusals left are `partialOutsideFragment` at a rule in 187, a field in 101 and a computation in 98, `indexRoles` in 69, `nestedRepetition` in 65, `contentFreeRepeatableRoot` in 38 and `relativeRequiredness` in 1.
+- `waived`: none; a fieldless fixed descendant under a group count, which a12-dmkits' tests leave undecided, is not measured by the checkpoint, as the contract's `measured` states.
+
 <a id="src-inbound-2026-12-12c"></a>
 ## Accepted the 2026-12-12 FC10b `custom types` handback: custom-typed fields that are not keys under a partial call land `test-data-v83`
 
