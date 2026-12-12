@@ -2,6 +2,21 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), those from 2026-11-21 through record `2026-11-29d` in [the November shard](inbound-generator-november.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-12e"></a>
+## Accepted the 2026-12-12 FC10b `keyed defaults` handback: partial calls over a typeable defaulted Enumeration key land `test-data-v85`
+
+- `source`: Peer handback `a12-dmkits-agent-20261212T132059Z-fc10b-keyed-defaults-v85-handback`, with its evidence archive, SHA-256 `40378c749a3a6bc27e08a9a4047ad8c03c1ee11e29692055f183b6735d9115da`, 488 of 488 members verified, its 31 copies of the pinned captures byte-identical to the pin's, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: landing `0d691cd62849ef06df1ee66c111cd4cb18250c0f`, tree `445c88acd8ef0ccc21276c909ca158f3f2e9011a`, descending from the `test-data-v84` landing `056bec09`. The range carries the interpreter correction `0a71e51e5c043093a60bb3dc130c4d8256f76344`, which scopes a starred index operand's presence checks by coverage and parent row. The pin is a12-kernel-lean `5597ad4f12ca01c98f93914b7acd7fc880f1e10c`.
+- `admission`: read at the landing, the partial retry engages only after a `field` refusal at a defaulted key, and only when every defaulted key's default is typeable; it never stages the default. An eligible key, one declaring no requiredness, is unavailable where a fixed group has covered content, or where a repeatable row is the only touched row of its parent, as the [contract](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed-defaults) states.
+- `gates`: as the handback reports them, not re-run here: the 26 signed answers each matching the contract's table, 24 witnesses replayed on the interpreter and both Kernel strategies, and the interpreter agreeing with the checkpoint's 125 rows and the retained 236 `fixed-group extents` rows.
+  - The interpreter needed one correction, `0a71e51e`: on four FDRep partial rows (none-z, none-k1, none-k1v1 and none-k1v2) it had drawn an extra `rNone` finding at `P/Z`. The Kernel rows, which the lock checks, are unchanged.
+  - Four physical plants changed all 34 selected outcomes, and the tests gate 4 names guard one-row coverage over touched rows, generated copies, an explicitly required key and mixed untypeable defaults.
+  - The production suite ran 3,698 tests with the same 3 skips as `test-data-v84`'s, and none failed.
+- `decisive`: at the landing, with the measurement checkout re-pinned there, the [corpus screen](#src-fc10b-corpus-screen)'s 2,404 zero-budget `generate-test-data` calls under the same selections: 1,861 answer, up from 1,845, and none that answered refuses.
+  - The 20 calls that change are exactly the proposal's prediction. 16 were refused at a defaulted key and now reach search; 4 now refuse at their goal rule. The other 2,384 calls keep their `test-data-v84` answer, or their refusal and detail.
+  - The refusals left are `partialOutsideFragment` at a rule in 191, a computation in 98 and a field in 81, `indexRoles` in 69, `nestedRepetition` in 65, `contentFreeRepeatableRoot` in 38 and `relativeRequiredness` in 1.
+- `waived`: none. The handback also reports a contradiction explanation on FDRoot without a default listing three constraints as fixed by admission, though each one's removal answers SAT, as at `test-data-v84`. That defect is against a12-dmkits' own removal rule, needs no ledger entry and does not bear on this acceptance.
+
 <a id="src-inbound-2026-12-12d"></a>
 ## Accepted the 2026-12-12 FC10b `fixed-group extents` handback: partial extents reached through fixed groups land `test-data-v84`
 
