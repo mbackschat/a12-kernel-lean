@@ -37,6 +37,20 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="exp-2026-12-12-01"></a>
+### EXP-2026-12-12-01 — Does a partial call fault on a filled cell of an unregistered custom field type, covered or not, on kernel 31.3.1
+
+- `status`: pending
+- `question`: under `validatePart`, with no validator registered for a custom field type, does a filled cell of that type raise as `validateFull` does ([spec/11](../spec/11-messages-and-custom.md)'s unregistered type), and does it matter whether the call covers the cell?
+- `accounts`: (a) the type check runs only over covered cells, as a registered type's rejection does, so a covered filled cell raises and an uncovered one raises nothing; (b) every filled cell is checked, so the call raises whatever it covers; (c) the partial channel never consults the missing validator.
+- `input`: a non-repeatable `P` holding a String `V` and `S` of the unregistered type `Nope`, `S` filled, under the relevant sets `{V}`, `{S}`, `{V, S}` and `{P}`; account (a) predicts a raise on the last three only, (b) on all four, (c) on none.
+- `route limit`: the maintained `:adapter:kernelProbe` at a12-dmkits `676651d6c01a45c6b76c4b72d254c5c28b5395fc` runs `validateFull` first on every row and ends the row's observation at its raise, so `validatePart` is never observed beside a filled unregistered cell; an empty one is observed and raises nothing under either call. The missing capability went to a12-dmkits as an instrument note on 2026-12-12.
+- `blocks`: FC10b `custom types` in [the plan](PLAN.md#q2-full-coverage-programme): the corpus screen registers no callback, so every custom type its 40 refused calls hold is unregistered.
+- `acceptance`: both Kernel strategies observed on the four rows through a maintained route, at a clean a12-dmkits revision.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-11-07"></a>
 ### SPEC-2026-12-11-07 — Under a partial call a computation aggregating a repeatable group reads each extent as an authored rule does, and a filtered operand skips its generated rule, measured on kernel 31.3.1
 
