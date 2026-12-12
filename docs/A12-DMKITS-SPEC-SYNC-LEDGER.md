@@ -40,14 +40,14 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-12-12-02"></a>
 ### SPEC-2026-12-12-02 — Under a partial call an extent reached through fixed groups keeps its operator's predicate, each fixed segment one more covered path segment, measured on kernel 31.3.1
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/10 §5.4](../spec/10-validation-and-polarity.md#54-the-extent-of-a-multi-cell-operand)'s fixed-segment clause and [§5.6](../spec/10-validation-and-polarity.md#56-group-presence-and-group-counts)'s step-1 measurement scope.
 - `delta`: States, measured, that an operand whose starred group lies below fixed groups or holds fixed groups takes its operator's predicate with each fixed segment covered by name, wildcard or an enclosing group, for the all-rows, declared-slot, per-slot, ordered-prefix and group-count operators; widens `NumberOfFilledGroups` step 1's measured scope to kernel 31.3.1 over fixed sub-groups one and two levels deep, side by side, and below fixed groups.
 - `basis`: Kernel 31.3.1, the [fixed-group extents checkpoint](sources/fc10b-partial-probes.md#src-fc10b-fixed-group-extents).
 - `acceptance`: a12-dmkits' interpreter agrees with the checkpoint's 236 rows, full and partial messages with their pointers, generated findings included.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off in `a12-kernel-lean-agent-20261212T062138Z-fc10b-fixed-group-extents`, pinned at `b4263231c30d5a723bbc9b2d1693c03b0bf534c5`.
 
 <a id="spec-2026-12-12-01"></a>
 ### SPEC-2026-12-12-01 — Under a partial call a custom field type's verdict, an unregistered type's raise included, belongs to the call exactly where it covers the cell, measured on kernel 31.3.1
