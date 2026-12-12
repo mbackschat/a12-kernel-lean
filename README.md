@@ -74,7 +74,7 @@ This is an active formal-semantics project, not a complete A12 interpreter or a 
 **Verified at publication:** **3,020 trusted theorem roots**, **124,856 audited declarations**, and **959 trusted modules** in the mechanized theory.
 <!-- github-publish-stats:end -->
 
-- The agreed ordinary-coverage checklist is complete. The remaining conformance checklist in [PLAN](docs/PLAN.md#remaining-conformance-checklist) is active; completing it precedes the planned Rust interpreter and SMT consumer work.
+- The conformance checklist closed on 2026-10-25 and the first three consumer probes by 2026-10-30. Since then the [model-analysis contract](docs/MODEL-ANALYSIS-CONTRACT.md) has driven a12-dmkits' SMT model analyzer: its whole-model coverage goal was met on 2026-12-08, its computation-table coverage programme closed on 2026-12-09, and partial-validation coverage is paused. No programme is active; [PLAN](docs/PLAN.md) records the state and how to resume.
 - Coverage is tracked separately for execution, proofs, Kernel evidence, public exposure and consumer qualification. The [implementation map](docs/IMPLEMENTATION-MAP.md) owns capability details; the [coverage report](docs/CONFORMANCE-COVERAGE.md) owns measured construct and replay results.
 - The public reference process advertises reference semantics **0.3.0** over protocol **1**. It exposes checked flat validation and one single-group correlation capability and rejects unsupported constructs explicitly.
 - Empirical correspondence arrives through compact observations replayed here and upstream a12-dmkits law tests against the real Kernel. These remain distinct evidence channels; upstream confirmation alone does not provide a local regression check.
@@ -142,6 +142,7 @@ See [`docs/PROTOCOL.md`](docs/PROTOCOL.md) for the normalized request/response c
 | Understand the project charter and proof boundaries | [`docs/PROJECT-DESIGN.md`](docs/PROJECT-DESIGN.md) and [`docs/LEAN-FORMALIZATION.md`](docs/LEAN-FORMALIZATION.md) |
 | See exact implementation and evidence coverage | [`docs/IMPLEMENTATION-MAP.md`](docs/IMPLEMENTATION-MAP.md) |
 | Explore consumer tasks and potential | [`docs/USE-CASES.md`](docs/USE-CASES.md) |
+| See what the SMT model-analysis consumer may rely on | [`docs/MODEL-ANALYSIS-CONTRACT.md`](docs/MODEL-ANALYSIS-CONTRACT.md) |
 | Integrate an independent evaluator | [`docs/IMPLEMENTER-GUIDE.md`](docs/IMPLEMENTER-GUIDE.md) |
 | Trace a clause back to its evidence | [`docs/SOURCES.md`](docs/SOURCES.md) |
 | Resume current semantic work | [`docs/PLAN.md`](docs/PLAN.md) |
