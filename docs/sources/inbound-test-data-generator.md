@@ -2,6 +2,19 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), those from 2026-11-21 through record `2026-11-29d` in [the November shard](inbound-generator-november.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-12c"></a>
+## Accepted the 2026-12-12 FC10b `custom types` handback: custom-typed fields that are not keys under a partial call land `test-data-v83`
+
+- `source`: Peer handback `a12-dmkits-agent-20261212T050624Z-fc10b-custom-types-v83-handback`, with its evidence archive, SHA-256 `ad55d01382c15af2187a5da8eb398dae9ef277658dc4366748d57fd1a5936f69`, 523 of 523 members verified, its 66 copies of the pinned captures byte-identical to the pin's, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: production and landing `3d48e1af613146023a344f871d9190420ab65650`, tree `321c1af563cf962da0915399a19a91adcd23747d`, descending from the probe fix `1ec8986b`, the range changing no interpreter source, which stays at `bfb29f10398ed98a3e717d26ad807334c7b1a844`. The pin is a12-kernel-lean `edc368b02b9c54830c6f131e7786368a4eb32859`.
+- `gates`: as the handback reports them, not re-run here: Q2's 24 signed calls each matching the [contract](../MODEL-ANALYSIS-CONTRACT.md#fc10b-custom-types)'s answer, 8 witnesses replayed on the interpreter and both Kernel strategies, and the interpreter agreeing with the checkpoint's 118 rows, the 19 full and 11 partial raises included, and with the retained 575 `computed aggregates` and 295 `computed reach` rows, with no correction.
+  - Four physical plants were killed over 36 comparisons; the tests gate 4 names guard the uncovered-cell, field-bound, repeatable-arm and mixed-model seams. The suite ran 3,662 tests with 3 skips, the same as `test-data-v82`'s, and no failure or recovery.
+  - The admission is model-wide as the contract's `admitted` states: a model holding a custom field outside the admitted placements keeps the first `test-data-v82` field refusal, read here in `PartialProfile.refusal` at the landing.
+- `decisive`: at the landing, with the measurement checkout re-pinned there, the [corpus screen](#src-fc10b-corpus-screen)'s 2,404 zero-budget `generate-test-data` calls under the same selections: 1,800 answer, up from 1,760, and none that answered refuses.
+  - The 40 calls that change are exactly the proposal's prediction, each refused at a custom-typed field before and now reaching search; the other 2,364 calls keep their `test-data-v82` answer, or their refusal and detail.
+  - The refusals left are `partialOutsideFragment` at a rule in 232, a field in 101 and a computation in 98, `indexRoles` in 69, `nestedRepetition` in 65, `contentFreeRepeatableRoot` in 38 and `relativeRequiredness` in 1.
+- `waived`: none; registry-entry bounds and a custom field in a repeatable group holding a group stay unmeasured, as the contract's `measured` states.
+
 <a id="src-inbound-2026-12-12b"></a>
 ## Accepted the 2026-12-12 FC10b `computed aggregates` handback: computations aggregating a repeatable group or filtering one under a partial call land `test-data-v82`
 

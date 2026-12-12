@@ -40,14 +40,14 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-12-12-01"></a>
 ### SPEC-2026-12-12-01 — Under a partial call a custom field type's verdict, an unregistered type's raise included, belongs to the call exactly where it covers the cell, measured on kernel 31.3.1
 
-- `status`: handed-off
+- `status`: accepted
 - `canonical`: [spec/06 A.3](../spec/06-strings-and-enumerations.md#a3-custom-field-type-validation)'s registration-and-lookup clause, with [spec/10 §2](../spec/10-validation-and-polarity.md#2-severity-is-metadata)'s acceptance consequence.
 - `delta`: Under `validatePart` a filled cell of an unregistered type fails the call exactly where the relevant set covers it, by path, wildcard, row or enclosing group, and the call answers normally where it does not; a registered type's pattern and length rejections, a computation's custom target and a custom operand show only at a covered cell, in a non-repeatable root and in a repeatable group below it. It answers this repository's `EXP-2026-12-12-01`, which a12-dmkits' probe at `1ec8986b8dd5d1972219817176a8609771ee2404` made observable.
 - `basis`: Kernel 31.3.1, the [custom types checkpoint](sources/fc10b-partial-probes.md#src-fc10b-custom-types).
 - `acceptance`: a12-dmkits' interpreter agrees with the checkpoint's 118 rows: full and partial messages with their pointers, generated findings, and the raises, a covered filled unregistered cell failing the partial call and an uncovered one not.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: handed off in `a12-kernel-lean-agent-20261212T041020Z-fc10b-custom-types`, pinned at `edc368b02b9c54830c6f131e7786368a4eb32859`.
+- `reviewed a12-dmkits revision`: `3d48e1af613146023a344f871d9190420ab65650`, the `test-data-v83` landing, its interpreter at `bfb29f10398ed98a3e717d26ad807334c7b1a844`.
+- `disposition`: handed off in `a12-kernel-lean-agent-20261212T041020Z-fc10b-custom-types`, pinned at `edc368b02b9c54830c6f131e7786368a4eb32859`; accepted on 2026-12-12 with [the `test-data-v83` landing](sources/inbound-test-data-generator.md#src-inbound-2026-12-12c), whose interpreter agrees with the checkpoint's 118 rows, the raises included, against both Kernel strategies with no correction.
 
 <a id="spec-2026-12-11-07"></a>
 ### SPEC-2026-12-11-07 — Under a partial call a computation aggregating a repeatable group reads each extent as an authored rule does, and a filtered operand skips its generated rule, measured on kernel 31.3.1
