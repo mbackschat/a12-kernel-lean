@@ -40,14 +40,14 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-12-11-07"></a>
 ### SPEC-2026-12-11-07 — Under a partial call a computation aggregating a repeatable group reads each extent as an authored rule does, and a filtered operand skips its generated rule, measured on kernel 31.3.1
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/09 §1](../spec/09-computations.md#1-the-ground-rules)'s generated-rule clause.
 - `delta`: Widens the measured partial account of a computation's generated rule to Number targets in the root aggregating a repeatable group directly below it by `SumOfProducts`, `NumberOfFilledFields`, `NumberOfFilledGroups`, `FirstFilledValue` and `SumOfTerms`, each under the operator's own extent predicate; states that a computation whose operand holds `Having` generates a filtered rule, skipped under every partial call while full validation checks it.
 - `basis`: Kernel 31.3.1 at a12-dmkits `647a90677f15a4e1cb8bf427bb5f31c30e106f13`, the [computed aggregates checkpoint](sources/fc10b-partial-probes.md#src-fc10b-computed-aggregates).
 - `acceptance`: a12-dmkits' interpreter agrees with the checkpoint's 575 rows, full and partial messages with their pointers, generated findings included.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `676651d6c01a45c6b76c4b72d254c5c28b5395fc`, the `test-data-v82` landing, its interpreter at `bfb29f10398ed98a3e717d26ad807334c7b1a844`.
+- `disposition`: handed off in `a12-kernel-lean-agent-20261211T221100Z-fc10b-computed-aggregates`, pinned at `5e8703399688e49b75cb577b80988b0432a7e3b2`; accepted on 2026-12-12 with [the `test-data-v82` landing](sources/inbound-test-data-generator.md#src-inbound-2026-12-12b), whose interpreter agrees with the checkpoint's 575 rows against both Kernel strategies with no correction.
 
 <a id="spec-2026-12-11-06"></a>
 ### SPEC-2026-12-11-06 — Under a partial call a computation writing below fixed groups or reading group presence or another root is decided as its generated rule, and two computations of one target keep a generated rule each, measured on kernel 31.3.1

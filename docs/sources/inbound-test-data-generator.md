@@ -2,6 +2,20 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), those from 2026-11-21 through record `2026-11-29d` in [the November shard](inbound-generator-november.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-12b"></a>
+## Accepted the 2026-12-12 FC10b `computed aggregates` handback: computations aggregating a repeatable group or filtering one under a partial call land `test-data-v82`
+
+- `source`: Peer handback `a12-dmkits-agent-20261212T002302Z-fc10b-computed-aggregates-v82-handback`, with its evidence archive, SHA-256 `875d8511e9b7f5c0ca0aa6fff1a01444e00dc08d629a83f8d867bd751faff48d`, 705 of 705 members verified, its 47 copies of the pinned contract, proposal, lock and captures byte-identical to the pin's, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: production and landing `676651d6c01a45c6b76c4b72d254c5c28b5395fc`, tree `988a5321990a463740265d98b880aa40856dcd5f`, descending from FC10b `computed reach`'s `d529da5b`, the interpreter source identical to the [IV-P8b and IV-P8c landing](cross-layer-routes.md#src-interpreter-computation-law-properties)'s `bfb29f10`, which changes only its tests. The pin is a12-kernel-lean `5e8703399688e49b75cb577b80988b0432a7e3b2`.
+- `gates`: as the handback reports them, not re-run here: Q2's 40 signed calls each matching the [contract](../MODEL-ANALYSIS-CONTRACT.md#fc10b-computed-aggregates)'s answer, 20 witnesses replayed on the interpreter and both Kernel strategies, and the interpreter agreeing with the checkpoint's 575 rows and the 295 retained `computed reach` rows, pointers and generated findings included, with no correction.
+  - Four physical plants were killed over 51 comparisons. The suite ran 3,657 tests with 3 skips and one failure, `PartialComputedScalarEncodingTest`'s computed Date reduction returning an incomplete explanation, which failed again in the first class retry and passed in the second at the same revision and budgets.
+  - The recovery is accepted as solver timing: the archive's diagnostic runs, checked here, send the same six solver inputs byte for byte at `d529da5b` and at the landing, every exchange ending normally, the test taking 25 and 27 seconds against a 30-second limit.
+  - The handback also measured, on Kernel 31.3.1 at clean `d529da5b`, `NumberOfFilledGroups` over a group holding a String field beside two Number fields: both strategies decide the count under a partial call only once the String field is covered too, by every column or every concrete row. The contract's `measured` cites it.
+- `decisive`: at the landing, with the measurement checkout re-pinned there, the [corpus screen](#src-fc10b-corpus-screen)'s 2,404 zero-budget `generate-test-data` calls under the same selections: 1,760 answer, up from 1,728, and none that answered refuses.
+  - The 33 calls that change are exactly the proposal's prediction: 32 answer, and `FirstExtrema` moves to the predicted rule refusal at `/Round/MaxCheck`; the other 2,371 calls keep their `test-data-v81` answer, or their refusal and detail.
+  - The refusals left are `partialOutsideFragment` at a rule in 232, a field in 141 and a computation in 98, `indexRoles` in 69, `nestedRepetition` in 65, `contentFreeRepeatableRoot` in 38 and `relativeRequiredness` in 1.
+- `waived`: none at issue; the suite's three skips stand as recorded.
+
 <a id="src-inbound-2026-12-12"></a>
 ## Accepted the 2026-12-11 FC10b `computed reach` handback: computations writing below fixed groups and reading group presence or another root under a partial call land `test-data-v81`
 
