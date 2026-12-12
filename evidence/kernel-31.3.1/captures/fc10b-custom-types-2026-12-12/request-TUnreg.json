@@ -1,0 +1,130 @@
+{
+ "model": "TUnreg.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validatePart",
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "filled-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "x"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "filled-s",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "x"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "filled-vs",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "x"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "filled-root",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "x"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "empty-v",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "empty-s",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "empty-vs",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "empty-root",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "pattern": "[A-Z]+"
+  }
+ }
+}

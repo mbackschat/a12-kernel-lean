@@ -1,0 +1,388 @@
+{
+ "model": "TLen.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "short-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "AB",
+     "T": "ABCD"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "short-s",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "AB",
+     "T": "ABCD"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "short-t",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "AB",
+     "T": "ABCD"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "short-st",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "AB",
+     "T": "ABCD"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    },
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "short-vs",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "AB",
+     "T": "ABCD"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "short-root",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "AB",
+     "T": "ABCD"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "good-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "ABC",
+     "T": "ABC"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "good-s",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "ABC",
+     "T": "ABC"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "good-t",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "ABC",
+     "T": "ABC"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "good-st",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "ABC",
+     "T": "ABC"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    },
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "good-vs",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "ABC",
+     "T": "ABC"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "good-root",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "ABC",
+     "T": "ABC"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "lower-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "abc",
+     "T": "abc"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "lower-s",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "abc",
+     "T": "abc"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "lower-t",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "abc",
+     "T": "abc"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "lower-st",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "abc",
+     "T": "abc"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    },
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "lower-vs",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "abc",
+     "T": "abc"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "lower-root",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "abc",
+     "T": "abc"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "empty-v",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "empty-s",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "empty-t",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "empty-st",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    },
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "empty-vs",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "empty-root",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "pattern": "[A-Z]+"
+  }
+ }
+}

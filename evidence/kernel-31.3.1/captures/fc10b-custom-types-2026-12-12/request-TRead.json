@@ -1,0 +1,248 @@
+{
+ "model": "TRead.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "ok-c",
+   "documentInline": {
+    "P": {
+     "C": "AB",
+     "ST": "AB"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/C"
+    }
+   ]
+  },
+  {
+   "name": "ok-st",
+   "documentInline": {
+    "P": {
+     "C": "AB",
+     "ST": "AB"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/ST"
+    }
+   ]
+  },
+  {
+   "name": "ok-cst",
+   "documentInline": {
+    "P": {
+     "C": "AB",
+     "ST": "AB"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/C"
+    },
+    {
+     "path": "/P/ST"
+    }
+   ]
+  },
+  {
+   "name": "ok-root",
+   "documentInline": {
+    "P": {
+     "C": "AB",
+     "ST": "AB"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "badread-c",
+   "documentInline": {
+    "P": {
+     "C": "ab",
+     "ST": "ab"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/C"
+    }
+   ]
+  },
+  {
+   "name": "badread-st",
+   "documentInline": {
+    "P": {
+     "C": "ab",
+     "ST": "ab"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/ST"
+    }
+   ]
+  },
+  {
+   "name": "badread-cst",
+   "documentInline": {
+    "P": {
+     "C": "ab",
+     "ST": "ab"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/C"
+    },
+    {
+     "path": "/P/ST"
+    }
+   ]
+  },
+  {
+   "name": "badread-root",
+   "documentInline": {
+    "P": {
+     "C": "ab",
+     "ST": "ab"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "diff-c",
+   "documentInline": {
+    "P": {
+     "C": "AB",
+     "ST": "XY"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/C"
+    }
+   ]
+  },
+  {
+   "name": "diff-st",
+   "documentInline": {
+    "P": {
+     "C": "AB",
+     "ST": "XY"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/ST"
+    }
+   ]
+  },
+  {
+   "name": "diff-cst",
+   "documentInline": {
+    "P": {
+     "C": "AB",
+     "ST": "XY"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/C"
+    },
+    {
+     "path": "/P/ST"
+    }
+   ]
+  },
+  {
+   "name": "diff-root",
+   "documentInline": {
+    "P": {
+     "C": "AB",
+     "ST": "XY"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "nost-c",
+   "documentInline": {
+    "P": {
+     "C": "AB"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/C"
+    }
+   ]
+  },
+  {
+   "name": "nost-st",
+   "documentInline": {
+    "P": {
+     "C": "AB"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/ST"
+    }
+   ]
+  },
+  {
+   "name": "nost-cst",
+   "documentInline": {
+    "P": {
+     "C": "AB"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/C"
+    },
+    {
+     "path": "/P/ST"
+    }
+   ]
+  },
+  {
+   "name": "nost-root",
+   "documentInline": {
+    "P": {
+     "C": "AB"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "pattern": "[A-Z]+"
+  }
+ }
+}

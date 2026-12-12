@@ -1,0 +1,737 @@
+{
+  "schemaVersion": 2,
+  "producer": {
+    "dmtoolVersion": "0.16.0",
+    "kernel": {
+      "builtAgainst": "31.3.1",
+      "runtime": "31.3.1"
+    },
+    "source": {
+      "revision": "1ec8986b8dd5d1972219817176a8609771ee2404",
+      "state": "CLEAN"
+    }
+  },
+  "request": {
+    "model": "TUnreg.json",
+    "locale": "en_US",
+    "clock": "2026-11-14T23:30:00.700Z"
+  },
+  "rows": [
+    {
+      "name": "filled-v",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "filled-s",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialFault": {
+            "observation": "validatePart",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          }
+        },
+        {
+          "engine": "kernel-java-static",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialFault": {
+            "observation": "validatePart",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "filled-vs",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialFault": {
+            "observation": "validatePart",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          }
+        },
+        {
+          "engine": "kernel-java-static",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialFault": {
+            "observation": "validatePart",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "filled-root",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialFault": {
+            "observation": "validatePart",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          }
+        },
+        {
+          "engine": "kernel-java-static",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialFault": {
+            "observation": "validatePart",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "empty-v",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "RN",
+              "field": "P/V",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "RN",
+              "referenced": [
+                "P/S",
+                "P/V"
+              ],
+              "fillToFix": [
+                "P/S"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "path": "P/V",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "RN",
+              "field": "P/V",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "RN",
+              "referenced": [
+                "P/S",
+                "P/V"
+              ],
+              "fillToFix": [
+                "P/S"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "path": "P/V",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "empty-s",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "RN",
+              "field": "P/V",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "RN",
+              "referenced": [
+                "P/S",
+                "P/V"
+              ],
+              "fillToFix": [
+                "P/S"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "path": "P/V",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "RN",
+              "field": "P/V",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "RN",
+              "referenced": [
+                "P/S",
+                "P/V"
+              ],
+              "fillToFix": [
+                "P/S"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "path": "P/V",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "empty-vs",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "RN",
+              "field": "P/V",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "RN",
+              "referenced": [
+                "P/S",
+                "P/V"
+              ],
+              "fillToFix": [
+                "P/S"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "path": "P/V",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "RN",
+              "field": "P/V",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "RN",
+              "referenced": [
+                "P/S",
+                "P/V"
+              ],
+              "fillToFix": [
+                "P/S"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "path": "P/V",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "RN",
+              "field": "P/V",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "RN",
+              "referenced": [
+                "P/S",
+                "P/V"
+              ],
+              "fillToFix": [
+                "P/S"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "path": "P/V",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "RN",
+              "field": "P/V",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "RN",
+              "referenced": [
+                "P/S",
+                "P/V"
+              ],
+              "fillToFix": [
+                "P/S"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "path": "P/V",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "empty-root",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "RN",
+              "field": "P/V",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "RN",
+              "referenced": [
+                "P/S",
+                "P/V"
+              ],
+              "fillToFix": [
+                "P/S"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "path": "P/V",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "RN",
+              "field": "P/V",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "RN",
+              "referenced": [
+                "P/S",
+                "P/V"
+              ],
+              "fillToFix": [
+                "P/S"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "path": "P/V",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "RN",
+              "field": "P/V",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "RN",
+              "referenced": [
+                "P/S",
+                "P/V"
+              ],
+              "fillToFix": [
+                "P/S"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "path": "P/V",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "RN",
+              "field": "P/V",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "RN",
+              "referenced": [
+                "P/S",
+                "P/V"
+              ],
+              "fillToFix": [
+                "P/S"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "path": "P/V",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

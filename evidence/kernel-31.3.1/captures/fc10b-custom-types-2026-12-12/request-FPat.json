@@ -1,0 +1,189 @@
+{
+ "model": "FPat.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "v-v",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "v-s",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "v-vs",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "v-root",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "sa-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "a"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "sa-s",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "a"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "sa-vs",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "a"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "sa-root",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "a"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "sA-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "A"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "sA-s",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "A"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "sA-vs",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "A"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "sA-root",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "A"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "pattern": "[A-Z]+"
+  }
+ }
+}

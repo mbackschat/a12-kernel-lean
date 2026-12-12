@@ -1,0 +1,1525 @@
+{
+  "schemaVersion": 2,
+  "producer": {
+    "dmtoolVersion": "0.16.0",
+    "kernel": {
+      "builtAgainst": "31.3.1",
+      "runtime": "31.3.1"
+    },
+    "source": {
+      "revision": "1ec8986b8dd5d1972219817176a8609771ee2404",
+      "state": "CLEAN"
+    }
+  },
+  "request": {
+    "model": "TRows.json",
+    "locale": "en_US",
+    "clock": "2026-11-14T23:30:00.700Z"
+  },
+  "rows": [
+    {
+      "name": "badS-s1",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "badS-s2",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "badS-sAll",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "badS-u1",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "badS-u2",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "badS-uAll",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "badS-r1",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "badS-r2",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "badS-r",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "badS-v",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "badS-root",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/R/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/R/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/S",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fillU-s1",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "fillU-s2",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "fillU-sAll",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "fillU-u1",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "fillU-u2",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialFault": {
+            "observation": "validatePart",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          }
+        },
+        {
+          "engine": "kernel-java-static",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialFault": {
+            "observation": "validatePart",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "fillU-uAll",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialFault": {
+            "observation": "validatePart",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          }
+        },
+        {
+          "engine": "kernel-java-static",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialFault": {
+            "observation": "validatePart",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "fillU-r1",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "fillU-r2",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialFault": {
+            "observation": "validatePart",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          }
+        },
+        {
+          "engine": "kernel-java-static",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialFault": {
+            "observation": "validatePart",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "fillU-r",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialFault": {
+            "observation": "validatePart",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          }
+        },
+        {
+          "engine": "kernel-java-static",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialFault": {
+            "observation": "validatePart",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "fillU-v",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "fillU-root",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialFault": {
+            "observation": "validatePart",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          }
+        },
+        {
+          "engine": "kernel-java-static",
+          "fault": {
+            "observation": "validateFull",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          },
+          "partialFault": {
+            "observation": "validatePart",
+            "chain": [
+              {
+                "type": "com.mgmtp.a12.model.repository.FaultException",
+                "message": "[redacted]"
+              },
+              {
+                "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message": "[redacted]"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

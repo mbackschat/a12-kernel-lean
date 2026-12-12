@@ -62,8 +62,8 @@ def requestWorld (request : Json) : Option World := do
 
 /-- The acceptance the Kernel's messages on `channel` imply for one artifact row, `messages` for full
 validation and `partialMessages` for the row's partial call, `none` when the engines disagree. A full
-validation that raised leaves no message set and accepts the row under neither relation; it also leaves the
-partial call unobserved, which is then `none`. -/
+validation that raised leaves no message set and accepts the row under neither relation, as does a partial
+call that raised (`partialFault`); a partial call the artifact does not record is `none`. -/
 def kernelAcceptance (row : Json) (channel : String := "messages") : Option SampleAcceptance := do
   if (row.getObjValAs? Bool "enginesAgree").toOption != some true then none
   let engines ← (row.getObjValAs? (Array Json) "engines").toOption
@@ -71,6 +71,8 @@ def kernelAcceptance (row : Json) (channel : String := "messages") : Option Samp
   if let .ok fault := engine.getObjVal? "fault" then
     if channel == "messages" && (fault.getObjValAs? String "observation").toOption == some "validateFull" then
       return { messageFree := false, errorFree := false }
+  if channel == "partialMessages" && (engine.getObjVal? "partialFault").isOk then
+    return { messageFree := false, errorFree := false }
   let messages ← (engine.getObjValAs? (Array Json) channel).toOption
   let severities := messages.toList.map fun message => (message.getObjValAs? String "severity").toOption
   pure { messageFree := messages.isEmpty, errorFree := severities.all (· != some "ERROR") }

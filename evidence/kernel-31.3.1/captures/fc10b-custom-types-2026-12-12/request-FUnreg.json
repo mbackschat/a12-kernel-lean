@@ -1,0 +1,130 @@
+{
+ "model": "FUnreg.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validatePart",
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "v-v",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "v-s",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "v-vs",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "v-root",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "vs-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "x"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "vs-s",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "x"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "vs-vs",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "x"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "vs-root",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "S": "x"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "pattern": "[A-Z]+"
+  }
+ }
+}

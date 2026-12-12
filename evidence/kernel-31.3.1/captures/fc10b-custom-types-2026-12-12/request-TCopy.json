@@ -1,0 +1,248 @@
+{
+ "model": "TCopy.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "ok-s",
+   "documentInline": {
+    "P": {
+     "S": "AB",
+     "CT": "AB"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "ok-ct",
+   "documentInline": {
+    "P": {
+     "S": "AB",
+     "CT": "AB"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/CT"
+    }
+   ]
+  },
+  {
+   "name": "ok-sct",
+   "documentInline": {
+    "P": {
+     "S": "AB",
+     "CT": "AB"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    },
+    {
+     "path": "/P/CT"
+    }
+   ]
+  },
+  {
+   "name": "ok-root",
+   "documentInline": {
+    "P": {
+     "S": "AB",
+     "CT": "AB"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "badcopy-s",
+   "documentInline": {
+    "P": {
+     "S": "ab",
+     "CT": "ab"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "badcopy-ct",
+   "documentInline": {
+    "P": {
+     "S": "ab",
+     "CT": "ab"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/CT"
+    }
+   ]
+  },
+  {
+   "name": "badcopy-sct",
+   "documentInline": {
+    "P": {
+     "S": "ab",
+     "CT": "ab"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    },
+    {
+     "path": "/P/CT"
+    }
+   ]
+  },
+  {
+   "name": "badcopy-root",
+   "documentInline": {
+    "P": {
+     "S": "ab",
+     "CT": "ab"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "diff-s",
+   "documentInline": {
+    "P": {
+     "S": "AB",
+     "CT": "XY"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "diff-ct",
+   "documentInline": {
+    "P": {
+     "S": "AB",
+     "CT": "XY"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/CT"
+    }
+   ]
+  },
+  {
+   "name": "diff-sct",
+   "documentInline": {
+    "P": {
+     "S": "AB",
+     "CT": "XY"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    },
+    {
+     "path": "/P/CT"
+    }
+   ]
+  },
+  {
+   "name": "diff-root",
+   "documentInline": {
+    "P": {
+     "S": "AB",
+     "CT": "XY"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "noct-s",
+   "documentInline": {
+    "P": {
+     "S": "AB"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "noct-ct",
+   "documentInline": {
+    "P": {
+     "S": "AB"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/CT"
+    }
+   ]
+  },
+  {
+   "name": "noct-sct",
+   "documentInline": {
+    "P": {
+     "S": "AB"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    },
+    {
+     "path": "/P/CT"
+    }
+   ]
+  },
+  {
+   "name": "noct-root",
+   "documentInline": {
+    "P": {
+     "S": "AB"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "pattern": "[A-Z]+"
+  }
+ }
+}

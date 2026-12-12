@@ -19,7 +19,7 @@ relevant set. [`sampleAcceptancePartial`](SampleAcceptance.lean) judges each row
 | PFilter | a rule holding a `Having` filter | every row, the rule being skipped |
 | PPhantom | `[Qty] < 100` over two declared rows | two filled rows, or the empty set: a missing row fires empty-as-0 |
 | PGlobal | a required Global `G` | `G` filled only, the empty set included |
-| PUnreg | a filled cell of an unregistered type | none observed: full validation faults first |
+| PUnreg | a filled cell of an unregistered type | none observed: the probe of 2026-11-15 stopped at full validation's raise; [`PartialCustomTypeLocks`](PartialCustomTypeLocks.lean) observes it |
 | PReq | a declared required `V` | every row not covering `V` |
 | PReqRow | a required `Label` missing in row 2 of three | rows 1 and 3 covered: each requirement reads its own cell |
 | PRow | `[Qty] > 5` failing in row 1 only | row 2 covered alone |
@@ -87,10 +87,12 @@ example : (controls.filter (·.1 != "PUnreg")).map (fun (name, c) => (name, acce
     ("PRow", ["row2"]), ("PGroupT", ["boxX", "boxB"])].map (fun (name, rows) => (name, some rows)) := by
   native_decide
 
-/-- A filled cell of an unregistered type leaves the partial call undecided on both sides: the probe faults
-on full validation first, and Lean leaves it unrepresented. -/
+/-- A filled cell of an unregistered type fails a partial call only where the call covers it, so Lean
+rejects `sSV` alone; this capture records no partial call beside full validation's raise, so the Kernel side
+stays undecided. -/
 example : ((controls.lookup "PUnreg").bind fun c =>
-    SampleAcceptanceCapture.rowsPartial c.model c.request c.artifact) = some [(none, none), (none, none), (none, none)] := by
+    SampleAcceptanceCapture.rowsPartial c.model c.request c.artifact) = some [
+      (some ⟨true, true⟩, none), (some ⟨false, false⟩, none), (some ⟨true, true⟩, none)] := by
   native_decide
 
 /-- The same rows' full validation agrees with `sampleAcceptance`, so each partial answer departs from a

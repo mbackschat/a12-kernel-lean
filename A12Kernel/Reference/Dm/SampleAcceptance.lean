@@ -29,7 +29,7 @@ caller cannot mistake an unrepresented model for an accepting one.
 
 The host's custom conditions arrive as `registry` and its custom field validators through `world`. A custom
 field type `world` does not register fails the whole call once a filled cell of it reaches its validator,
-after the charset and blank gates ([spec/06 A.3](../../../spec/06-strings-and-enumerations.md#a3-custom-field-type-validation)),
+which under a partial call only a covered cell does, after the charset and blank gates ([spec/06 A.3](../../../spec/06-strings-and-enumerations.md#a3-custom-field-type-validation)),
 so no message set exists and neither relation holds. The check stands such a type in with a validator that
 rejects under `unregisteredMarker`, a code no host can return, and reads a failed call from that rejection. -/
 
@@ -105,10 +105,13 @@ def PreparedAcceptance.partialCall (acceptance : PreparedAcceptance dm) (doc : L
   let input ← (readDocument dm doc).toOption
   if !input.refusals.isEmpty then none
   let checked ← (checkDocument acceptance.prepared acceptance.locale input.data).toOption
-  if checked.checkedCells.any (fun placement => placement.cell.findings.any fun
-      | .registeredCustomValidation rejection => rejection.projectCode == unregisteredMarker
-      | _ => false) then none
   let preliminary ← (checked.applyPartialGeneratedPreliminary relevant).toOption
+  -- Only a covered cell reaches its validator, so only a covered unregistered one fails the call.
+  let failedCall := checked.checkedCells.any fun placement =>
+    preliminary.isAddressRelevant placement.address && placement.cell.findings.any fun
+      | .registeredCustomValidation rejection => rejection.projectCode == unregisteredMarker
+      | _ => false
+  if failedCall then return { messageFree := false, errorFree := false }
   let formal := checked.checkedCells.any fun placement =>
     preliminary.isAddressRelevant placement.address && !placement.cell.findings.isEmpty
   let builtin := formal || !(RequiredEvaluation.mandatoryAddresses preliminary.required).isEmpty ||
@@ -133,10 +136,10 @@ def sampleAcceptance (world : World) (dm : DmModel) (doc : Lean.Json) (locale : 
 Global field first ([spec/10 §5.1](../../../spec/10-validation-and-polarity.md#51-the-relevant-set)). The
 built-in messages are the formal findings of covered cells, the generated requirements and the index
 findings the call's own preliminary reports; every rule runs through its partial plan, which skips a
-filtered rule, admits a rule by its error field and reads an uncovered cell as UNKNOWN (§5.2, §5.3). The
-relations are `none` where `sampleAcceptance`'s are, and also where a filled cell of an unregistered type
-reaches its validator, since the probe faults on full validation first and leaves the partial call
-unobserved. -/
+filtered rule, admits a rule by its error field and reads an uncovered cell as UNKNOWN (§5.2, §5.3). A filled
+cell of an unregistered type fails the call where the call covers it, as in full validation, and is not
+looked up where it does not ([spec/06 A.3](../../../spec/06-strings-and-enumerations.md#a3-custom-field-type-validation)).
+The relations are `none` where `sampleAcceptance`'s are. -/
 def sampleAcceptancePartial (world : World) (dm : DmModel) (doc : Lean.Json)
     (relevant : List RelevantEntityPattern) (locale : String := "en_US")
     (registry : CustomValidationRegistry dm.flat := {}) : Option SampleAcceptance := do

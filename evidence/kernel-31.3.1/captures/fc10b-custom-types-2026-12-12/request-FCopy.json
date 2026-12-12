@@ -1,0 +1,189 @@
+{
+ "model": "FCopy.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "s-s",
+   "documentInline": {
+    "P": {
+     "S": "ab"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "s-ct",
+   "documentInline": {
+    "P": {
+     "S": "ab"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/CT"
+    }
+   ]
+  },
+  {
+   "name": "s-sct",
+   "documentInline": {
+    "P": {
+     "S": "ab"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    },
+    {
+     "path": "/P/CT"
+    }
+   ]
+  },
+  {
+   "name": "s-root",
+   "documentInline": {
+    "P": {
+     "S": "ab"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "sct-s",
+   "documentInline": {
+    "P": {
+     "S": "ab",
+     "CT": "ab"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "sct-ct",
+   "documentInline": {
+    "P": {
+     "S": "ab",
+     "CT": "ab"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/CT"
+    }
+   ]
+  },
+  {
+   "name": "sct-sct",
+   "documentInline": {
+    "P": {
+     "S": "ab",
+     "CT": "ab"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    },
+    {
+     "path": "/P/CT"
+    }
+   ]
+  },
+  {
+   "name": "sct-root",
+   "documentInline": {
+    "P": {
+     "S": "ab",
+     "CT": "ab"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "AB-s",
+   "documentInline": {
+    "P": {
+     "S": "AB",
+     "CT": "AB"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "AB-ct",
+   "documentInline": {
+    "P": {
+     "S": "AB",
+     "CT": "AB"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/CT"
+    }
+   ]
+  },
+  {
+   "name": "AB-sct",
+   "documentInline": {
+    "P": {
+     "S": "AB",
+     "CT": "AB"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    },
+    {
+     "path": "/P/CT"
+    }
+   ]
+  },
+  {
+   "name": "AB-root",
+   "documentInline": {
+    "P": {
+     "S": "AB",
+     "CT": "AB"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "pattern": "[A-Z]+"
+  }
+ }
+}

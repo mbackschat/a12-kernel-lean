@@ -1,0 +1,1207 @@
+{
+  "schemaVersion": 2,
+  "producer": {
+    "dmtoolVersion": "0.16.0",
+    "kernel": {
+      "builtAgainst": "31.3.1",
+      "runtime": "31.3.1"
+    },
+    "source": {
+      "revision": "676651d6c01a45c6b76c4b72d254c5c28b5395fc",
+      "state": "CLEAN"
+    }
+  },
+  "request": {
+    "model": "FCopy.json",
+    "locale": "en_US",
+    "clock": "2026-11-14T23:30:00.700Z"
+  },
+  "rows": [
+    {
+      "name": "s-s",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "mandatoryField",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [
+                "P/CT"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "mandatoryField",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [
+                "P/CT"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "s-ct",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "mandatoryField",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [
+                "P/CT"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "mandatoryField",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [
+                "P/CT"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "mandatoryField",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [
+                "P/CT"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "mandatoryField",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [
+                "P/CT"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "s-sct",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "mandatoryField",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [
+                "P/CT"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "mandatoryField",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [
+                "P/CT"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "mandatoryField",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [
+                "P/CT"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "mandatoryField",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [
+                "P/CT"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "s-root",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "mandatoryField",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [
+                "P/CT"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "mandatoryField",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [
+                "P/CT"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "mandatoryField",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [
+                "P/CT"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "mandatoryField",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "OMISSION_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [
+                "P/CT"
+              ],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sct-s",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "sct-ct",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sct-sct",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sct-root",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "customFieldType.pattern",
+              "field": "P/CT",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "[redacted]",
+              "referenced": [
+                "P/CT"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/CT",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AB-s",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "NotAb",
+              "field": "P/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "NotAb",
+              "referenced": [
+                "P/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "NotAb",
+              "field": "P/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "NotAb",
+              "referenced": [
+                "P/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "NotAb",
+              "field": "P/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "NotAb",
+              "referenced": [
+                "P/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "NotAb",
+              "field": "P/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "NotAb",
+              "referenced": [
+                "P/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AB-ct",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "NotAb",
+              "field": "P/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "NotAb",
+              "referenced": [
+                "P/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "NotAb",
+              "field": "P/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "NotAb",
+              "referenced": [
+                "P/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "AB-sct",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "NotAb",
+              "field": "P/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "NotAb",
+              "referenced": [
+                "P/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "NotAb",
+              "field": "P/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "NotAb",
+              "referenced": [
+                "P/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "NotAb",
+              "field": "P/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "NotAb",
+              "referenced": [
+                "P/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "NotAb",
+              "field": "P/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "NotAb",
+              "referenced": [
+                "P/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AB-root",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "NotAb",
+              "field": "P/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "NotAb",
+              "referenced": [
+                "P/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "NotAb",
+              "field": "P/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "NotAb",
+              "referenced": [
+                "P/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "NotAb",
+              "field": "P/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "NotAb",
+              "referenced": [
+                "P/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "NotAb",
+              "field": "P/S",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "NotAb",
+              "referenced": [
+                "P/S"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/S",
+                    "repetitionIndexes": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
