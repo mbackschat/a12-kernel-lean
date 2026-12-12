@@ -2,6 +2,19 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), those from 2026-11-21 through record `2026-11-29d` in [the November shard](inbound-generator-november.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-12"></a>
+## Accepted the 2026-12-11 FC10b `computed reach` handback: computations writing below fixed groups and reading group presence or another root under a partial call land `test-data-v81`
+
+- `source`: Peer handback `a12-dmkits-agent-20261211T230018Z-fc10b-computed-reach-v81-handback`, with its evidence archive, SHA-256 `36858af659de391554cebbf6c82cba4a181b52c77367787327e32c4504f3bc2d`, 525 of 525 members verified, its 29 copies of the pinned contract, proposal, lock and captures byte-identical to the pin's, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: production and landing `d529da5b96878fb46a84f7636fcd4e5c54cccf26`, tree `2432a66cf1130aaa8afd10d786ebaca1064ad2e1`, descending from FC10b `computed scalar`'s `647a9067`, the interpreter source unchanged from `2452b0a2`. The pin is a12-kernel-lean `253e176f10cbc6ef92a452b65d434fbcf3eeb482`.
+- `gates`: as the handback reports them, not re-run here: Q2's 30 signed calls each matching the [contract](../MODEL-ANALYSIS-CONTRACT.md#fc10b-computed-reach)'s answer, 12 witnesses replayed on the interpreter and both Kernel strategies, and the interpreter agreeing with the checkpoint's 295 rows and the 306 retained `computed scalar` rows with no correction.
+  - Four physical plants were killed over 32 comparisons. The suite ran 3,648 tests with 3 skips and three `TDateComp` full-call solver timeouts; two reruns of the unchanged class at the same revision and budgets each passed 77 of 78, with a different single timeout, so every case passed in at least one run, the generation inputs at the two timeouts byte-identical.
+  - The recovery is accepted as solver timing in full calls: the landing's generator changes take effect only under a partial call, as the `test-data-v74` and `test-data-v80` recoveries were.
+- `decisive`: at the landing, with the measurement checkout re-pinned there, the [corpus screen](#src-fc10b-corpus-screen)'s 2,404 zero-budget `generate-test-data` calls under the same selections: 1,728 answer, up from 1,690, and none that answered refuses.
+  - The 38 calls that now answer are exactly the proposal's prediction; the other 2,366 calls keep their `test-data-v80` answer, or their refusal and detail.
+  - The refusals left are `partialOutsideFragment` at a rule in 231, a field in 141 and a computation in 131, `indexRoles` in 69, `nestedRepetition` in 65, `contentFreeRepeatableRoot` in 38 and `relativeRequiredness` in 1.
+- `waived`: none at issue; the suite's three skips stand as recorded.
+
 <a id="src-inbound-2026-12-11e"></a>
 ## Accepted the 2026-12-11 FC10b `computed scalar` handback: single-cell computations under a partial call land `test-data-v80`
 
