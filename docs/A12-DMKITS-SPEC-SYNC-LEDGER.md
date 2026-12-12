@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-12-03"></a>
+### SPEC-2026-12-12-03 — Under a partial call a computation copying a defaulted empty index key draws no generated finding, and a lone row's defaulted key stays unavailable under a field wildcard, measured on kernel 31.3.1
+
+- `status`: pending
+- `canonical`: [spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique)'s partial clause and [spec/10 §5.3](../spec/10-validation-and-polarity.md#53-reading-a-cell-under-a-relevant-set)'s index-default measurement scope.
+- `delta`: States, measured, that a computation copying an Enumeration index key with an `sValue` draws no generated finding under a partial call while the key is empty, unavailable or read as empty, whatever its target holds, and checks a filled key's copy where target and key are covered; widens the lone-row default's measured scope to a field wildcard beside the key.
+- `basis`: Kernel 31.3.1, the [keyed defaults checkpoint](sources/fc10b-partial-probes.md#src-fc10b-keyed-defaults).
+- `acceptance`: a12-dmkits' interpreter agrees with the checkpoint's 125 rows, full and partial messages with their pointers, generated findings included.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-12-02"></a>
 ### SPEC-2026-12-12-02 — Under a partial call an extent reached through fixed groups keeps its operator's predicate, each fixed segment one more covered path segment, measured on kernel 31.3.1
 

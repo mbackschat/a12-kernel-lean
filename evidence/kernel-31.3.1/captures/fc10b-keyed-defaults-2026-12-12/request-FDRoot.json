@@ -1,0 +1,548 @@
+{
+ "model": "FDRoot.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "vOnly-z",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "V": "v"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    }
+   ]
+  },
+  {
+   "name": "vOnly-k",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "V": "v"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "vOnly-kv",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "V": "v"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/N/K"
+    },
+    {
+     "path": "/P/N/V"
+    }
+   ]
+  },
+  {
+   "name": "vOnly-n",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "V": "v"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "vOnly-v",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "V": "v"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/N/V"
+    }
+   ]
+  },
+  {
+   "name": "vOnly-root",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "V": "v"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "kA-z",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "K": "A",
+      "V": "v"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    }
+   ]
+  },
+  {
+   "name": "kA-k",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "K": "A",
+      "V": "v"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "kA-kv",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "K": "A",
+      "V": "v"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/N/K"
+    },
+    {
+     "path": "/P/N/V"
+    }
+   ]
+  },
+  {
+   "name": "kA-n",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "K": "A",
+      "V": "v"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "kA-v",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "K": "A",
+      "V": "v"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/N/V"
+    }
+   ]
+  },
+  {
+   "name": "kA-root",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "K": "A",
+      "V": "v"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "kB-z",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "K": "B"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    }
+   ]
+  },
+  {
+   "name": "kB-k",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "K": "B"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "kB-kv",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "K": "B"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/N/K"
+    },
+    {
+     "path": "/P/N/V"
+    }
+   ]
+  },
+  {
+   "name": "kB-n",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "K": "B"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "kB-v",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "K": "B"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/N/V"
+    }
+   ]
+  },
+  {
+   "name": "kB-root",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "K": "B"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "none-z",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    }
+   ]
+  },
+  {
+   "name": "none-k",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "none-kv",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/N/K"
+    },
+    {
+     "path": "/P/N/V"
+    }
+   ]
+  },
+  {
+   "name": "none-n",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "none-v",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/N/V"
+    }
+   ]
+  },
+  {
+   "name": "none-root",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "zE-z",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "v"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    }
+   ]
+  },
+  {
+   "name": "zE-k",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "v"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "zE-kv",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "v"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/N/K"
+    },
+    {
+     "path": "/P/N/V"
+    }
+   ]
+  },
+  {
+   "name": "zE-n",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "v"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "zE-v",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "v"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/N/V"
+    }
+   ]
+  },
+  {
+   "name": "zE-root",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "v"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1406 @@
+{
+ "model": "FDComp.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "vOnly-z",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    }
+   ]
+  },
+  {
+   "name": "vOnly-t",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "vOnly-tk",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "vOnly-tkv",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/N/K"
+    },
+    {
+     "path": "/P/N/V"
+    }
+   ]
+  },
+  {
+   "name": "vOnly-tn",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "vOnly-e",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/R/Echo"
+    }
+   ]
+  },
+  {
+   "name": "vOnly-ek",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/R/Echo"
+    },
+    {
+     "path": "/P/R/K"
+    }
+   ]
+  },
+  {
+   "name": "vOnly-ekv",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/R/Echo"
+    },
+    {
+     "path": "/P/R/K"
+    },
+    {
+     "path": "/P/R/V"
+    }
+   ]
+  },
+  {
+   "name": "vOnly-r",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "vOnly-root",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "echoA-z",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "A",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v",
+       "Echo": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    }
+   ]
+  },
+  {
+   "name": "echoA-t",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "A",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v",
+       "Echo": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "echoA-tk",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "A",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v",
+       "Echo": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "echoA-tkv",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "A",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v",
+       "Echo": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/N/K"
+    },
+    {
+     "path": "/P/N/V"
+    }
+   ]
+  },
+  {
+   "name": "echoA-tn",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "A",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v",
+       "Echo": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "echoA-e",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "A",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v",
+       "Echo": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/R/Echo"
+    }
+   ]
+  },
+  {
+   "name": "echoA-ek",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "A",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v",
+       "Echo": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/R/Echo"
+    },
+    {
+     "path": "/P/R/K"
+    }
+   ]
+  },
+  {
+   "name": "echoA-ekv",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "A",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v",
+       "Echo": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/R/Echo"
+    },
+    {
+     "path": "/P/R/K"
+    },
+    {
+     "path": "/P/R/V"
+    }
+   ]
+  },
+  {
+   "name": "echoA-r",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "A",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v",
+       "Echo": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "echoA-root",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "A",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v",
+       "Echo": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "echoB-z",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "B",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v",
+       "Echo": "B"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    }
+   ]
+  },
+  {
+   "name": "echoB-t",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "B",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v",
+       "Echo": "B"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "echoB-tk",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "B",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v",
+       "Echo": "B"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "echoB-tkv",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "B",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v",
+       "Echo": "B"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/N/K"
+    },
+    {
+     "path": "/P/N/V"
+    }
+   ]
+  },
+  {
+   "name": "echoB-tn",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "B",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v",
+       "Echo": "B"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "echoB-e",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "B",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v",
+       "Echo": "B"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/R/Echo"
+    }
+   ]
+  },
+  {
+   "name": "echoB-ek",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "B",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v",
+       "Echo": "B"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/R/Echo"
+    },
+    {
+     "path": "/P/R/K"
+    }
+   ]
+  },
+  {
+   "name": "echoB-ekv",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "B",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v",
+       "Echo": "B"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/R/Echo"
+    },
+    {
+     "path": "/P/R/K"
+    },
+    {
+     "path": "/P/R/V"
+    }
+   ]
+  },
+  {
+   "name": "echoB-r",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "B",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v",
+       "Echo": "B"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "echoB-root",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "B",
+     "N": {
+      "V": "v"
+     },
+     "R": [
+      {
+       "V": "v",
+       "Echo": "B"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "kB-z",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "B",
+     "N": {
+      "K": "B",
+      "V": "v"
+     },
+     "R": [
+      {
+       "K": "B",
+       "V": "v",
+       "Echo": "B"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    }
+   ]
+  },
+  {
+   "name": "kB-t",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "B",
+     "N": {
+      "K": "B",
+      "V": "v"
+     },
+     "R": [
+      {
+       "K": "B",
+       "V": "v",
+       "Echo": "B"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "kB-tk",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "B",
+     "N": {
+      "K": "B",
+      "V": "v"
+     },
+     "R": [
+      {
+       "K": "B",
+       "V": "v",
+       "Echo": "B"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "kB-tkv",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "B",
+     "N": {
+      "K": "B",
+      "V": "v"
+     },
+     "R": [
+      {
+       "K": "B",
+       "V": "v",
+       "Echo": "B"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/N/K"
+    },
+    {
+     "path": "/P/N/V"
+    }
+   ]
+  },
+  {
+   "name": "kB-tn",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "B",
+     "N": {
+      "K": "B",
+      "V": "v"
+     },
+     "R": [
+      {
+       "K": "B",
+       "V": "v",
+       "Echo": "B"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "kB-e",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "B",
+     "N": {
+      "K": "B",
+      "V": "v"
+     },
+     "R": [
+      {
+       "K": "B",
+       "V": "v",
+       "Echo": "B"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/R/Echo"
+    }
+   ]
+  },
+  {
+   "name": "kB-ek",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "B",
+     "N": {
+      "K": "B",
+      "V": "v"
+     },
+     "R": [
+      {
+       "K": "B",
+       "V": "v",
+       "Echo": "B"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/R/Echo"
+    },
+    {
+     "path": "/P/R/K"
+    }
+   ]
+  },
+  {
+   "name": "kB-ekv",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "B",
+     "N": {
+      "K": "B",
+      "V": "v"
+     },
+     "R": [
+      {
+       "K": "B",
+       "V": "v",
+       "Echo": "B"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/R/Echo"
+    },
+    {
+     "path": "/P/R/K"
+    },
+    {
+     "path": "/P/R/V"
+    }
+   ]
+  },
+  {
+   "name": "kB-r",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "B",
+     "N": {
+      "K": "B",
+      "V": "v"
+     },
+     "R": [
+      {
+       "K": "B",
+       "V": "v",
+       "Echo": "B"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "kB-root",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "B",
+     "N": {
+      "K": "B",
+      "V": "v"
+     },
+     "R": [
+      {
+       "K": "B",
+       "V": "v",
+       "Echo": "B"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "kBwrong-z",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "A",
+     "N": {
+      "K": "B",
+      "V": "v"
+     },
+     "R": [
+      {
+       "K": "B",
+       "V": "v",
+       "Echo": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    }
+   ]
+  },
+  {
+   "name": "kBwrong-t",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "A",
+     "N": {
+      "K": "B",
+      "V": "v"
+     },
+     "R": [
+      {
+       "K": "B",
+       "V": "v",
+       "Echo": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "kBwrong-tk",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "A",
+     "N": {
+      "K": "B",
+      "V": "v"
+     },
+     "R": [
+      {
+       "K": "B",
+       "V": "v",
+       "Echo": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "kBwrong-tkv",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "A",
+     "N": {
+      "K": "B",
+      "V": "v"
+     },
+     "R": [
+      {
+       "K": "B",
+       "V": "v",
+       "Echo": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/N/K"
+    },
+    {
+     "path": "/P/N/V"
+    }
+   ]
+  },
+  {
+   "name": "kBwrong-tn",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "A",
+     "N": {
+      "K": "B",
+      "V": "v"
+     },
+     "R": [
+      {
+       "K": "B",
+       "V": "v",
+       "Echo": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "kBwrong-e",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "A",
+     "N": {
+      "K": "B",
+      "V": "v"
+     },
+     "R": [
+      {
+       "K": "B",
+       "V": "v",
+       "Echo": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/R/Echo"
+    }
+   ]
+  },
+  {
+   "name": "kBwrong-ek",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "A",
+     "N": {
+      "K": "B",
+      "V": "v"
+     },
+     "R": [
+      {
+       "K": "B",
+       "V": "v",
+       "Echo": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/R/Echo"
+    },
+    {
+     "path": "/P/R/K"
+    }
+   ]
+  },
+  {
+   "name": "kBwrong-ekv",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "A",
+     "N": {
+      "K": "B",
+      "V": "v"
+     },
+     "R": [
+      {
+       "K": "B",
+       "V": "v",
+       "Echo": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/R/Echo"
+    },
+    {
+     "path": "/P/R/K"
+    },
+    {
+     "path": "/P/R/V"
+    }
+   ]
+  },
+  {
+   "name": "kBwrong-r",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "A",
+     "N": {
+      "K": "B",
+      "V": "v"
+     },
+     "R": [
+      {
+       "K": "B",
+       "V": "v",
+       "Echo": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Z"
+    },
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "kBwrong-root",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "T": "A",
+     "N": {
+      "K": "B",
+      "V": "v"
+     },
+     "R": [
+      {
+       "K": "B",
+       "V": "v",
+       "Echo": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ]
+}
