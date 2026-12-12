@@ -70,8 +70,8 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `basis`: Kernel 31.3.1 at a12-dmkits `647a90677f15a4e1cb8bf427bb5f31c30e106f13`, the [product root-index key checkpoint](sources/static-admission-and-class-probes.md#src-product-root-index-key): the peer's twelve stored models re-measured and 48 further ones; the [nested mixed-key checkpoint](sources/static-admission-and-class-probes.md#src-product-nested-mixed-key): the peer's runtime layout re-measured with ragged lists and a missed key, 60 rows.
 - `acceptance`: a12-dmkits' KF285 and `MVK_INVALID_PARAMS_FOR_OP` reachability rows agree with the checkpoint's 60 rows, the admitted nested one-key pair included, and the interpreter's values agree with the nested checkpoint's 60 rows, or record per row why their account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `dc54f243a158a9ac32a4ebe4f52d4508b3d222f6`, for the static half only.
+- `disposition`: open. The static half is reconciled: at `dc54f243` a12-dmkits' KF285 table and `SumOfProductsOperandIndexLawsTest` agree with the 60 static rows, six layouts, five spellings and both carriers, `MVK_INVALID_PARAMS_FOR_OP` now kernel-delegated (`a12-dmkits-agent-20261212T010801Z-kf285-admission-reconciled`). The interpreter's values against the nested checkpoint's 60 rows remain asked.
 
 <a id="spec-2026-12-11-04"></a>
 ### SPEC-2026-12-11-04 — Under a partial call a single-cell computation of any target kind is decided where its target and every cell its holding alternatives read are covered, and a Date Range comparison reads its operands as a scalar comparison does, measured on kernel 31.3.1
