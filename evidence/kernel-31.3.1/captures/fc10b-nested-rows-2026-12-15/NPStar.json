@@ -1,0 +1,288 @@
+{
+ "header": {
+  "id": "NPStar_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "NPStar_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/O",
+        "name": "O",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/O/T",
+           "name": "T",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/O/I",
+           "name": "I",
+           "Group": {
+            "repeatability": 2,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/O/I/F",
+              "name": "F",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/O/I/V",
+              "name": "V",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/O/I/Q",
+              "name": "Q",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/rF",
+        "name": "rF",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "rF",
+         "errorCondition": "FieldFilled(Z) And NumberOfFilledFields(/P/O*/I*/F) > 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "rF"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/rG",
+        "name": "rG",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "rG",
+         "errorCondition": "FieldFilled(Z) And NumberOfFilledGroups(/P/O*/I*) > 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "rG"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/rS",
+        "name": "rS",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "rS",
+         "errorCondition": "FieldFilled(Z) And Sum(/P/O*/I*/Q) > 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "rS"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/rT",
+        "name": "rT",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "rT",
+         "errorCondition": "FieldFilled(Z) And NumberOfFilledFields(/P/O*/T) > 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "rT"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/rO",
+        "name": "rO",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "rO",
+         "errorCondition": "FieldFilled(Z) And NumberOfFilledGroups(/P/O*) > 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "rO"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/eF",
+        "name": "eF",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "eF",
+         "errorCondition": "FieldFilled(Z) And NumberOfFilledFields(/P/O*/I*/F) == 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "eF"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/eG",
+        "name": "eG",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "eG",
+         "errorCondition": "FieldFilled(Z) And NumberOfFilledGroups(/P/O*/I*) == 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "eG"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/eS",
+        "name": "eS",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "eS",
+         "errorCondition": "FieldFilled(Z) And Sum(/P/O*/I*/Q) == 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "eS"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/eT",
+        "name": "eT",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "eT",
+         "errorCondition": "FieldFilled(Z) And NumberOfFilledFields(/P/O*/T) == 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "eT"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/eO",
+        "name": "eO",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "eO",
+         "errorCondition": "FieldFilled(Z) And NumberOfFilledGroups(/P/O*) == 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "eO"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

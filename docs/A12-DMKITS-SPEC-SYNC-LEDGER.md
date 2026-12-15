@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-15-01"></a>
+### SPEC-2026-12-15-01 — Under a partial call nested repetition changes no extent predicate: every level an operand reopens is asked at once, below the rule's bound row, measured on kernel 31.3.1
+
+- `status`: pending
+- `canonical`: [spec/10 §5.4](../spec/10-validation-and-polarity.md#54-the-extent-of-a-multi-cell-operand)'s nested-levels paragraph, [§5.6](../spec/10-validation-and-polarity.md#56-group-presence-and-group-counts)'s group-count measurement scope, and the measured scopes of §5.2 item 2 and §5.3's `CurrentRepetition` paragraph.
+- `delta`: States, measured, that `NumberOfFilledFields` and `Sum` over two reopened levels decide only under one pattern wildcarding both, and with the outer level bound in the outer rows whose inner level is wildcarded; that concrete rows fold into a group count's own level only, so a count over both levels stays UNKNOWN under every inner row named concretely while a count bound to the outer row, and a count of the outer group, decide; and widens `CurrentRepetition`'s and the skipped filtered rule's measured scope to nested levels.
+- `basis`: Kernel 31.3.1, the [nested rows checkpoint](sources/fc10b-partial-probes.md#src-fc10b-nested-rows).
+- `acceptance`: a12-dmkits' interpreter agrees with the checkpoint's 990 rows, full and partial messages with their pointers, generated findings included.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: goes out with the FC10b `nested rows` request.
+
 <a id="spec-2026-12-12-03"></a>
 ### SPEC-2026-12-12-03 — Under a partial call a computation copying a defaulted empty index key draws no generated finding, and a lone row's defaulted key stays unavailable under a field wildcard, measured on kernel 31.3.1
 

@@ -1,0 +1,190 @@
+{
+ "header": {
+  "id": "NPUniq_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "NPUniq_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/O",
+        "name": "O",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/O/T",
+           "name": "T",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/O/I",
+           "name": "I",
+           "Group": {
+            "repeatability": 2,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/O/I/F",
+              "name": "F",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/O/I/V",
+              "name": "V",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Rule",
+              "id": "/P/O/I/uFI",
+              "name": "uFI",
+              "Rule": {
+               "errorEntityRelPath": "../F",
+               "errorCode": "uFI",
+               "errorCondition": "RepetitionNotUnique(/P/O/I/F @From /P/O/I)",
+               "severity": "ERROR",
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "uFI"
+                }
+               ]
+              }
+             },
+             {
+              "type": "Rule",
+              "id": "/P/O/I/uFO",
+              "name": "uFO",
+              "Rule": {
+               "errorEntityRelPath": "../F",
+               "errorCode": "uFO",
+               "errorCondition": "RepetitionNotUnique(/P/O/I/F @From /P/O)",
+               "severity": "ERROR",
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "uFO"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/O/uO",
+           "name": "uO",
+           "Rule": {
+            "errorEntityRelPath": "../I/F",
+            "errorCode": "uO",
+            "errorCondition": "RepetitionNotUnique(/P/O/I/F)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "uO"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/uR",
+        "name": "uR",
+        "Rule": {
+         "errorEntityRelPath": "../O/I/F",
+         "errorCode": "uR",
+         "errorCondition": "RepetitionNotUnique(/P/O/I/F)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "uR"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/uT",
+        "name": "uT",
+        "Rule": {
+         "errorEntityRelPath": "../O/T",
+         "errorCode": "uT",
+         "errorCondition": "RepetitionNotUnique(/P/O/T)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "uT"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

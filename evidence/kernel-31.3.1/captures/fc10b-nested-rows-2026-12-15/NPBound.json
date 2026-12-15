@@ -1,0 +1,254 @@
+{
+ "header": {
+  "id": "NPBound_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "NPBound_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/O",
+        "name": "O",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/O/T",
+           "name": "T",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/O/I",
+           "name": "I",
+           "Group": {
+            "repeatability": 2,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/O/I/F",
+              "name": "F",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/O/I/V",
+              "name": "V",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/O/I/Q",
+              "name": "Q",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0
+                }
+               }
+              }
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/O/bF",
+           "name": "bF",
+           "Rule": {
+            "errorEntityRelPath": "../T",
+            "errorCode": "bF",
+            "errorCondition": "FieldFilled(T) And NumberOfFilledFields(/P/O/I*/F) > 0",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "bF"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/O/bG",
+           "name": "bG",
+           "Rule": {
+            "errorEntityRelPath": "../T",
+            "errorCode": "bG",
+            "errorCondition": "FieldFilled(T) And NumberOfFilledGroups(/P/O/I*) > 0",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "bG"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/O/bS",
+           "name": "bS",
+           "Rule": {
+            "errorEntityRelPath": "../T",
+            "errorCode": "bS",
+            "errorCondition": "FieldFilled(T) And Sum(/P/O/I*/Q) > 0",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "bS"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/O/bU",
+           "name": "bU",
+           "Rule": {
+            "errorEntityRelPath": "../T",
+            "errorCode": "bU",
+            "errorCondition": "FieldFilled(T) And NumberOfFilledFields(/P/O*/I*/F) > 0",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "bU"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/O/eF",
+           "name": "eF",
+           "Rule": {
+            "errorEntityRelPath": "../T",
+            "errorCode": "eF",
+            "errorCondition": "FieldFilled(T) And NumberOfFilledFields(/P/O/I*/F) == 0",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "eF"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/O/eG",
+           "name": "eG",
+           "Rule": {
+            "errorEntityRelPath": "../T",
+            "errorCode": "eG",
+            "errorCondition": "FieldFilled(T) And NumberOfFilledGroups(/P/O/I*) == 0",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "eG"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/O/eS",
+           "name": "eS",
+           "Rule": {
+            "errorEntityRelPath": "../T",
+            "errorCode": "eS",
+            "errorCondition": "FieldFilled(T) And Sum(/P/O/I*/Q) == 0",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "eS"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/O/eU",
+           "name": "eU",
+           "Rule": {
+            "errorEntityRelPath": "../T",
+            "errorCode": "eU",
+            "errorCondition": "FieldFilled(T) And NumberOfFilledFields(/P/O*/I*/F) == 0",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "eU"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
