@@ -560,7 +560,7 @@ example :
     rawRoutesResolve (group ["Form", "Bag"]) = [false, false, false, true] := by
   native_decide
 
-/- The [token group contract](../../docs/implementation/cross-clause.md#cap-token-group-expansion)
+/- The [token group contract](../../docs/implementation/group-operands.md#cap-token-group-expansion)
    requires checked-document context for group first-filled reads, so this raw route refuses. -/
 private def firstFilledResolves (operand : SurfaceFieldEntityOperand) : Bool :=
   match elaborateFirstFilledTokenSource probeModel ["Form"]

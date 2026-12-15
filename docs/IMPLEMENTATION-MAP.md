@@ -626,6 +626,31 @@ Each stable anchor remains here as a compatibility entry point. Follow its link 
 <a id="cap-explicit-validity-predicates"></a>
 - [Explicit validity predicates](implementation/validation-messages-and-custom.md#cap-explicit-validity-predicates)
 
+#### Group-operand capabilities
+
+<a id="resolved-validation-group-presence"></a>
+- [Group-operand owners](implementation/group-operands.md#resolved-validation-group-presence)
+<a id="checked-group-star-terminals"></a>
+- [Group-operand owners](implementation/group-operands.md#checked-group-star-terminals)
+<a id="cap-resolved-group-presence-both-arms"></a>
+- [Resolved group presence, both arms](implementation/group-operands.md#cap-resolved-group-presence-both-arms)
+<a id="cap-checked-group-star-terminals"></a>
+- [Checked group-star terminals](implementation/group-operands.md#cap-checked-group-star-terminals)
+<a id="cap-fixed-group-bound-repeatable-ancestry"></a>
+- [Fixed groups under bound repeatable ancestry](implementation/group-operands.md#cap-fixed-group-bound-repeatable-ancestry)
+<a id="cap-mixed-validation-filled-group-count"></a>
+- [Mixed validation `NumberOfFilledGroups`](implementation/group-operands.md#cap-mixed-validation-filled-group-count)
+<a id="cap-shared-entity-list-group-admission"></a>
+- [Shared entity-list group admission](implementation/group-operands.md#cap-shared-entity-list-group-admission)
+<a id="cap-token-group-expansion"></a>
+- [Token group expansion](implementation/group-operands.md#cap-token-group-expansion)
+<a id="cap-temporal-group-uniqueness"></a>
+- [Temporal group uniqueness](implementation/group-operands.md#cap-temporal-group-uniqueness)
+<a id="cap-boolean-confirm-group-value-count"></a>
+- [Boolean/Confirm group value count](implementation/group-operands.md#cap-boolean-confirm-group-value-count)
+<a id="cap-group-operand-reference-projection"></a>
+- [Group-operand reference projection](implementation/group-operands.md#cap-group-operand-reference-projection)
+
 #### Cross-clause capabilities and gates
 
 <a id="current-external-evidence-gate"></a>
@@ -638,10 +663,6 @@ Each stable anchor remains here as a compatibility entry point. Follow its link 
 - [Kernel static-diagnostic classes](implementation/cross-clause.md#stringenumeration-aggregate-counts)
 <a id="stringenumeration-distinct-count"></a>
 - [Kernel static-diagnostic classes](implementation/cross-clause.md#stringenumeration-distinct-count)
-<a id="resolved-validation-group-presence"></a>
-- [Kernel static-diagnostic classes](implementation/cross-clause.md#resolved-validation-group-presence)
-<a id="checked-group-star-terminals"></a>
-- [Kernel static-diagnostic classes](implementation/cross-clause.md#checked-group-star-terminals)
 <a id="cap-kernel-static-diagnostic-classes"></a>
 - [Kernel static-diagnostic classes](implementation/cross-clause.md#cap-kernel-static-diagnostic-classes)
 <a id="cap-unraised-diagnostic-keys"></a>
@@ -708,16 +729,8 @@ Each stable anchor remains here as a compatibility entry point. Follow its link 
 - [Boolean/Confirm value count](implementation/cross-clause.md#cap-boolean-confirm-value-count)
 <a id="cap-reopened-star-structural-completeness-and-addressing"></a>
 - [Reopened-star structural completeness and addressing](implementation/cross-clause.md#cap-reopened-star-structural-completeness-and-addressing)
-<a id="cap-resolved-group-presence-both-arms"></a>
-- [Resolved group presence, both arms](implementation/cross-clause.md#cap-resolved-group-presence-both-arms)
-<a id="cap-checked-group-star-terminals"></a>
-- [Checked group-star terminals](implementation/cross-clause.md#cap-checked-group-star-terminals)
 <a id="cap-flat-mandatory-information"></a>
 - [Flat mandatory-information derivation](implementation/cross-clause.md#cap-flat-mandatory-information)
-<a id="cap-fixed-group-bound-repeatable-ancestry"></a>
-- [Fixed groups under bound repeatable ancestry](implementation/cross-clause.md#cap-fixed-group-bound-repeatable-ancestry)
-<a id="cap-mixed-validation-filled-group-count"></a>
-- [Mixed validation `NumberOfFilledGroups`](implementation/cross-clause.md#cap-mixed-validation-filled-group-count)
 <a id="cap-rule-comparisons-over-entity-lists"></a>
 - [Rule comparisons over entity lists](implementation/cross-clause.md#cap-rule-comparisons-over-entity-lists)
 <a id="cap-resolved-date-range-overlap-truth-admission-and-scans"></a>
@@ -738,18 +751,8 @@ Each stable anchor remains here as a compatibility entry point. Follow its link 
 - [Normalized `MessagePointer`](implementation/cross-clause.md#cap-normalized-messagepointer)
 <a id="cap-having-correlated-direct-field-identity"></a>
 - [Correlated direct-field identity inside `Having`](implementation/cross-clause.md#cap-having-correlated-direct-field-identity)
-<a id="cap-shared-entity-list-group-admission"></a>
-- [Shared entity-list group admission](implementation/cross-clause.md#cap-shared-entity-list-group-admission)
 <a id="cap-number-group-aggregates"></a>
 - [Number group aggregates](implementation/numeric.md#cap-number-group-aggregates)
-<a id="cap-token-group-expansion"></a>
-- [Token group expansion](implementation/cross-clause.md#cap-token-group-expansion)
-<a id="cap-temporal-group-uniqueness"></a>
-- [Temporal group uniqueness](implementation/cross-clause.md#cap-temporal-group-uniqueness)
-<a id="cap-boolean-confirm-group-value-count"></a>
-- [Boolean/Confirm group value count](implementation/cross-clause.md#cap-boolean-confirm-group-value-count)
-<a id="cap-group-operand-reference-projection"></a>
-- [Group-operand reference projection](implementation/cross-clause.md#cap-group-operand-reference-projection)
 <a id="empty-handling-coverage-rule"></a>
 - [Trusted theorem surface](implementation/cross-clause.md#empty-handling-coverage-rule)
 

@@ -167,7 +167,7 @@ private def scanCheckedFirstFilledTokenOperand
         (FirstFilledScanState ⊕ PartialValidationFirstFilledTokenResult)
   | .selected source => .error (.unsupportedGroupOperand source.path)
   | .group source =>
-      -- The [token group contract](../../docs/implementation/cross-clause.md#cap-token-group-expansion)
+      -- The [token group contract](../../docs/implementation/group-operands.md#cap-token-group-expansion)
       -- requires checked-document context to select group cells and their availability.
       .error (.unsupportedGroupOperand source.groupPath)
   | .field source =>
