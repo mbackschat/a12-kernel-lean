@@ -1,6 +1,6 @@
 # Field move: report the five effects `MoveImpact` does not name
 
-> **Status:** draft of 2026-12-15, not sent; it waits for the owner's approval. Dry-run twice, the second time without a blocker at `dd17a44eb`; the wording fixes after that are unreviewed. Audited against a12-dmkits `ef6ae0dde378a9bd3ddd8821f17d3b4a0680b41a`. Deleted here once the handback is accepted.
+> **Status:** approved by the owner and sent on 2026-12-15; awaiting the handback. Dry-run twice, the second time without a blocker at `dd17a44eb`; the wording fixes after that are unreviewed. Audited against a12-dmkits `ef6ae0dde378a9bd3ddd8821f17d3b4a0680b41a`. Deleted here once the handback is accepted.
 
 ## Why
 
