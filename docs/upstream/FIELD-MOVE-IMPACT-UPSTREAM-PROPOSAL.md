@@ -1,6 +1,6 @@
 # Field move: report the five effects `MoveImpact` does not name
 
-> **Status:** draft of 2026-12-15, not sent; it waits for the owner's approval. Audited against a12-dmkits `ef6ae0dde378a9bd3ddd8821f17d3b4a0680b41a`. Deleted here once the handback is accepted.
+> **Status:** draft of 2026-12-15, not sent; it waits for the owner's approval. Dry-run twice, the second time without a blocker at `dd17a44eb`; the wording fixes after that are unreviewed. Audited against a12-dmkits `ef6ae0dde378a9bd3ddd8821f17d3b4a0680b41a`. Deleted here once the handback is accepted.
 
 ## Why
 
@@ -17,20 +17,20 @@ A group **holds** a field declared in it or in any group below it. Moving a fiel
 | Effect | Report it when | Name | What the author may see |
 |---|---|---|---|
 | `neighbour` | another field is required `ifParentPresent`, and its parent group stops or starts holding the moved field | each such field | its required message disappears or appears |
-| `index` | a nonrepeatable group with an index field stops or starts holding the moved field | each such group | the message on an empty index field, or the reading of its default value, disappears or appears |
-| `ranges` | among the DateRange fields of one year interpretation, `FROM` or `TO`, another format or separator comes first in declaration order than before | every field of that interpretation | text that one of them accepted is refused, or the reverse, even when the moved field is empty |
+| `index` | a nonrepeatable group with an index field stops or starts holding the moved field | each such group | the message on an empty index field, or the reading of its [default value](../../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique), disappears or appears |
+| `ranges` | the moved field was or becomes the first declared DateRange field of its year interpretation, `FROM` or `TO`, and the first one's format or separator thereby changes; only fields present on both sides count | every field of that interpretation | text that one of them accepted is refused, or the reverse, even when the moved field is empty |
 | `first filled` | a rule or computation reads `FirstFilledValue` over a group that holds the field before and after, and the field changes its order relative to another field of that group | each such reader | another value is picked, or a message changes between value and omission error |
 | `root` | the field's first path segment changes | the old and the new root group | a rule that now reads fields of two roots fires on a blank document, or a rule stops firing when the moved field held the old root's only content |
 
 - **Order** is the order of declaration in the authored model, a group's fields standing where the group stands.
 - **Ranges** without a year interpretation keep their own format and separator and are never named. An empty separator counts as `/`. Lean's check is coarser here: it refuses any changed order of differing ranges.
-- **Sides of the diff:** requirements, index fields and range definitions are read from the base, the new order from the head.
+- **Sides of the diff:** requirements, index fields, range definitions and readers are taken from the base, the new order from the head.
 
 ## Scope
 
 - **Required:** the move of one field between nonrepeatable groups, over the authored model without its includes.
 - **Optional:** the same effects for a group move. The conditions read the same there, but it was not measured.
-- **Excluded:** moves across a repeatable boundary, whose gates also depend on rows; refusing a move; a statement that a move is safe; partial validation; the result of a computation beyond naming its `FirstFilledValue` reader, which is unmeasured; conditions the rule reader returns as opaque or refused.
+- **Excluded:** moves across a repeatable boundary, whose gates also depend on rows; refusing a move; a statement that a move is safe; partial validation; the result of a computation beyond naming its `FirstFilledValue` reader, which is unmeasured; conditions and computations the reader returns as opaque or refused.
 
 A move without any warning is still not shown to be safe: Lean proves it for the rules its [record](../implementation/transform.md#cap-field-relocation-check) covers and calls every other rule undecided.
 

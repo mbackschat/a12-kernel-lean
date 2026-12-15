@@ -188,6 +188,18 @@ example : refusal? toRight { source with nonrepeatableIndexFields := [(["Order",
       some (.indexGroup ["Order", "Right"]) := by
   native_decide
 
+/- A group holds what lies in its subgroups: it keeps a field that moves into one, and loses a field that
+leaves one for another group. -/
+example :
+    let nested := { model [field 1 "Left" "Amount", field 2 "Left" "Memo",
+        { field 3 "Left" "Deep" with groupPath := ["Order", "Left", "Inner"] }, field 4 "Right" "Code"] with
+      nonrepeatableIndexFields := [(["Order", "Left"], 2)] }
+    let inward : FieldRelocation := { field := 1, groupPath := ["Order", "Left", "Inner"], name := "Amount" }
+    let outward : FieldRelocation := { field := 3, groupPath := ["Order", "Right"], name := "Deep" }
+    refusal? inward nested (relocated inward nested) = none ∧
+      refusal? outward nested (relocated outward nested) = some (.indexGroup ["Order", "Left"]) := by
+  native_decide
+
 /- Any other difference is named, so a move is never shown to excuse a second edit: a changed, a dropped and an
 added field, and a changed model attribute. -/
 example : refusal? toRight source (relocated toRight (model
