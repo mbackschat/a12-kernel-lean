@@ -6,7 +6,7 @@
 
 Let Q1's and Q2's operations answer a partial call over a model with repeatable groups inside repeatable groups, under the profile `test-data-v86` that [FC10b partial calls over nested repetition](../MODEL-ANALYSIS-CONTRACT.md#fc10b-nested-rows) defines. The contract section's `admitted` decides the model and its `rules` the rule.
 
-`test-data-v85` already answers partial calls over nested models whose rules only read single cells. It refuses the rest in two places: the nested constructs of FC4b `filters`, under `nestedRepetition` or `relativeRequiredness`, before the partial gate runs; and any starred operand or `RepetitionNotUnique`, under `partialOutsideFragment` with the rule's path, since `PartialProfile.refusal` sets no extent group in a nested model. This batch admits, in a nested model without an index nomination, a computation or a repeatable root:
+`test-data-v85` already answers partial calls over nested models whose rules only read single cells. It refuses the rest in two places: the nested constructs of FC4b `filters`, under `nestedRepetition` or `relativeRequiredness`, before the partial gate runs; and, under `partialOutsideFragment` with the rule's path, any starred operand, since `PartialProfile.refusal` sets no extent group in a nested model, and any `RepetitionNotUnique`, which `PartialRuleShape` refuses in every model, so that its partial reading is new. This batch admits, in a nested model without an index nomination, a computation or a repeatable root:
 - `Sum`, `NumberOfFilledFields` and `NumberOfFilledGroups` over starred operands at any level, the rule's own row bound or not;
 - `RepetitionNotUnique` of one key, with or without `@From`, and `CurrentRepetition`;
 - parent-relative requiredness at any level;
@@ -98,7 +98,7 @@ The capture's requests name each set in the probe's spelling, a wildcard coordin
 2. **Witness agreement.** Every witness gate 1 returns, under either relation, is accepted by the model it answers. It is checked twice, both at the same clock, with the set spelled as the CLI parses it and a non-repeatable root's coordinate a wildcard:
    - under the interpreter's `validatePart` with its set;
    - through the existing `:adapter:kernelProbe` route observing `validatePart`, under kernel 31.3.1, both engines agreeing (`enginesAgree`).
-3. **Interpreter agreement.** The interpreter's `validateFull` and `validatePart` agree with the checkpoint's 990 rows, each row's messages by code, type, severity, field and pointer, the generated findings included, the captured message texts being redacted. `test-data-v85`'s gate 3 still passes at the landing revision.
+3. **Interpreter agreement.** The interpreter's `validateFull` and `validatePart` agree with the checkpoint's 1,006 rows, each row's messages by code, type, severity, field and pointer, the generated findings included, whose message text alone is redacted. `test-data-v85`'s gate 3 still passes at the landing revision.
 4. **Seeded mutations.** Each of these mutants, planted in the layer its bullet names and nowhere else, is killed by a gate-1 answer; a kill is any answer other than the landed baseline's, a refusal, `replayRejected` and a failed run included:
    - Admission: a nested model still refused: killed by every call `test-data-v85` refuses.
    - Encoding: concrete cells covering every row decide a `NumberOfFilledFields`: killed by `NFRootFF` under `zf4`.
@@ -117,8 +117,14 @@ The capture's requests name each set in the probe's spelling, a wildcard coordin
    - Encoding: `CurrentRepetition` of `I` answering with `O`'s row: `NPNum` `full-f12` fires `cI`, not `cO`.
    - Encoding: `@From /P/O/I` comparing across outer rows: `NPUniq` `cross-f` fires `uFO` and `uR`, not `uFI` or `uO`.
    - Encoding: an uncovered duplicate partner counted: `NPUniq` `cross-f1s` draws nothing.
-   - Encoding: a count of an outer group ignoring its inner rows' coverage: `NPStar` `full-t` fires no `rO`.
+   - Encoding: a count of an outer group ignoring its inner rows' coverage: `NPStar` `full-t` fires no `rO`; ignoring a sibling group's: `NPTop` `full-x` fires no `rO`.
+   - Encoding: the middle one of three levels not asked for a wildcard: `NPThree` `ends-ztfEs1s` fires no `rE`.
+   - Encoding: a `Sum` over both levels decided by concrete rows: `NPStar` `full-i4` fires no `rS`.
+   - Encoding: a uniqueness declared in `O` without `@From` comparing across outer rows: `NPUniq` `cross-f` fires no `uO`.
+   - Encoding: a requirement inside a fixed group enforced without covered content of that group: `NPReq` `full-r` draws nothing.
+   - Encoding: a rule reporting on a repeatable group evaluated rather than skipped: `NPGroup` `full-root` fires no `rI`, `rO` or `oI`.
    - Admission: a rule reporting into rows it does not iterate stays refused: `NGTwo-gV` under `/P/Z`.
+   - Admission: in an admitted model, a `RepetitionNotUnique` of two keys with `@From` draws `partialOutsideFragment` with its rule's path, not `nestedRepetition`.
    - Admission: a nested model with an index nomination, with a computation or under a repeatable root keeps its `test-data-v85` refusal, and so does a fillability call over an admitted model.
 
 ## Handback

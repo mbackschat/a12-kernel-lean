@@ -15,7 +15,7 @@ No control holds an index nomination or a computation.
 |---|---|
 | `NPStar`, `NPBound` | stars over both levels from the root, and over `I` with `O`'s row bound |
 | `NPNum`, `NPUniq` | `CurrentRepetition` at either level; uniqueness declared in `P`, `O` and `I`, with and without `@From` |
-| `NPReq`, `NPFilt` | parent-relative requiredness at each level; filtered rules beside their unfiltered twins |
+| `NPReq`, `NPFilt`, `NPGroup` | parent-relative requiredness at each level; rules a partial call skips, filtered or reporting on a repeatable group, beside twins it runs |
 | `NPThree`, `NPTop` | a third level `J`; a fixed group between the levels, one inside `I`, and a sibling of `I` |
 | `NF…` | one construct each beside a required `Z`, so that a message-free document exists only where the construct is undecided, skipped or uncovered |
 -/
@@ -69,6 +69,10 @@ private def controls : List (String × Capture) := [
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-nested-rows-2026-12-15/NPFilt.json"
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-nested-rows-2026-12-15/request-NPFilt.json"
       artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-nested-rows-2026-12-15/artifact-NPFilt.json" }),
+  ("NPGroup",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-nested-rows-2026-12-15/NPGroup.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-nested-rows-2026-12-15/request-NPGroup.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-nested-rows-2026-12-15/artifact-NPGroup.json" }),
   ("NPNum",
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-nested-rows-2026-12-15/NPNum.json"
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-nested-rows-2026-12-15/request-NPNum.json"
@@ -140,6 +144,7 @@ example : controls.map (fun (name, c) => (name, acceptedPartial c.model c.reques
       "outer-tf3", "outer-fOnly", "outer-i11t"]),
     ("NPFilt", ["same1-f11", "same1-f4", "same1-f112", "none-root", "none-zf", "none-ztf", "none-f", "none-f1s",
       "none-f11", "none-f4", "none-ztf1s", "none-i", "none-o1", "none-f112"]),
+    ("NPGroup", ["none-root", "none-zt", "none-i", "none-o", "none-o12", "none-f", "none-i22", "none-o2"]),
     ("NPNum", ["full-v", "full-f11", "last-v", "last-f11", "last-f12", "last-f21", "last-f1s", "last-f11f12",
       "last-f11f21", "last-i12"]),
     ("NPReq", ["full-z", "full-r", "full-t", "full-f", "full-r11", "full-r22", "bare-z", "bare-r", "bare-rs",

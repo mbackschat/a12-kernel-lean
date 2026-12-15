@@ -77,6 +77,12 @@
    "verification": "KERNEL_CONFIRMED"
   },
   {
+   "model": "NPGroup.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
    "model": "NPNum.json",
    "valid": true,
    "codes": [],

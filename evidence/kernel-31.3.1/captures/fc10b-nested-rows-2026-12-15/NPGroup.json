@@ -1,0 +1,207 @@
+{
+ "header": {
+  "id": "NPGroup_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "NPGroup_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/O",
+        "name": "O",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/O/T",
+           "name": "T",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/O/I",
+           "name": "I",
+           "Group": {
+            "repeatability": 2,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/O/I/F",
+              "name": "F",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/O/I/V",
+              "name": "V",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Rule",
+              "id": "/P/O/I/iF",
+              "name": "iF",
+              "Rule": {
+               "errorEntityRelPath": "../F",
+               "errorCode": "iF",
+               "errorCondition": "FieldFilled(F) And CurrentRepetition(/P/O/I) > 1",
+               "severity": "ERROR",
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "iF"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/O/oF",
+           "name": "oF",
+           "Rule": {
+            "errorEntityRelPath": "../T",
+            "errorCode": "oF",
+            "errorCondition": "FieldFilled(T) And CurrentRepetition(/P/O) > 1",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "oF"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/O/oI",
+           "name": "oI",
+           "Rule": {
+            "errorEntityRelPath": "../I",
+            "errorCode": "oI",
+            "errorCondition": "FieldFilled(T) And CurrentRepetition(/P/O) > 1",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "oI"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/rI",
+        "name": "rI",
+        "Rule": {
+         "errorEntityRelPath": "../O/I",
+         "errorCode": "rI",
+         "errorCondition": "NumberOfFilledGroups(/P/O*/I*) > 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "rI"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/rO",
+        "name": "rO",
+        "Rule": {
+         "errorEntityRelPath": "../O",
+         "errorCode": "rO",
+         "errorCondition": "NumberOfFilledGroups(/P/O*) > 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "rO"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/rF",
+        "name": "rF",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "rF",
+         "errorCondition": "FieldFilled(Z) And NumberOfFilledGroups(/P/O*/I*) > 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "rF"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
