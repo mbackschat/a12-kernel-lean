@@ -135,7 +135,7 @@ The sole exception is the existing **read-only pinned measurement checkout** ide
 
 Before requesting a missing capability, inspect live sibling source, record the gap, and read [upstream engagement](docs/SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule), [entry routing](docs/A12-DMKITS-SPEC-SYNC-LEDGER.md#entry-kinds-and-routing), and [probe feedback](docs/TESTING-KERNEL-PROBES.md#structured-dmtool-probes-and-feedback). Instrument defects are not ledger entries; unreachable observations use `EXP-`, local behavioral corrections use `SPEC-`, and capabilities with their own architecture/lifecycle use a temporary proposal.
 
-**The user carries requests.** Do not send them automatically, duplicate assigned work or infer completion. Verify the committed handback and maintained commands/artifacts, reconcile durable facts and delete completed handoffs. Run only unchanged source-owned commands with permitted outputs; otherwise retain `external evidence pending`. Never patch an adapter fork, resurrect capture V1 or infer a current command contract from historical tooling.
+**The user carries requests or authorizes sending them** on a [peer route](docs/TESTING-PEER-COORDINATION.md#peer-session-coordination). Do not send them automatically, duplicate assigned work or infer completion. Verify the committed handback and maintained commands/artifacts, reconcile durable facts and delete completed handoffs. Run only unchanged source-owned commands with permitted outputs; otherwise retain `external evidence pending`. Never patch an adapter fork, resurrect capture V1 or infer a current command contract from historical tooling.
 
 ## ⚠️ HARD RULE — `spec/` is the project-owned semantic bridge
 
