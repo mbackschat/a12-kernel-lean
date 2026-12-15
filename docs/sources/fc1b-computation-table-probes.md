@@ -413,6 +413,15 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `local`: Lean's replay matches all 1,470 lines, and [`ComputationTableStarredLocks`](../../A12Kernel/Reference/Dm/ComputationTableStarredLocks.lean) locks the agreement and each table's selected alternative.
 - `limits`: one document per reading; a filled 0 under the unfiltered pair or `NoGroupFilled`, and a starred read in a row table skipping or stopping at its evaluating row, are not separated here.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc7d-starred-survivors-2026-12-01/), with no rendered message text, [manifest](../../evidence/kernel-31.3.1/captures/fc7d-starred-survivors-2026-12-01/MANIFEST.sha256) SHA-256 `41755b4bebf3e5593a664bff5fa89b42ea512339d778bdf5ea92b14aaa95c9bc`.
+<a id="src-q1-corpus-screen"></a>
+#### On 2026-12-15 Q1 refuses no rule of the 2,404 models Q2 admits
+
+- `trigger`: T0 of the [Q1 screen programme](../PLAN.md#q1-screen-then-transform); Q2's `finish` measured Q2's operations only.
+- `producer`: a12-dmkits `0d691cd62849ef06df1ee66c111cd4cb18250c0f`, `test-data-v85`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after; `model detect-dead-rules` with `--timeout-seconds 0`, no `--rule` and no `--relevant`, one call at a time, 68 minutes.
+- `run`: once per model of [`corpus-screen.tsv`](../../scripts/fc10b/corpus-screen.tsv). 2,071 models hold 6,059 authored rules, and every one reaches the search; the other 333 hold none. There is no refusal class, so nothing to triage.
+- `zero-budget`: the admission check precedes the solver, read in `TestDataGenerator.detectRuleReachability` and run as controls: at zero budget a full call refuses a model outside the denominator under `modelCheck`, and a `--relevant` call refuses `partialOutsideFragment`, `nestedRepetition`, `indexRoles` and `contentFreeRepeatableRoot` where the Q2 screen does.
+- `limits`: Q1 shares Q2's admission, and the denominator holds only models Q2 admits, so the result adds that no rule goal is refused after admission, not a wider fragment. The 35 models [Q2 refuses](inbound-test-data-generator.md#src-fc12-corpus-screen) were not run. It decides admission only: whether a rule is live or dead, and whether the solver settles it in time, is unmeasured. The raw answers are not retained here.
+
 <a id="src-q3-corpus-screen"></a>
 #### On 2026-12-08 Q3 refuses some target in 146 of the 395 buildable retained models holding a computation
 
