@@ -1,7 +1,7 @@
 """Builders for FC10b forcing captures: DM-JSON models and kernel-probe requests written by a batch's generator script.
 
 FC10b, partial-validation coverage, measures each construct a partial call must decide on kernel 31.3.1 before a12-dmkits'
-generator admits it (docs/PLAN.md, `FC10b partial extents`). Every batch from `kinds` (2026-12-09) to `keyed defaults`
+generator admits it (docs/DEFERRED.md, `FC10b partial extents`). Every batch from `kinds` (2026-12-09) to `keyed defaults`
 (2026-12-12) re-typed these builders inside its own throwaway generator; they are kept once here so that a resumed batch
 writes only its models, documents and relevant sets. `capture_keyed_defaults.py` is the worked example, and regenerates the
 committed `fc10b-keyed-defaults-2026-12-12` models and requests byte for byte.

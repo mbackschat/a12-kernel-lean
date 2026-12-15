@@ -1,6 +1,6 @@
 # Residual semantic obligations
 
-This is the open-only inventory of residual obligations toward conformance with A12 Kernel 31.3.1. The [Q2 full-coverage programme](PLAN.md#q2-full-coverage-programme) selects the closure work, and its [routing table](PLAN.md#remaining-gap-routing) assigns every family to its FC owner. K01–K22, C01–C22 and R01–R03 are completed baselines, kept in [Historical navigation](PLAN.md#historical-navigation). Historical D identifiers in the shards no longer exclude required work. Broad coverage and calibration do not close all compositions.
+This is the open-only inventory of residual obligations toward conformance with A12 Kernel 31.3.1. The closure work is [deferred](DEFERRED.md), so an open gap is no work to pick up until the owner names it; the [routing table](DEFERRED.md#remaining-gap-routing) assigns every family to its deferred FC item. K01–K22, C01–C22 and R01–R03 are completed baselines, kept in [Historical navigation](PLAN.md#historical-navigation). Historical D identifiers in the shards no longer exclude required work. Broad coverage and calibration do not close all compositions.
 
 ## Query contract
 

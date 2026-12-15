@@ -10,7 +10,7 @@ Use these task routes; [`docs/README.md`](docs/README.md) is the full documentat
 
 | Before this task | Read |
 |---|---|
-| Resume work or choose the next unit | [`docs/PLAN.md`](docs/PLAN.md), then its selected gap in [`docs/SEMANTICS-GAPS.md`](docs/SEMANTICS-GAPS.md); preserve its sequence and stop conditions |
+| Resume work or choose the next unit | [`docs/PLAN.md`](docs/PLAN.md), then its selected gap in [`docs/SEMANTICS-GAPS.md`](docs/SEMANTICS-GAPS.md); preserve its sequence and stop conditions. Never pull in work from [`docs/DEFERRED.md`](docs/DEFERRED.md) unless the owner names the item; when no open plan item can start, stop and say so |
 | Extend semantics | The clause in [`spec/SEMANTICS-MAP.md`](spec/SEMANTICS-MAP.md), its provenance in [`docs/SOURCES.md`](docs/SOURCES.md), existing coverage in [`docs/IMPLEMENTATION-MAP.md`](docs/IMPLEMENTATION-MAP.md), and [family working method](docs/TESTING.md#family-batch-working-method) |
 | Change semantic or proof architecture | [`docs/PROJECT-DESIGN.md`](docs/PROJECT-DESIGN.md), [`docs/LEAN-FORMALIZATION.md`](docs/LEAN-FORMALIZATION.md), and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
 | Implement a capsule | [Consumer hypothesis](docs/TESTING.md#pre-implementation-consumer-hypothesis), [applicable test procedures](docs/TESTING.md#read-only-the-sections-your-task-triggers), and [Tier 1 scope](docs/SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#tier-1--semantic-development) |
