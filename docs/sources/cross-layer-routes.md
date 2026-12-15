@@ -196,6 +196,8 @@ The new mechanism note in the 2026-08-26 handback was independently inspected at
 - `parent-present requirement`: `Author` to `Notes`, with `Note` and `Phone` filled and `Notes` empty, is accepted with no diagnostic, and the generated required-field finding disappears though no group operand's coverage changes.
 - `into a repeatable group`: `Phone` to `Items` is refused with `MVK_NEG_CONDITION_IN_ITERATION`, and the model is left as it was.
 - `source-reading`: the warning subtracts the readers that reach the new path from those that reach the old one, so it names lost readers only; that code is unchanged at a12-dmkits `eed7255701f6c638510c31b8b3c62c688dabae1c`. The Kernel's reference rewriter documents that it guarantees no valid result, and leaves relocating rules and computations to its caller.
+- `diff, hidden edits`: `model diff`, at the same pin, folds a rule into a move or rename once its references follow the path, whatever else changed in it. A rule inverted or given another limit in the same step is graded `REFERENCE_CHANGED` and the text view shows only a count of rewritten referrers, while the same inversion without a move is `POLARITY_INVERTED` at high risk.
+- `diff, scattered operation`: moving or renaming a group that holds a rule, with no other edit, reports the rule as removed at high risk and added again, and every field below as moved, with no grouped refactoring. The moves of the rows above read only `ELEMENT_MOVED`, naming no affected rule.
 - `limit`: one field per move, String fields, full validation, one document each. Computations, a move with stored data at the old path, starred and keyed references, error texts and accepted moves across a repeatable level are unmeasured here.
 
 <a id="src-runtime-observation-route"></a>
