@@ -186,6 +186,18 @@ The new mechanism note in the 2026-08-26 handback was independently inspected at
 - `limit`: sampled evidence, not a proof of the interpreter. Neither property was re-run here, the a12-dmkits checkout holding pre-existing local changes and the measurement checkout pinned elsewhere; the red runs were not reproduced here, and C1's predates two assertions on the message's pointer and text added at review, which a12-dmkits turned red separately by substituting a sibling address and text. C1's non-goals stay out: a fixed group below a starred level, a nested, filtered or multi-operand `Sum` and scales other than 0.
 - `retained`: the evidence stays in the owner's exchange directory beside the handback letter, outside both repositories; this repository keeps the archive hash above.
 
+<a id="src-field-move-probe"></a>
+#### Field moves the Kernel accepts can change validation, measured 2026-12-15
+
+- `route`: `dmtool 0.16.0` at the measurement pin `0d691cd62849ef06df1ee66c111cd4cb18250c0f`, clean before and after, Kernel 31.3.1 built and runtime. `field move` runs the Kernel's check on the result; `model eval` runs the a12-dmkits interpreter, so the firings are the interpreter's, not Kernel captures. Models and documents were throwaway and are not retained.
+- `model`: root `Order` with String `Note` and `Phone`, String `Author` required if its parent is present, fixed groups `Shipping` with `Street` and `City` and `Notes` with `Reviewed`, and repeatable `Items` with `Sku`. `SHIP` in `Shipping` fires on `AtLeastOneFieldFilled(/Order/Shipping) And NotAllFieldsFilled(/Order/Shipping)`, `PHONE` in the root on `FieldNotFilled(/Order/Phone)`. Each move starts from this model, and the same document, which fills no moved field, is evaluated before and after.
+- `into a group operand`: `Note` to `Shipping`, with `Street` and `City` filled, is accepted with no diagnostic and no rewritten reference, and `SHIP` starts to fire.
+- `out of a group operand`: `City` to `Order`, with only `Street` filled, is accepted with the warning `RK_MOVE_CHANGES_GROUP_EXPANSION`, and `SHIP` stops firing.
+- `parent-present requirement`: `Author` to `Notes`, with `Note` and `Phone` filled and `Notes` empty, is accepted with no diagnostic, and the generated required-field finding disappears though no group operand's coverage changes.
+- `into a repeatable group`: `Phone` to `Items` is refused with `MVK_NEG_CONDITION_IN_ITERATION`, and the model is left as it was.
+- `source-reading`: the warning subtracts the readers that reach the new path from those that reach the old one, so it names lost readers only; that code is unchanged at a12-dmkits `eed7255701f6c638510c31b8b3c62c688dabae1c`. The Kernel's reference rewriter documents that it guarantees no valid result, and leaves relocating rules and computations to its caller.
+- `limit`: one field per move, String fields, full validation, one document each. Computations, a move with stored data at the old path, starred and keyed references, error texts and accepted moves across a repeatable level are unmeasured here.
+
 <a id="src-runtime-observation-route"></a>
 #### Runtime probe observation channels and claim limits
 
