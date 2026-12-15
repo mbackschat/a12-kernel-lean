@@ -1,6 +1,6 @@
 # FC10b partial calls over nested repetition in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the `nested rows` batch of item FC10b, partial-validation coverage, of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Its entry profile is `test-data-v85`, FC10b `keyed defaults`' exit, and its exit profile is `test-data-v86`. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** withdrawn on 2026-12-16, the day it was sent, and deferred with [all partial-validation work](../DEFERRED.md); kept for a resumption the owner asks for. A temporary upstream proposal, the `nested rows` batch of item FC10b, partial-validation coverage, of the [Q2 full-coverage programme](../DEFERRED.md#q2-full-coverage-programme), drafted for a12-dmkits under the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Its entry profile is `test-data-v85`, FC10b `keyed defaults`' exit, and its exit profile is `test-data-v86`. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 

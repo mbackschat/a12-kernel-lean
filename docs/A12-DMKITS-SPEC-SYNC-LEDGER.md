@@ -47,7 +47,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the checkpoint's 1,006 rows, full and partial messages with their pointers, generated findings included.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: goes out with the FC10b `nested rows` request.
+- `disposition`: not handed off; the FC10b `nested rows` request that carried it was withdrawn on 2026-12-16, and the entry waits with the [deferred](DEFERRED.md) partial-validation work.
 
 <a id="spec-2026-12-12-03"></a>
 ### SPEC-2026-12-12-03 — Under a partial call a computation copying a defaulted empty index key draws no generated finding, and a lone row's defaulted key stays unavailable under a field wildcard, measured on kernel 31.3.1
