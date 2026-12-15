@@ -6,7 +6,7 @@ This directory tests whether the Lean semantics factory can make diverse indepen
 
 Lean definitions, checked elaboration, theorems, and conformance cases are the sole decision authority for this project's semantic account. The language-neutral [`spec/`](../../spec/) clauses and bounded capability records are the consumer handover under test. A consumer result is untrusted until the implementing session reconciles it against the applicable Lean-owned equality, relation, witness replay, certificate checker, or finite decision.
 
-Retained Kernel evidence separately bounds correspondence to A12 Kernel 30.8.1. Cold consumers receive neither Kernel access nor a12-dmkits source. A probe may therefore establish that the project account transports cheaply while Kernel correspondence for that capability remains pending.
+Retained Kernel evidence separately bounds correspondence to A12 Kernel 31.3.1. Cold consumers receive neither Kernel access nor a12-dmkits source. A probe may therefore establish that the project account transports cheaply while Kernel correspondence for that capability remains pending.
 
 ## Common protocol
 

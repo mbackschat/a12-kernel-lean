@@ -2,7 +2,7 @@
 
 This hub and its bounded [`implementation/`](implementation/) records are the sole live map from the project-owned [`spec/`](../spec/) taxonomy to Lean owners, implemented boundaries, proof/counterexample status, and external assurance. Open obligations are linked from [`SEMANTICS-GAPS.md`](SEMANTICS-GAPS.md) rather than copied here; exact retained observations are owned by [`EVIDENCE.md`](EVIDENCE.md); source provenance is owned by [`SOURCES.md`](SOURCES.md).
 
-The target is kernel **30.8.1**.
+The target is kernel **31.3.1**.
 
 ## Query contract
 
