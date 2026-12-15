@@ -161,3 +161,35 @@ Excluded: pairing the fields, parsing conditions, rules iterating over rows, par
 - `wrong-accounts`: all eleven pre-registered accounts were killed by a mutant at a named input.
 - `questions-and-guesses`: none affected a fixture answer. The consumer noted that spec/12's keyword catalog is a sample, so no complete predicate inventory exists to tell a predicate such as `DateRangesOverlap` from a name, and that spec/12 showed only the parenthesised value list, which spec/12 now aligns with spec/06's bare form.
 - `exclusions`: German spellings, static legality, messages, polarity, evaluation, and Kernel correspondence beyond the record's citations.
+
+<a id="run-transform-field-relocation-01"></a>
+### Field relocation — `transform-field-relocation-01`
+
+- `task`: [Field relocation probe](#task-field-relocation), 35 inputs.
+- `status`: amber
+- `started-at`: 2026-12-15T22:57:23+01:00
+- `finished-at`: 2026-12-15T22:59:05+01:00
+- `duration-seconds`: 102
+- `semantic-basis`: `6ad7ab5d89212160a114cbab1a47447cf90dbeb1`
+- `oracle`: Lean's `check` and `relocatable` per input, compared by verdict, reason and named detail.
+- `consumer-access`: a fresh agent told to stay in a folder holding the task, the inputs as JSON and the three handover documents; its tool calls stayed there.
+- `cost`: 118 implementation and 59 test nonblank lines.
+- `result`: all 35 verdicts and reasons agreed. `M10` named the new parent group and `M13` the two roots, where Lean names the old parent and the old and new parent: the record did not say which.
+- `wrong-accounts`: every listed account, planted in this consumer's program, changed an answer at each input named for it.
+
+<a id="run-transform-field-relocation-02"></a>
+### Field relocation — `transform-field-relocation-02`
+
+- `task`: [Field relocation probe](#task-field-relocation), 35 inputs.
+- `status`: green
+- `started-at`: 2026-12-15T23:04:54+01:00
+- `finished-at`: 2026-12-15T23:06:18+01:00
+- `duration-seconds`: 84
+- `semantic-basis`: `750ab4f81ce962e51f7e98f006339428c1848acd`
+- `oracle`: as in the previous run; all 35 inputs agree.
+- `consumer-access`: another fresh agent, isolated as before, with the record's table of refusals.
+- `cost`: 107 implementation and 63 test nonblank lines.
+- `result`: all 35 answers agreed with Lean, 15 acceptances and 20 refusals.
+- `wrong-accounts`: not replanted; the inputs are those of the previous run.
+- `questions-and-guesses`: one touched an input. The record did not define a DateRange policy, the consumer took format, separator and interpretation together as Lean does, and the record now says so. Value lists and String length are covered but no input uses them, so nothing here tests a consumer on either.
+- `exclusions`: those of the task; a12-dmkits' own model diff was not run on these inputs.

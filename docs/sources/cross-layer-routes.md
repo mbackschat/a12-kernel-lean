@@ -207,18 +207,19 @@ The new mechanism note in the 2026-08-26 handback was independently inspected at
 <a id="src-field-move-conditions"></a>
 #### What a nonrepeatable field move can change in full validation, Kernel capture 2026-12-15
 
-- `route`: `:adapter:kernelProbe`, `validateFull`, at the measurement pin `40a7f11561549fbe8a3e83f1631d35fe0aefa129`, `CLEAN`, Kernel 31.3.1 built and runtime. 30 requests, for 16 changes and their 14 starting models; both engines agree on every row. Each move is one `field move` or `field rename` the Kernel's check accepts, and each document carries the moved value at its new path. The throwaway artifacts are not retained.
+- `route`: `:adapter:kernelProbe`, `validateFull`, at the measurement pin `40a7f11561549fbe8a3e83f1631d35fe0aefa129`, `CLEAN`, Kernel 31.3.1 built and runtime. 34 requests, for 18 changes and their 16 starting models; both engines agree on every row. Each move is one `field move` or `field rename` the Kernel's check accepts, and each document carries the moved value at its new path. The throwaway artifacts are not retained.
 - `unchanged`: renaming a field, and moving it to a group no rule or requirement reads, keep every message's code and type and change only its path.
 - `group operand`: `GroupNotFilled(Shipping)` and `NotAllFieldsFilled(Shipping)` change when `Shipping` gains the field.
 - `own requirement`: a field required if its parent is present is asked for where its new parent holds content.
 - `neighbour's requirement`: moving a filled field that has no requirement out of `Shipping` silences the requirement of `Shipping/Street`, and moving one in makes it fire. No rule and no requirement of the moved field is involved.
+- `index group`: with `Street` the index field of the nonrepeatable `Shipping`, moving its only filled field out silences the `mandatoryField` message on the empty `Street`, and moving a filled field in makes it fire. With `Street` filled neither move changes anything.
 - `declaration order`: `FirstFilledValue(Data) > 5` with `Data/A` before `Data/Inner/B` stops firing when `A` moves into `Inner`, behind a filled `B`. With `B` empty it still fires, but as OMISSION instead of VALUE, so a list of fired rules does not show the change.
 - `declaration order, DateRange`: `C` (`MM`, `/`, `FROM`) declared after `A` (`dd.MM`, `-`, `FROM`) admits `15.03-20.10` under the [shared runtime definition](../../spec/05-dates-and-time.md#82-the-two-stage-runtime-reading). Moving `A` behind it, with `A` empty in the document, makes the same `C` text draw `datumBereichTrennerFehlt`; `C`'s own `03/10` stays valid.
 - `root change, reference`: `[A] <= [B]` in `Order` is silent over a blank document and fires there once `B` lies in another root, since a second referenced root lifts the content gate.
 - `root change, content`: the same rule stops firing when the only filled field of `Order` moves to another root.
 - `depth, no effect seen`: rules over one, two and three nested repeatable groups, and over one below a fixed group, give the same messages with a filled root field at four depths.
-- `a12-dmkits`: `field move` warns about the group operand and the moved field's own requirement. It gives no diagnostic for a neighbour's requirement, either effect of declaration order or either root change.
-- `limit`: one or two rules a model and at most three documents a move. Computations, partial validation, nonrepeatable index fields, short names and error texts are unmeasured here.
+- `a12-dmkits`: `field move` warns about the group operand and the moved field's own requirement. It gives no diagnostic for a neighbour's requirement, an index group, either effect of declaration order or either root change.
+- `limit`: one or two rules a model and at most three documents a move. Computations, partial validation, short names and error texts are unmeasured here.
 
 <a id="src-runtime-observation-route"></a>
 #### Runtime probe observation channels and claim limits
