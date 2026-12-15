@@ -221,6 +221,16 @@ Checkpoints for the Kernel's rule-collection analysis services — derivations o
 
 - `sync`: **no `spec/` change.** [`spec/`](../../spec/) still has no rule-set meta-information section; [SG14](../SEMANTICS-GAPS.md#sg14--mandatory-information-derivation) owns the wider obligation, and the [implementation map](../IMPLEMENTATION-MAP.md#cap-flat-mandatory-information) owns the checked slice.
 
+<a id="src-mandatory-information-declared-placement"></a>
+#### A parent-present declaration in a fixed subgroup leaves the root-relative set, peer-measured 2026-12-15
+
+- `source`: SAMS message `a12-dmkits-20261215T174900Z-j9vi`; a12-dmkits' KF225 and its lock `RequirednessCommandTest.declarationAloneCanContributeToTheKernelSets` at `eed7255701f6c638510c31b8b3c62c688dabae1c`, Kernel 31.3.1, model-level, no document. Not re-run here.
+- `fixture`: six models with one fixed root `Dispatch`, a String `Author` and an optional Boolean `Reviewed` together either directly under the root or in its fixed subgroup `Notes`, `en_US`, no authored rule; `Author` is optional, required or required if its parent is present.
+- `claim`: under the root, the three modes repeat the [declaration record](#src-mandatory-information-declared-required) on the target kernel. Under `Notes`, the optional and unconditional modes keep those results with the nested path, while the parent-present declaration leaves all three sets empty instead of contributing to `mandatoryForRootGroup`.
+- `separators`: an account adding every parent-present field to the root-relative set adds `/Dispatch/Notes/Author`; one ignoring nested declarations loses the unconditional nested row.
+- `limit`: one fixed subgroup level and no mandatory seed, so promotion of a nested parent-present field from a mandatory root, deeper nesting and repeatable subgroups are unmeasured. The sets do not say whether a document may leave the field empty. No Lean replay of this fixture.
+- `sync`: **no `spec/` change**, as for the records above; [SG14](../SEMANTICS-GAPS.md#sg14--mandatory-information-derivation) keeps the nested case.
+
 <a id="src-mandatory-information-declaration-closure"></a>
 #### Parent-present field declarations close from declaration, root, and direct-field seeds, measured locally on 2026-09-02
 
