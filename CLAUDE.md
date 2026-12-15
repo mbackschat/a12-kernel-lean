@@ -169,7 +169,7 @@ The toolchain is pinned in [lean-toolchain](lean-toolchain). Follow [exploratory
 
 ## Layout and dependency spine
 
-Before module ownership/dependency changes, read [architecture layering](docs/ARCHITECTURE.md#layering-and-dependency-direction). Semantic/proof roots must not import evidence, reference, process or IO adapters. Keep these representation invariants:
+Before module ownership/dependency changes, read [architecture layering](docs/ARCHITECTURE.md#layering-and-dependency-direction). `A12Kernel/` holds only the theory and its adapters; code for a consumer task goes to [`A12UseCases/<Category>/<UseCase>/`](docs/ARCHITECTURE.md#use-case-code-folders), which the theory never imports. Semantic/proof roots must not import evidence, reference, process or IO adapters. Keep these representation invariants:
 
 - Preserve absence, present-empty placement, formal invalidity, arithmetic domain failure and computation poison until an intentional consuming projection.
 - Preserve exact decimals and each rounding stage; never algebraically reassociate ordered evaluation.

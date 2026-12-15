@@ -186,6 +186,12 @@ printf '%s\n' '-- smoke' > "$unreached/A12Kernel/Unreached.lean"
 track_fixture "$unreached"
 expect_failure "$unreached" "A12Kernel/Unreached.lean: no tracked module imports it and no lakefile root names it"
 
+unreached_use_case="$(new_fixture unreached-use-case)"
+mkdir -p "$unreached_use_case/A12UseCases/Transform"
+printf '%s\n' '-- smoke' > "$unreached_use_case/A12UseCases/Transform/Unreached.lean"
+track_fixture "$unreached_use_case"
+expect_failure "$unreached_use_case" "A12UseCases/Transform/Unreached.lean: no tracked module imports it and no lakefile root names it"
+
 green="$(new_fixture green)"
 printf '%s\n' 'import A12Kernel.Basic' 'import A12Kernel.Ordinary' 'import A12Kernel.Reviewed' \
   'import A12Kernel.Elaboration.CheckedStarDocument' 'import A12Kernel.Elaboration.RepetitionNotUnique' \

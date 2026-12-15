@@ -282,6 +282,7 @@ check_exceptional_registry() {
 
 umbrella_roots=(
   A12Kernel.lean
+  A12UseCases.lean
   A12Kernel/Proofs.lean
   A12Kernel/Conformance.lean
   A12Kernel/Elaboration/Flat.lean
@@ -380,7 +381,8 @@ done <<< "$exception_records"
 # it changes its count.
 topology_callers_expected=$'A12Kernel/Elaboration/CheckedStarDocument.lean\t1\nA12Kernel/Elaboration/RepetitionNotUnique.lean\t2\nA12Kernel/Elaboration/StarGroup.lean\t1\nA12Kernel/Semantics/StarAddressing.lean\t5'
 topology_callers_actual="$(for source in "${tracked_files[@]}"; do
-  [[ "$source" == A12Kernel/*.lean ]] || continue
+  [[ "$source" == A12Kernel/*.lean || "$source" == A12UseCases/*.lean ]] || continue
+  [[ "$source" == A12UseCases/*/Proofs/* || "$source" == A12UseCases/*/Conformance/* || "$source" == A12UseCases/TrustAudit.lean ]] && continue
   [[ "$source" == A12Kernel/Proofs/* || "$source" == A12Kernel/Conformance/* || "$source" == A12Kernel/Trust/* || "$source" == A12Kernel/TrustAudit.lean ]] && continue
   count="$(awk '{
     line = $0; code = ""
@@ -436,10 +438,10 @@ if [[ "$topology_callers_actual" != "$topology_callers_expected" ]]; then
   exit 1
 fi
 
-# Every tracked module below `A12Kernel/` must be imported by another tracked module or named as a
+# Every tracked module below `A12Kernel/` and `A12UseCases/` must be imported by another tracked module or named as a
 # lakefile root, or no build compiles it and its locks assert nothing: a lock module shipped
 # uncompiled on 2026-10-22 for want of one import line. The trust script compiles `A12Kernel/Trust/`
-# and `TrustAudit.lean` directly, so they are exempt.
+# and both `TrustAudit.lean` files directly, so they are exempt.
 imported_modules=$'\n'"$(awk '/^[[:space:]]*(public[[:space:]]+)?(meta[[:space:]]+)?import[[:space:]]+(all[[:space:]]+)?[A-Za-z_][A-Za-z0-9_.]*[[:space:]]*$/ { print $NF }' "${tracked_files[@]}" | sort -u)"$'\n'
 if [[ -f lakefile.toml ]]; then
   imported_modules+="$(sed -n 's/^root = "\(.*\)"$/\1/p' lakefile.toml)"$'\n'
@@ -448,8 +450,8 @@ if [[ -f lakefile.toml ]]; then
 fi
 unreached_modules=()
 for source in "${tracked_files[@]}"; do
-  [[ "$source" == A12Kernel/*.lean ]] || continue
-  [[ "$source" == A12Kernel/Trust/* || "$source" == A12Kernel/TrustAudit.lean ]] && continue
+  [[ "$source" == A12Kernel/*.lean || "$source" == A12UseCases/*.lean ]] || continue
+  [[ "$source" == A12UseCases/TrustAudit.lean || "$source" == A12Kernel/Trust/* || "$source" == A12Kernel/TrustAudit.lean ]] && continue
   module="${source%.lean}"
   module="${module//\//.}"
   [[ "$imported_modules" == *$'\n'"$module"$'\n'* ]] || unreached_modules+=("$source")

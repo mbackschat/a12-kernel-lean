@@ -295,15 +295,17 @@ git ls-files 'A12Kernel/Core.lean' 'A12Kernel/Cell.lean' 'A12Kernel/Document.lea
 git ls-files 'A12Kernel/Evidence/*' 'A12Kernel/Reference/*' 'A12Kernel/Process/*' \
   'A12Kernel/Trust/*' 'A12Kernel/TrustAudit.lean' 'A12Kernel/*Main.lean' \
   | grep '\.lean$' | sort -u > "$work/support-files"
+git ls-files 'A12UseCases.lean' 'A12UseCases/*' | grep '\.lean$' | sort -u > "$work/use-case-files"
 git ls-files 'A12Kernel/Evidence/*' | grep '\.lean$' | sort -u > "$work/evidence-files"
 
 theory_lines="$(nonblank_lines < "$work/theory-files")"
 support_lines="$(nonblank_lines < "$work/support-files")"
 evidence_lines="$(nonblank_lines < "$work/evidence-files")"
+use_case_lines="$(nonblank_lines < "$work/use-case-files")"
 
 # Every tracked Lean file must land in exactly one estate, or the ratio guard is measuring a subset.
 git ls-files '*.lean' | sort -u > "$work/all-lean"
-sort -u "$work/theory-files" "$work/support-files" > "$work/classified"
+sort -u "$work/theory-files" "$work/support-files" "$work/use-case-files" > "$work/classified"
 unclassified="$(comm -23 "$work/all-lean" "$work/classified" | count /dev/stdin)"
 
 # ---------------------------------------------------------------------------
@@ -619,8 +621,9 @@ A blocked route stops the work that depends on it. Other ready obligations can c
 | Theory (\`Semantics/\`, \`Elaboration/\`, \`Proofs/\`, \`Conformance/\`, core types) | ${theory_lines} | 100% |
 | Support (\`Evidence/\`, \`Reference/\`, \`Process/\`, \`Trust/\`, drivers) | ${support_lines} | $(percent "$support_lines" "$theory_lines")% — ceiling 100% |
 | Evidence alone | ${evidence_lines} | $(percent "$evidence_lines" "$theory_lines")% — ceiling 33% |
+| Use cases (\`A12UseCases/\`), counted apart | ${use_case_lines} | no ceiling, and no headroom for support |
 
-Tracked Lean files in neither estate: ${unclassified}. A nonzero value means the ratio above measures a subset and the inventory needs review.
+Tracked Lean files in no estate: ${unclassified}. A nonzero value means the ratio above measures a subset and the inventory needs review.
 
 ## Axis 5 — retained empirical backbone
 

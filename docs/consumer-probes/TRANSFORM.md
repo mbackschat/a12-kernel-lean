@@ -71,6 +71,55 @@ Wrong accounts and the inputs that kill them: connectives kept rather than duali
 
 Excluded: German spellings, whose complements the [keyword catalog](../../spec/12-concrete-syntax.md#5-keyword-catalog-english--german-verified-pairs) does not list; static legality, including the iteration-guard refusal; the negated rule's message, polarity and evaluation; Kernel correspondence beyond what the capability record cites.
 
+<a id="task-field-relocation"></a>
+## Field relocation probe
+
+Given a model before and after a change, and one named field, decide whether the change is only that field's rename or move and leaves validation unchanged, or name what can tell the two models apart. Given one condition, decide whether it reads alike in both models. The handover is the [capability record](../implementation/transform.md#cap-field-relocation-check), the [Kernel capture](../sources/cross-layer-routes.md#src-field-move-conditions) and the [two-stage range reading](../../spec/05-dates-and-time.md#82-the-two-stage-runtime-reading); the consumer receives no Lean source, no Kernel, and no expected output. The [shipment question](../USE-CASES.md#turning-a-use-case-into-a-shipment) behind it is a12-dmkits' model diff: is this only a move, or also an edit?
+
+The base model declares, in this order, `Amount` (1, Number) and `Memo` (2, String) in `/Order/Left`, `Deep` (3, String) in `/Order/Left/Inner`, `Code` (4, String) in `/Order/Right`, `Total` (5, Number) in `/Order`, `Qty` (6, Number) in the repeatable `/Order/Lines`, and `Ref` (7, String) in `/Other`. Fields pair by number. Each input is one model pair, and every input breaks at most one condition, so the order of refusals is not part of the task. The probe is green when all 35 answers agree with Lean and every wrong account below is killed by at least one named input.
+
+| id | change |
+|---|---|
+| `M01` | `Amount` renamed to `Sum` |
+| `M02` | `Amount` to `/Order/Right` |
+| `M03` | `Amount` to `/Order/Left/Inner` |
+| `M04` | `M02`, the after model declaring its fields in reverse |
+| `M05` | `Amount` to `/Order/Right` as `Sum` |
+| `M06` | `M02`, `Amount` required if its parent is present |
+| `M07` | `M02`, `Memo` required if its parent is present |
+| `M08` | `M02`, `Code` required if its parent is present |
+| `M09` | `M03`, `Memo` required if its parent is present |
+| `M10` | `M03`, `Amount` required if its parent is present |
+| `M11` | `M01`, `Amount` and `Memo` required if their parent is present |
+| `M12` | `M02`, `Amount` required absolutely |
+| `M13` | `Amount` to `/Other` |
+| `M14` | `Amount` to `/Order/Lines` |
+| `M15` | `Qty` to `/Order/Left` |
+| `M16` | `M02`, `Code` the index field of the nonrepeatable `/Order/Right` |
+| `M17` | `M02`, and `Memo` becomes a Number |
+| `M18` | `M02`, and `Total` is gone |
+| `M19` | `M02`, and `Extra` (8, String) is new in `/Order` |
+| `M20` | `M02`, and the Base Year becomes 2024 |
+| `M21` | `Memo` is a `dd.MM` range and `Code` an `MM` range, both `FROM`; `Memo` to `/Order/Right`, declared after `Code` |
+| `M22` | `M21`, `Memo` still declared before `Code` |
+| `M23` | `Deep` to `/Order/Right` |
+| `M24` | `M23`, `Memo` required if its parent is present |
+| `C01` | `M02`, `FieldFilled(/Order/Left/Amount)` |
+| `C02` | `M02`, `GroupFilled(/Order/Left)` |
+| `C03` | `M02`, `[/Order/Left/Amount] > 5 And GroupNotFilled(/Order/Right)` |
+| `C04` | `M02`, `GroupFilled(/Order) Or [/Order/Left/Amount] > 5` |
+| `C05` | `M03`, `GroupFilled(/Order/Left)` |
+| `C06` | `M03`, `GroupFilled(/Order/Left/Inner)` |
+| `C07` | `M01`, `GroupFilled(/Order/Left)` |
+| `C08` | `M02`, `[/Order/Left/Amount] > [/Order/Total]` |
+| `C09` | `M02`, `FieldFilled(/Order/Lines/Qty)` |
+| `C10` | `M02`, `[/Order/Left/Memo] == [/Order/Right/Code]` |
+| `C11` | `M23`, `GroupFilled(/Order/Left)` |
+
+Wrong accounts and the inputs that kill them: only the moved field's own requirement is checked, as `field move` does (`M07`, `M08`); a requirement is gated on the group alone and not its subtree (`M09`); any requirement refuses (`M11`, `M12`); declaration order is ignored (`M21`) or always refuses (`M04`); a second edit passes as part of the move (`M17` to `M20`); a group operand refuses whenever its subtree is touched (`C04`, `C05`); a group counts only when it directly holds the field, so that `C05` is refused or `M24` and `C11` are accepted (`C05`, `M24`, `C11`); an uncovered condition is called changed or unchanged (`C08`, `C09`).
+
+Excluded: pairing the fields, parsing conditions, rules iterating over rows, partial validation, computations, message text, and Kernel correspondence beyond what the capability record cites.
+
 ## Lab record
 
 | Run | Status | Current result |

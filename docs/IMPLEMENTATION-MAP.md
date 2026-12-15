@@ -626,6 +626,11 @@ Each stable anchor remains here as a compatibility entry point. Follow its link 
 <a id="cap-explicit-validity-predicates"></a>
 - [Explicit validity predicates](implementation/validation-messages-and-custom.md#cap-explicit-validity-predicates)
 
+#### Use-case capabilities
+
+<a id="cap-field-relocation-check"></a>
+- [Field rename and move check](implementation/transform.md#cap-field-relocation-check)
+
 #### Group-operand capabilities
 
 <a id="resolved-validation-group-presence"></a>

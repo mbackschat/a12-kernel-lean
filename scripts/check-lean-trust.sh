@@ -33,7 +33,7 @@ checked_grep() {
 }
 
 proof_files=""
-if ! proof_files="$(find A12Kernel/Proofs -type f -name '*.lean' -print | sort)"; then
+if ! proof_files="$(find A12Kernel/Proofs A12UseCases -type f -path '*/Proofs/*' -name '*.lean' -print | sort)"; then
   echo "failed to enumerate trusted proof modules" >&2
   exit 1
 fi
@@ -46,7 +46,11 @@ missing_import=false
 while IFS= read -r proof_file; do
   proof_module="${proof_file%.lean}"
   proof_module="${proof_module//\//.}"
-  if ! checked_grep -Eqx -- "(public )?import ${proof_module//./\\.}" A12Kernel/Proofs.lean; then
+  case "$proof_file" in
+    A12UseCases/*) proof_root="A12UseCases.lean" ;;
+    *) proof_root="A12Kernel/Proofs.lean" ;;
+  esac
+  if ! checked_grep -Eqx -- "(public )?import ${proof_module//./\\.}" "$proof_root"; then
     echo "trusted theorem root does not import ${proof_module}" >&2
     missing_import=true
   fi
@@ -80,7 +84,10 @@ collect_project_source_closure() {
           A12Kernel)
             relative_dependency="A12Kernel.lean"
             ;;
-          A12Kernel.*)
+          A12UseCases)
+            relative_dependency="A12UseCases.lean"
+            ;;
+          A12Kernel.*|A12UseCases.*)
             relative_dependency="${module_name//./\/}.lean"
             ;;
           *)
@@ -102,7 +109,16 @@ collect_project_source_closure() {
   printf '%s' "$seen_sources"
 }
 
+# A use case's zone and audit follow its folder names, so a name that reads as a folder of another depth or as
+# an umbrella file would put one script's rule against the other's: such paths have no zone.
+use_case_path='^A12UseCases/([A-Z][A-Za-z0-9]*)/([A-Z][A-Za-z0-9]*)/([A-Z][A-Za-z0-9]*/)*[A-Z][A-Za-z0-9]*\.lean$'
+reserved_use_case_path='^A12UseCases/(([^/]+/)?(Proofs|Conformance)/|.*/(Proofs|Conformance)\.lean$)'
+
 source_zone() {
+  if [[ "$1" == A12UseCases/*/* ]] &&
+      { [[ ! "$1" =~ $use_case_path ]] || [[ "$1" =~ $reserved_use_case_path ]]; }; then
+    return 1
+  fi
   case "$1" in
     A12Kernel.lean)
       printf '%s\n' "library-root"
@@ -124,6 +140,18 @@ source_zone() {
       ;;
     A12Kernel/Trust/*|A12Kernel/TrustAudit.lean)
       printf '%s\n' "trust-driver"
+      ;;
+    A12UseCases.lean)
+      printf '%s\n' "use-case-root"
+      ;;
+    A12UseCases/TrustAudit.lean)
+      printf '%s\n' "trust-driver"
+      ;;
+    A12UseCases/*/Conformance/*)
+      printf '%s\n' "use-case-conformance"
+      ;;
+    A12UseCases/*/*)
+      printf '%s\n' "use-case-logical"
       ;;
     A12Kernel/EvidenceMain.lean|A12Kernel/ReferenceMain.lean|A12Kernel/ReferenceProcessTestMain.lean|A12Kernel/CandidateConformanceMain.lean|A12Kernel/ProcessTestMain.lean|A12Kernel/ReplayMain.lean|A12Kernel/ScalingMain.lean)
       printf '%s\n' "io-driver"
@@ -169,11 +197,24 @@ expect_source_zone A12Kernel/Process/Future.lean process
 expect_source_zone A12Kernel/Trust/Future.lean trust-driver
 expect_source_zone A12Kernel/EvidenceMain.lean io-driver
 
-expect_unclassified_source A12Kernel/Future/Unexpected.lean
+expect_source_zone A12UseCases.lean use-case-root
+expect_source_zone A12UseCases/Transform/Future/Check.lean use-case-logical
+expect_source_zone A12UseCases/Transform/Future/Proofs/Check.lean use-case-logical
+expect_source_zone A12UseCases/Transform/Future/Conformance/Check.lean use-case-conformance
 
-project_source_files="A12Kernel.lean"
+expect_unclassified_source A12Kernel/Future/Unexpected.lean
+expect_unclassified_source A12UseCases/Unexpected.lean
+expect_unclassified_source A12UseCases/Transform/Unexpected.lean
+expect_unclassified_source A12UseCases/Transform/Future/Proofs.lean
+expect_unclassified_source A12UseCases/Transform/Future/Conformance.lean
+expect_unclassified_source A12UseCases/Transform/Future/Proofs/Conformance.lean
+expect_unclassified_source A12UseCases/Transform/Conformance/Check.lean
+expect_unclassified_source A12UseCases/Conformance/Future/Check.lean
+expect_unclassified_source A12UseCases/Proofs/Future/Check.lean
+
+project_source_files=$'A12Kernel.lean\nA12UseCases.lean'
 enumerated_project_sources=""
-if ! enumerated_project_sources="$(find A12Kernel -type f -name '*.lean' -print | sort)"; then
+if ! enumerated_project_sources="$(find A12Kernel A12UseCases -type f -name '*.lean' -print | sort)"; then
   echo "failed to enumerate project Lean sources" >&2
   exit 1
 fi
@@ -186,6 +227,17 @@ while IFS= read -r project_source; do
     exit 1
   fi
 done <<< "$project_source_files"
+
+# The theory never depends on what is built on it, its executables included: a use case can then be
+# dropped, and the theory read, without the other.
+use_case_imports=""
+if use_case_imports="$(checked_grep -rnE --include='*.lean' \
+    '^[[:space:]]*(public[[:space:]]+)?(meta[[:space:]]+)?import[[:space:]]+(all[[:space:]]+)?A12UseCases([.[:space:]]|$)' \
+    A12Kernel.lean A12Kernel)"; then
+  printf '%s\n' "$use_case_imports" >&2
+  echo "the theory imports a use case" >&2
+  exit 1
+fi
 
 logical_source_closure=""
 if ! logical_source_closure="$(collect_project_source_closure \
@@ -227,6 +279,40 @@ while IFS= read -r library_source; do
   fi
 done <<< "$library_source_closure"
 
+use_case_logical_sources=()
+while IFS= read -r project_source; do
+  if [[ "$(source_zone "$project_source")" == "use-case-logical" ]]; then
+    use_case_logical_sources+=("$project_source")
+  fi
+done <<< "$project_source_files"
+use_case_logical_closure=""
+if ! use_case_logical_closure="$(collect_project_source_closure "${use_case_logical_sources[@]}")"; then
+  echo "failed to collect the use cases' logical source closure" >&2
+  exit 1
+fi
+while IFS= read -r use_case_source; do
+  use_case_zone="$(source_zone "$use_case_source")"
+  if [[ "$use_case_zone" != "logical" && "$use_case_zone" != "use-case-logical" ]]; then
+    echo "use-case definitions and proofs transitively reach nonlogical source ${use_case_source}" >&2
+    exit 1
+  fi
+done <<< "$use_case_logical_closure"
+
+use_case_closure=""
+if ! use_case_closure="$(collect_project_source_closure A12UseCases.lean)"; then
+  echo "failed to collect the use-case library source closure" >&2
+  exit 1
+fi
+while IFS= read -r use_case_source; do
+  case "$(source_zone "$use_case_source")" in
+    logical|conformance|use-case-root|use-case-logical|use-case-conformance) ;;
+    *)
+      echo "use-case library transitively reaches disallowed source ${use_case_source}" >&2
+      exit 1
+      ;;
+  esac
+done <<< "$use_case_closure"
+
 theorem_source_files=()
 while IFS= read -r proof_source; do
   theorem_source_files+=("$proof_source")
@@ -264,7 +350,7 @@ done <<< "$sorted_theorem_names"
 registered_theorem_names=""
 if ! registered_theorem_names="$(sed -nE \
     "s/^#print axioms [A-Za-z0-9_.']+\\.([A-Za-z0-9_']+)$/\\1/p" \
-    A12Kernel/TrustAudit.lean | sort)"; then
+    A12Kernel/TrustAudit.lean A12UseCases/TrustAudit.lean | sort)"; then
   echo "failed to inspect the human-readable theorem audit registry" >&2
   exit 1
 fi
@@ -326,7 +412,7 @@ if [[ -n "$cited_names" ]]; then
       continue
     fi
     echo "source cites \`${cited_name}\`, which is not a declaration of this project" >&2
-    checked_grep -rn --include='*.lean' -F -- "\`${cited_name}\`" A12Kernel.lean A12Kernel >&2 || true
+    checked_grep -rn --include='*.lean' -F -- "\`${cited_name}\`" A12Kernel.lean A12Kernel A12UseCases.lean A12UseCases >&2 || true
     unresolved_citation=true
   done <<< "$cited_names"
 fi
@@ -340,6 +426,7 @@ trusted_scan_files=(A12Kernel.lean)
 while IFS= read -r trusted_source; do
   trusted_scan_files+=("$trusted_source")
 done <<< "$logical_source_closure"
+trusted_scan_files+=(A12UseCases.lean "${use_case_logical_sources[@]}")
 
 banned_trust_pattern='(^|[^[:alnum:]_])(sorry|admit|sorryAx|native_decide|Lean\.ofReduceBool|Lean\.trustCompiler)([^[:alnum:]_]|$)|^[[:space:]]*(@\[[^]]+\][[:space:]]*)*((private|protected|public|noncomputable|meta)[[:space:]]+)*(axiom|unsafe|partial)([[:space:]]|$)'
 
@@ -349,7 +436,7 @@ if checked_grep -En -- "$banned_trust_pattern" \
   exit 1
 fi
 
-if ! lake build A12Kernel A12Kernel.Trust.Environment >/dev/null; then
+if ! lake build A12Kernel A12UseCases A12Kernel.Trust.Environment >/dev/null; then
   echo "failed to refresh the elaborated environment under audit" >&2
   exit 1
 fi
@@ -362,22 +449,28 @@ if ! adversarial_probe_output="$(lake env lean A12Kernel/Trust/Adversarial.lean 
 fi
 
 audit=""
-if ! audit="$(lake env lean A12Kernel/TrustAudit.lean 2>&1)"; then
-  printf '%s\n' "$audit" >&2
-  echo "failed to elaborate the trusted theorem audit" >&2
-  exit 1
-fi
+declaration_count=0
+module_count=0
+for audit_registry in A12Kernel/TrustAudit.lean A12UseCases/TrustAudit.lean; do
+  registry_audit=""
+  if ! registry_audit="$(lake env lean "$audit_registry" 2>&1)"; then
+    printf '%s\n' "$registry_audit" >&2
+    echo "failed to elaborate the trusted theorem audit ${audit_registry}" >&2
+    exit 1
+  fi
 
-environment_summary="$(sed -nE \
-    '/^environment trust audit passed: [1-9][0-9]* declarations in [1-9][0-9]* modules$/p' \
-    <<< "$audit")"
-if [[ ! "$environment_summary" =~ ^environment[[:space:]]trust[[:space:]]audit[[:space:]]passed:[[:space:]]([1-9][0-9]*)[[:space:]]declarations[[:space:]]in[[:space:]]([1-9][0-9]*)[[:space:]]modules$ ]]; then
-  printf '%s\n' "$audit" >&2
-  echo "trusted environment audit did not report a non-empty project inventory" >&2
-  exit 1
-fi
-declaration_count="${BASH_REMATCH[1]}"
-module_count="${BASH_REMATCH[2]}"
+  environment_summary="$(sed -nE \
+      '/^environment trust audit passed: [1-9][0-9]* declarations in [1-9][0-9]* modules$/p' \
+      <<< "$registry_audit")"
+  if [[ ! "$environment_summary" =~ ^environment[[:space:]]trust[[:space:]]audit[[:space:]]passed:[[:space:]]([1-9][0-9]*)[[:space:]]declarations[[:space:]]in[[:space:]]([1-9][0-9]*)[[:space:]]modules$ ]]; then
+    printf '%s\n' "$registry_audit" >&2
+    echo "trusted environment audit ${audit_registry} did not report a non-empty project inventory" >&2
+    exit 1
+  fi
+  declaration_count=$((declaration_count + BASH_REMATCH[1]))
+  module_count=$((module_count + BASH_REMATCH[2]))
+  audit+="${registry_audit}"$'\n'
+done
 
 if [[ "$audit" == *sorryAx* ]]; then
   printf '%s\n' "$audit" >&2

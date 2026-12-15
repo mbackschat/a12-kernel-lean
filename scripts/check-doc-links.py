@@ -64,7 +64,7 @@ def anchors(path):
 
 
 def check(path, number, target):
-    if re.match(r"(https?:|mailto:|<)", target) or re.fullmatch(r"A12Kernel\.[\w.']+", target):
+    if re.match(r"(https?:|mailto:|<)", target) or re.fullmatch(r"A12(?:Kernel|UseCases)\.[\w.']+", target):
         return None
     file, _, anchor = target.partition("#")
     resolved = os.path.normpath(os.path.join(ROOT, os.path.dirname(path), file)) if file else os.path.join(ROOT, path)

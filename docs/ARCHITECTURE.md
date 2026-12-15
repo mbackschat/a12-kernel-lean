@@ -23,6 +23,19 @@ The executable center is pure Lean:
 4. [`Proofs/`](../A12Kernel/Proofs/) states trusted laws over the first three layers; [`Conformance/`](../A12Kernel/Conformance/) contains executable separators and checked non-laws.
 5. [`Evidence/`](../A12Kernel/Evidence/), [`Reference/`](../A12Kernel/Reference/), and process/IO entry points may consume the semantic center but never define it or enter the trusted theorem root.
 
+<a id="use-case-code-folders"></a>
+**Use cases live outside the theory.** [`A12UseCases/`](../A12UseCases/) is a second library for what is built on the theory for one consumer task. It holds no Kernel semantics: what the Kernel does belongs in `A12Kernel/`, what a tool does with that belongs here. A change's theory part is then exactly `git diff -- A12Kernel`, and dropping a use case deletes one folder.
+
+| Path under `A12UseCases/` | Holds |
+|---|---|
+| `<Category>/` | One [use-case category](USE-CASES.md), such as `Transform/` |
+| `<Category>/<UseCase>/*.lean` | The definitions of one use case, namespace `A12UseCases.<Category>` |
+| `<Category>/<UseCase>/Proofs/` | Its laws, under the same trust rules as `A12Kernel/Proofs/` |
+| `<Category>/<UseCase>/Conformance/` | Its executable cases, which may use `native_decide` |
+| `TrustAudit.lean` | The registry of every use case's public theorems |
+
+[`A12UseCases.lean`](../A12UseCases.lean) imports every module. The [trust script](../scripts/check-lean-trust.sh) refuses a file outside these paths, any import from `A12Kernel/` into this library, the executables included, and any proof here that reaches conformance, reference or process code. Lines here count as neither theory nor support in the [estate ratio](SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#support-estate-and-live-value-limits).
+
 Dependencies point downward through that list. A semantic module never imports elaboration, evidence, protocol, or IO. Evidence, reference, and candidate-process code remain untrusted adapters around the library.
 
 <a id="module-system-conventions"></a>
