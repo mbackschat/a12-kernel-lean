@@ -71,7 +71,7 @@ Whether writes (add, modify, `apply`) may proceed on "all implemented checks pas
 
 ## First candidates from T1
 
-**A. Rule negation.** The Kernel has no negation service, so this adds a kernel-free capability rather than replacing one. The Lean side is complete: the [use case](USE-CASES.md#cross-category-use-case-negation), the [capability](implementation/validation-messages-and-custom.md#cap-rule-negation) and a green [cold probe](consumer-probes/TRANSFORM.md#run-transform-rule-negation-05). In a12-dmkits it meets the operator catalog's `opposite` pairing, which its finding [AF29](../../a12-rulekit/docs/API-FINDINGS.md#af29) states is no strict complement, and the polarity trap its skill teaches. rulekit's typed condition tree renders English and German, so a contract over operator identities, not surface text, closes the theory's English-only limit.
+**A. Rule negation.** The Kernel has no negation service, so this adds a kernel-free capability rather than replacing one. The Lean side is complete: the [use case](USE-CASES.md#cross-category-use-case-negation), the [capability](implementation/transform.md#cap-rule-negation) and a green [cold probe](consumer-probes/TRANSFORM.md#run-transform-rule-negation-05). In a12-dmkits it meets the operator catalog's `opposite` pairing, which its finding [AF29](../../a12-rulekit/docs/API-FINDINGS.md#af29) states is no strict complement, and the polarity trap its skill teaches. rulekit's typed condition tree renders English and German, so a contract over operator identities, not surface text, closes the theory's English-only limit.
 
 Candidate product shapes:
 

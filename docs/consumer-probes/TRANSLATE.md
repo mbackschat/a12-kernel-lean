@@ -14,7 +14,7 @@ Lean acceptance is equality of the closed translated decision, not evaluator out
 <a id="task-non-operation"></a>
 ## `Non<Operation>` lowering probe
 
-Given a condition text in the `Non<Operation>` extension, written in English, produce the Kernel-language text it lowers to, or refuse it naming the predicate whose twin does not exist. The handover is the [negation use case](../USE-CASES.md#cross-category-use-case-negation), the [rule-negation capability record](../implementation/validation-messages-and-custom.md#cap-rule-negation), and the [concrete syntax](../../spec/12-concrete-syntax.md); the consumer receives no Lean source, no Kernel, and no expected output.
+Given a condition text in the `Non<Operation>` extension, written in English, produce the Kernel-language text it lowers to, or refuse it naming the predicate whose twin does not exist. The handover is the [negation use case](../USE-CASES.md#cross-category-use-case-negation), the [rule-negation capability record](../implementation/transform.md#cap-rule-negation), and the [concrete syntax](../../spec/12-concrete-syntax.md); the consumer receives no Lean source, no Kernel, and no expected output.
 
 The fixture is the 22 inputs below. Lean acceptance parses each answer with `parseText`, requires the tree to equal the Lean `lowerNon` result over `parseNonText` up to parentheses that change no grouping and regrouping within one connective, and requires each refusal to name the predicate Lean refuses. The probe is green when all 22 agree and every wrong account below is killed by at least one named input.
 

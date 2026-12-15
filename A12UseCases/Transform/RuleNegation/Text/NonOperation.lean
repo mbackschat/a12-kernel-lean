@@ -1,6 +1,6 @@
 module
 
-public import A12Kernel.Reference.Dm.Negate
+public import A12UseCases.Transform.RuleNegation.Text.Negate
 public import A12Kernel.Reference.Dm.Parser
 
 @[expose] public section
@@ -21,7 +21,9 @@ The extension is read by its own entry, `parseNonText`: in the Kernel language `
 an ordinary name.
 -/
 
-namespace A12Kernel.Dm
+namespace A12UseCases.Transform
+
+open A12Kernel A12Kernel.Dm
 
 /-- The keyword id a `Non` spelling names, by the rest of its spelling in the model's language. -/
 def nonKeywordId? (language : Language) (spelling : String) : Option String := do
@@ -100,4 +102,4 @@ def lowerNonArguments : List Argument → Except NegationRefusal (List Argument)
       pure (.mk (← lowerNon expr) rangeEnd :: (← lowerNonArguments rest))
 end
 
-end A12Kernel.Dm
+end A12UseCases.Transform

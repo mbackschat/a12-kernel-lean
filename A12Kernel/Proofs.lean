@@ -62,8 +62,6 @@ public import A12Kernel.Proofs.ComputationMessage
 public import A12Kernel.Proofs.ComputationRunPlan
 public import A12Kernel.Proofs.ComputationSelfValidation
 public import A12Kernel.Proofs.ConditionTree
-public import A12Kernel.Proofs.ConditionNegation
-public import A12Kernel.Proofs.NegationPairs
 public import A12Kernel.Proofs.DynamicEnumerationLegality
 public import A12Kernel.Proofs.IterationLegality
 public import A12Kernel.Proofs.TableEnumeration

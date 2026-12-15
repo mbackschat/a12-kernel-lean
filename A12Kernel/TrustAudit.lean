@@ -576,18 +576,6 @@ run_cmd do
 #print axioms A12Kernel.ConditionTree.evalBoolExcept_pure
 #print axioms A12Kernel.ConditionTree.evalBoolExcept_map
 #print axioms A12Kernel.ConditionTree.evalClassificationExcept_map
-#print axioms A12Kernel.Verdict.fires_conj
-#print axioms A12Kernel.Verdict.fires_disj
-#print axioms A12Kernel.ConditionTree.fires_evalVerdict_and
-#print axioms A12Kernel.ConditionTree.fires_evalVerdict_or
-#print axioms A12Kernel.ConditionTree.negate_exclusive
-#print axioms A12Kernel.ConditionTree.negate_exhaustive
-#print axioms A12Kernel.NumericComparisonOp.holds_complement
-#print axioms A12Kernel.NumericComparisonOp.eval_complement_regions
-#print axioms A12Kernel.EqualityOp.evalSimple_complement_regions
-#print axioms A12Kernel.EqualityOp.evalTextLiteral_complement_regions
-#print axioms A12Kernel.CellObservation.fieldFilled_complement_regions
-#print axioms A12Kernel.GroupPresenceState.groupFilled_complement_regions
 #print axioms A12Kernel.GroupPresenceOperator.evalComputation_holds_iff_count
 #print axioms A12Kernel.GroupPresenceOperator.evalComputation_ne_poison
 #print axioms A12Kernel.computationOperandField_of_reference
@@ -613,12 +601,6 @@ run_cmd do
 #print axioms A12Kernel.ValueListQuantifier.atLeastOne_empty_members
 #print axioms A12Kernel.computationProducerProtection_perm
 #print axioms A12Kernel.checkedDocumentComputationStep_guard_wellFormed
-#print axioms A12Kernel.FieldFillQuantifier.allFieldsFilled_complement_regions
-#print axioms A12Kernel.FieldFillQuantifier.atLeastOneFieldFilled_complement_regions
-#print axioms A12Kernel.FieldFillQuantifier.fieldsNotCollectivelyFilled_excludes_complement
-#print axioms A12Kernel.GroupFillQuantifier.allGroupsFilled_complement_regions
-#print axioms A12Kernel.GroupFillQuantifier.atLeastOneGroupFilled_complement_regions
-#print axioms A12Kernel.GroupFillQuantifier.groupsNotCollectivelyFilled_excludes_complement
 
 #print axioms A12Kernel.formalCheck_wellFormed
 #print axioms A12Kernel.checkRawCellWith_wellFormed

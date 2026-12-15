@@ -112,7 +112,7 @@ collect_project_source_closure() {
 # A use case's zone and audit follow its folder names, so a name that reads as a folder of another depth or as
 # an umbrella file would put one script's rule against the other's: such paths have no zone.
 use_case_path='^A12UseCases/([A-Z][A-Za-z0-9]*)/([A-Z][A-Za-z0-9]*)/([A-Z][A-Za-z0-9]*/)*[A-Z][A-Za-z0-9]*\.lean$'
-reserved_use_case_path='^A12UseCases/(([^/]+/)?(Proofs|Conformance)/|.*/(Proofs|Conformance)\.lean$)'
+reserved_use_case_path='^A12UseCases/(([^/]+/)?(Proofs|Conformance|Text)/|.*/(Proofs|Conformance|Text)\.lean$)'
 
 source_zone() {
   if [[ "$1" == A12UseCases/*/* ]] &&
@@ -149,6 +149,12 @@ source_zone() {
       ;;
     A12UseCases/*/Conformance/*)
       printf '%s\n' "use-case-conformance"
+      ;;
+    A12UseCases/*/Proofs/*)
+      printf '%s\n' "use-case-logical"
+      ;;
+    A12UseCases/*/*/Text/*)
+      printf '%s\n' "use-case-text"
       ;;
     A12UseCases/*/*)
       printf '%s\n' "use-case-logical"
@@ -201,6 +207,8 @@ expect_source_zone A12UseCases.lean use-case-root
 expect_source_zone A12UseCases/Transform/Future/Check.lean use-case-logical
 expect_source_zone A12UseCases/Transform/Future/Proofs/Check.lean use-case-logical
 expect_source_zone A12UseCases/Transform/Future/Conformance/Check.lean use-case-conformance
+expect_source_zone A12UseCases/Transform/Future/Text/Check.lean use-case-text
+expect_source_zone A12UseCases/Transform/Future/Text/Conformance/Check.lean use-case-conformance
 
 expect_unclassified_source A12Kernel/Future/Unexpected.lean
 expect_unclassified_source A12UseCases/Unexpected.lean
@@ -209,6 +217,7 @@ expect_unclassified_source A12UseCases/Transform/Future/Proofs.lean
 expect_unclassified_source A12UseCases/Transform/Future/Conformance.lean
 expect_unclassified_source A12UseCases/Transform/Future/Proofs/Conformance.lean
 expect_unclassified_source A12UseCases/Transform/Conformance/Check.lean
+expect_unclassified_source A12UseCases/Transform/Text/Check.lean
 expect_unclassified_source A12UseCases/Conformance/Future/Check.lean
 expect_unclassified_source A12UseCases/Proofs/Future/Check.lean
 
@@ -305,7 +314,7 @@ if ! use_case_closure="$(collect_project_source_closure A12UseCases.lean)"; then
 fi
 while IFS= read -r use_case_source; do
   case "$(source_zone "$use_case_source")" in
-    logical|conformance|use-case-root|use-case-logical|use-case-conformance) ;;
+    logical|conformance|reference|use-case-root|use-case-logical|use-case-text|use-case-conformance) ;;
     *)
       echo "use-case library transitively reaches disallowed source ${use_case_source}" >&2
       exit 1

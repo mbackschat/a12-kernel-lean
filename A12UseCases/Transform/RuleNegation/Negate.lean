@@ -13,8 +13,8 @@ a single predicate (`FieldNotFilled` for `FieldFilled`) or a compound one (`AllF
 NoFieldFilled` for `FieldsNotCollectivelyFilled`).
 
 The relation the rewrite preserves is stated on firing, because a leaf's false-versus-unknown split
-is invisible on a rule's outcome ([kf233](../../../a12-rulekit/docs/KERNEL-FINDINGS.md#kf233)): see
-`Proofs/ConditionNegation`. Polarity is not part of it.
+is invisible on a rule's outcome ([kf233](../../../../a12-rulekit/docs/KERNEL-FINDINGS.md#kf233)): see
+`Proofs/Negate`. Polarity is not part of it.
 -/
 
 namespace A12Kernel

@@ -1,12 +1,12 @@
 module
 
-public import A12Kernel.Proofs.ConditionNegation
+public import A12UseCases.Transform.RuleNegation.Proofs.Negate
 public import A12Kernel.Semantics.NumericComparison
 public import A12Kernel.Semantics.ScalarEquality
 public import A12Kernel.Semantics.ValidationFillQuantifier
 public import A12Kernel.Semantics.GroupPresence
 public import A12Kernel.Semantics.FlatValidation
-import all A12Kernel.Proofs.ConditionNegation
+import all A12UseCases.Transform.RuleNegation.Proofs.Negate
 import all A12Kernel.Semantics.NumericComparison
 import all A12Kernel.Semantics.ScalarEquality
 import all A12Kernel.Semantics.ValidationFillQuantifier
@@ -18,7 +18,7 @@ import all A12Kernel.Semantics.FlatValidation
 /-! # Firing regions of the complement pairs
 
 Each predicate pair rule negation uses has three regions: where the original fires, where its
-complement fires, and where neither does. The tree laws in `ConditionNegation` need the first two to
+complement fires, and where neither does. The tree laws in `Proofs/Negate` need the first two to
 be disjoint, and exhaustiveness holds exactly outside the third. These are the pairs whose members
 share one evaluator; the String pattern pair's facts are `stringPattern_evalResolved_value_complement`
 and its empty and unknown neighbours. The polarities of a pair are not related: `AllFieldsFilled`

@@ -597,8 +597,6 @@ Each stable anchor remains here as a compatibility entry point. Follow its link 
 - [Partial validation](implementation/validation-messages-and-custom.md#cap-partial-validation)
 <a id="cap-fill-group-quantifiers"></a>
 - [Fill/group quantifiers](implementation/validation-messages-and-custom.md#cap-fill-group-quantifiers)
-<a id="cap-rule-negation"></a>
-- [Rule negation and `Non<Operation>` twins](implementation/validation-messages-and-custom.md#cap-rule-negation)
 <a id="cap-presence-contradiction-analyzer"></a>
 - [Presence contradiction analyzer](implementation/validation-messages-and-custom.md#cap-presence-contradiction-analyzer)
 <a id="cap-scalar-pre-gate-verdict"></a>
@@ -630,6 +628,8 @@ Each stable anchor remains here as a compatibility entry point. Follow its link 
 
 <a id="cap-field-relocation-check"></a>
 - [Field rename and move check](implementation/transform.md#cap-field-relocation-check)
+<a id="cap-rule-negation"></a>
+- [Rule negation and `Non<Operation>` twins](implementation/transform.md#cap-rule-negation)
 
 #### Group-operand capabilities
 

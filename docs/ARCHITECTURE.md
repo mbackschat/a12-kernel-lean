@@ -29,8 +29,9 @@ The executable center is pure Lean:
 | Path under `A12UseCases/` | Holds |
 |---|---|
 | `<Category>/` | One [use-case category](USE-CASES.md), such as `Transform/` |
-| `<Category>/<UseCase>/*.lean` | The definitions of one use case, namespace `A12UseCases.<Category>` |
+| `<Category>/<UseCase>/*.lean` | The definitions of one use case, namespace `A12UseCases.<Category>`; a method on a theory type keeps that type's namespace |
 | `<Category>/<UseCase>/Proofs/` | Its laws, under the same trust rules as `A12Kernel/Proofs/` |
+| `<Category>/<UseCase>/Text/` | Code that reads or writes rule text and so needs the model reader, with its own `Conformance/` |
 | `<Category>/<UseCase>/Conformance/` | Its executable cases, which may use `native_decide` |
 | `TrustAudit.lean` | The registry of every use case's public theorems |
 

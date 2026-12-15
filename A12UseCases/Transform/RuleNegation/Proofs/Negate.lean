@@ -1,8 +1,8 @@
 module
 
-public import A12Kernel.Semantics.ConditionNegation
+public import A12UseCases.Transform.RuleNegation.Negate
 public import A12Kernel.Proofs.ConditionTree
-import all A12Kernel.Semantics.ConditionNegation
+import all A12UseCases.Transform.RuleNegation.Negate
 import all A12Kernel.Proofs.ConditionTree
 
 @[expose] public section

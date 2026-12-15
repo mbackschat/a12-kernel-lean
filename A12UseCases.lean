@@ -9,3 +9,9 @@ public import A12UseCases.Transform.FieldRelocation.Proofs.Relation
 public import A12UseCases.Transform.FieldRelocation.Proofs.Documents
 public import A12UseCases.Transform.FieldRelocation.Proofs.Rules
 public import A12UseCases.Transform.FieldRelocation.Conformance.Check
+public import A12UseCases.Transform.RuleNegation.Negate
+public import A12UseCases.Transform.RuleNegation.Proofs.Negate
+public import A12UseCases.Transform.RuleNegation.Proofs.Pairs
+public import A12UseCases.Transform.RuleNegation.Text.Conformance.Locks
+public import A12UseCases.Transform.RuleNegation.Text.Negate
+public import A12UseCases.Transform.RuleNegation.Text.NonOperation

@@ -1,9 +1,9 @@
 module
 
-public import A12Kernel.Reference.Dm.Negate
-public meta import A12Kernel.Reference.Dm.Negate
-public import A12Kernel.Reference.Dm.NonOperation
-public meta import A12Kernel.Reference.Dm.NonOperation
+public import A12UseCases.Transform.RuleNegation.Text.Negate
+public meta import A12UseCases.Transform.RuleNegation.Text.Negate
+public import A12UseCases.Transform.RuleNegation.Text.NonOperation
+public meta import A12UseCases.Transform.RuleNegation.Text.NonOperation
 public import A12Kernel.Reference.Dm.Parser
 public meta import A12Kernel.Reference.Dm.Parser
 
@@ -13,14 +13,15 @@ public meta import A12Kernel.Reference.Dm.Parser
 
 The printer is locked by reading its output back to the same tree, over the grammar's grouping
 nodes and path forms. The negation is locked against the
-[pair grid](../../../evidence/kernel-30.8.1/captures/negation-pair-grid-2026-10-02/request.json):
+[pair grid](../../../../../evidence/kernel-30.8.1/captures/negation-pair-grid-2026-10-02/request.json):
 negating each of its sixteen unguarded originals yields exactly the complement the Kernel ran beside
 it, so the Kernel's verdicts for that complement are the negation's own.
 -/
 
-namespace A12Kernel.Dm.NegateLocks
+namespace A12UseCases.Transform.RuleNegation.Text.Conformance.Locks
 
-open A12Kernel.Dm
+open A12Kernel A12Kernel.Dm
+open A12UseCases.Transform
 
 private def english (text : String) : Option Expr := (parseText .english text).toOption.map (·.body)
 
@@ -94,7 +95,7 @@ example :
 
 /- `Valid` and `Invalid` are complements in the date form only: with an unregistered type name the
 Kernel fires both on every filled field
-([supplement](../../../evidence/kernel-30.8.1/captures/negation-pair-supplement-2026-10-02/request-en.json)),
+([supplement](../../../../../evidence/kernel-30.8.1/captures/negation-pair-supplement-2026-10-02/request-en.json)),
 so the field form refuses the negation. -/
 example :
     [negated "Valid(Date(D, M, Y))" == english "Invalid(Date(D, M, Y))",
@@ -155,4 +156,4 @@ example : [
      "RepetitionNotUnique(Rows/N @From Rows* Having FieldNotFilled(Rows/Tag))")].all
     (fun (authored, expected) => lowered .english authored == english expected) = true := by native_decide
 
-end A12Kernel.Dm.NegateLocks
+end A12UseCases.Transform.RuleNegation.Text.Conformance.Locks

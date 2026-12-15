@@ -75,7 +75,6 @@ public import A12Kernel.Semantics.MandatoryInformation
 public import A12Kernel.Semantics.ComputationMessage
 public import A12Kernel.Semantics.ParallelComputationClearing
 public import A12Kernel.Semantics.Condition
-public import A12Kernel.Semantics.ConditionNegation
 public import A12Kernel.Semantics.ValueList
 public import A12Kernel.Semantics.FirstFilledValue
 public import A12Kernel.Semantics.StarCompleteness

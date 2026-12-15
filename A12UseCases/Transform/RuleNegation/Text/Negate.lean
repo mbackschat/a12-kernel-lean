@@ -18,15 +18,17 @@ one predicate each (`FieldFilled` and `FieldNotFilled`, `>` and `<=`); three hav
 count comparison as complement, and a predicate with no complement in the language refuses the
 negation. Each pair was run on the Kernel over documents separating filled, empty, formally invalid,
 uninstantiated and over-limit cells, and no pair fired both members
-([grid](../../../evidence/kernel-30.8.1/captures/negation-pair-grid-2026-10-02/request.json),
-[supplement](../../../evidence/kernel-30.8.1/captures/negation-pair-supplement-2026-10-02/request-en.json)).
+([grid](../../../../evidence/kernel-30.8.1/captures/negation-pair-grid-2026-10-02/request.json),
+[supplement](../../../../evidence/kernel-30.8.1/captures/negation-pair-supplement-2026-10-02/request-en.json)).
 
 Whether the negated rule is legal is the static check's question: an iteration guard the negation
 turns into its complement refuses it there. The firing polarity of the output and the empty-instance
 gate are not preserved by negation.
 -/
 
-namespace A12Kernel.Dm
+namespace A12UseCases.Transform
+
+open A12Kernel A12Kernel.Dm
 
 /-- A condition no complement exists for, named by its construct. -/
 structure NegationRefusal where
@@ -44,7 +46,7 @@ def complementPairs : List (String × String) := [
 def complementId? (id : String) : Option String :=
   (complementPairs.find? (·.1 == id)).map (·.2) <|> (complementPairs.find? (·.2 == id)).map (·.1)
 
-def CompareOp.complement? : CompareOp → Option CompareOp
+def _root_.A12Kernel.Dm.CompareOp.complement? : CompareOp → Option CompareOp
   | .eq => some .ne | .ne => some .eq
   | .lt => some .ge | .ge => some .lt
   | .le => some .gt | .gt => some .le
@@ -99,4 +101,4 @@ end
 def negateText (text : Text) : Except NegationRefusal Text := do
   pure { text with body := ← negate text.body }
 
-end A12Kernel.Dm
+end A12UseCases.Transform

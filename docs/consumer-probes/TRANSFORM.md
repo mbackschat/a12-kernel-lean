@@ -27,7 +27,7 @@ The accepted isolated consumer retained division and power as distinct identitie
 <a id="task-rule-negation"></a>
 ## Rule negation probe
 
-Given an English condition text, produce the condition that fires exactly where the original is decided false, as Kernel-language text, or refuse it naming the predicate that has no complement. The handover is the [negation use case](../USE-CASES.md#cross-category-use-case-negation), the [rule-negation capability record](../implementation/validation-messages-and-custom.md#cap-rule-negation), and the [concrete syntax](../../spec/12-concrete-syntax.md) for reading and printing; the consumer receives no Lean source, no Kernel, and no expected output.
+Given an English condition text, produce the condition that fires exactly where the original is decided false, as Kernel-language text, or refuse it naming the predicate that has no complement. The handover is the [negation use case](../USE-CASES.md#cross-category-use-case-negation), the [rule-negation capability record](../implementation/transform.md#cap-rule-negation), and the [concrete syntax](../../spec/12-concrete-syntax.md) for reading and printing; the consumer receives no Lean source, no Kernel, and no expected output.
 
 The fixture is the 33 inputs below. Lean acceptance parses each answer with `parseText`, requires the tree to equal the Lean `negateText` result up to parentheses that change no grouping and regrouping within one connective, and requires each refusal to name the predicate Lean refuses. The probe is green when all 33 agree and every wrong account below is killed by at least one named input.
 
