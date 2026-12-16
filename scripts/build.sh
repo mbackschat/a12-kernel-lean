@@ -30,8 +30,9 @@ case "${1:-}" in
     for target in "$@"; do
       case "$target" in
         -*) refuse "unknown option $target" ;;
-        A12Kernel | A12UseCases | A12KernelReferenceLocks | A12Kernel.Reference.Locks | checkKernelEvidence)
-          refuse "$target builds nearly the whole tree; name a narrower target or pass --full" ;;
+        A12Kernel | A12UseCases | A12KernelReferenceLocks | A12Kernel.Reference.Locks | checkKernelEvidence \
+          | A12Kernel.Conformance | A12Kernel.Proofs | A12Kernel.TrustAudit | A12Kernel.Trust.Adversarial)
+          refuse "$target only gathers other modules; name the ones the change affects or pass --full" ;;
       esac
     done
     exec nice -n 10 lake build "$@"
