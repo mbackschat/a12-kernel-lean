@@ -8,7 +8,7 @@ This is the cross-session resumption packet: the active programme, its open item
 - `active`: the [Q1 screen, then a Transform consumer](#q1-screen-then-transform), by owner direction of 2026-12-12; all its items are closed, so no open item can start until the owner names one.
 - `rule`: by owner direction of 2026-12-16, only this file's open items are work. [`DEFERRED.md`](DEFERRED.md) holds the deferred work, the FC items and partial validation among it; nothing there is ever pulled in, by "work on the plan", "continue" or an empty task list alike, until the owner says otherwise by naming the item, which then moves back here. When no open item here can start, stop and say so.
 - `priority`: peer handbacks come first. Performance stays the top-priority defect class (2026-11-15); the [programme](#performance-and-scalability)'s sweep closed on 2026-11-17, its known open costs listed under P4.
-- `baseline`: the committed Lean state passes the integrated build, `lake test` and the trust audit of the [tier gates](TESTING.md#tier-gates); the population replay follows its [cadence](TESTING.md#population-replay-cadence).
+- `baseline`: the [full check](TESTING.md#tier-gates) last passed on the content of `0b7731088` (2026-12-15, without the scaling guard); later commits passed their targeted checks, and the full check runs again before the next push; the population replay follows its [cadence](TESTING.md#population-replay-cadence).
 - `stop`: a genuine blocker keeps its item unchecked. Do not append an automatic conformance-tail programme.
 
 <a id="q1-screen-then-transform"></a>

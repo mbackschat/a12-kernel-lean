@@ -88,12 +88,11 @@ The project is pinned to **Lean 4.34.1** in [`lean-toolchain`](lean-toolchain) a
 Build the theory, run the retained evidence replay, and audit the proof/runtime trust boundary:
 
 ```sh
-lake build
-lake test
+./scripts/build.sh --full
 ./scripts/check-lean-trust.sh
 ```
 
-During development, build the narrowest owning module—for example `lake build A12Kernel.Conformance.NumericValidation.Comparison`—before paying for the integrated gate.
+The full check compiles nearly every module. During development, name the narrowest owning module, for example `./scripts/build.sh A12Kernel.Conformance.NumericValidation.Comparison`.
 
 Run the complete reference-process checks:
 

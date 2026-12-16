@@ -59,7 +59,7 @@ Owner direction of 2026-11-15: performance and scalability are the top priority,
 - Do per document only the work that depends on the document. Lower, plan, check and select once per model through `planned?`, `PreparedMixedComputationPlan` and `prepareAcceptance`, and keep every many-document caller on those paths.
 - Never repeat a whole-model check or scan per call, per field or per step on a hot path, and never scan pairwise over fields: compute it once and pass it, sort it or index it. Prove a hoisted or reindexed form equal to the definition proofs and kernel-reduced (`rfl`, `decide`) cases use, rather than changing that definition: well-founded recursion such as `mergeSort` or `binSearch` blocks that reduction.
 - When a profile names an instance, fix its class at the level where the work stops depending on its input; making one instance cheaper while it stays in the loop is incomplete.
-- Guardrails: [`check-build-budget.sh`](scripts/check-build-budget.sh) over the saved build and test logs runs in every Tier 1 gate, and [`check-scaling.sh`](scripts/check-scaling.sh) joins it once it is first green, which closes the programme's `P5`. A failure blocks the commit like a proof failure. Never raise a bound or budget to go green; changing one needs owner approval.
+- Guardrails: [`check-build-budget.sh`](scripts/check-build-budget.sh) over the saved build and test logs and [`check-scaling.sh`](scripts/check-scaling.sh) run in the [full check](#building--running). A failure blocks the push like a proof failure; a commit touching a reference hot path first runs the scaling guard at small sizes. Never raise a bound or budget to go green; changing one needs owner approval.
 - Before capturing a large model, estimate its lock's cost from the scaling guard's per-phase times; bring a lock over budget within it by fixing the algorithm first and splitting the model second.
 
 ## ⚠️ HARD RULE — clean-room reimplementation; never link, call, or transcribe the kernel
@@ -92,7 +92,7 @@ Deliver the requested scope. Make routine decisions yourself; ask only when mate
 
 Commit every completed coherent unit before reporting completion unless the user explicitly says not to. Follow global Conventional Commit and rationale rules. Keep commits local: no push, remote branch/tag update, release or other publication without an explicit request for that remote action in the **current request**.
 
-Immediately before an authorized push, run [`scripts/prepare-github-publish.sh --update`](scripts/prepare-github-publish.sh), review and commit any README statistics update, and check the remote-appropriate Git email under the global rule. The updater includes trust; do not add a redundant trust pass. Do not create or switch worktrees without explicit instructions.
+Immediately before an authorized push, run `scripts/build.sh --full`, then [`scripts/prepare-github-publish.sh --update`](scripts/prepare-github-publish.sh), review and commit any README statistics update, and check the remote-appropriate Git email under the global rule. The updater includes trust; do not add a redundant trust pass. Do not create or switch worktrees without explicit instructions.
 
 ## ⚠️ HARD RULE — discharge a claim before stating it, or flag it and surface it
 
@@ -161,9 +161,9 @@ Explain this codebase from its source and documentation. Ignore Showboat and dmt
 
 ## Building & running
 
-Before builds/tests, read the [command ladder](docs/TESTING.md#command-ladder) and [applicable tier gates](docs/TESTING.md#tier-gates). Use narrow targets for red/green and one integrated gate on the stable family slice, with only affected reruns after corrections. Public-process/candidate/release checks are not ordinary capsule gates. Never edit compiler inputs while a build is live.
+Before builds/tests, read the [command ladder](docs/TESTING.md#command-ladder) and [applicable tier gates](docs/TESTING.md#tier-gates). By owner direction of 2026-12-16, **build through [`scripts/build.sh`](scripts/build.sh)**: it builds the targets you name and starts the full check only with `--full`. A commit needs the targeted modules its change affects plus the cheap guards; the full check runs before a push, or when the owner asks for it, never as a routine step before a commit. Never run a bare `lake build` or `lake test` in its place. Report a commit as checked by its targets, not as fully checked. Public-process/candidate/release checks are not ordinary capsule gates. Never edit compiler inputs while a build is live.
 
-**Before planning or delegating edits to widely imported modules, read [build batching](docs/TESTING.md#batch-widely-imported-edits).** List planned edits and their import blast radius; collect shared-module edits before one full build, `lake test` and trust run. Do not alternate high-blast edits with full rebuilds. An exception requires the next design to depend on the preceding build's result and that reason in the handoff.
+**Before planning or delegating edits to widely imported modules, read [build batching](docs/TESTING.md#batch-widely-imported-edits).** List planned edits and their import blast radius; collect shared-module edits before building their affected targets once. Do not alternate high-blast edits with rebuilds. An exception requires the next design to depend on the preceding build's result and that reason in the handoff.
 
 The toolchain is pinned in [lean-toolchain](lean-toolchain). Follow [exploratory Lean probes](docs/TESTING.md#exploratory-lean-probes) before throwaway queries or fixture expectations. Read [`docs/PRODUCTION-RELEASE.md`](docs/PRODUCTION-RELEASE.md) before release/linkage work and obtain dependency/distribution approval. Save slow-command output once; inspect that log rather than rerunning for another view.
 
