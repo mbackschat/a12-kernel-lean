@@ -1,0 +1,223 @@
+{
+ "header": {
+  "id": "NKGroup_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "NKGroup_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/O",
+        "name": "O",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/O/T",
+           "name": "T",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/O/I",
+           "name": "I",
+           "Group": {
+            "repeatability": 2,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/O/I/V",
+              "name": "V",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/O/I/N",
+              "name": "N",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0
+                }
+               }
+              }
+             },
+             {
+              "type": "Group",
+              "id": "/P/O/I/J",
+              "name": "J",
+              "Group": {
+               "repeatability": 2,
+               "elements": [
+                {
+                 "type": "Field",
+                 "id": "/P/O/I/J/E",
+                 "name": "E",
+                 "Field": {
+                  "fieldType": {
+                   "type": "StringType"
+                  }
+                 }
+                },
+                {
+                 "type": "Field",
+                 "id": "/P/O/I/J/W",
+                 "name": "W",
+                 "Field": {
+                  "fieldType": {
+                   "type": "StringType"
+                  }
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "type": "Rule",
+              "id": "/P/O/I/gE",
+              "name": "gE",
+              "Rule": {
+               "errorEntityRelPath": "../J/E",
+               "errorCode": "gE",
+               "errorCondition": "GroupFilled(/P/O/I)",
+               "severity": "ERROR",
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "gE"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/O/gN",
+           "name": "gN",
+           "Rule": {
+            "errorEntityRelPath": "../I/N",
+            "errorCode": "gN",
+            "errorCondition": "GroupFilled(/P/O)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "gN"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/O/gD",
+           "name": "gD",
+           "Rule": {
+            "errorEntityRelPath": "../I/J/E",
+            "errorCode": "gD",
+            "errorCondition": "GroupFilled(/P/O)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "gD"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/O/gT",
+           "name": "gT",
+           "Rule": {
+            "errorEntityRelPath": "../I/N",
+            "errorCode": "gT",
+            "errorCondition": "FieldFilled(T) And GroupFilled(/P/O)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "gT"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/gR",
+        "name": "gR",
+        "Rule": {
+         "errorEntityRelPath": "../O/I/N",
+         "errorCode": "gR",
+         "errorCondition": "GroupFilled(/P)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "gR"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

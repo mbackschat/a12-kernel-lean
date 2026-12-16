@@ -1,0 +1,74 @@
+{
+ "producer": {
+  "command": "dmtool model check --engine=kernel",
+  "source": {
+   "revision": "40a7f11561549fbe8a3e83f1631d35fe0aefa129",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.16.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "NKBelow.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "NKBeside.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "NKDepth.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "NKEnd.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "NKGroup.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "NKMid.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "NKOnce.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "NKPair.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "NKSelect.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "NKTwin.json",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  }
+ ]
+}

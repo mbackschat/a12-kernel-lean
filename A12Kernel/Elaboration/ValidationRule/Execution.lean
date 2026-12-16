@@ -236,11 +236,14 @@ def ordinaryIterationPlan
       else
         .once rule.errorPlacement.repeatableScope
 
-/-- The partial rule-run gate compares only repetition levels actually selected by the checked iteration plan. Scalar and once plans bind none; a row plan binds its reference-derived scope. -/
+/-- The repetition levels the partial rule-run gate compares. Scalar and once plans compare none, so any
+relevant row of the error field admits them. A row plan compares the whole error path, the levels it does
+not iterate included, at the row `partialErrorGateRow` gives
+([unread-level checkpoint](../../../docs/sources/fc10b-partial-probes.md#src-partial-unread-error-levels)). -/
 def partialErrorBoundLevels
     (rule : CheckedResolvedValidationRule model) : List RepeatableLevel :=
   match rule.ordinaryIterationPlan with
-  | .rows scope => scope
+  | .rows _ => rule.errorPlacement.repeatableScope
   | .scalar | .once _ => []
 
 /-- Preserve the condition-bound coordinates and pin only the non-iterating error suffix to one.
@@ -439,6 +442,19 @@ def boundErrorSelection? (rule : CheckedResolvedValidationRule model) :
     Option (SelectedErrorReference × RepeatableGroupDecl) := do
   let field ← rule.errorField?
   (rule.iterationScope.getD []).findSome? (rule.condition.core.levelBindingErrorSelection? field)
+
+/-- The row of the error path the partial gate compares at one iterated environment: the iterator's own
+coordinates, and the first row at every level only a star, a key or a group operand reaches. Neither the
+key's selected row nor a coordinate the caller binds at an uniterated level enters, so a concrete pattern
+naming the selected row alone leaves the rule out
+([unread-level checkpoint](../../../docs/sources/fc10b-partial-probes.md#src-partial-unread-error-levels)).
+The result is a function so that a loop resolves the key's level once. -/
+def partialErrorGateRow (rule : CheckedResolvedValidationRule model) : Env → Env :=
+  let selected? := rule.boundErrorSelection?.map (·.2.level)
+  let iterated := (rule.iterationScope.getD []).filter (selected? != some ·)
+  let levels := rule.errorPlacement.repeatableScope
+  fun environment => levels.filterMap fun level =>
+    if iterated.contains level then (environment.lookup level).map (level, ·) else some (level, 1)
 
 /-- Whether the environment lies inside the row the error field's key selection names, resolved as
 its error address resolves (`reanchorSelectedError`). A rule whose selection binds no level has

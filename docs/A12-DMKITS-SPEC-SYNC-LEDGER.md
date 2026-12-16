@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-16-01"></a>
+### SPEC-2026-12-16-01 — Under a partial call a rule iterating any level is gated at repetition 1 of every error-path level it does not iterate, a keyed level included, measured on kernel 31.3.1
+
+- `status`: pending
+- `canonical`: [spec/10 §5.2](../spec/10-validation-and-polarity.md#52-which-rules-run-and-where) item 4, with the implementation note and checklist line that restate it.
+- `delta`: Corrects "levels below the bound ones are ignored", which holds only for a rule that iterates nothing. A rule with at least one iterated level needs the compressed error-field selector to hold a wildcard or `1` at each level only a star, a key or a group operand reaches; the row a key selects never enters the gate.
+- `basis`: Kernel 31.3.1, the [unread-level checkpoint](sources/fc10b-partial-probes.md#src-partial-unread-error-levels).
+- `acceptance`: a12-dmkits' interpreter agrees with the checkpoint's 259 rows, full and partial messages with their pointers.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: not handed off.
+
 <a id="spec-2026-12-15-01"></a>
 ### SPEC-2026-12-15-01 — Under a partial call nested repetition changes no extent predicate: every level an operand reopens is asked at once, below the rule's bound row, measured on kernel 31.3.1
 

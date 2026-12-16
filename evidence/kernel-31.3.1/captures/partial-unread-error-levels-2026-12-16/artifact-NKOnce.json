@@ -1,0 +1,4551 @@
+{
+  "schemaVersion": 2,
+  "producer": {
+    "dmtoolVersion": "0.16.0",
+    "kernel": {
+      "builtAgainst": "31.3.1",
+      "runtime": "31.3.1"
+    },
+    "source": {
+      "revision": "40a7f11561549fbe8a3e83f1631d35fe0aefa129",
+      "state": "CLEAN"
+    }
+  },
+  "request": {
+    "model": "NKOnce.json",
+    "locale": "en_US",
+    "clock": "2026-11-14T23:30:00.700Z"
+  },
+  "rows": [
+    {
+      "name": "a1-root",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a1-base",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "a1-N1",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a1-N2",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a1-N3",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/N",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R/K",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R/V",
+                    "repetitionIndexes": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a2-root",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a2-base",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "a2-N1",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a2-N2",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a2-N3",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/N",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[2]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[2]/K",
+                "P/R[2]/N",
+                "P/R[2]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[2]/K",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[2]/V",
+                    "repetitionIndexes": [
+                      1,
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a3-root",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a3-base",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": []
+        }
+      ]
+    },
+    {
+      "name": "a3-N1",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a3-N2",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a3-N3",
+      "enginesAgree": true,
+      "engines": [
+        {
+          "engine": "kernel-groovy-dynamic",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "engine": "kernel-java-static",
+          "messages": [
+            {
+              "code": "pN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "partialMessages": [
+            {
+              "code": "pN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "pN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "code": "wN",
+              "field": "P/R[3]/N",
+              "severity": "ERROR",
+              "type": "VALUE_ERROR",
+              "message": "wN",
+              "referenced": [
+                "P/R[3]/K",
+                "P/R[3]/N",
+                "P/R[3]/V"
+              ],
+              "fillToFix": [],
+              "possiblyCausing": [
+                [
+                  {
+                    "path": "P/R[3]/K",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/N",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "path": "P/R[3]/V",
+                    "repetitionIndexes": [
+                      1,
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

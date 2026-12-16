@@ -190,7 +190,7 @@ theorem evalAddressedPartial_eq_prepared (rule : CheckedResolvedValidationRule m
   let checked := preliminary.index.base
   let some errorField := rule.errorField? | throw .unsupportedCondition
   if !preliminary.relevance.coversFieldAtBoundLevels model errorField
-      rule.partialErrorBoundLevels environment then
+      rule.partialErrorBoundLevels (rule.partialErrorGateRow environment) then
     pure (environment, .skipped)
   -- Outside the selected row the rule has no instance.
   else if (← rule.selectedRowEnvironments
@@ -261,7 +261,7 @@ def evalOrdinaryOncePartial
       |>.mapError .preliminary
   rule.evalOrdinaryOncePartialPrepared preliminary world registry
 
-/-- Execute a checked partial ordinary rule over one normalized call-local preliminary view and the validation row domain. Filtered rules skip before row construction. Error-path relevance is compared at the reference-derived levels bound by iteration, with deeper levels ignored, and never becomes document topology. -/
+/-- Execute a checked partial ordinary rule over one normalized call-local preliminary view and the validation row domain. Filtered rules skip before row construction. Error-path relevance is compared over the whole error path, at the first row of every level the rule does not iterate, and never becomes document topology. -/
 @[no_expose] def evalOrdinaryRepeatablePartialPrepared
     (rule : CheckedResolvedValidationRule model)
     (preliminary : CheckedPartialPreliminary model)
@@ -289,8 +289,9 @@ def evalOrdinaryOncePartial
   let environments ← rule.selectedRowEnvironments
     (fun _ => partialMessageReferenceInputs references) environments
   let boundLevels := rule.partialErrorBoundLevels
+  let gateRow := rule.partialErrorGateRow
   let rows := environments.map fun environment =>
-    (environment, preliminary.relevance.coversFieldAtBoundLevels model errorField boundLevels environment)
+    (environment, preliminary.relevance.coversFieldAtBoundLevels model errorField boundLevels (gateRow environment))
   let admittedEnvironments := rows.filterMap fun (environment, admitted) =>
     if admitted then some environment else none
   let repetitionNotUniqueResults ←
@@ -301,7 +302,7 @@ def evalOrdinaryOncePartial
         admittedEnvironments
   let repetitionNotUniqueTable := RepetitionNotUniqueTable.of repetitionNotUniqueResults
   let failureErrorPath ← match preliminary.relevance.iteratorStart? model errorDeclaration.path
-      boundLevels environments with
+      boundLevels environments gateRow with
     | none => pure []
     | some first => rule.errorPathAt first
   let rec evaluate : List (Env × Bool) → Except OrdinaryRepeatableRuleEvaluationError

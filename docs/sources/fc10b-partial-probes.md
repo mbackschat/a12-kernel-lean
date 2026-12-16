@@ -685,3 +685,26 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `lean`: no change; the partial evaluator already reads nested extents this way. [`PartialNestedRowLocks`](../../A12Kernel/Reference/Dm/PartialNestedRowLocks.lean) locks every row's acceptance, full and partial, and the partial rule messages with their pointers and generated findings.
 - `limits`: capacities of two under a non-repeatable root, no index nomination, computation, joined rule or custom type; operators beside `NumberOfFilledFields`, `NumberOfFilledGroups`, `Sum`, `RepetitionNotUnique` and `CurrentRepetition` over two reopened levels, and a nested model under a repeatable root, are not observed here.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-nested-rows-2026-12-15/), the generated required-field message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc10b-nested-rows-2026-12-15/MANIFEST.sha256) SHA-256 `3027eff5ec691820cc33dd11cd06d65ee6935283a24b2ff40d9b4a1a0bcaa4f7`.
+
+<a id="src-partial-unread-error-levels"></a>
+#### Under a partial call a rule that iterates any level is gated at repetition 1 of every error-path level it does not iterate, the level a key selects included, while a once rule takes any row and a joined rule ignores a starred level, measured on kernel 31.3.1, 2026-12-16
+
+- `producer`: a12-dmkits `40a7f11561549fbe8a3e83f1631d35fe0aefa129`, measurement checkout clean; dmtool `0.16.0`, Kernel `31.3.1` built and runtime. `model check --engine=kernel` admits all ten models; `:adapter:kernelProbe` observes `validateFull` and `validatePart` on 259 rows, both strategies agreeing on every row.
+- `models`: a non-repeatable root `P` over repeatable `O` holding `I`, and `J` below `I` where named. Each rule reads its error field, and most add a disjunct that holds without it, so a silent rule is a gated one.
+  - `NKDepth`, `NKSelect`: `O` indexed by `K`; rules in `I` reading `[N For "a"]` and reporting on `N`. `NKSelect` gives `O` three rows and selects each in turn.
+  - `NKMid`, `NKEnd`: `I` indexed, `O` iterated, the rule in `J` below it or in `I` and `O`.
+  - `NKBelow`: `I` indexed, a rule in `O` counting `J*/E For "a"`.
+  - `NKTwin`: no index; rules counting over `I*`, `J*` or both with the levels above iterated, and one from `P` over `O*/I*`.
+  - `NKGroup`: no index; rules reading the error field only through `GroupFilled` of a group holding it, in `O`, `I` and `P`.
+  - `NKOnce`: one indexed group; the rule declared in it and in `P`, iterating nothing.
+  - `NKBeside`: `NKSelect`'s rule beside an unkeyed read of the error field and beside `CurrentRepetition` of the keyed level.
+  - `NKPair`: indexed `A` and `B` joined, reporting on `A/L/Q` read only through `L*`.
+- `keyed level`: the rule runs where the compressed selector holds a wildcard or `1` at the keyed level, whichever row the key selects. With row 2 or 3 selected, `NKSelect`'s `N1s` fires `sN`, while `N2s` and `N3s` silence it even at their own row; `N2s3s` compresses to a wildcard and fires. `NKMid` `Es2s` and `NKEnd` `Ns2` are silent, `Es1s` and `Ns1` fire.
+- `starred level`: the same: `NKTwin` `Ns2` silences `tN`, and `Ess2` silences `tJ` and `tE`, while `Ns1` and `Ess1` fire them; `NKBelow` needs `1` or a wildcard at the keyed and the starred level together (`E112`, `E121` silent).
+- `group operand`: the same: `NKGroup` `Ns2` and `N12` silence `gN`, `Es2s` silences `gD`, while `Ns1` and `Es1s` fire them.
+- `iterated levels`: matched at the current row as before (`NKSelect` `Ns1`, `Ns2`; `NKMid` `E1ss`, `Ess2`), a keyed level another read iterates included (`NKBeside` `N1s`, `N21`, `N22`).
+- `once`: a rule iterating nothing fires under any row of its error field (`NKOnce` `N1`, `N2`, `N3`; `NKTwin` `rN`, `NKGroup` `gR`).
+- `joined`: `NKPair`'s `aQ` fires at both joined rows under every set naming some `Q` cell, `Q12` and `Q22` included.
+- `lean`: before the change Lean ignored a level only a star or a group operand reaches and compared a keyed one with its selected row or not at all; it disagreed on 57 rows of the six models with a keyed or starred level, `NKDepth` to `NKTwin`, and `NKGroup` was not replayed then. [`partialErrorGateRow`](../../A12Kernel/Elaboration/ValidationRule/Execution.lean) now gives the row the gate compares; [`PartialUnreadErrorLevelLocks`](../../A12Kernel/Reference/Dm/PartialUnreadErrorLevelLocks.lean) locks all 248 rows of the nine models without a join, and the [ancestor locks](../../A12Kernel/Reference/Dm/AncestorErrorScopeLocks.lean)' unmeasured partial expectation, which had taken any row, follows it. Lean refuses `NKPair`'s `aQ` (`incompatibleScopes`), so that model is evidence without a lock ([gap](../gaps/paths-and-groups.md)).
+- `limits`: literal keys on a repeatable index and field error targets under a non-repeatable root. A field-valued key, a computation's generated rule and a repeatable root are unmeasured, and so is the first error address of a failing rule of this shape, which Lean takes from the same gate.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/partial-unread-error-levels-2026-12-16/), [manifest](../../evidence/kernel-31.3.1/captures/partial-unread-error-levels-2026-12-16/MANIFEST.sha256) SHA-256 `920eddb931b807274c92b3285d54a84aa060ddd4cc979cc07ab3f6171e8baffc`.

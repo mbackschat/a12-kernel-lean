@@ -335,13 +335,14 @@ handler reports a caught failure: the first the compressed error-field selector 
 levels, so one concrete row starts it there and differing rows compress to a wildcard that starts it
 at the domain's first row (rows `m-row3` and `r1-rows23` of the custom-condition call capture). -/
 def iteratorStart? (scope : ValidationRelevanceScope) (model : FlatModel) (errorPath : List String)
-    (boundLevels : List RepeatableLevel) (environments : List Env) : Option Env :=
+    (boundLevels : List RepeatableLevel) (environments : List Env) (gateRow : Env → Env := id) :
+    Option Env :=
   match scope with
   | .full => environments.head?
   | .partialSet entities => (compressedSelector? entities errorPath).bind fun selector =>
-      environments.find? (selector.matchesBoundSubtree model boundLevels ·)
+      environments.find? (selector.matchesBoundSubtree model boundLevels <| gateRow ·)
 
-/-- Resolve the partial rule-run gate at exactly the repeatable levels bound by the rule's checked iteration plan. A relevant field or ancestor must still project onto the error path. The projected selectors are compressed into one envelope first, so two selectors differing at a bound level let every row there run, and the envelope's coordinates at bound levels must match the current environment; deeper coordinates are deliberately ignored because iteration did not choose them ([ordinary partial dispatch capture](../../docs/sources/group-count-topology.md#src-k22-ordinary-partial-dispatch), 2026-10-24). This is distinct from exact per-cell relevance used by condition leaves. -/
+/-- Resolve the partial rule-run gate at exactly the repeatable levels the rule's checked iteration plan compares. A relevant field or ancestor must still project onto the error path. The projected selectors are compressed into one envelope first, so two selectors differing at a bound level let every row there run, and the envelope's coordinates at those levels must match the given row ([ordinary partial dispatch capture](../../docs/sources/group-count-topology.md#src-k22-ordinary-partial-dispatch), 2026-10-24). This is distinct from exact per-cell relevance used by condition leaves. -/
 def coversFieldAtBoundLevels (scope : ValidationRelevanceScope)
     (model : FlatModel) (field : FieldId)
     (boundLevels : List RepeatableLevel) (environment : Env) : Bool :=

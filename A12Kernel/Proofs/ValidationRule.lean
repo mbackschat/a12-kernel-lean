@@ -396,7 +396,7 @@ theorem checkedValidationRule_partial_repeatable_prepared
   simp [CheckedResolvedValidationRule.evalOrdinaryRepeatablePartial,
     CheckedResolvedValidationRule.skipsPartialCall, fieldTarget, unfiltered, prepared] <;> rfl
 
-/-- At the prepared one-row boundary, error-path nonrelevance at the iteration-bound levels is a rule skip rather than semantic UNKNOWN and prevents every addressed read. -/
+/-- At the prepared one-row boundary, error-path nonrelevance at the gate's row is a rule skip rather than semantic UNKNOWN and prevents every addressed read. -/
 theorem checkedValidationRule_partial_repeatable_irrelevant_row_skips
     (rule : CheckedResolvedValidationRule model)
     (preliminary : CheckedPartialPreliminary model)
@@ -405,7 +405,7 @@ theorem checkedValidationRule_partial_repeatable_irrelevant_row_skips
     (field : FieldId) (fieldTarget : rule.errorField? = some field)
     (irrelevant :
       preliminary.relevance.coversFieldAtBoundLevels model field
-        rule.partialErrorBoundLevels environment = false) :
+        rule.partialErrorBoundLevels (rule.partialErrorGateRow environment) = false) :
     rule.evalOrdinaryRepeatablePartialAtPrepared preliminary environment =
       .ok (environment, .skipped) := by
   simp [CheckedResolvedValidationRule.evalOrdinaryRepeatablePartialAtPrepared,

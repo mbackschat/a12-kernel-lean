@@ -73,7 +73,7 @@ example : observePartial "GroupFilled(Rows)" [parent "present" [], parent "" [
 
 example : observePartial "GroupFilled(Rows)" [parent "present" [], parent "" [
     .mkObj [], .mkObj [], .mkObj [("Text", .str "third")]]]
-    (.partialSet [{ path := ["Form", "Rows", "Sub", "Text"], indices := [.all, .concrete 2, .concrete 3, .all] }]) =
+    (.partialSet [{ path := ["Form", "Rows", "Sub", "Text"], indices := [.all, .concrete 2, .concrete 1, .all] }]) =
     some ["Form/Rows[2]/Sub/Text"] := by native_decide
 
 private def populated := [parent "present" [], parent "" [
@@ -136,13 +136,18 @@ private def rowOutcome (environment : Env) (scope : ValidationRelevanceScope) :
     | .skipped => none
     | .evaluated result => some (result.verdict, result.message?.map fun message => (observe model message).pointer))
 
-example : rowOutcome [(10, 2)] (childRelevant 2 3) =
+-- `Sub` is not iterated, so the gate asks for its first row, whatever the caller binds there
+-- (`PartialUnreadErrorLevelLocks`, `NKGroup`).
+example : rowOutcome [(10, 2)] (childRelevant 2 1) =
       some (some (.fired .value, some "Form/Rows[2]/Sub/Text")) ∧
-    rowOutcome [(10, 1)] (childRelevant 2 3) = some none ∧
-    rowOutcome [(10, 2), (20, 3)] (childRelevant 2 3) =
+    rowOutcome [(10, 1)] (childRelevant 2 1) = some none ∧
+    rowOutcome [(10, 2)] (childRelevant 2 3) = some none ∧
+    rowOutcome [(10, 2), (20, 3)] (childRelevant 2 1) =
       some (some (.fired .value, some "Form/Rows[2]/Sub/Text")) ∧
-    observePartial "GroupFilled(Rows)" populated (childRelevant 1 3) =
-      some ["Form/Rows/Sub/Text"] := by native_decide
+    rowOutcome [(10, 2), (20, 3)] (childRelevant 2 3) = some none ∧
+    observePartial "GroupFilled(Rows)" populated (childRelevant 1 1) =
+      some ["Form/Rows/Sub/Text"] ∧
+    observePartial "GroupFilled(Rows)" populated (childRelevant 1 3) = some [] := by native_decide
 
 private def errorPath (environment : Env) (definition : DmRule := rule "GroupFilled(Rows)") :
     Option (Except OrdinaryRepeatableRuleEvaluationError (List Nat)) :=
