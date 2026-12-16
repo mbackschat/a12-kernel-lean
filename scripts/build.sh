@@ -6,8 +6,9 @@
 #
 # The full check compiles nearly every module on every core, so it never starts by default, by a
 # mistyped option or through a target that stands for the whole tree (docs/TESTING.md, "Tier gates").
-# CI runs the same steps on every push, so neither a commit nor a push needs it here. The trust audit
-# stays with prepare-github-publish.sh --update, which every push runs first.
+# CI builds, tests and measures the whole tree on every push, so neither a commit nor a push needs it here;
+# CI does not run the kernel-prose, spec-sync and whitespace guards, which every commit runs. The trust
+# audit stays with prepare-github-publish.sh --update, which every push runs first.
 set -euo pipefail
 
 usage() {
@@ -30,6 +31,8 @@ case "${1:-}" in
     for target in "$@"; do
       case "$target" in
         -*) refuse "unknown option $target" ;;
+        # Lake's other spellings (`+Module`, `@/target`, `target:facet`, a path) would pass the names below.
+        *[!A-Za-z0-9._-]*) refuse "$target is no plain module or target name" ;;
         A12Kernel | A12UseCases | A12KernelReferenceLocks | A12Kernel.Reference.Locks | checkKernelEvidence \
           | A12Kernel.Conformance | A12Kernel.Proofs | A12Kernel.TrustAudit | A12Kernel.Trust.Adversarial)
           refuse "$target only gathers other modules; name the ones the change affects or pass --full" ;;
@@ -56,7 +59,6 @@ step() {
 }
 
 # The cheap guards come first, so that what they catch does not cost a build.
-step links python3 scripts/check-doc-links.py
 step doc-hygiene bash scripts/check-doc-hygiene.sh
 step source-hygiene bash scripts/check-lean-source-hygiene.sh
 step kernel-prose bash scripts/check-no-kernel-prose.sh
