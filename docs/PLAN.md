@@ -5,7 +5,7 @@ This is the cross-session resumption packet: the active programme, its open item
 <a id="active-unit"></a>
 ## Next action and accepted baseline
 
-- `active`: the [Q1 screen, then a Transform consumer](#q1-screen-then-transform), by owner direction of 2026-12-12; its screen and T1 closed on 2026-12-15, and `T1-a12-dmkits` awaits a12-dmkits' handback.
+- `active`: the [Q1 screen, then a Transform consumer](#q1-screen-then-transform), by owner direction of 2026-12-12; all its items are closed, so no open item can start until the owner names one.
 - `rule`: by owner direction of 2026-12-16, only this file's open items are work. [`DEFERRED.md`](DEFERRED.md) holds the deferred work, the FC items and partial validation among it; nothing there is ever pulled in, by "work on the plan", "continue" or an empty task list alike, until the owner says otherwise by naming the item, which then moves back here. When no open item here can start, stop and say so.
 - `priority`: peer handbacks come first. Performance stays the top-priority defect class (2026-11-15); the [programme](#performance-and-scalability)'s sweep closed on 2026-11-17, its known open costs listed under P4.
 - `baseline`: the committed Lean state passes the integrated build, `lake test` and the trust audit of the [tier gates](TESTING.md#tier-gates); the population replay follows its [cadence](TESTING.md#population-replay-cadence).
@@ -18,14 +18,7 @@ Owner direction of 2026-12-12: first measure Q1 over the corpus, then a Transfor
 
 - [x] `T0 Q1 corpus screen`: closed 2026-12-15, no refusal over the 2,404 models ([record](sources/fc1b-computation-table-probes.md#src-q1-corpus-screen)).
 - [x] `T1 Transform consumer`: closed 2026-12-15 on the [field rename and move check](implementation/transform.md#cap-field-relocation-check), whose two theorems cover scalar rules and generated requirements under [Kernel-measured conditions](sources/cross-layer-routes.md#src-field-move-conditions); a cold consumer [agreed with Lean](consumer-probes/TRANSFORM.md#run-transform-field-relocation-02) on all 35 inputs.
-- [ ] `T1-a12-dmkits`: apply T1's transformation in a12-dmkits, as a contract this repository owns and a12-dmkits implements, the way the [model-analysis contract](MODEL-ANALYSIS-CONTRACT.md) served its SMT analyzer.
-  - `why`: a12-dmkits' editor is where a proved relation would be used. Its refactoring commands (rename, move, extract, inline; `docs/CLI-SPEC.md` §6 in `../a12-rulekit`) promise that the Kernel accepts the result, not that meaning is preserved, and its gap `CG18` was a move that changed which fields a group operand covers while the Kernel accepted the model. Its operator catalog names each predicate's `opposite` and states that the pairing is no strict complement (its finding `AF29`), which is what the rule-negation proofs supply.
-  - `shape`: the contract states the relation, its preconditions, its refusals and what lies outside it; Lean computes the cases, input and result or refusal, that a12-dmkits locks as its own law tests; a12-dmkits implements the transformation in its own code. Linking Lean into a12-dmkits is excluded, as a dependency change.
-  - `channel`: the owner carries the request, under [peer coordination](TESTING-PEER-COORDINATION.md); the owner is also a12-dmkits' product owner and decides whether a transformation earns a `dmtool` command.
-  - `context`: the owner's goal of a kernel-free dmtool, whose findings and open questions the [planning record](KERNEL-FREE-DMTOOL-PROPOSAL.md) keeps; nothing in it is settled.
-  - `exit`: a committed a12-dmkits revision, verified here, agrees with every Lean case and refuses where Lean refuses, or a12-dmkits declines with its reason.
-  - `request`: the [field-move request](upstream/FIELD-MOVE-IMPACT-UPSTREAM-PROPOSAL.md) asks for the five effects a12-dmkits' move warnings and model diff do not name yet.
-  - `awaiting`: a12-dmkits' handback; the owner approved the request and it was sent on 2026-12-15.
+- [x] `T1-a12-dmkits`: closed 2026-12-16; a12-dmkits' move warnings, batch edits and model diff name the five effects of a field move they had left out ([record](sources/cross-layer-routes.md#src-field-move-conditions)). A proved safe-move verdict and rule negation were not part of the request.
 
 <a id="performance-and-scalability"></a>
 ## Performance and scalability programme

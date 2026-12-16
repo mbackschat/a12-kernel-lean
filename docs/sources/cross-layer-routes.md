@@ -219,7 +219,8 @@ The new mechanism note in the 2026-08-26 handback was independently inspected at
 - `root change, reference`: `[A] <= [B]` in `Order` is silent over a blank document and fires there once `B` lies in another root, since a second referenced root lifts the content gate.
 - `root change, content`: the same rule stops firing when the only filled field of `Order` moves to another root.
 - `depth, no effect seen`: rules over one, two and three nested repeatable groups, and over one below a fixed group, give the same messages with a filled root field at four depths.
-- `a12-dmkits`: `field move` warns about the group operand and the moved field's own requirement. It gives no diagnostic for a neighbour's requirement, an index group, either effect of declaration order or either root change.
+- `a12-dmkits`: `field move` warns about the group operand and the moved field's own requirement. At the measurement pin it gave no diagnostic for a neighbour's requirement, an index group, either effect of declaration order or either root change.
+- `a12-dmkits reports`: at `53a6563de0c6b81b2f59e3ef56c550df1da675ba`, accepted 2026-12-16, `field move`, `apply` and `model diff` name those five effects for a move between nonrepeatable groups with unchanged repetition: neighbours' requirements, index groups, DateRange fields, `FirstFilledValue` readers and the two roots. Its `FieldMoveImpactTest` holds every row of the request's acceptance table (Git history at `4b84a6f90e48f062aceb48fa54b78686cf3b215f`) and its `FieldMoveValidationLawsTest` compares both Kernel engines with its interpreter on four examples. Both were read here, not rerun. The warnings are no verdict that a move is safe.
 - `limit`: one or two rules a model and at most three documents a move. Computations, partial validation, short names and error texts are unmeasured here.
 
 <a id="src-runtime-observation-route"></a>

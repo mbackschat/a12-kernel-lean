@@ -40,26 +40,26 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-12-16-01"></a>
 ### SPEC-2026-12-16-01 — Under a partial call a rule iterating any level is gated at repetition 1 of every error-path level it does not iterate, a keyed level included, measured on kernel 31.3.1
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/10 §5.2](../spec/10-validation-and-polarity.md#52-which-rules-run-and-where) item 4, with the implementation note and checklist line that restate it.
 - `delta`: Corrects "levels below the bound ones are ignored", which holds only for a rule that iterates nothing. A rule with at least one iterated level needs the compressed error-field selector to hold a wildcard or `1` at each level only a star, a key or a group operand reaches; the row a key selects never enters the gate.
 - `basis`: Kernel 31.3.1, the [unread-level checkpoint](sources/fc10b-partial-probes.md#src-partial-unread-error-levels).
 - `acceptance`: a12-dmkits' interpreter agrees with the checkpoint's 259 rows, full and partial messages with their pointers.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: not handed off.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-12-15-01"></a>
 ### SPEC-2026-12-15-01 — Under a partial call nested repetition changes no extent predicate: every level an operand reopens is asked at once, below the rule's bound row, measured on kernel 31.3.1
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/10 §5.4](../spec/10-validation-and-polarity.md#54-the-extent-of-a-multi-cell-operand)'s nested-levels paragraph, [§5.6](../spec/10-validation-and-polarity.md#56-group-presence-and-group-counts)'s group-count measurement scope, and the measured scopes of §5.2 items 2 and 3 and §5.3's `CurrentRepetition` paragraph.
 - `delta`: States, measured, that `NumberOfFilledFields` and `Sum` over two reopened levels decide only under one pattern wildcarding both, and with the outer level bound in the outer rows whose inner level is wildcarded; that concrete rows fold into a group count's own level only, so a count over both levels stays UNKNOWN under every inner row named concretely while a count bound to the outer row, and a count of the outer group, decide; and widens the measured scope of `CurrentRepetition` and of the skipped filtered rule to nested levels, and of the skipped group-target rule to repeatable groups.
 - `basis`: Kernel 31.3.1, the [nested rows checkpoint](sources/fc10b-partial-probes.md#src-fc10b-nested-rows).
 - `acceptance`: a12-dmkits' interpreter agrees with the checkpoint's 1,006 rows, full and partial messages with their pointers, generated findings included.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: not handed off; the FC10b `nested rows` request that carried it was withdrawn on 2026-12-16, and the entry waits with the [deferred](DEFERRED.md) partial-validation work.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled. The FC10b `nested rows` request that first carried it was withdrawn the same day; the message asks for no [deferred](DEFERRED.md) partial-validation work.
 
 <a id="spec-2026-12-12-03"></a>
 ### SPEC-2026-12-12-03 — Under a partial call a computation copying a defaulted empty index key draws no generated finding, and a lone row's defaulted key stays unavailable under a field wildcard, measured on kernel 31.3.1
@@ -220,14 +220,14 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-12-05-01"></a>
 ### SPEC-2026-12-05-01 — A faulting stored month faults only the readers that complete it, measured on kernel 31.3.1
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/05](../spec/05-dates-and-time.md#where-a-yearless-value-gets-its-year), the paragraph on which readers complete a cell, after the paragraph on such a cell staying admitted and filled.
 - `delta`: Narrows [SPEC-2026-11-14-06](#spec-2026-11-14-06)'s completion fault to the readers that complete the cell. `FieldValuesNotUnique` and `RepetitionNotUnique` compare a faulting `MM` Date's stored text and never fault. `MinValue`, `MaxValue` and `NumberOfDifferentValues` complete every cell, and `FirstFilledValue` only its result. A `Having` comparison faults at a faulting row, while `Having` presence and a filtered count read the cell as filled.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [stored yearless readers checkpoint](sources/kernel-31-calibration-probes.md#src-fc2c-stored-yearless-readers), models `SY_z`, `SY_big` and `SY_top` beside the control `SY_ctl`.
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's rows, or records per row why its account differs, under the request that admits `baseYear.storedYearless`; until then that refusal stands and this entry gates no Q2 answer.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-12-04-05"></a>
 ### SPEC-2026-12-04-05 — A fixed nomination at a declared slot without a row reads a clean no-match, measured on kernel 31.3.1
@@ -316,50 +316,50 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-12-02-05"></a>
 ### SPEC-2026-12-02-05 — A keyed join reads a field outside its pair once per visit
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/07 §2.4](../spec/07-repetition-and-iteration.md#24-reading-the-joined-row)'s lead paragraph.
 - `delta`: Adds that a field outside both sides in a non-repeatable group reads its one value at every visit: `FieldFilled` of a root field or a fixed group's field beside a pair, and an equality of the error side's field with a root field or a fixed group's own index key, fire on a matched row exactly when the outside value meets them. Other outside leaves, an outside read on the partner side and an outside field in a repeatable group are unmeasured.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [outside-read checkpoint](sources/fc3c-index-key-probes.md#src-fc3c-join-outside-reads).
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's 272 rows, or records why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-12-02-04"></a>
 ### SPEC-2026-12-02-04 — A keyed join pairs alike with a side inside a fixed group and beside an unread further nomination
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/07 §2.1](../spec/07-repetition-and-iteration.md#21-frames)'s transparency sentence.
 - `delta`: Adds that with one side or each side inside its own fixed group the join pairs by key as between siblings, and that a third indexed repeatable group or a fixed group nominating its own field beside a sibling pair, unread by the rule, leaves the join unchanged. A further nomination the rule reads and deeper fixed nesting are unmeasured.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [join-shapes checkpoint](sources/fc3c-index-key-probes.md#src-fc3c-join-shapes).
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's 153 rows, or records why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-12-02-03"></a>
 ### SPEC-2026-12-02-03 — Two join keys of different temporal kinds pair exactly when their stored texts are equal
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/07 §2.2](../spec/07-repetition-and-iteration.md#22-static-gates)'s runtime sentence and [§3.6](../spec/07-repetition-and-iteration.md#36-value-identity)'s parallel-join-key row.
 - `delta`: replaces "two kinds declaring one format … whether such keys match is unmeasured" and the identity table's "two keys of different kinds: unmeasured" by the measured rule: each ordered pair of Date, DateTime, Time and date fragment pairs equal text under one shared format, and under their own distinct formats never pairs, so no account reading the kinds themselves separates these keys.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [join temporal-kinds checkpoint](sources/fc3c-index-key-probes.md#src-fc3c-join-temporal-kinds).
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's 36 rows, or records why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-12-02-02"></a>
 ### SPEC-2026-12-02-02 — Enumeration, Boolean, Date, `Length` and value-list leaves read the joined row as a fixed group's, with no other pair leaf
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/07 §2.4](../spec/07-repetition-and-iteration.md#24-reading-the-joined-row)'s measured members and its firing sentence.
 - `delta`: adds, as a rule's only leaf across a pair, an Enumeration `==` and `!=`, a Boolean `==`, a Date `<` and `==` and a comparison of the two sides' `Length`s, and value-list membership of a partner field beside the error side's presence test, each admitted and firing as over a fixed group; a `Length` comparison fires on an empty or unmatched partner, reading its `Length` as `0`. The earlier members were measured beside a pair leaf only.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [join other-leaves checkpoint](sources/fc3c-index-key-probes.md#src-fc3c-join-other-leaves).
 - `acceptance`: a12-dmkits' static checker admits the capture's seven models, and its interpreter agrees with their 35 rows, or each records why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-12-02-01"></a>
 ### SPEC-2026-12-02-01 — Two join keys pair exactly when their kinds share a class, in either direction, Confirm and custom keys joining at runtime
@@ -376,62 +376,62 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-12-01-03"></a>
 ### SPEC-2026-12-01-03 — A repeated group ends its loop at an iteration matching no text, even below its minimum
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/06](../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)'s anchor and lookahead paragraph.
 - `delta`: a group repeated with a minimum of two or more whose body can match no text, through `^`, `$` or a lookahead, follows Java's loop on the Kernel's declared-pattern carrier, where spec/06 stated it from JDK 21 alone: an iteration matching no text ends the loop even below its minimum, so `(?:^|a){2}`, `(?:^a?){2}` and `(?:a|(?=b)|b){3}` refuse `a`, `a` and `ab`, which free repetition of the body takes.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [group loop checkpoint](sources/fc8b-pattern-probes.md#src-fc8b-pattern-loops).
 - `acceptance`: a12-dmkits' interpreter agrees with every cell of the capture's `PLoop`, or records per cell why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-12-01-02"></a>
 ### SPEC-2026-12-01-02 — A quantified anchor or lookahead holds as it holds once, and a brace quantifier with no item quantifies the empty string
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/06](../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)'s anchor and lookahead paragraph.
 - `delta`: a quantifier over `^`, `$`, `(?=…)` or `(?!…)`, named unmeasured until now, is measured on the Kernel's declared-pattern carrier: with a minimum of one or more the item holds as it holds once, with a zero minimum it constrains nothing, over the measured forms the checkpoint lists; a brace quantifier with no item before it, at the start or after `|`, `(`, a flag switch or another quantifier, quantifies the empty string, so `a{2}{3}` takes `aa` and not six `a`; a model declaring `a{2}*` and three `{` forms opening no valid quantifier draws four `MVK_PATTERN_INVALID`.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [quantified zero-width checkpoint](sources/fc8b-pattern-probes.md#src-fc8b-pattern-quantified).
 - `acceptance`: a12-dmkits' interpreter agrees with every cell of the capture's `PQuant` and refuses each `PQuantRefused` pattern, or records per cell why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-12-01-01"></a>
 ### SPEC-2026-12-01-01 — A pattern's backreferences keep Java's meaning, stale captures where Java keeps them included
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/06](../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)'s backreference paragraph and its qualified reluctance sentence.
 - `delta`: `\n` is measured on the Kernel's declared-pattern carrier, where spec/06 named backreferences only as a portability separator: Java's further-digit rule, failure on a group that captured nothing, ASCII-only caseless comparison by the flag at the reference, and a capture made inside a fixed-length repeated group or a successful positive lookahead surviving the backtracking that abandons it; which compiled forms keep such a capture, and that reluctance and alternative order then decide the verdict, are stated from JDK 21 and unmeasured on the Kernel.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [backreference checkpoint](sources/fc8b-pattern-probes.md#src-fc8b-pattern-backreferences).
 - `acceptance`: a12-dmkits' interpreter agrees with every cell of the capture's `PBackref` and `PBackrefStale`, or records per cell why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-11-30-02"></a>
 ### SPEC-2026-11-30-02 — A pattern's anchors and lookahead keep Java's meaning anywhere in it
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/06](../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)'s anchor and lookahead paragraph.
 - `delta`: `^` and `$` inside a pattern, with and without `m` and `d`, and positive, negative and nested lookahead are measured on the Kernel's declared-pattern carrier, where spec/06 stated only the inert outer anchors; `$` holds before a final terminator and a final CR LF pair, and no anchor holds between a CR and its LF without `d`; a group repeated at least twice that holds one follows Java's loop, stated from JDK 21 and unmeasured on the Kernel.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [assertion checkpoint](sources/fc8b-pattern-probes.md#src-fc8b-pattern-assertions).
 - `acceptance`: a12-dmkits' interpreter agrees with every cell of the capture's `PAssert`, or records per cell why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-11-30-01"></a>
 ### SPEC-2026-11-30-01 — A pattern's inline flags keep Java's meaning and scope, and a declared pattern holding a raw CR or LF is refused
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/06](../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)'s inline-flag paragraph and its admission bullet on raw line breaks.
 - `delta`: the default-flag classes now yield to an inline flag in the source; `i`, `s`, `d`, `m` and `x` are measured on the Kernel's declared-pattern carrier, including comments ending before NEL, LS or PS, which stay literals; a raw CR or LF in a declared pattern is a codeless model-check refusal, formerly stated nowhere.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [flag checkpoint](sources/fc8b-pattern-probes.md#src-fc8b-pattern-flags).
 - `acceptance`: a12-dmkits' interpreter agrees with every cell of the capture's `PFlags`, or records per cell why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-11-27-01"></a>
 ### SPEC-2026-11-27-01 — A rule iterating a repeatable root runs at its content, or at the root's declared slots when it reads a second root
@@ -472,122 +472,122 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-11-25-11"></a>
 ### SPEC-2026-11-25-11 — A partial call judges an index default over the rows it touches, and a keyed no-match under wildcards decides
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/10 §5.3](../spec/10-validation-and-polarity.md#53-reading-a-cell-under-a-relevant-set)'s default-staging paragraph, [spec/10 §5.5](../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row)'s scalar keyed read and [spec/03 B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique)'s partial-call paragraph.
 - `delta`: a partial call judges a repeatable nomination's lone-row `sValue` default over the rows its patterns touch, per parent, a nested group's field touching its row, so one key named alone in a group of two or three empty rows is silently unavailable and draws no requirement, while beside a field of another row it draws one; a non-repeatable nomination's `sValue` leaves its empty key silently unavailable where the requirement would fire over covered content, and empty elsewhere; no partial call stages a default value, and a repeatable key's unavailability still creates no error full validation lacks; a scalar keyed read selecting no row decides under index and target wildcards alone, formerly unmeasured.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [partial keyed checkpoint](sources/fc10b-partial-probes.md#src-fc10b-partial-keyed) and its touched-row follow-up.
 - `acceptance`: a12-dmkits' interpreter agrees with the partial channel of the capture's `DRoot`, `DRootMand`, `DRep`, `DNest`, `DRepGate`, `DRepRows`, `DNestRep`, `DRootNF`, `DRepNF`, `DRep3` and `DNestS` rows and with `KMiss` row `kq`, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-11-25-10"></a>
 ### SPEC-2026-11-25-10 — A joined-row proof: filtered aggregates, five operands, a nested repeatable group and the gate's order
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/11](../spec/11-messages-and-custom.md#the-joined-row-proof)'s joined-row proof.
 - `delta`: a filtered aggregate over a joined group proves no row; a five-operand call is judged as over two; a repeatable group inside a joined one is read starred; a rule drawing its own class reports it alone, the gate not running; a computation's tokens are gated by its generated rule.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [remaining-forms checkpoint](sources/message-parameter-rendering-probes.md#src-joined-row-remaining-forms) and the [computation checkpoint](sources/message-parameter-rendering-probes.md#src-joined-computation-message).
 - `acceptance`: a12-dmkits' rule check agrees with the remaining-forms capture's 12 rows and its model check with the computation capture's four models, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-11-25-09"></a>
 ### SPEC-2026-11-25-09 — Three or four keyed repeatable groups join by key
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/07 §2](../spec/07-repetition-and-iteration.md#2-parallel-iteration--joining-two-repeatable-groups-by-key) and [spec/11](../spec/11-messages-and-custom.md#the-joined-row-proof)'s joined-row proof.
 - `delta`: a rule reading three or four keyed repeatable groups is admitted and joins them by key, outer over the union of every group's keys, a key only the partners carry binding the error side's sentinel and one only the last partner carries both pair sides'; each partner meets the pair's static gates beside the error side, in read order, and the prohibited combinations, reference rule and parallel guard apply over the whole condition; a group list naming a third keyed group or a nonrepeatable group beside the two proves both joined rows; a message token naming a partner renders the row the join pairs.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [three-group checkpoint](sources/key-join-and-parallel-probes.md#src-three-group-join), the [gates checkpoint](sources/key-join-and-parallel-probes.md#src-three-group-gates) and the [partner-control checkpoint](sources/key-join-and-parallel-probes.md#src-partner-controls).
 - `acceptance`: a12-dmkits' rule check agrees with the three-group capture's 18 static rows, the gates capture's 31 and the partner-control capture's 6, and its interpreter with the three captures' runtime findings, rendered texts included, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-11-25-08"></a>
 ### SPEC-2026-11-25-08 — A hint-list locale the parser refuses leaves no model
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/01](../spec/01-data-model.md#defects-that-leave-no-model)'s no-model table.
 - `delta`: a hint-list locale the locale parser refuses, such as `en_us`, `EN_US`, `english` or `en_US#x`, makes the model unreadable.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [hint-locale checkpoint](sources/model-structure-and-declaration-probes.md#src-hint-locale-refusal).
 - `acceptance`: a12-dmkits' model reader refuses the four spellings and reads the two controls, or records per model why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-11-25-07"></a>
 ### SPEC-2026-11-25-07 — A join offers both sides' index fields to the possible-cause filter
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/01](../spec/01-data-model.md#the-possible-cause-filter)'s candidates bullet.
 - `delta`: beside a join both sides' index fields are admitted filter entries, which a rule joining nothing refuses.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [join-index checkpoint](sources/key-join-and-parallel-probes.md#src-possible-cause-join-index).
 - `acceptance`: a12-dmkits' model check agrees with the capture's seven models, or records per model why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-11-25-06"></a>
 ### SPEC-2026-11-25-06 — A dangling index nomination counts as a second index group on a join's error side
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/07 §2.2](../spec/07-repetition-and-iteration.md#22-static-gates)'s unresolved-nomination paragraph.
 - `delta`: a nomination naming no child, beside a keyed group on the error side's chain, above or below it, makes a join draw `MVK_MULTIPLE_INDEX_FIELDS`, for a field and a group target alike.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [dangling shared-index checkpoint](sources/model-structure-and-declaration-probes.md#src-dangling-shared-index).
 - `acceptance`: a12-dmkits' rule check agrees with the capture's rows, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-11-25-05"></a>
 ### SPEC-2026-11-25-05 — `AtLeastOneDateRangeOverlaps` takes one operand and an `In` list
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/05](../spec/05-dates-and-time.md)'s `AtLeastOneDateRangeOverlaps` admission bullet.
 - `delta`: a `,` or `)` after the operator's operand draws `MVK_UNEXPECTED_TOKEN`, starred or keyed operands alike.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [operand-list checkpoint](sources/static-admission-and-class-probes.md#src-overlap-operand-list).
 - `acceptance`: a12-dmkits' rule check agrees with the capture's 6 rows, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-11-25-04"></a>
 ### SPEC-2026-11-25-04 — A joined-row proof: a keyed operand proves nothing, a nested nonrepeatable presence proves, and four operands count as two
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/11](../spec/11-messages-and-custom.md#the-joined-row-proof)'s joined-row proof.
 - `delta`: a keyed operand inside a joined group proves no row; a `GroupFilled` of a nonrepeatable group below it proves; calls of three or four operands are judged as over two in every measured form, an `AtLeastOneFieldFilled` or `MoreThanOneFieldFilled` across both groups proving neither row.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [unmeasured-forms checkpoint](sources/message-parameter-rendering-probes.md#src-joined-row-unmeasured-forms).
 - `acceptance`: a12-dmkits' rule check agrees with the capture's 22 rows, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-11-25-03"></a>
 ### SPEC-2026-11-25-03 — Hint lists and Enumeration labels match locales by parsed identity, and an undeclared locale's parameter needs one declared spelling
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/01](../spec/01-data-model.md#field-type-bodies)'s hint-list bullet and [Enumeration](../spec/01-data-model.md#enumeration-declarations) label bullet, and [spec/11 §A.1](../spec/11-messages-and-custom.md#a1-the-rule-owned-template-characters-dollars-and-locales)'s build read of an undeclared locale's message.
 - `delta`: a hint-list entry and an Enumeration label match a declared locale by parsed identity, `en-US` under a declared `en_US`; an undeclared locale's message parameter needs its spelling in one declared text, not every one.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [locale identity checkpoint](sources/model-structure-and-declaration-probes.md#src-locale-identity-carriers).
 - `acceptance`: a12-dmkits' model check reading agrees with the capture's 10 models, or records per model why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-11-25-02"></a>
 ### SPEC-2026-11-25-02 — A field written JSON `null` reads as an omitted one
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/01 §2.3](../spec/01-data-model.md#23-reading-a-document-from-json)'s unquoted-value bullet.
 - `delta`: a declared Number or Date field written `null` reads as the omitted field and as `""` do, on validation and on compute's change partition, as a computation's source and as its target; the applied document's placement stays unobserved.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [null-field checkpoint](sources/domain-ingestion-probes.md#src-document-null-fields).
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's 32 rows, validation codes and computation outcomes, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-11-25-01"></a>
 ### SPEC-2026-11-25-01 — Base Year reads outside 1 to 9999 on the remaining reader positions
@@ -619,26 +619,26 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-11-24-01"></a>
 ### SPEC-2026-11-24-01 — A keyed value read guards no selected row, and compared with zero none of the rule's rows, measured
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/07 §1.8](../spec/07-repetition-and-iteration.md#18-the-negative-condition-guard)'s semantic-index clause.
 - `delta`: A keyed value comparison leaves its selected row unreferenced as a selected presence does, so from `Slots` below an indexed `Bins`, `FieldFilled(Note) Or [Qty For "b"] > 0` reporting on `Note` draws `MVK_NEG_CONDITION_IN_ITERATION` at `Bins`; and a keyed Number value, String length or `Abs` compared with zero guards none of the rule's rows, so from a repeatable `Par` over an indexed `Rows`, `FieldFilled(Anchor) Or [Rows/N For Key] == 0` draws `MVK_NEG_CONDITION_IN_ITERATION` at `Par` where Lean had admitted it.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [keyed guard scope](sources/fc4b-nested-probes.md#src-keyed-guard-scope).
 - `acceptance`: a12-dmkits' static gate gives the capture's model-check classes on its 11 models.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-11-20-06"></a>
 ### SPEC-2026-11-20-06 — An unmarked `CurrentRepetition(G)` references `G`'s subtree for the error-field gate, measured
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/07 §1.4](../spec/07-repetition-and-iteration.md#14-the-reference-set)'s reference set.
 - `delta`: Adds a row: an unmarked `CurrentRepetition(G)` outside every filter body references every field and group in `G`'s subtree, as a non-root group operand naming `G` does, while still giving a message no `referenced` pointer; so `FieldFilled(X) And CurrentRepetition(/P/O) > 1` reporting on a field of `O`, of a fixed group below it, on that group or on a repeatable child group is admitted, a group target firing once at the firing `O` row's group pointer, where the control without `CurrentRepetition` draws `MVK_ERROR_FIELD_NOT_REFERENCED`. A root or non-repeatable `G` references its subtree too: `FieldFilled(Z) And CurrentRepetition(/P) == 1` from the root `P` reporting on a fixed `Box`'s field is admitted. Beside `[Qty For "b"] > 0` from `Slots` below an indexed `Bins`, `CurrentRepetition(/Depot/Bins) > 1` reporting on `Qty` draws `MVK_NEG_CONDITION_IN_ITERATION`, the keyed read not guarding the `Bins` row it selects ([SPEC-2026-11-24-01](#spec-2026-11-24-01)).
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [CurrentRepetition reference](sources/fc4b-nested-probes.md#src-current-repetition-reference).
 - `acceptance`: a12-dmkits' static gate gives the capture's model-check classes on its 42 models, `RootBox` included, and its interpreter the nine runtime models' rows at their pointers, the group targets' bare `O[2]/I` included.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-11-20-05"></a>
 ### SPEC-2026-11-20-05 — A coinciding `MMdd` and `ddMM` key selects by text in both directions, measured
@@ -1043,14 +1043,14 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-11-13-01"></a>
 ### SPEC-2026-11-13-01 — A power's scale-range raise ends a computation from a `SumOfTerms` term, a `Having` filter and a precondition too
 
-- `status`: pending
+- `status`: handed-off
 - `canonical`: [spec/04 §3](../spec/04-numbers-and-decimals.md#3-arithmetic-domain-failures-are-consumer-sensitive)'s computation bullet.
 - `delta`: Extends SPEC-2026-11-12-01's computation consumer beyond the operation's own arithmetic: a raise reached in a `SumOfTerms` term, which a division by zero there does not do, in a `Having` filter of the operation, or in a precondition ends the computation with `berechnungsWertFehler` at its target and poisons its readers; in a precondition it aborts the scan instead of falling through to a later alternative that holds. A raise behind an `And` already decided is never reached.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, both strategies agreeing, [raise-placement checkpoint](sources/kernel-31-calibration-probes.md#src-raise-placement).
 - `acceptance`: a12-dmkits' interpreter reproduces the kernel's computed outcomes and formal-error channel on all 5 rows of the capture, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
 
 <a id="spec-2026-11-10-01"></a>
 ### SPEC-2026-11-10-01 — A document may write a value as a native `true`, `false` or `null`, and a Boolean field reads native `true` and `false` as its tokens
