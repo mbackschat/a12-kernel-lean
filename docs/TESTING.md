@@ -62,7 +62,7 @@ Read this procedure before delegating under the [root authorization](../CLAUDE.m
 Pay only for the narrowest rung that can answer the current question:
 
 1. **Red/green loop:** build the focused semantic-family Lake target, for example `./scripts/build.sh A12Kernel.Conformance.NumericValidation.Comparison`, not its import-only `A12Kernel.Conformance.NumericValidation` umbrella. This refreshes changed imported modules before checking the consumer; direct `lake env lean` elaboration may otherwise read an older built dependency. Stay on this rung while changing the capsule. If the smallest target is an umbrella or a legacy file containing unrelated families, extract the family being changed before extending it; focused compilation is part of the module-boundary acceptance criterion.
-2. **Full check, before a push only:** run `./scripts/build.sh --full` ([tier gates](#tier-gates)). Its `lake build` checks the complete library, proof root, conformance root, and default executable targets. It does not compile the modules that only the evidence driver, the process executables or the trust audit import; rungs 3–5 compile those.
+2. **Full check:** CI runs it on every push; run `./scripts/build.sh --full` here only when the owner asks ([tier gates](#tier-gates)). Its `lake build` checks the complete library, proof root, conformance root, and default executable targets. It does not compile the modules that only the evidence driver, the process executables or the trust audit import; rungs 3–5 compile those.
 3. **Retained evidence:** `lake test` runs inside the full check. Add a family-specific replay only when the capsule belongs to an active Tier 2 calibration batch.
 4. **Guards:** before each commit run the [cheap guards](#tier-gates) and the status check; before a push, `./scripts/prepare-github-publish.sh --update` runs the trust audit. The trust audit invokes both source and documentation hygiene guards. A successful trust audit emits one summary line; a failure preserves the underlying diagnostics.
 5. **Public-process checks:** run `checkReferenceProcess`, `checkBoundedProcess`, and candidate self-tests only when the public process, shipment, or process machinery changed, or before a release.
@@ -277,7 +277,7 @@ lake build A12Kernel.Elaboration.Correlation
 lake env lean A12Kernel/Conformance/CorrelationElaboration.lean
 ```
 
-The full check before a push passes the same examples through the actual library import graph.
+The full check in CI passes the same examples through the actual library import graph.
 
 ### Exploratory Lean probes
 
@@ -339,7 +339,7 @@ When preparing or interpreting a kernel measurement, read [The kernel-runtime pr
 ### The population replay
 
 <a id="population-replay-cadence"></a>
-**Standing replay cadence — owner direction, 2026-10-05.** During implementation, use focused family checks. Before each family commit, run the [targeted checks](#tier-gates); the full check runs before a push. Full population replay is separate from the routine Tier 1 gate:
+**Standing replay cadence — owner direction, 2026-10-05.** During implementation, use focused family checks. Before each family commit, run the [targeted checks](#tier-gates); CI runs the full check on every push. Full population replay is separate from the routine Tier 1 gate:
 
 - Run it once on the stable, reviewed family slice when the batch changes shared evaluation, scheduling, scope resolution or parsing. Apply review corrections before this run.
 - Otherwise run it after three completed semantic family batches since the last full replay. Intermediate checkpoint commits do not count as separate batches; a triggered full replay resets the interval.
@@ -384,7 +384,7 @@ Before any exchange with a12-dmkits, read all of [peer coordination](TESTING-PEE
 
 ## Tier gates
 
-**A commit needs targeted checks; the full check runs before a push.** Owner direction of 2026-12-16. Before a commit, build the modules the change affects with [`scripts/build.sh`](../scripts/build.sh) `<target>…`: the changed module, its proofs, and the conformance and lock modules that exercise the changed behavior, chosen by searching for its users, plus the cheap guards below. `scripts/build.sh --full` runs everything; start it only before a push or when the owner asks. The script refuses a bare call, an unknown option and a target standing for nearly the whole tree. A lock outside the chosen targets can therefore fail first at the push, as `AncestorErrorScopeLocks` would have on 2026-12-16: the search for users is what keeps that rare, and a commit is reported as checked by its targets.
+**Commits and pushes need targeted checks; CI runs the full check.** Owner direction of 2026-12-16. Before a commit, build the modules the change affects with [`scripts/build.sh`](../scripts/build.sh) `<target>…`: the changed module, its proofs, and the conformance and lock modules that exercise the changed behavior, chosen by searching for its users, plus the cheap guards below. The [workflow](../.github/workflows/lean_action_ci.yml) builds, tests, audits and measures the whole tree on every push, so a local repeat answers nothing new. `scripts/build.sh --full` is for when the owner asks; for a change reaching much of the tree, suggest it and say why. The script refuses a bare call, an unknown option and a target standing for nearly the whole tree. A lock outside the chosen targets can therefore fail first in CI, after the push, as `AncestorErrorScopeLocks` would have on 2026-12-16: the search for users is what keeps that rare, and a commit is reported as checked by its targets.
 
 **Run the cheap guards before each commit and any build.** An edit to a module near the bottom of the import graph rebuilds about 2,500 modules on every core (2026-11-16), so a finding the cheap guards would have caught costs a whole gate: run [`check-doc-hygiene.sh`](../scripts/check-doc-hygiene.sh), [`check-doc-links.py`](../scripts/check-doc-links.py), [`check-lean-source-hygiene.sh`](../scripts/check-lean-source-hygiene.sh), [`check-no-kernel-prose.sh`](../scripts/check-no-kernel-prose.sh) and `git diff --check` first.
 
@@ -398,7 +398,7 @@ The Tier 1 gate is the full check, which saves each step's log under `.lake/full
 ./scripts/build.sh --full
 ```
 
-Immediately before every explicit push, after the full check, run the existing publication updater:
+Immediately before every explicit push, run the existing publication updater, whose trust audit builds only what changed in the theory and use cases:
 
 ```sh
 ./scripts/prepare-github-publish.sh --update

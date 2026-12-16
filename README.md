@@ -92,7 +92,7 @@ Build the theory, run the retained evidence replay, and audit the proof/runtime 
 ./scripts/check-lean-trust.sh
 ```
 
-The full check compiles nearly every module. During development, name the narrowest owning module, for example `./scripts/build.sh A12Kernel.Conformance.NumericValidation.Comparison`.
+The full check compiles nearly every module, and CI runs it on every push. During development, name the narrowest owning module, for example `./scripts/build.sh A12Kernel.Conformance.NumericValidation.Comparison`.
 
 Run the complete reference-process checks:
 

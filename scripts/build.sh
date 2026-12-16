@@ -2,11 +2,12 @@
 # Build named Lake targets; run the full check only when asked for by name.
 #
 #   ./scripts/build.sh A12Kernel.Proofs.ValidationRule [more targets]   # the targets and what they import
-#   ./scripts/build.sh --full                                          # everything, before a push
+#   ./scripts/build.sh --full                                          # everything, on the owner's request
 #
 # The full check compiles nearly every module on every core, so it never starts by default, by a
 # mistyped option or through a target that stands for the whole tree (docs/TESTING.md, "Tier gates").
-# It leaves the trust audit to prepare-github-publish.sh --update, which follows it before a push.
+# CI runs the same steps on every push, so neither a commit nor a push needs it here. The trust audit
+# stays with prepare-github-publish.sh --update, which every push runs first.
 set -euo pipefail
 
 usage() {
