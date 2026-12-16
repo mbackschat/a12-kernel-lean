@@ -5,7 +5,7 @@
 # Lean categories partition the CLAUDE.md estates, which
 # scripts/report-conformance-coverage.sh computes independently: theory is
 # core + elaboration + semantics + proof + conformance + conformance-support;
-# every other Lean category is support.
+# the use-case categories count apart as neither; every other Lean category is support.
 #
 # Entries name their exceptions with `except` instead of relying on order, and no
 # entry is a catch-all: a file in a new tree or with a new role stays unclaimed
@@ -35,13 +35,16 @@ evidence-locks = "Support: synthetic-JSON locks of the observation-bundle contra
 integration = "Support: black-box tests of the built executables run as processes"
 qualification = "Support: bounded runner qualifying independent candidate implementations"
 trust-audit = "Support: axiom and trust audit of the elaborated environment, with its adversarial self-test"
+# Lean use-case estate.
+use-case = "Use cases: consumer-task definitions built on the theory, with their proofs"
+use-case-conformance = "Use cases: executable cases of the consumer-task definitions"
 # Scripts and configuration.
 verification-tooling = "Repository guards, their self-tests and the CI workflow"
 probe-tooling = "Helpers that prepare Kernel probe runs"
 report-tooling = "Generator of the conformance-coverage report"
 consumer-run-tooling = "Maintainer-side watch over an implementing consumer session"
 distribution = "Preparation of a GitHub publication"
-build-tooling = "Lake build, dependency manifest and toolchain pin"
+build-tooling = "Lake build, its guarded entry script, dependency manifest and toolchain pin"
 repository-config = "Git ignore list and shared coding-agent settings"
 # Retained Kernel evidence (data).
 observation-bundle = "Compact semantic-observation bundles that checkKernelEvidence replays"
@@ -240,7 +243,7 @@ reason = "checkCandidateConformance and a12-bounded-process-relay, offered to in
 
 [[rules]]
 id = "trust-audit"
-match = ["A12Kernel/TrustAudit.lean", "A12Kernel/Trust/**"]
+match = ["A12Kernel/TrustAudit.lean", "A12Kernel/Trust/**", "A12UseCases/TrustAudit.lean"]
 kind = ["source"]
 purpose = "test"
 category = "trust-audit"
@@ -253,6 +256,24 @@ kind = ["source"]
 purpose = "test"
 category = "verification-tooling"
 reason = "checkScaling, the executable scripts/check-scaling.sh runs over synthetic models of doubling size"
+
+# ── Lean use-case estate ──────────────────────────────────────────────────────
+
+[[rules]]
+id = "use-case"
+match = ["A12UseCases.lean", "A12UseCases/**"]
+except = ["A12UseCases/**/Conformance/**", "A12UseCases/TrustAudit.lean"]
+kind = ["source"]
+purpose = "production"
+category = "use-case"
+reason = "docs/ARCHITECTURE.md keeps consumer-task code out of the theory and support estates"
+
+[[rules]]
+id = "use-case-conformance"
+match = ["A12UseCases/**/Conformance/**"]
+kind = ["source"]
+purpose = "test"
+category = "use-case-conformance"
 
 # ── Scripts and configuration ─────────────────────────────────────────────────
 
@@ -336,7 +357,7 @@ reason = "The workflow only builds and runs the gates"
 
 [[rules]]
 id = "build-tooling"
-match = ["lakefile.toml", "lake-manifest.json", "lean-toolchain"]
+match = ["lakefile.toml", "lake-manifest.json", "lean-toolchain", "scripts/build.sh"]
 purpose = "production"
 category = "build-tooling"
 
@@ -477,6 +498,7 @@ category = "proposal"
 id = "live-record"
 match = [
   "docs/PLAN.md",
+  "docs/DEFERRED.md",
   "docs/SEMANTICS-GAPS.md",
   "docs/gaps/**",
   "docs/IMPLEMENTATION-MAP.md",
