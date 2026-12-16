@@ -2,7 +2,7 @@
 # Build named Lake targets; run the full check only when asked for by name.
 #
 #   ./scripts/build.sh A12Kernel.Proofs.ValidationRule [more targets]   # the targets and what they import
-#   ./scripts/build.sh --full                                          # everything, on the owner's request
+#   ./scripts/build.sh --full                                          # everything, when the change merits it
 #
 # The full check compiles nearly every module on every core, so it never starts by default, by a
 # mistyped option or through a target that stands for the whole tree (docs/TESTING.md, "Tier gates").
