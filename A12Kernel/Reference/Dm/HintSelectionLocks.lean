@@ -589,7 +589,8 @@ blank one is set aside, and a line break inside a token or the pattern draws one
 example : disagreeing textModels textModelCheck = some (240, []) := by native_decide
 
 /-- A hint value or entry written as a number, a boolean or `null` is outside the represented reader profile:
-Lean's JSON number keeps no spelling, so `1e1` and `10` read alike where the Kernel keeps them apart. Each
+Lean's JSON folds a positive exponent into the digits, so `1e1` and `10` read alike where the Kernel keeps
+them apart. Each
 such model is refused by name rather than judged. -/
 example : (((kernelCodes textModelCheck).map (·.map (·.1))).map fun textual =>
     (leanCodes (textModels.filter (!textual.contains ·.1))).all fun (_, labels) =>

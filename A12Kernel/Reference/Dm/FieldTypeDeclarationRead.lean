@@ -69,8 +69,9 @@ private def readString (body : Json) : Except String StringTypeDeclaration := do
     lineBreaksPermitted := ← booleanMember? body "lineBreaksPermitted"
     pattern := ← optionalString body "pattern"
     -- The Kernel binds a value written as a number by its decimal spelling (spec/01 "Hint lists"), but Lean's
-    -- JSON keeps no number spelling, so `1e1` and `10` would read alike; every non-text value is refused by
-    -- name instead of misjudged. A `null` entry is refused by the element binding first.
+    -- JSON folds a positive exponent into the digits, so `1e1` reads as `10` where the Kernel spells `1E+1`
+    -- (probed on the pinned toolchain, 2026-12-18); every non-text value is refused by name instead of
+    -- misjudged. A `null` entry is refused by the element binding first.
     hintList := ← (← frameMembers body "hintList").mapM fun entry => do
       pure { locale := ← modelLocaleKey (← entry.getObjValAs? String "locale")
              values := ← (← frameMembers entry "values").mapM fun
