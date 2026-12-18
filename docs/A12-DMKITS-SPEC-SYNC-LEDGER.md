@@ -508,14 +508,14 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-11-25-08"></a>
 ### SPEC-2026-11-25-08 — A hint-list locale the parser refuses leaves no model
 
-- `status`: handed-off
+- `status`: accepted
 - `canonical`: [spec/01](../spec/01-data-model.md#defects-that-leave-no-model)'s no-model table.
 - `delta`: a hint-list locale the locale parser refuses, such as `en_us`, `EN_US`, `english` or `en_US#x`, makes the model unreadable.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [hint-locale checkpoint](sources/model-structure-and-declaration-probes.md#src-hint-locale-refusal).
 - `acceptance`: a12-dmkits' model reader refuses the four spellings and reads the two controls, or records per model why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
+- `reviewed a12-dmkits revision`: `67979877aa64c319475df51f98480eb75dd96ba8`.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`; accepted 2026-12-18: its interpreter reader and portable checker refuse the four spellings and read both controls, which reach the same notifications as the Kernel, by a12-dmkits' run with dmtool 0.16.0 and Kernel 31.3.1, reported in `a12-dmkits-20261218T195353Z-zzmx` on the change that revision commits and confirmed for it in `a12-dmkits-20261218T201559Z-5tlu`, not rerun here; that revision's reader test refuses the four spellings. Its portable predicate still admits the bare non-ASCII spellings `ÉÉ` and `ÄÄ` the Kernel refuses, outside this entry's models.
 
 <a id="spec-2026-11-25-07"></a>
 ### SPEC-2026-11-25-07 — A join offers both sides' index fields to the possible-cause filter
