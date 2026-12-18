@@ -22,7 +22,7 @@ The [parallel numeric operation capture](sources/key-join-and-parallel-probes.md
 
 The [String/Enumeration crossing capture](sources/computation-placement-and-constant-probes.md#src-string-enumeration-crossings) retains four agreeing computation documents and three static copy candidates. Its source checkpoint owns identities and limits; message text is redacted.
 
-C17 retains [twelve declaration-admission static observations](sources/model-structure-and-declaration-probes.md#src-executable-declaration-admission), including codeless co-notifications and explicit reader/build phases. They are a bounded static capture with no compact typed replay or runtime-population gain.
+C17 retains [twelve declaration-admission static observations](sources/declaration-locale-and-hint-probes.md#src-executable-declaration-admission), including codeless co-notifications and explicit reader/build phases. They are a bounded static capture with no compact typed replay or runtime-population gain.
 
 The [tolerance-family capture](sources/computation-placement-and-constant-probes.md#src-tolerance-family-calibration) retains ten dual-strategy documents. Existing reader replay covers 150 explicit-rule/computation outcomes; generated-message decisions use the checked-table locks. This is bounded raw calibration, not a new compact typed bundle.
 

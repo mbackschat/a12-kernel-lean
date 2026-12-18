@@ -16,11 +16,11 @@ runtime ships it, builds from `spelling`, or `none` where it refuses the spellin
 optionally followed by an uppercase two-letter country or a three-digit area, and a nonempty variant
 after a second separator; "_" and `-` both separate, "_" when present. A spelling may instead start with
 its separator and an uppercase country, then optionally the same separator and a nonempty variant
-(`_US`, `-US-x`), and the empty spelling is the root locale. In a two-segment spelling a three-digit area
+(`_US`, `-US-x`), and the empty spelling is the root locale. A spelling holding `#` anywhere is refused. In a two-segment spelling a three-digit area
 is taken after any first segment, so "XX_123" parses while "XX_123_x" does not.
 
 The rows are peer KF290's Kernel spellings and the jar's own verdicts, measured 2026-10-29
-(`docs/sources/model-structure-and-declaration-probes.md#src-locale-spelling-grammar`). Two
+(`docs/sources/declaration-locale-and-hint-probes.md#src-locale-spelling-grammar`). Two
 cases depend on tables this account does not carry and are refused as outside the represented profile:
 a bare two-letter uppercase spelling, which parses exactly when the JDK lists it as an ISO country
 (`US` parses and `EN` does not), and a non-ASCII character, whose case and digit classes are Unicode's.
@@ -29,6 +29,10 @@ are outside it too, except where `admitTagged` holds: a header's code and a labe
 31.1.1 builds no model for them (spec/01 §1.1), so their readers parse them and fail the build. -/
 def parseLocale? (spelling : String) (admitTagged : Bool := false) : Except String (Option ParsedLocale) := do
   let chars := spelling.toList
+  -- `#` refuses a spelling whatever else it holds, so it is decided before the non-ASCII profile limit:
+  -- `de_CH_é#` is refused on kernel 31.3.1 while `de_CH_éx` parses (a12-dmkits' 2026-12-18 controls,
+  -- `docs/sources/declaration-locale-and-hint-probes.md#src-locale-hash`).
+  if chars.contains '#' then return none
   if chars.any (·.val ≥ 128) then
     throw s!"locale {spelling} carries a non-ASCII character, outside the represented profile"
   let language (part : List Char) := (part.length == 2 || part.length == 3) && part.all Char.isLower
@@ -44,7 +48,7 @@ def parseLocale? (spelling : String) (admitTagged : Bool := false) : Except Stri
   match chars with
   | [] => built [] [] []
   | separator :: rest =>
-      if chars.contains '#' || chars.length < 2 then return none
+      if chars.length < 2 then return none
       if country chars then
         throw s!"locale {spelling} parses only if the JDK lists it as a country, outside the represented profile"
       if separator == '_' || separator == '-' then

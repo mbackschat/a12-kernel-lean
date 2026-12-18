@@ -511,7 +511,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `status`: accepted
 - `canonical`: [spec/01](../spec/01-data-model.md#defects-that-leave-no-model)'s no-model table.
 - `delta`: a hint-list locale the locale parser refuses, such as `en_us`, `EN_US`, `english` or `en_US#x`, makes the model unreadable.
-- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [hint-locale checkpoint](sources/model-structure-and-declaration-probes.md#src-hint-locale-refusal).
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [hint-locale checkpoint](sources/declaration-locale-and-hint-probes.md#src-hint-locale-refusal).
 - `acceptance`: a12-dmkits' model reader refuses the four spellings and reads the two controls, or records per model why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `67979877aa64c319475df51f98480eb75dd96ba8`.
@@ -571,7 +571,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `status`: accepted
 - `canonical`: [spec/01](../spec/01-data-model.md#field-type-bodies)'s hint-list bullet and [Enumeration](../spec/01-data-model.md#enumeration-declarations) label bullet, and [spec/11 §A.1](../spec/11-messages-and-custom.md#a1-the-rule-owned-template-characters-dollars-and-locales)'s build read of an undeclared locale's message.
 - `delta`: a hint-list entry and an Enumeration label match a declared locale by parsed identity, `en-US` under a declared `en_US`; an undeclared locale's message parameter needs its spelling in one declared text, not every one.
-- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [locale identity checkpoint](sources/model-structure-and-declaration-probes.md#src-locale-identity-carriers).
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [locale identity checkpoint](sources/declaration-locale-and-hint-probes.md#src-locale-identity-carriers).
 - `acceptance`: a12-dmkits' model check reading agrees with the capture's 10 models, or records per model why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `53a6563de0c6b81b2f59e3ef56c550df1da675ba`.
