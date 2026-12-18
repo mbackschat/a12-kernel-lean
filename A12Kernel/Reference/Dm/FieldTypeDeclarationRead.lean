@@ -68,9 +68,14 @@ private def readString (body : Json) : Except String StringTypeDeclaration := do
     noValueValidation := ← booleanMember? body "noValueValidation"
     lineBreaksPermitted := ← booleanMember? body "lineBreaksPermitted"
     pattern := ← optionalString body "pattern"
+    -- The Kernel binds a value written as a number by its decimal spelling (spec/01 "Hint lists"), but Lean's
+    -- JSON keeps no number spelling, so `1e1` and `10` would read alike; every non-text value is refused by
+    -- name instead of misjudged. A `null` entry is refused by the element binding first.
     hintList := ← (← frameMembers body "hintList").mapM fun entry => do
       pure { locale := ← modelLocaleKey (← entry.getObjValAs? String "locale")
-             values := ← (← frameMembers entry "values").mapM Json.getStr? }
+             values := ← (← frameMembers entry "values").mapM fun
+               | .str text => pure text
+               | other => throw s!"hint list outside the represented profile: a value written as {other.compress}" }
     messages := ← readMessages body }
 
 private def readNumber (body : Json) : Except String NumberTypeDeclaration := do

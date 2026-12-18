@@ -1,0 +1,3450 @@
+{
+ "producer": {
+  "command": "dmtool model check --engine=kernel",
+  "source": {
+   "revision": "40a7f11561549fbe8a3e83f1631d35fe0aefa129",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.16.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "inputs": {
+  "from": "a12-dmkits-20261218T220206Z-hint-text-6d60b8974/replay.json",
+  "manifestSha256": "9918b8537eae8ee502d4301c0cb3675e1589eeb46dea1e44f343f65df54f2abe"
+ },
+ "codeless": "a codeless sentence is named by a12-dmkits' label after its text matched this run's in memory; the text is not retained",
+ "stringValues": "false marks a hint value or entry written as a number, a boolean or null",
+ "checks": [
+  {
+   "model": "case-000.json",
+   "grid": "tokens",
+   "index": 0,
+   "case": "max blank",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-001.json",
+   "grid": "tokens",
+   "index": 1,
+   "case": "max spaces",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-002.json",
+   "grid": "tokens",
+   "index": 2,
+   "case": "max nbsp",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-003.json",
+   "grid": "tokens",
+   "index": 3,
+   "case": "max padded",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-004.json",
+   "grid": "tokens",
+   "index": 4,
+   "case": "max trailing",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-005.json",
+   "grid": "tokens",
+   "index": 5,
+   "case": "max tab",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-006.json",
+   "grid": "tokens",
+   "index": 6,
+   "case": "max break",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-007.json",
+   "grid": "tokens",
+   "index": 7,
+   "case": "max breaks",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-008.json",
+   "grid": "tokens",
+   "index": 8,
+   "case": "max case",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-009.json",
+   "grid": "tokens",
+   "index": 9,
+   "case": "max punctuation",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-010.json",
+   "grid": "tokens",
+   "index": 10,
+   "case": "max trim",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-011.json",
+   "grid": "tokens",
+   "index": 11,
+   "case": "max both",
+   "stringValues": false,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-012.json",
+   "grid": "tokens",
+   "index": 12,
+   "case": "max mixed-unsupported",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-013.json",
+   "grid": "tokens",
+   "index": 13,
+   "case": "min blank",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-014.json",
+   "grid": "tokens",
+   "index": 14,
+   "case": "min spaces",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-015.json",
+   "grid": "tokens",
+   "index": 15,
+   "case": "min nbsp",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-016.json",
+   "grid": "tokens",
+   "index": 16,
+   "case": "min padded",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-017.json",
+   "grid": "tokens",
+   "index": 17,
+   "case": "min trailing",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-018.json",
+   "grid": "tokens",
+   "index": 18,
+   "case": "min tab",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-019.json",
+   "grid": "tokens",
+   "index": 19,
+   "case": "min break",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-020.json",
+   "grid": "tokens",
+   "index": 20,
+   "case": "min breaks",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-021.json",
+   "grid": "tokens",
+   "index": 21,
+   "case": "min case",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_SHORT",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-022.json",
+   "grid": "tokens",
+   "index": 22,
+   "case": "min punctuation",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-023.json",
+   "grid": "tokens",
+   "index": 23,
+   "case": "min trim",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-024.json",
+   "grid": "tokens",
+   "index": 24,
+   "case": "min both",
+   "stringValues": false,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-025.json",
+   "grid": "tokens",
+   "index": 25,
+   "case": "min mixed-unsupported",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-026.json",
+   "grid": "tokens",
+   "index": 26,
+   "case": "noVal blank",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-027.json",
+   "grid": "tokens",
+   "index": 27,
+   "case": "noVal spaces",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-028.json",
+   "grid": "tokens",
+   "index": 28,
+   "case": "noVal nbsp",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-029.json",
+   "grid": "tokens",
+   "index": 29,
+   "case": "noVal padded",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-030.json",
+   "grid": "tokens",
+   "index": 30,
+   "case": "noVal trailing",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-031.json",
+   "grid": "tokens",
+   "index": 31,
+   "case": "noVal tab",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-032.json",
+   "grid": "tokens",
+   "index": 32,
+   "case": "noVal break",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-033.json",
+   "grid": "tokens",
+   "index": 33,
+   "case": "noVal breaks",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-034.json",
+   "grid": "tokens",
+   "index": 34,
+   "case": "noVal case",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-035.json",
+   "grid": "tokens",
+   "index": 35,
+   "case": "noVal punctuation",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-036.json",
+   "grid": "tokens",
+   "index": 36,
+   "case": "noVal trim",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-037.json",
+   "grid": "tokens",
+   "index": 37,
+   "case": "noVal both",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-038.json",
+   "grid": "tokens",
+   "index": 38,
+   "case": "noVal mixed-unsupported",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-039.json",
+   "grid": "tokens",
+   "index": 39,
+   "case": "max -0.00",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-040.json",
+   "grid": "tokens",
+   "index": 40,
+   "case": "max 0e+4",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-041.json",
+   "grid": "tokens",
+   "index": 41,
+   "case": "max 1e-2",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-042.json",
+   "grid": "tokens",
+   "index": 42,
+   "case": "max 0.000001",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-043.json",
+   "grid": "tokens",
+   "index": 43,
+   "case": "max 0.00000010",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-044.json",
+   "grid": "tokens",
+   "index": 44,
+   "case": "max 1e+20",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-045.json",
+   "grid": "tokens",
+   "index": 45,
+   "case": "max -2.50e+1",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-046.json",
+   "grid": "tokens",
+   "index": 46,
+   "case": "max 123456789012345678901234567890",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-047.json",
+   "grid": "tokens",
+   "index": 47,
+   "case": "max 1e-180",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-048.json",
+   "grid": "whitespace",
+   "index": 0,
+   "case": "max around 0000",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-049.json",
+   "grid": "whitespace",
+   "index": 1,
+   "case": "max alone 0000",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-050.json",
+   "grid": "whitespace",
+   "index": 2,
+   "case": "max around 0001",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-051.json",
+   "grid": "whitespace",
+   "index": 3,
+   "case": "max alone 0001",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-052.json",
+   "grid": "whitespace",
+   "index": 4,
+   "case": "max around 0002",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-053.json",
+   "grid": "whitespace",
+   "index": 5,
+   "case": "max alone 0002",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-054.json",
+   "grid": "whitespace",
+   "index": 6,
+   "case": "max around 0003",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-055.json",
+   "grid": "whitespace",
+   "index": 7,
+   "case": "max alone 0003",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-056.json",
+   "grid": "whitespace",
+   "index": 8,
+   "case": "max around 0004",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-057.json",
+   "grid": "whitespace",
+   "index": 9,
+   "case": "max alone 0004",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-058.json",
+   "grid": "whitespace",
+   "index": 10,
+   "case": "max around 0005",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-059.json",
+   "grid": "whitespace",
+   "index": 11,
+   "case": "max alone 0005",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-060.json",
+   "grid": "whitespace",
+   "index": 12,
+   "case": "max around 0006",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-061.json",
+   "grid": "whitespace",
+   "index": 13,
+   "case": "max alone 0006",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-062.json",
+   "grid": "whitespace",
+   "index": 14,
+   "case": "max around 0007",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-063.json",
+   "grid": "whitespace",
+   "index": 15,
+   "case": "max alone 0007",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-064.json",
+   "grid": "whitespace",
+   "index": 16,
+   "case": "max around 0008",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-065.json",
+   "grid": "whitespace",
+   "index": 17,
+   "case": "max alone 0008",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-066.json",
+   "grid": "whitespace",
+   "index": 18,
+   "case": "max around 0009",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-067.json",
+   "grid": "whitespace",
+   "index": 19,
+   "case": "max alone 0009",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-068.json",
+   "grid": "whitespace",
+   "index": 20,
+   "case": "max around 000A",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-069.json",
+   "grid": "whitespace",
+   "index": 21,
+   "case": "max alone 000A",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-070.json",
+   "grid": "whitespace",
+   "index": 22,
+   "case": "max around 000B",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-071.json",
+   "grid": "whitespace",
+   "index": 23,
+   "case": "max alone 000B",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-072.json",
+   "grid": "whitespace",
+   "index": 24,
+   "case": "max around 000C",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-073.json",
+   "grid": "whitespace",
+   "index": 25,
+   "case": "max alone 000C",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-074.json",
+   "grid": "whitespace",
+   "index": 26,
+   "case": "max around 000D",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-075.json",
+   "grid": "whitespace",
+   "index": 27,
+   "case": "max alone 000D",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-076.json",
+   "grid": "whitespace",
+   "index": 28,
+   "case": "max around 000E",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-077.json",
+   "grid": "whitespace",
+   "index": 29,
+   "case": "max alone 000E",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-078.json",
+   "grid": "whitespace",
+   "index": 30,
+   "case": "max around 000F",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-079.json",
+   "grid": "whitespace",
+   "index": 31,
+   "case": "max alone 000F",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-080.json",
+   "grid": "whitespace",
+   "index": 32,
+   "case": "max around 0010",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-081.json",
+   "grid": "whitespace",
+   "index": 33,
+   "case": "max alone 0010",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-082.json",
+   "grid": "whitespace",
+   "index": 34,
+   "case": "max around 0011",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-083.json",
+   "grid": "whitespace",
+   "index": 35,
+   "case": "max alone 0011",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-084.json",
+   "grid": "whitespace",
+   "index": 36,
+   "case": "max around 0012",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-085.json",
+   "grid": "whitespace",
+   "index": 37,
+   "case": "max alone 0012",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-086.json",
+   "grid": "whitespace",
+   "index": 38,
+   "case": "max around 0013",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-087.json",
+   "grid": "whitespace",
+   "index": 39,
+   "case": "max alone 0013",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-088.json",
+   "grid": "whitespace",
+   "index": 40,
+   "case": "max around 0014",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-089.json",
+   "grid": "whitespace",
+   "index": 41,
+   "case": "max alone 0014",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-090.json",
+   "grid": "whitespace",
+   "index": 42,
+   "case": "max around 0015",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-091.json",
+   "grid": "whitespace",
+   "index": 43,
+   "case": "max alone 0015",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-092.json",
+   "grid": "whitespace",
+   "index": 44,
+   "case": "max around 0016",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-093.json",
+   "grid": "whitespace",
+   "index": 45,
+   "case": "max alone 0016",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-094.json",
+   "grid": "whitespace",
+   "index": 46,
+   "case": "max around 0017",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-095.json",
+   "grid": "whitespace",
+   "index": 47,
+   "case": "max alone 0017",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-096.json",
+   "grid": "whitespace",
+   "index": 48,
+   "case": "max around 0018",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-097.json",
+   "grid": "whitespace",
+   "index": 49,
+   "case": "max alone 0018",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-098.json",
+   "grid": "whitespace",
+   "index": 50,
+   "case": "max around 0019",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-099.json",
+   "grid": "whitespace",
+   "index": 51,
+   "case": "max alone 0019",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-100.json",
+   "grid": "whitespace",
+   "index": 52,
+   "case": "max around 001A",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-101.json",
+   "grid": "whitespace",
+   "index": 53,
+   "case": "max alone 001A",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-102.json",
+   "grid": "whitespace",
+   "index": 54,
+   "case": "max around 001B",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-103.json",
+   "grid": "whitespace",
+   "index": 55,
+   "case": "max alone 001B",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-104.json",
+   "grid": "whitespace",
+   "index": 56,
+   "case": "max around 001C",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-105.json",
+   "grid": "whitespace",
+   "index": 57,
+   "case": "max alone 001C",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-106.json",
+   "grid": "whitespace",
+   "index": 58,
+   "case": "max around 001D",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-107.json",
+   "grid": "whitespace",
+   "index": 59,
+   "case": "max alone 001D",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-108.json",
+   "grid": "whitespace",
+   "index": 60,
+   "case": "max around 001E",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-109.json",
+   "grid": "whitespace",
+   "index": 61,
+   "case": "max alone 001E",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-110.json",
+   "grid": "whitespace",
+   "index": 62,
+   "case": "max around 001F",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-111.json",
+   "grid": "whitespace",
+   "index": 63,
+   "case": "max alone 001F",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-112.json",
+   "grid": "whitespace",
+   "index": 64,
+   "case": "max around 0020",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-113.json",
+   "grid": "whitespace",
+   "index": 65,
+   "case": "max alone 0020",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-114.json",
+   "grid": "whitespace",
+   "index": 66,
+   "case": "max around 0021",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-115.json",
+   "grid": "whitespace",
+   "index": 67,
+   "case": "max alone 0021",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-116.json",
+   "grid": "whitespace",
+   "index": 68,
+   "case": "max around 007F",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-117.json",
+   "grid": "whitespace",
+   "index": 69,
+   "case": "max alone 007F",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-118.json",
+   "grid": "whitespace",
+   "index": 70,
+   "case": "max around 00A0",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-119.json",
+   "grid": "whitespace",
+   "index": 71,
+   "case": "max alone 00A0",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-120.json",
+   "grid": "whitespace",
+   "index": 72,
+   "case": "max around 0085",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-121.json",
+   "grid": "whitespace",
+   "index": 73,
+   "case": "max alone 0085",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-122.json",
+   "grid": "whitespace",
+   "index": 74,
+   "case": "max around 1680",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-123.json",
+   "grid": "whitespace",
+   "index": 75,
+   "case": "max alone 1680",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-124.json",
+   "grid": "whitespace",
+   "index": 76,
+   "case": "max around 2000",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-125.json",
+   "grid": "whitespace",
+   "index": 77,
+   "case": "max alone 2000",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-126.json",
+   "grid": "whitespace",
+   "index": 78,
+   "case": "max around 2003",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-127.json",
+   "grid": "whitespace",
+   "index": 79,
+   "case": "max alone 2003",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-128.json",
+   "grid": "whitespace",
+   "index": 80,
+   "case": "max around 2007",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-129.json",
+   "grid": "whitespace",
+   "index": 81,
+   "case": "max alone 2007",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-130.json",
+   "grid": "whitespace",
+   "index": 82,
+   "case": "max around 2028",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-131.json",
+   "grid": "whitespace",
+   "index": 83,
+   "case": "max alone 2028",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-132.json",
+   "grid": "whitespace",
+   "index": 84,
+   "case": "max around 2029",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-133.json",
+   "grid": "whitespace",
+   "index": 85,
+   "case": "max alone 2029",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-134.json",
+   "grid": "whitespace",
+   "index": 86,
+   "case": "max around 202F",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-135.json",
+   "grid": "whitespace",
+   "index": 87,
+   "case": "max alone 202F",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-136.json",
+   "grid": "whitespace",
+   "index": 88,
+   "case": "max around 3000",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-137.json",
+   "grid": "whitespace",
+   "index": 89,
+   "case": "max alone 3000",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-138.json",
+   "grid": "whitespace",
+   "index": 90,
+   "case": "max around FEFF",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-139.json",
+   "grid": "whitespace",
+   "index": 91,
+   "case": "max alone FEFF",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-140.json",
+   "grid": "whitespace",
+   "index": 92,
+   "case": "max interior '\\r'",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-141.json",
+   "grid": "whitespace",
+   "index": 93,
+   "case": "max interior '\\n'",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-142.json",
+   "grid": "whitespace",
+   "index": 94,
+   "case": "max interior '\\r\\n'",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-143.json",
+   "grid": "whitespace",
+   "index": 95,
+   "case": "max interior '\\t'",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG",
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-144.json",
+   "grid": "whitespace",
+   "index": 96,
+   "case": "max interior '|'",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG",
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-145.json",
+   "grid": "whitespace",
+   "index": 97,
+   "case": "max interior '\\x00'",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG",
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-146.json",
+   "grid": "whitespace",
+   "index": 98,
+   "case": "max interior ' '",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG",
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-147.json",
+   "grid": "cross",
+   "index": 0,
+   "case": "max pattern-00 none",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-148.json",
+   "grid": "cross",
+   "index": 1,
+   "case": "max pattern-00 active",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-149.json",
+   "grid": "cross",
+   "index": 2,
+   "case": "max pattern-00 unused",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-150.json",
+   "grid": "cross",
+   "index": 3,
+   "case": "max pattern-00 mixed",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG",
+    "codeless:line-break",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-151.json",
+   "grid": "cross",
+   "index": 4,
+   "case": "max pattern-01 none",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-152.json",
+   "grid": "cross",
+   "index": 5,
+   "case": "max pattern-01 active",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-153.json",
+   "grid": "cross",
+   "index": 6,
+   "case": "max pattern-01 unused",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-154.json",
+   "grid": "cross",
+   "index": 7,
+   "case": "max pattern-01 mixed",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG",
+    "codeless:line-break",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-155.json",
+   "grid": "cross",
+   "index": 8,
+   "case": "max pattern-02 none",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_PATTERN_INVALID"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-156.json",
+   "grid": "cross",
+   "index": 9,
+   "case": "max pattern-02 active",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_PATTERN_INVALID",
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-157.json",
+   "grid": "cross",
+   "index": 10,
+   "case": "max pattern-02 unused",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_PATTERN_INVALID"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-158.json",
+   "grid": "cross",
+   "index": 11,
+   "case": "max pattern-02 mixed",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_PATTERN_INVALID",
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG",
+    "codeless:line-break",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-159.json",
+   "grid": "cross",
+   "index": 12,
+   "case": "max pattern-03 none",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-160.json",
+   "grid": "cross",
+   "index": 13,
+   "case": "max pattern-03 active",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-161.json",
+   "grid": "cross",
+   "index": 14,
+   "case": "max pattern-03 unused",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-162.json",
+   "grid": "cross",
+   "index": 15,
+   "case": "max pattern-03 mixed",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG",
+    "codeless:line-break",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-163.json",
+   "grid": "cross",
+   "index": 16,
+   "case": "max pattern-04 none",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-164.json",
+   "grid": "cross",
+   "index": 17,
+   "case": "max pattern-04 active",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-165.json",
+   "grid": "cross",
+   "index": 18,
+   "case": "max pattern-04 unused",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-166.json",
+   "grid": "cross",
+   "index": 19,
+   "case": "max pattern-04 mixed",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG",
+    "codeless:line-break",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-167.json",
+   "grid": "cross",
+   "index": 20,
+   "case": "max pattern-05 none",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-168.json",
+   "grid": "cross",
+   "index": 21,
+   "case": "max pattern-05 active",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-169.json",
+   "grid": "cross",
+   "index": 22,
+   "case": "max pattern-05 unused",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-170.json",
+   "grid": "cross",
+   "index": 23,
+   "case": "max pattern-05 mixed",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG",
+    "codeless:line-break",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-171.json",
+   "grid": "cross",
+   "index": 24,
+   "case": "max pattern-06 none",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-172.json",
+   "grid": "cross",
+   "index": 25,
+   "case": "max pattern-06 active",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-173.json",
+   "grid": "cross",
+   "index": 26,
+   "case": "max pattern-06 unused",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-174.json",
+   "grid": "cross",
+   "index": 27,
+   "case": "max pattern-06 mixed",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG",
+    "codeless:line-break",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-175.json",
+   "grid": "cross",
+   "index": 28,
+   "case": "max pattern-07 none",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-176.json",
+   "grid": "cross",
+   "index": 29,
+   "case": "max pattern-07 active",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-177.json",
+   "grid": "cross",
+   "index": 30,
+   "case": "max pattern-07 unused",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-178.json",
+   "grid": "cross",
+   "index": 31,
+   "case": "max pattern-07 mixed",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG",
+    "codeless:line-break",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-179.json",
+   "grid": "cross",
+   "index": 32,
+   "case": "max pattern-08 none",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-180.json",
+   "grid": "cross",
+   "index": 33,
+   "case": "max pattern-08 active",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-181.json",
+   "grid": "cross",
+   "index": 34,
+   "case": "max pattern-08 unused",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-182.json",
+   "grid": "cross",
+   "index": 35,
+   "case": "max pattern-08 mixed",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG",
+    "codeless:line-break",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-183.json",
+   "grid": "cross",
+   "index": 36,
+   "case": "max pattern-09 none",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-184.json",
+   "grid": "cross",
+   "index": 37,
+   "case": "max pattern-09 active",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-185.json",
+   "grid": "cross",
+   "index": 38,
+   "case": "max pattern-09 unused",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-186.json",
+   "grid": "cross",
+   "index": 39,
+   "case": "max pattern-09 mixed",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG",
+    "codeless:line-break",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-187.json",
+   "grid": "cross",
+   "index": 40,
+   "case": "max pattern-10 none",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-188.json",
+   "grid": "cross",
+   "index": 41,
+   "case": "max pattern-10 active",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-189.json",
+   "grid": "cross",
+   "index": 42,
+   "case": "max pattern-10 unused",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-190.json",
+   "grid": "cross",
+   "index": 43,
+   "case": "max pattern-10 mixed",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG",
+    "codeless:line-break",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-191.json",
+   "grid": "cross",
+   "index": 44,
+   "case": "max pattern-11 none",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-192.json",
+   "grid": "cross",
+   "index": 45,
+   "case": "max pattern-11 active",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-193.json",
+   "grid": "cross",
+   "index": 46,
+   "case": "max pattern-11 unused",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-194.json",
+   "grid": "cross",
+   "index": 47,
+   "case": "max pattern-11 mixed",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG",
+    "codeless:line-break",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-195.json",
+   "grid": "cross",
+   "index": 48,
+   "case": "max pattern-12 none",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_PATTERN_INVALID"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-196.json",
+   "grid": "cross",
+   "index": 49,
+   "case": "max pattern-12 active",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_PATTERN_INVALID",
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-197.json",
+   "grid": "cross",
+   "index": 50,
+   "case": "max pattern-12 unused",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_PATTERN_INVALID"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-198.json",
+   "grid": "cross",
+   "index": 51,
+   "case": "max pattern-12 mixed",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_PATTERN_INVALID",
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG",
+    "codeless:line-break",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-199.json",
+   "grid": "cross",
+   "index": 52,
+   "case": "max pattern-13 none",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-200.json",
+   "grid": "cross",
+   "index": 53,
+   "case": "max pattern-13 active",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-201.json",
+   "grid": "cross",
+   "index": 54,
+   "case": "max pattern-13 unused",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-202.json",
+   "grid": "cross",
+   "index": 55,
+   "case": "max pattern-13 mixed",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG",
+    "codeless:line-break",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-203.json",
+   "grid": "cross",
+   "index": 56,
+   "case": "max pattern-14 none",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-204.json",
+   "grid": "cross",
+   "index": 57,
+   "case": "max pattern-14 active",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:line-break",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-205.json",
+   "grid": "cross",
+   "index": 58,
+   "case": "max pattern-14 unused",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-206.json",
+   "grid": "cross",
+   "index": 59,
+   "case": "max pattern-14 mixed",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG",
+    "codeless:line-break",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-207.json",
+   "grid": "cross",
+   "index": 60,
+   "case": "noVal token-00 en",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-208.json",
+   "grid": "cross",
+   "index": 61,
+   "case": "noVal token-00 en_US",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-209.json",
+   "grid": "cross",
+   "index": 62,
+   "case": "noVal token-00 de_DE",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-210.json",
+   "grid": "cross",
+   "index": 63,
+   "case": "noVal token-01 en",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-211.json",
+   "grid": "cross",
+   "index": 64,
+   "case": "noVal token-01 en_US",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-212.json",
+   "grid": "cross",
+   "index": 65,
+   "case": "noVal token-01 de_DE",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-213.json",
+   "grid": "cross",
+   "index": 66,
+   "case": "noVal token-02 en",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-214.json",
+   "grid": "cross",
+   "index": 67,
+   "case": "noVal token-02 en_US",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "codeless:line-break"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-215.json",
+   "grid": "cross",
+   "index": 68,
+   "case": "noVal token-02 de_DE",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-216.json",
+   "grid": "cross",
+   "index": 69,
+   "case": "noVal token-03 en",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-217.json",
+   "grid": "cross",
+   "index": 70,
+   "case": "noVal token-03 en_US",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-218.json",
+   "grid": "cross",
+   "index": 71,
+   "case": "noVal token-03 de_DE",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-219.json",
+   "grid": "cross",
+   "index": 72,
+   "case": "noVal token-04 en",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-220.json",
+   "grid": "cross",
+   "index": 73,
+   "case": "noVal token-04 en_US",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-221.json",
+   "grid": "cross",
+   "index": 74,
+   "case": "noVal token-04 de_DE",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-222.json",
+   "grid": "cross",
+   "index": 75,
+   "case": "noVal token-05 en",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-223.json",
+   "grid": "cross",
+   "index": 76,
+   "case": "noVal token-05 en_US",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-224.json",
+   "grid": "cross",
+   "index": 77,
+   "case": "noVal token-05 de_DE",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-225.json",
+   "grid": "cross",
+   "index": 78,
+   "case": "noVal token-06 en",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-226.json",
+   "grid": "cross",
+   "index": 79,
+   "case": "noVal token-06 en_US",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-227.json",
+   "grid": "cross",
+   "index": 80,
+   "case": "noVal token-06 de_DE",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-228.json",
+   "grid": "cross",
+   "index": 81,
+   "case": "noVal token-07 en",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-229.json",
+   "grid": "cross",
+   "index": 82,
+   "case": "noVal token-07 en_US",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-230.json",
+   "grid": "cross",
+   "index": 83,
+   "case": "noVal token-07 de_DE",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-231.json",
+   "grid": "cross",
+   "index": 84,
+   "case": "noVal token-08 en",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-232.json",
+   "grid": "cross",
+   "index": 85,
+   "case": "noVal token-08 en_US",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-233.json",
+   "grid": "cross",
+   "index": 86,
+   "case": "noVal token-08 de_DE",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-234.json",
+   "grid": "cross",
+   "index": 87,
+   "case": "noVal token-09 en",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-235.json",
+   "grid": "cross",
+   "index": 88,
+   "case": "noVal token-09 en_US",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-236.json",
+   "grid": "cross",
+   "index": 89,
+   "case": "noVal token-09 de_DE",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-237.json",
+   "grid": "cross",
+   "index": 90,
+   "case": "noVal token-10 en",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-238.json",
+   "grid": "cross",
+   "index": 91,
+   "case": "noVal token-10 en_US",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-239.json",
+   "grid": "cross",
+   "index": 92,
+   "case": "noVal token-10 de_DE",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-240.json",
+   "grid": "cross",
+   "index": 93,
+   "case": "noVal token-11 en",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-241.json",
+   "grid": "cross",
+   "index": 94,
+   "case": "noVal token-11 en_US",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-242.json",
+   "grid": "cross",
+   "index": 95,
+   "case": "noVal token-11 de_DE",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-243.json",
+   "grid": "scalars",
+   "index": 0,
+   "case": "max null",
+   "stringValues": false,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-244.json",
+   "grid": "scalars",
+   "index": 1,
+   "case": "max nulls",
+   "stringValues": false,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-245.json",
+   "grid": "scalars",
+   "index": 2,
+   "case": "max nulltext",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-246.json",
+   "grid": "scalars",
+   "index": 3,
+   "case": "max mixed",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-247.json",
+   "grid": "scalars",
+   "index": 4,
+   "case": "max empty",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-248.json",
+   "grid": "scalars",
+   "index": 5,
+   "case": "max empties",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-249.json",
+   "grid": "scalars",
+   "index": 6,
+   "case": "max digit",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-250.json",
+   "grid": "scalars",
+   "index": 7,
+   "case": "max int",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-251.json",
+   "grid": "scalars",
+   "index": 8,
+   "case": "max bool",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-252.json",
+   "grid": "scalars",
+   "index": 9,
+   "case": "max decimal",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-253.json",
+   "grid": "scalars",
+   "index": 10,
+   "case": "max negzero",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-254.json",
+   "grid": "scalars",
+   "index": 11,
+   "case": "max trailing",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-255.json",
+   "grid": "scalars",
+   "index": 12,
+   "case": "max exp",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-256.json",
+   "grid": "scalars",
+   "index": 13,
+   "case": "max emptylist",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-257.json",
+   "grid": "scalars",
+   "index": 14,
+   "case": "min null",
+   "stringValues": false,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-258.json",
+   "grid": "scalars",
+   "index": 15,
+   "case": "min nulls",
+   "stringValues": false,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-259.json",
+   "grid": "scalars",
+   "index": 16,
+   "case": "min nulltext",
+   "stringValues": false,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-260.json",
+   "grid": "scalars",
+   "index": 17,
+   "case": "min mixed",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-261.json",
+   "grid": "scalars",
+   "index": 18,
+   "case": "min empty",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-262.json",
+   "grid": "scalars",
+   "index": 19,
+   "case": "min empties",
+   "stringValues": true,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-263.json",
+   "grid": "scalars",
+   "index": 20,
+   "case": "min digit",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-264.json",
+   "grid": "scalars",
+   "index": 21,
+   "case": "min int",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-265.json",
+   "grid": "scalars",
+   "index": 22,
+   "case": "min bool",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-266.json",
+   "grid": "scalars",
+   "index": 23,
+   "case": "min decimal",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-267.json",
+   "grid": "scalars",
+   "index": 24,
+   "case": "min negzero",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-268.json",
+   "grid": "scalars",
+   "index": 25,
+   "case": "min trailing",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-269.json",
+   "grid": "scalars",
+   "index": 26,
+   "case": "min exp",
+   "stringValues": false,
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-270.json",
+   "grid": "scalars",
+   "index": 27,
+   "case": "min emptylist",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-271.json",
+   "grid": "scalars",
+   "index": 28,
+   "case": "noVal null",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-272.json",
+   "grid": "scalars",
+   "index": 29,
+   "case": "noVal nulls",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-273.json",
+   "grid": "scalars",
+   "index": 30,
+   "case": "noVal nulltext",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-274.json",
+   "grid": "scalars",
+   "index": 31,
+   "case": "noVal mixed",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-275.json",
+   "grid": "scalars",
+   "index": 32,
+   "case": "noVal empty",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-276.json",
+   "grid": "scalars",
+   "index": 33,
+   "case": "noVal empties",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-277.json",
+   "grid": "scalars",
+   "index": 34,
+   "case": "noVal digit",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-278.json",
+   "grid": "scalars",
+   "index": 35,
+   "case": "noVal int",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-279.json",
+   "grid": "scalars",
+   "index": 36,
+   "case": "noVal bool",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-280.json",
+   "grid": "scalars",
+   "index": 37,
+   "case": "noVal decimal",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-281.json",
+   "grid": "scalars",
+   "index": 38,
+   "case": "noVal negzero",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-282.json",
+   "grid": "scalars",
+   "index": 39,
+   "case": "noVal trailing",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-283.json",
+   "grid": "scalars",
+   "index": 40,
+   "case": "noVal exp",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-284.json",
+   "grid": "scalars",
+   "index": 41,
+   "case": "noVal emptylist",
+   "stringValues": true,
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-285.json",
+   "grid": "scalars",
+   "index": 42,
+   "case": "max null-entry",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "codeless:model-not-built"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-286.json",
+   "grid": "scalars",
+   "index": 43,
+   "case": "max first-null",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "codeless:model-not-built"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-287.json",
+   "grid": "scalars",
+   "index": 44,
+   "case": "max last-null",
+   "stringValues": false,
+   "valid": false,
+   "codes": [
+    "codeless:model-not-built"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  }
+ ]
+}

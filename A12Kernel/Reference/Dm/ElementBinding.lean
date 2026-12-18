@@ -124,10 +124,13 @@ def fieldTypeIntegerMembers : String → List (String × Bool)
   | "StringType" | "CustomFieldType" => [("minLength", false), ("maxLength", false)]
   | _ => []
 
-/-- A hint entry's locale and values, which the Kernel reads without a default. -/
+/-- A hint entry's locale and values, which the Kernel reads without a default. A `null` entry reads and then
+fails the build on kernel 31.3.1 (`hint-text-2026-12-18` cases 285 to 287); that outcome has no unbuilt-model
+carrier in this reader, so it is refused by name as outside the represented profile. -/
 private def bindHintList (body : Json) : Except String Unit :=
   match body.getObjVal? "hintList" with
   | .ok (.arr entries) => entries.forM fun entry => do
+      if entry matches .null then throw "hint list outside the represented profile: a null entry"
       for key in ["locale", "values"] do requireMember entry key
   | _ => pure ()
 

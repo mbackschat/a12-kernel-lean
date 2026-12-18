@@ -384,6 +384,18 @@ private def minExceedsMax : MemberReading → MemberReading → Bool
 
 /-! ## String -/
 
+private def hasLineBreak (text : String) : Bool :=
+  text.toList.any fun character => character == '\n' || character == '\r'
+
+/-- Java's `Character.isWhitespace`: the space, line and paragraph separators but the three no-break spaces
+U+00A0, U+2007 and U+202F, and U+0009 to U+000D and U+001C to U+001F. The hint-text grids measure U+1680,
+U+2000, U+2003, U+2028, U+2029 and U+3000 as blank and the three no-break spaces as not (a12-dmkits'
+`hint-text-2026-12-18` whitespace grid); the other members follow the JDK's definition, unmeasured. -/
+private def isJavaWhitespace (character : Char) : Bool :=
+  let c := character.toNat
+  (0x09 ≤ c && c ≤ 0x0D) || (0x1C ≤ c && c ≤ 0x20) || c == 0x1680 || (0x2000 ≤ c && c ≤ 0x2006) ||
+    (0x2008 ≤ c && c ≤ 0x200A) || c == 0x2028 || c == 0x2029 || c == 0x205F || c == 0x3000
+
 /-- The values a declared locale reads from a hint list: its own entry's when one holds a value, otherwise
 those of the entry for its language alone when one holds a value. An empty entry is set aside first, so it
 neither hides a filled entry for its locale, whichever comes first, nor counts as a repeat
@@ -401,17 +413,21 @@ fall back to appears twice. -/
 def selectedHintLists (context : FieldTypeContext) (entries : List HintListEntry) : List (List String) :=
   context.declaredLocales.filterMap (selectedHintValues entries)
 
-/-- The notifications of a hint list's values, judged over the lists the declared locales select. A value
-holding a supplementary scalar is one notification for the field and is exempt from the three value laws
-(`h-unit` to `h-unit-mixed`). Each remaining value outside an in-range bound draws its class once for the
-field however many selected lists hold it, and a value repeated within one selected list draws the
-duplicate class once, the same value once in each of two lists drawing none (`h-twin` to `h-xlocale`,
-`hint-selection-2026-12-18` cases 15 and 144 to 165). That a fallen-back list's supplementary scalar
-draws the repertoire notification is a choice no row separates. -/
+/-- The notifications of a hint list's values, judged over the lists the declared locales select. Each
+selected token is judged as Java's `trim` leaves it, so ` A ` repeats `A` and its length is one; a token
+that trims to Java whitespace alone is set aside, though its list stays selected (`hint-text-2026-12-18`
+tokens and whitespace grids). A token holding a supplementary scalar is one notification for the field, and a
+trimmed token still holding a CR or LF is the field's line-break notification, whatever `lineBreaksPermitted`
+says; neither meets the three value laws, while its siblings still do. Each remaining value outside an
+in-range bound draws its class once for the field however many selected lists hold it, and a value repeated
+within one selected list draws the duplicate class once, the same value once in each of two lists drawing
+none (`h-twin` to `h-xlocale`, `hint-selection-2026-12-18` cases 15 and 144 to 165). That a fallen-back
+list's supplementary scalar draws the repertoire notification is a choice no row separates. -/
 private def hintValueNotifications (context : FieldTypeContext) (minLength maxLength : MemberReading)
     (entries : List HintListEntry) : List FieldTypeNotification :=
-  let selected := selectedHintLists context entries
-  let judged := selected.map (·.filter fun value => !hasSupplementaryScalar value)
+  let selected := (selectedHintLists context entries).map fun list =>
+    (list.map javaTrim).filter fun token => !token.all isJavaWhitespace
+  let judged := selected.map (·.filter fun value => !hasSupplementaryScalar value && !hasLineBreak value)
   let values := judged.flatten.eraseDups
   raiseIf (selected.any (·.any hasSupplementaryScalar)) .supplementaryCharacter ++
     (values.filter fun value => maxLength.value?.any (· < (value.length : Int))).map
@@ -419,6 +435,14 @@ private def hintValueNotifications (context : FieldTypeContext) (minLength maxLe
     (values.filter fun value => minLength.value?.any ((value.length : Int) < ·)).map
       (.declared .valueTooShort [·]) ++
     (values.filter fun value => judged.any (1 < ·.count value)).map (.declared .valuesDuplicate [·])
+
+/-- Whether a selected hint token or the pattern draws the field's one line-break notification: a CR or LF
+left inside it by Java's `trim`, a comment's closing LF in a pattern included; a text holding a supplementary
+scalar draws the repertoire notification instead, and NEL, LS and PS are no break here
+(`hint-text-2026-12-18` whitespace and cross grids). -/
+private def hintOrPatternBreaks (context : FieldTypeContext) (declaration : StringTypeDeclaration) : Bool :=
+  let breaks (text : String) := !hasSupplementaryScalar text && hasLineBreak (javaTrim text)
+  declaration.pattern.any breaks || (selectedHintLists context declaration.hintList).any (·.any breaks)
 
 /-- A locale listed twice in a hint list with values both times is a model the Kernel cannot build
 (`h-twoentries`, `hint-empty-2026-12-18` cases 20 to 23); an empty entry is set aside first, so an empty
@@ -452,6 +476,7 @@ private def stringNotifications (compilePattern : StringPatternCompiler) (contex
     raiseIf patternRefused .patternInvalid ++
     raiseIf patternRepertoire .supplementaryCharacter ++
     hintValueNotifications context minLength maxLength declaration.hintList ++
+    raiseIf (hintOrPatternBreaks context declaration) .lineBreak ++
     messageNotifications context carrier declaration.messages
 
 /-! ## Number -/
@@ -604,9 +629,6 @@ private def dateRangeNotifications (declaration : DateRangeTypeDeclaration) :
     raiseIf (!["", "-", "/"].contains (javaTrim separator)) .dateRangeSeparatorInvalid
 
 /-! ## Enumeration -/
-
-private def hasLineBreak (text : String) : Bool :=
-  text.toList.any fun character => character == '\n' || character == '\r'
 
 /-- Whether the text draws the tab-and-pipe classes: it holds either character and no line break,
 which a line break excuses it from (`nl-pre`). -/
