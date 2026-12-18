@@ -436,13 +436,15 @@ private def hintValueNotifications (context : FieldTypeContext) (minLength maxLe
       (.declared .valueTooShort [·]) ++
     (values.filter fun value => judged.any (1 < ·.count value)).map (.declared .valuesDuplicate [·])
 
-/-- Whether a selected hint token or the pattern draws the field's one line-break notification: a CR or LF
-left inside it by Java's `trim`, a comment's closing LF in a pattern included; a text holding a supplementary
+/-- Whether a selected hint token or the pattern draws the field's line-break notification: a CR or LF left
+inside it by Java's `trim`, a comment's closing LF in a pattern included; a text holding a supplementary
 scalar draws the repertoire notification instead, and NEL, LS and PS are no break here
 (`hint-text-2026-12-18` whitespace and cross grids). -/
+private def textBreaks (text : String) : Bool :=
+  !hasSupplementaryScalar text && hasLineBreak (javaTrim text)
+
 private def hintOrPatternBreaks (context : FieldTypeContext) (declaration : StringTypeDeclaration) : Bool :=
-  let breaks (text : String) := !hasSupplementaryScalar text && hasLineBreak (javaTrim text)
-  declaration.pattern.any breaks || (selectedHintLists context declaration.hintList).any (·.any breaks)
+  declaration.pattern.any textBreaks || (selectedHintLists context declaration.hintList).any (·.any textBreaks)
 
 /-- A locale listed twice in a hint list with values both times is a model the Kernel cannot build
 (`h-twoentries`, `hint-empty-2026-12-18` cases 20 to 23); an empty entry is set aside first, so an empty
@@ -457,11 +459,14 @@ private def stringNotifications (compilePattern : StringPatternCompiler) (contex
   let minLength := MemberReading.length true declaration.minLength
   let maxLength := MemberReading.length true declaration.maxLength
   let hasPattern := declaration.pattern.any fun pattern => !pattern.isEmpty
-  -- A supplementary scalar in the source draws the repertoire notification and withholds the pattern
-  -- class, `U+10FFFF` included, which a message exempts (`PAdm` of the FC8 admission capture).
+  -- A source its text check refuses is not judged as a pattern: a supplementary scalar draws the repertoire
+  -- notification, `U+10FFFF` included, which a message exempts (`PAdm` of the FC8 admission capture), and
+  -- a break left by the trim the line-break notification (a12-dmkits `xm5a` rows 16 to 19, 30 to 33 and
+  -- 44 to 47), each withholding the pattern class; the Kernel's pattern gate skips a formally refused text.
   let patternRepertoire := declaration.pattern.any hasSupplementaryScalar
-  let patternRefused := !patternRepertoire && declaration.pattern.any fun pattern =>
-    !pattern.isEmpty && classifyStringPattern compilePattern pattern != .admitted
+  let patternRefused := !patternRepertoire && !declaration.pattern.any textBreaks &&
+    declaration.pattern.any fun pattern =>
+      !pattern.isEmpty && classifyStringPattern compilePattern pattern != .admitted
   let carrier := if hasPattern then FieldMessageCarrier.stringPattern else .stringNoPattern
   refusals [minLength, maxLength] ++
     raiseIf (declaration.noValueValidation && !declaration.lineBreaksPermitted)

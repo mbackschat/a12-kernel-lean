@@ -132,6 +132,17 @@ Source checkpoints for how a field's or an Enumeration's declaration is judged a
 - `limits`: one field and one declared locale; NEL, LS and PS measured inside a token only.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/hint-text-2026-12-18/), labels only, [manifest](../../evidence/kernel-31.3.1/captures/hint-text-2026-12-18/MANIFEST.sha256) SHA-256 `bd2e7fb79eb343cd5aa5d530b662d30cc2e2e5c05831ac45e65fe601a5c46c88`.
 
+<a id="src-pattern-priority"></a>
+#### On kernel 31.3.1 a pattern with an interior line break draws the line-break notification alone, adopted from a12-dmkits and replayed 2026-12-18
+
+- `source`: a12-dmkits' letter `a12-dmkits-20261218T222445Z-xm5a`, revision `6d60b897429c456bdb9bd4f0741a8bfd52c266ec` (dirty build), which ran this project's declaration reader at `94846053d06c3c3dd59369f836cb58f09ef89cfd` and found 12 differences in 56 models; its bundle's manifest SHA-256 `10bd76a8c31814304131d60094637e5624dcc243643d403f952383a4778a86f0`, verified here.
+- `producer`: the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route) at `40a7f11561549fbe8a3e83f1631d35fe0aefa129`, clean before and after; `dmtool model check --engine=kernel`, dmtool `0.16.0`, Kernel `31.3.1` built and runtime, on all 56 models after each model's SHA-256 matched the letter's; verdicts, codes and every sentence matched the letter's, compared in memory.
+- `models`: one String field `/P/XStarAfter` with a message, under both `lineBreaksPermitted` settings, its pattern `Q`, `X*+` (compiled by Java, refused by the pattern gate), `[` or `a{2}{` (refused by Java's compiler), each bare, with an interior LF or CRLF, with a break at either edge, and with a supplementary character with and without a break.
+- `results`: an interior break draws the codeless line-break notification and nothing else, the invalid sources included (rows 16 to 19, 30 to 33, 44 to 47); a break at an edge, which the trim removes, leaves the invalid source's `MVK_PATTERN_INVALID` (rows 24 to 27, 38 to 41, 52 to 55); a supplementary character draws the repertoire notification alone, with or without a break. The [hint-text capture](#src-hint-text)'s cross row 9 shows a break in a selected hint beside an invalid pattern drawing both notifications, so the withholding is local to the pattern's text.
+- `mechanism`: the Kernel's pattern check consults its set of formally refused texts and skips a pattern already in it (read in `../a12-kernel/` at checkout `44e051d564cb32ed1d96585552217804d4450302`, unverified beyond these rows for other formal classes).
+- `local`: the [conformance cases](../../A12Kernel/Conformance/FieldTypeDeclarationNotification.lean) failed red on the interior-break rows and agree after the change.
+- `limits`: one field, one message, three invalid sources; a pattern refused for another text class than a break or a supplementary character is not measured.
+
 <a id="src-locale-hash"></a>
 #### On kernel 31.3.1 a locale spelling holding `#` leaves no model wherever the `#` stands, adopted from a12-dmkits and replayed 2026-12-18
 

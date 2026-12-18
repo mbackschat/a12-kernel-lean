@@ -179,6 +179,26 @@ example :
       ["MVK_ERROR_MESSAGE_AND_NO_PATTERN"] := by
   native_decide
 
+/- Law 2, a pattern its text check already refuses is not judged as a pattern: an interior break draws
+   the line-break notification alone, whether line breaks are permitted or not, while a break the trim
+   removes leaves the pattern judged; a break in a hint instead leaves both (`xm5a` rows 16 to 27,
+   `hint-text-2026-12-18` cross row 9). -/
+example :
+    labels (string { pattern := some "a{2}+\nZ", messages := [{ locale := "en_US", text := "bad" }] }) =
+      ["codeless:line-break"] ∧
+    labels (string { pattern := some "a{2}+\r\nZ", lineBreaksPermitted := true,
+                     messages := [{ locale := "en_US", text := "bad" }] }) = ["codeless:line-break"] ∧
+    labels (string { pattern := some "a{2}+\n", messages := [{ locale := "en_US", text := "bad" }] }) =
+      ["MVK_PATTERN_INVALID"] ∧
+    labels (string { pattern := some "\na{2}+", messages := [{ locale := "en_US", text := "bad" }] }) =
+      ["MVK_PATTERN_INVALID"] ∧
+    labels (string { pattern := some "a{2}+😀\nZ", messages := [{ locale := "en_US", text := "bad" }] }) =
+      ["codeless:supplementary-character"] ∧
+    labels (string { pattern := some "a{2}+", hintList := [hint "en_US" ["A\nB"]],
+                     messages := [{ locale := "en_US", text := "bad" }] }) =
+      ["MVK_PATTERN_INVALID", "codeless:line-break"] := by
+  native_decide
+
 /- Law 2, hint values: each distinct value outside the in-range bounds is one notification and each
    distinct repeated value one more, a locale the model does not declare is never judged and the same
    value in two locales is not a repeat (h-twin, h-long2, h-short, h-dup, h-undeclared, h-xlocale,
