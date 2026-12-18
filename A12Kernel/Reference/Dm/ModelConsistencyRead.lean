@@ -111,6 +111,18 @@ private def mountsBelow : Nat → Json → Except String Bool
         if ← mountsBelow fuel child then return true
       pure false
 
+/-- Whether a header reference gives the model something to expand: one whose `purpose` is `typeDefinitions`,
+whatever its `modelType`, or `include` with the `modelType` `document`. An absent purpose, `transitiveInclude`,
+another purpose, and an include whose type is absent, `null`, `Document` or another text read as nothing, so the
+walk keeps declared order; no reference needs its provider read to decide this (a12-dmkits' 52 header-reference
+workspaces at `29654ab4c`, replayed on kernel 31.3.1,
+`docs/sources/model-structure-and-declaration-probes.md#src-header-reference-order`). -/
+private def expandingReference (reference : Json) : Bool :=
+  match reference.getObjValAs? String "purpose" with
+  | .ok "typeDefinitions" => true
+  | .ok "include" => (reference.getObjValAs? String "modelType" matches .ok "document")
+  | _ => false
+
 /-- The criteria a model declares, each field and error text bound as the section states. -/
 private def readUniquenessCriteria (content : Json) : Except String (List ConsistencyUniquenessCriterion) := do
   let some entries ← frameList content "documentUniquenessCriteria" | pure []
@@ -146,7 +158,7 @@ private def readUniquenessCriteria (content : Json) : Except String (List Consis
     frameCheckFailure? := frame.checkFailure?
     jdkTaggedLabel? := jdkTaggedLabel? content
     validationModelUnbuilt := (convertModel frame).unbuilt
-    expands := !frame.modelReferences.isEmpty ||
+    expands := frame.modelReferences.any expandingReference ||
       (← rootGroups.anyM (mountsBelow frame.nestingFuel)) }
 
 /-- Read the model and run the consistency check. -/

@@ -491,6 +491,17 @@ Source checkpoints for how a **model** and a **rule's own declarations** are sha
 - `limit`: Ids beyond ASCII are unmeasured here; the October 29a handback adds one Latin-1 row, and supplementary-plane ids remain unmeasured.
 - `bytes`: [Capture](../../evidence/kernel-30.8.1/captures/basic-sentence-order-2026-10-29/) with both models and the name projection; no `model check` envelope is retained, since its summaries quote the Kernel's sentences. [Manifest](../../evidence/kernel-30.8.1/captures/basic-sentence-order-2026-10-29/MANIFEST.sha256), SHA-256 `cb213d8814b94b4983cffd52f77ca3c78618e880d1497d85cd1ef55f73460997`.
 
+<a id="src-header-reference-order"></a>
+#### On kernel 31.3.1 only a library import, a document include or a mount sorts the type-definition walk, adopted from a12-dmkits and replayed 2026-12-18
+
+- `source`: a12-dmkits' letter `a12-dmkits-20261218T211825Z-eukh`, revision `29654ab4cecede7a6825e9d6284eca91561d6f03`, its direct calls from a dirty build of `67979877aa64c319475df51f98480eb75dd96ba8`; bundle manifest SHA-256 `bc83642bd3a81ed09e733b423d5815a3f8b20fb9e375c221f587eea6f6f3d8f2`, verified here. It extends [basic sentence order](#src-basic-sentence-order).
+- `producer`: the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route) at `40a7f11561549fbe8a3e83f1631d35fe0aefa129`, clean before and after; `dmtool model check -m ENTRY -w DIR --engine=kernel`, dmtool `0.16.0`, Kernel `31.3.1` built and runtime, on all 52 workspaces, each written as the letter's bytes after its SHA-256 matched; the two notifications' subjects were compared in order, in memory.
+- `models`: an entry declaring `Gamma` then `Beta`, both with an empty name, with no header reference or one naming `base` whose `purpose` is absent, `include`, `typeDefinitions`, `transitiveInclude` or `other`, crossed with a `modelType` absent, `document`, `Document`, `user` or `null`; the same 26 again with a group mounting `base`.
+- `results`: every workspace agrees with the letter. With no mount, a `typeDefinitions` reference of any type (5) and an `include` of type `document` (1) walk `Beta` first; no reference (1) and the other 19 walk `Gamma` first; all 26 with a mount walk `Beta` first. The letter's resolver saw the include of type `document` read nothing, so reading a provider does not decide the order.
+- `local`: the consistency reader sorted on any nonempty reference list and disagreed on those 19; [`DeclarationShapeLocks`](../../A12Kernel/Reference/Dm/DeclarationShapeLocks.lean) now holds the 25 single-reference rows, failing on exactly 19 before the change.
+- `limits`: one reference per model; two references, and a `document` include beside a non-sorting one, are unmeasured.
+- `bytes`: not retained; the letter's `header-order.json` under the manifest above.
+
 <a id="src-mount-resolution"></a>
 #### On kernel 31.3.1 the expansion reads every provider a mount or a type import names, mounts inside a library and below a replaced group included, adopted from a12-dmkits and replayed 2026-12-18
 

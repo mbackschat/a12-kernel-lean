@@ -148,9 +148,10 @@ structure ConsistencyModel where
   jdkTaggedLabel? : Option String := none
   /-- Whether the validation-model converter builds no model from the authored one. -/
   validationModelUnbuilt : Bool := false
-  /-- Whether the model has something to expand before its check: a header entry naming a model to import, or
-  a group carrying an `includeConfig` that is not `null` (a12-dmkits Letter E §4, source-read). The check then
-  walks the type definitions by id; otherwise in declared order. -/
+  /-- Whether the model has something to expand before its check: a header reference importing a library or
+  including a `document`, or a group carrying an `includeConfig` that is not `null` (a12-dmkits Letter E §4,
+  narrowed by its 52 header-reference workspaces, kernel 31.3.1). The check then walks the type definitions by
+  id; otherwise in declared order. -/
   expands : Bool := false
   /-- The document uniqueness criteria, in authored order; an absent member and an empty list are none. -/
   uniquenessCriteria : List ConsistencyUniquenessCriterion := []

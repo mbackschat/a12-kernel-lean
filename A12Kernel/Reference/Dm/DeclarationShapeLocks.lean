@@ -524,7 +524,19 @@ private def orderRows : List (String × Json × List String) :=
    ("the import list written empty", carrier ["Gamma", "Beta"] (some []), sentences ["Gamma", "Beta"]),
    ("a mount on the root group", carrier ["Gamma", "Beta"] (members := [("includeConfig", Json.mkObj [("reference", "library")])]),
     sentences ["Beta", "Gamma"]),
-   ("a mount written null", carrier ["Gamma", "Beta"] (members := [("includeConfig", .null)]), sentences ["Gamma", "Beta"]),
+   ("a mount written null", carrier ["Gamma", "Beta"] (members := [("includeConfig", .null)]), sentences ["Gamma", "Beta"])] ++
+  -- With no mount, only a library import or a document include sorts the walk; every other header reference,
+  -- `Document` and a `null` type included, reads as nothing to expand (a12-dmkits' 52 workspaces at
+  -- `29654ab4c`, replayed on kernel 31.3.1; docs/sources/model-structure-and-declaration-probes.md#src-header-reference-order).
+  (([none, some "include", some "typeDefinitions", some "transitiveInclude", some "other"] : List (Option String)).flatMap
+    fun purpose => ([none, some (Json.str "document"), some (Json.str "Document"), some (Json.str "user"), some .null]
+      : List (Option Json)).map fun modelType =>
+        let reference := Json.mkObj ((purpose.toList.map (("purpose", Json.str ·))) ++
+          (modelType.toList.map (("modelType", ·))) ++ [("reference", Json.str "library")])
+        let sorts := purpose == some "typeDefinitions" || (purpose == some "include" && modelType == some (Json.str "document"))
+        (s!"a header reference {reference.compress}", carrier ["Gamma", "Beta"] (some [reference]),
+          sentences (if sorts then ["Beta", "Gamma"] else ["Gamma", "Beta"]))) ++
+  [
    ("one defect each, a field with no name, nothing to expand",
     ({ typeDefinitions := [definition "Beta", definition "" "Alpha", definition "Gamma"],
        elements := [fieldIn "/Policy/Ref" "" string] } : Carrier).json,
