@@ -1,0 +1,485 @@
+{
+ "producer": {
+  "command": "dmtool model check --engine=kernel",
+  "source": {
+   "revision": "40a7f11561549fbe8a3e83f1631d35fe0aefa129",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.16.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "inputs": {
+  "from": "a12-dmkits-20261218T160244Z-hint-empty-af189eb24/hint-followup.json",
+  "manifestSha256": "12316bdcbfca4584f35aad30b94ed1a26b741e7c767d9c710fe4a7e6c0a1a7bd"
+ },
+ "codeless": "a codeless sentence is named by a12-dmkits' label after its text matched this run's in memory; the text is not retained",
+ "checks": [
+  {
+   "model": "case-000.json",
+   "case": "max same empty empty-first",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-001.json",
+   "case": "max alias empty empty-first",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-002.json",
+   "case": "max language empty empty-first",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-003.json",
+   "case": "max unused empty empty-first",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-004.json",
+   "case": "max same short empty-first",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-005.json",
+   "case": "max same short empty-last",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-006.json",
+   "case": "max alias short empty-first",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-007.json",
+   "case": "max alias short empty-last",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-008.json",
+   "case": "max language short empty-first",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-009.json",
+   "case": "max language short empty-last",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-010.json",
+   "case": "max unused short empty-first",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-011.json",
+   "case": "max unused short empty-last",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-012.json",
+   "case": "max same long empty-first",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-013.json",
+   "case": "max same long empty-last",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-014.json",
+   "case": "max alias long empty-first",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-015.json",
+   "case": "max alias long empty-last",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-016.json",
+   "case": "max language long empty-first",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-017.json",
+   "case": "max language long empty-last",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-018.json",
+   "case": "max unused long empty-first",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-019.json",
+   "case": "max unused long empty-last",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-020.json",
+   "case": "max en_US en_US both-filled",
+   "valid": false,
+   "codes": [
+    "codeless:model-not-built"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-021.json",
+   "case": "max en_US en-US both-filled",
+   "valid": false,
+   "codes": [
+    "codeless:model-not-built"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-022.json",
+   "case": "max de_DE de_DE both-filled",
+   "valid": false,
+   "codes": [
+    "codeless:model-not-built"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-023.json",
+   "case": "max en en both-filled",
+   "valid": false,
+   "codes": [
+    "codeless:model-not-built"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-024.json",
+   "case": "max masked duplicate",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-025.json",
+   "case": "max mask after alias",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-026.json",
+   "case": "noVal empty-first",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-027.json",
+   "case": "noVal both empty",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-028.json",
+   "case": "max supplementary exact",
+   "valid": false,
+   "codes": [
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-029.json",
+   "case": "min supplementary exact",
+   "valid": false,
+   "codes": [
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-030.json",
+   "case": "noVal supplementary exact",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-031.json",
+   "case": "max supplementary fallback",
+   "valid": false,
+   "codes": [
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-032.json",
+   "case": "min supplementary fallback",
+   "valid": false,
+   "codes": [
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-033.json",
+   "case": "noVal supplementary fallback",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-034.json",
+   "case": "max supplementary sibling",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-035.json",
+   "case": "min supplementary sibling",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-036.json",
+   "case": "noVal supplementary sibling",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-037.json",
+   "case": "max supplementary masked",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-038.json",
+   "case": "min supplementary masked",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-039.json",
+   "case": "noVal supplementary masked",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-040.json",
+   "case": "max supplementary empty exact",
+   "valid": false,
+   "codes": [
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-041.json",
+   "case": "min supplementary empty exact",
+   "valid": false,
+   "codes": [
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-042.json",
+   "case": "noVal supplementary empty exact",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-043.json",
+   "case": "max supplementary repeated",
+   "valid": false,
+   "codes": [
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-044.json",
+   "case": "min supplementary repeated",
+   "valid": false,
+   "codes": [
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-045.json",
+   "case": "noVal supplementary repeated",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-046.json",
+   "case": "max supplementary mixed",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-047.json",
+   "case": "min supplementary mixed",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_SHORT",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-048.json",
+   "case": "noVal supplementary mixed",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-049.json",
+   "case": "max supplementary mixed-repeated",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-050.json",
+   "case": "min supplementary mixed-repeated",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-051.json",
+   "case": "noVal supplementary mixed-repeated",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "codeless:supplementary-character"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-052.json",
+   "case": "max supplementary same width",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-053.json",
+   "case": "min supplementary same width",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-054.json",
+   "case": "noVal supplementary same width",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  }
+ ]
+}

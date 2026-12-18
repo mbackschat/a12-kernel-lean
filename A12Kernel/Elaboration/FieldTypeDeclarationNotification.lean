@@ -19,11 +19,11 @@ The input is a small read-model of the field's body after type-definition resolu
 
 **A member out of range binds nothing.** Each range-checked member is read as unbounded, admitted or refused. A refused member draws its own codeless range notification and every law that reads the member is silent (`r-silence`, `ml-unknown`, `mm-c-oor`, `h-oor`), so a defect that is already named is never named a second time under another class.
 
-**A model with a field the Kernel cannot build has no other notification.** Two hint-list entries for one locale, an Enumeration declaring no values (an absent or empty `values`), an Enumeration whose categories share a name (`categoryNamesCollide`) and an Enumeration whose empty token carries an empty label text (`emptyTokenTextless`) each give `FieldTypeJudgement.modelNotBuilt`, which replaces every notification of every field.
+**A model with a field the Kernel cannot build has no other notification.** Two hint-list entries holding values for one locale, declared or not, an Enumeration declaring no values (an absent or empty `values`), an Enumeration whose categories share a name (`categoryNamesCollide`) and an Enumeration whose empty token carries an empty label text (`emptyTokenTextless`) each give `FieldTypeJudgement.modelNotBuilt`, which replaces every notification of every field.
 
 **Kernel 31.1.1 changes two Enumeration laws** (a12-dmkits `CheckerDeclarationAdmissionAgreementTest` and `CheckerReaderBindingAgreementTest` at 1124b523f, KF655). A label in any locale, declared or not, makes a value carry labels, where 30.8.1 counted a declared locale's label only, so the retained capture's `ec-undecl`, `ed-undecl` and `ed-tab-undecl` rows predate the law. A value entry with no `value` member is a value with no token, which the count, display and missing-token classes still judge as a value; the stored-token classes read the entries that declare one.
 
-Choices no row separates, recorded where they are made: a declared but refused integer count is not replaced by the amount-derived one; two label entries for one value and locale are both counted; a repeated hint-list locale is judged whether or not the model declares it; the label texts of every declared locale are pooled for the tab, pipe and line-break classes, and a text shared by two locales is one notification.
+Choices no row separates, recorded where they are made: a declared but refused integer count is not replaced by the amount-derived one; two label entries for one value and locale are both counted; the label texts of every declared locale are pooled for the tab, pipe and line-break classes, and a text shared by two locales is one notification.
 
 Not claimed: element-name, group, rule, computation and annotation classes ([`ElementNameNotification`](ElementNameNotification.lean) owns them), notification order, and the Enumeration invalid-character class under a restricted charset beyond what `EnumerationDeclaration.notifications` already answers.
 -/
@@ -384,13 +384,15 @@ private def minExceedsMax : MemberReading → MemberReading → Bool
 
 /-! ## String -/
 
-/-- The values a declared locale reads from a hint list: its own entry's when that holds a value, otherwise
-those of the entry for its language alone when that holds one. A locale key is its parsed form, so its
-language is the part before the first separator; a sibling region and an intermediate country key are
-never read (`hint-selection-2026-12-18` cases 2, 5 to 7 and 60 to 61). -/
+/-- The values a declared locale reads from a hint list: its own entry's when one holds a value, otherwise
+those of the entry for its language alone when one holds a value. An empty entry is set aside first, so it
+neither hides a filled entry for its locale, whichever comes first, nor counts as a repeat
+(`hint-empty-2026-12-18` cases 4 to 17 and 24 to 27). A locale key is its parsed form, so its language is
+the part before the first separator; a sibling region and an intermediate country key are never read
+(`hint-selection-2026-12-18` cases 2, 5 to 7 and 60 to 61). -/
 def selectedHintValues (entries : List HintListEntry) (declared : String) : Option (List String) :=
   let filled (locale : String) :=
-    ((entries.find? (·.locale == locale)).map (·.values)).filter (!·.isEmpty)
+    (entries.find? fun entry => entry.locale == locale && !entry.values.isEmpty).map (·.values)
   let language := (declared.splitOn "_").headD declared
   filled declared <|> if language == declared then none else filled language
 
@@ -418,10 +420,13 @@ private def hintValueNotifications (context : FieldTypeContext) (minLength maxLe
       (.declared .valueTooShort [·]) ++
     (values.filter fun value => judged.any (1 < ·.count value)).map (.declared .valuesDuplicate [·])
 
-/-- A locale listed twice in a hint list is a model the Kernel cannot build (`h-twoentries`). The
-locale is compared whether or not the model declares it, which no row separates. -/
+/-- A locale listed twice in a hint list with values both times is a model the Kernel cannot build
+(`h-twoentries`, `hint-empty-2026-12-18` cases 20 to 23); an empty entry is set aside first, so an empty
+entry beside a filled or empty one for the same locale builds (cases 0 to 19). The locale is compared
+whether or not the model declares it (cases 18 to 19 and 22). -/
 private def hintListLocaleRepeated (entries : List HintListEntry) : Bool :=
-  (entries.map (·.locale)).eraseDups.length < entries.length
+  let filled := entries.filter (!·.values.isEmpty)
+  (filled.map (·.locale)).eraseDups.length < filled.length
 
 private def stringNotifications (compilePattern : StringPatternCompiler) (context : FieldTypeContext)
     (declaration : StringTypeDeclaration) : List FieldTypeNotification :=

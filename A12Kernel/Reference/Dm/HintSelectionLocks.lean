@@ -189,26 +189,95 @@ private def models : List (String × String) := [
 
 private def modelCheck : String := include_str "../../../evidence/kernel-31.3.1/captures/hint-selection-2026-12-18/model-check.json"
 
-/-- The 31.3.1 model check's codes per model, sorted. -/
-private def kernelCodes : Option (List (String × List String)) := do
-  let checks ← ((Json.parse modelCheck).toOption >>= (·.getObjValAs? (Array Json) "checks" |>.toOption))
+/-- The [follow-up capture](../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/MANIFEST.sha256)'s 55 models: empty entries sharing a locale key with
+another entry, filled or empty, and supplementary characters in a list a fallback selects. A codeless
+Kernel sentence is named by its class label, its text matched on this route and not retained. -/
+private def emptyModels : List (String × String) := [
+  ("case-000", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-000.json"),
+  ("case-001", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-001.json"),
+  ("case-002", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-002.json"),
+  ("case-003", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-003.json"),
+  ("case-004", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-004.json"),
+  ("case-005", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-005.json"),
+  ("case-006", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-006.json"),
+  ("case-007", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-007.json"),
+  ("case-008", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-008.json"),
+  ("case-009", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-009.json"),
+  ("case-010", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-010.json"),
+  ("case-011", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-011.json"),
+  ("case-012", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-012.json"),
+  ("case-013", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-013.json"),
+  ("case-014", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-014.json"),
+  ("case-015", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-015.json"),
+  ("case-016", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-016.json"),
+  ("case-017", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-017.json"),
+  ("case-018", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-018.json"),
+  ("case-019", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-019.json"),
+  ("case-020", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-020.json"),
+  ("case-021", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-021.json"),
+  ("case-022", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-022.json"),
+  ("case-023", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-023.json"),
+  ("case-024", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-024.json"),
+  ("case-025", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-025.json"),
+  ("case-026", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-026.json"),
+  ("case-027", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-027.json"),
+  ("case-028", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-028.json"),
+  ("case-029", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-029.json"),
+  ("case-030", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-030.json"),
+  ("case-031", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-031.json"),
+  ("case-032", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-032.json"),
+  ("case-033", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-033.json"),
+  ("case-034", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-034.json"),
+  ("case-035", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-035.json"),
+  ("case-036", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-036.json"),
+  ("case-037", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-037.json"),
+  ("case-038", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-038.json"),
+  ("case-039", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-039.json"),
+  ("case-040", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-040.json"),
+  ("case-041", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-041.json"),
+  ("case-042", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-042.json"),
+  ("case-043", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-043.json"),
+  ("case-044", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-044.json"),
+  ("case-045", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-045.json"),
+  ("case-046", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-046.json"),
+  ("case-047", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-047.json"),
+  ("case-048", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-048.json"),
+  ("case-049", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-049.json"),
+  ("case-050", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-050.json"),
+  ("case-051", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-051.json"),
+  ("case-052", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-052.json"),
+  ("case-053", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-053.json"),
+  ("case-054", include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/case-054.json")]
+
+private def emptyModelCheck : String := include_str "../../../evidence/kernel-31.3.1/captures/hint-empty-2026-12-18/model-check.json"
+
+/-- A model check record's labels per model, sorted. -/
+private def kernelCodes (record : String) : Option (List (String × List String)) := do
+  let checks ← ((Json.parse record).toOption >>= (·.getObjValAs? (Array Json) "checks" |>.toOption))
   checks.toList.mapM fun check => do
     let model ← (check.getObjValAs? String "model").toOption
     let codes ← (check.getObjValAs? (Array String) "codes").toOption
     pure ((model.dropEnd 5).toString, codes.toList.mergeSort)
 
-/-- Lean's field-type declaration codes per model, sorted; a model Lean cannot read keeps its error. -/
-private def leanCodes : List (String × List String) :=
+/-- Lean's field-type declaration labels per model, sorted; a model Lean cannot read keeps its error. -/
+private def leanCodes (models : List (String × String)) : List (String × List String) :=
   models.map fun (name, text) => (name, match Json.parse text with
     | .ok json => match fieldTypeDeclarationNotifications json fun _ => .compiled fun _ => true with
       | .ok notifications => (notifications.map Prod.fst).mergeSort
       | .error error => [error]
     | .error error => [error])
 
-/-- Every model has the model check's codes. -/
-example : (do
-    let kernel ← kernelCodes
-    pure (kernel.length, kernel.filter (!leanCodes.contains ·))) = some (166, []) := by
-  native_decide
+/-- The models of a capture whose Lean labels differ from the model check's, with the count checked. -/
+private def disagreeing (models : List (String × String)) (record : String) : Option (Nat × List String) := do
+  let kernel ← kernelCodes record
+  let lean := leanCodes models
+  pure (kernel.length, (kernel.filter (!lean.contains ·)).map (·.1))
+
+/-- Every model of the selection capture has the model check's codes. -/
+example : disagreeing models modelCheck = some (166, []) := by native_decide
+
+/-- Every model of the follow-up capture has the model check's labels: an empty entry is set aside before
+a repeated locale is sought and before a list is selected. -/
+example : disagreeing emptyModels emptyModelCheck = some (55, []) := by native_decide
 
 end A12Kernel.Dm.HintSelectionLocks
