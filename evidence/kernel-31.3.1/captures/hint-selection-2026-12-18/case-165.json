@@ -1,0 +1,78 @@
+{
+  "header" : {
+    "id" : "dispatch",
+    "modelType" : "document",
+    "modelVersion" : "29.8.0",
+    "locales" : [ {
+      "code" : "en_US"
+    }, {
+      "code" : "en_GB"
+    } ],
+    "labels" : [ ],
+    "annotations" : [ ],
+    "modelReferences" : [ ]
+  },
+  "content" : {
+    "modelInfo" : {
+      "name" : "dispatch",
+      "variant" : "cockpit",
+      "revision" : "Arbeitsversion",
+      "immutable" : false
+    },
+    "modelConfig" : {
+      "decimalSeparator" : ".",
+      "timeZone" : "Europe/Berlin",
+      "conditionLanguage" : {
+        "code" : "en_US"
+      },
+      "fieldRefByShortNameAllowed" : true
+    },
+    "modelRoot" : {
+      "rootGroups" : [ {
+        "type" : "Group",
+        "id" : "/Office",
+        "name" : "Office",
+        "Group" : {
+          "repeatability" : 1,
+          "elements" : [ {
+            "type" : "Field",
+            "id" : "/Office/Tag",
+            "name" : "Tag",
+            "Field" : {
+              "fieldType" : {
+                "type" : "StringType",
+                "StringType" : {
+                  "hintList" : [ {
+                    "locale" : "en_US",
+                    "values" : [ "AB", "AB" ]
+                  }, {
+                    "locale" : "en_GB",
+                    "values" : [ "AB", "AB" ]
+                  } ]
+                }
+              }
+            }
+          }, {
+            "type" : "Field",
+            "id" : "/Office/Other",
+            "name" : "Other",
+            "Field" : {
+              "fieldType" : {
+                "type" : "StringType",
+                "StringType" : {
+                  "hintList" : [ {
+                    "locale" : "en_US",
+                    "values" : [ "AB", "AB" ]
+                  }, {
+                    "locale" : "en_GB",
+                    "values" : [ "AB", "AB" ]
+                  } ]
+                }
+              }
+            }
+          } ]
+        }
+      } ]
+    }
+  }
+}

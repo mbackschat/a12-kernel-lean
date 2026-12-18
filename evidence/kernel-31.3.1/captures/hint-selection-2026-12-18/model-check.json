@@ -1,0 +1,1431 @@
+{
+ "producer": {
+  "command": "dmtool model check --engine=kernel",
+  "source": {
+   "revision": "40a7f11561549fbe8a3e83f1631d35fe0aefa129",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.16.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "inputs": {
+  "from": "a12-dmkits-20261218T154110Z-hint-selection-af189eb24/hint-cases.json",
+  "manifestSha256": "d3f955cfe5cd1485454389be06cc9a4f810baa47792152cde7430b2b0f0cf146"
+ },
+ "checks": [
+  {
+   "model": "case-000.json",
+   "case": "max en_US en:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-001.json",
+   "case": "max en_US en_US:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-002.json",
+   "case": "max en_US en_GB:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-003.json",
+   "case": "max en_US de:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-004.json",
+   "case": "max en_US de_DE:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-005.json",
+   "case": "max en_US en:AB,en_US:A",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-006.json",
+   "case": "max en_US en_US:A,en:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-007.json",
+   "case": "max en_US en:AB,en_US:",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-008.json",
+   "case": "max en_US en:A,en_US:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-009.json",
+   "case": "max en_US en:AB,en_US:CD",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-010.json",
+   "case": "max en_US en:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-011.json",
+   "case": "max en_US en:AB/CD",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-012.json",
+   "case": "max en_US en_US:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-013.json",
+   "case": "max en_US en_US:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-014.json",
+   "case": "max en_US en:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-015.json",
+   "case": "max en_US,en_GB en:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-016.json",
+   "case": "max en_US,en_GB en_US:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-017.json",
+   "case": "max en_US,en_GB en_GB:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-018.json",
+   "case": "max en_US,en_GB de:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-019.json",
+   "case": "max en_US,en_GB de_DE:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-020.json",
+   "case": "max en_US,en_GB en:AB,en_US:A",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-021.json",
+   "case": "max en_US,en_GB en_US:A,en:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-022.json",
+   "case": "max en_US,en_GB en:AB,en_US:",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-023.json",
+   "case": "max en_US,en_GB en:A,en_US:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-024.json",
+   "case": "max en_US,en_GB en:AB,en_US:CD",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-025.json",
+   "case": "max en_US,en_GB en:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-026.json",
+   "case": "max en_US,en_GB en:AB/CD",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-027.json",
+   "case": "max en_US,en_GB en_US:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-028.json",
+   "case": "max en_US,en_GB en_US:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-029.json",
+   "case": "max en_US,en_GB en:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-030.json",
+   "case": "max en_US,de_DE en:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-031.json",
+   "case": "max en_US,de_DE en_US:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-032.json",
+   "case": "max en_US,de_DE en_GB:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-033.json",
+   "case": "max en_US,de_DE de:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-034.json",
+   "case": "max en_US,de_DE de_DE:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-035.json",
+   "case": "max en_US,de_DE en:AB,en_US:A",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-036.json",
+   "case": "max en_US,de_DE en_US:A,en:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-037.json",
+   "case": "max en_US,de_DE en:AB,en_US:",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-038.json",
+   "case": "max en_US,de_DE en:A,en_US:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-039.json",
+   "case": "max en_US,de_DE en:AB,en_US:CD",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-040.json",
+   "case": "max en_US,de_DE en:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-041.json",
+   "case": "max en_US,de_DE en:AB/CD",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-042.json",
+   "case": "max en_US,de_DE en_US:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-043.json",
+   "case": "max en_US,de_DE en_US:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-044.json",
+   "case": "max en_US,de_DE en:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-045.json",
+   "case": "max en en:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-046.json",
+   "case": "max en en_US:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-047.json",
+   "case": "max en en_GB:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-048.json",
+   "case": "max en de:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-049.json",
+   "case": "max en de_DE:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-050.json",
+   "case": "max en en:AB,en_US:A",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-051.json",
+   "case": "max en en_US:A,en:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-052.json",
+   "case": "max en en:AB,en_US:",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-053.json",
+   "case": "max en en:A,en_US:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-054.json",
+   "case": "max en en:AB,en_US:CD",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-055.json",
+   "case": "max en en:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-056.json",
+   "case": "max en en:AB/CD",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-057.json",
+   "case": "max en en_US:AB/AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-058.json",
+   "case": "max en en_US:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-059.json",
+   "case": "max en en:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-060.json",
+   "case": "max en_US_POSIX en:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-061.json",
+   "case": "max en_US_POSIX en_US:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-062.json",
+   "case": "max en_US_POSIX en_GB:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-063.json",
+   "case": "max en_US_POSIX de:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-064.json",
+   "case": "max en_US_POSIX de_DE:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-065.json",
+   "case": "max en_US_POSIX en:AB,en_US:A",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-066.json",
+   "case": "max en_US_POSIX en_US:A,en:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-067.json",
+   "case": "max en_US_POSIX en:AB,en_US:",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-068.json",
+   "case": "max en_US_POSIX en:A,en_US:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-069.json",
+   "case": "max en_US_POSIX en:AB,en_US:CD",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-070.json",
+   "case": "max en_US_POSIX en:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-071.json",
+   "case": "max en_US_POSIX en:AB/CD",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-072.json",
+   "case": "max en_US_POSIX en_US:AB/AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-073.json",
+   "case": "max en_US_POSIX en_US:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-074.json",
+   "case": "max en_US_POSIX en:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-075.json",
+   "case": "max en_US,en en:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-076.json",
+   "case": "max en_US,en en_US:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-077.json",
+   "case": "max en_US,en en_GB:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-078.json",
+   "case": "max en_US,en de:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-079.json",
+   "case": "max en_US,en de_DE:AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-080.json",
+   "case": "max en_US,en en:AB,en_US:A",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-081.json",
+   "case": "max en_US,en en_US:A,en:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-082.json",
+   "case": "max en_US,en en:AB,en_US:",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-083.json",
+   "case": "max en_US,en en:A,en_US:AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-084.json",
+   "case": "max en_US,en en:AB,en_US:CD",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-085.json",
+   "case": "max en_US,en en:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-086.json",
+   "case": "max en_US,en en:AB/CD",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-087.json",
+   "case": "max en_US,en en_US:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-088.json",
+   "case": "max en_US,en en_US:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-089.json",
+   "case": "max en_US,en en:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-090.json",
+   "case": "min en_US en:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-091.json",
+   "case": "min en_US en_US:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-092.json",
+   "case": "min en_US en_GB:AB/AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-093.json",
+   "case": "min en_US en:AB/AB,en_US:ABC",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-094.json",
+   "case": "min en_US en:AB/AB,en_US:",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-095.json",
+   "case": "min en_US en:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-096.json",
+   "case": "min en_US en_US:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-097.json",
+   "case": "min en_US de_DE:AB/AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-098.json",
+   "case": "min en_US de_DE:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-099.json",
+   "case": "dup en_US en:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-100.json",
+   "case": "dup en_US en_US:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-101.json",
+   "case": "dup en_US en_GB:AB/AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-102.json",
+   "case": "dup en_US en:AB/AB,en_US:ABC",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-103.json",
+   "case": "dup en_US en:AB/AB,en_US:",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-104.json",
+   "case": "dup en_US en:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-105.json",
+   "case": "dup en_US en_US:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-106.json",
+   "case": "dup en_US de_DE:AB/AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-107.json",
+   "case": "dup en_US de_DE:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-108.json",
+   "case": "noVal en_US en:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-109.json",
+   "case": "noVal en_US en_US:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-110.json",
+   "case": "noVal en_US en_GB:AB/AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-111.json",
+   "case": "noVal en_US en:AB/AB,en_US:ABC",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-112.json",
+   "case": "noVal en_US en:AB/AB,en_US:",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-113.json",
+   "case": "noVal en_US en:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-114.json",
+   "case": "noVal en_US en_US:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-115.json",
+   "case": "noVal en_US de_DE:AB/AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-116.json",
+   "case": "noVal en_US de_DE:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-117.json",
+   "case": "min en_US,en_GB en:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-118.json",
+   "case": "min en_US,en_GB en_US:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-119.json",
+   "case": "min en_US,en_GB en_GB:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-120.json",
+   "case": "min en_US,en_GB en:AB/AB,en_US:ABC",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-121.json",
+   "case": "min en_US,en_GB en:AB/AB,en_US:",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-122.json",
+   "case": "min en_US,en_GB en:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-123.json",
+   "case": "min en_US,en_GB en_US:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-124.json",
+   "case": "min en_US,en_GB de_DE:AB/AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-125.json",
+   "case": "min en_US,en_GB de_DE:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-126.json",
+   "case": "dup en_US,en_GB en:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-127.json",
+   "case": "dup en_US,en_GB en_US:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-128.json",
+   "case": "dup en_US,en_GB en_GB:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-129.json",
+   "case": "dup en_US,en_GB en:AB/AB,en_US:ABC",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-130.json",
+   "case": "dup en_US,en_GB en:AB/AB,en_US:",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-131.json",
+   "case": "dup en_US,en_GB en:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-132.json",
+   "case": "dup en_US,en_GB en_US:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-133.json",
+   "case": "dup en_US,en_GB de_DE:AB/AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-134.json",
+   "case": "dup en_US,en_GB de_DE:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-135.json",
+   "case": "noVal en_US,en_GB en:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-136.json",
+   "case": "noVal en_US,en_GB en_US:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-137.json",
+   "case": "noVal en_US,en_GB en_GB:AB/AB",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-138.json",
+   "case": "noVal en_US,en_GB en:AB/AB,en_US:ABC",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-139.json",
+   "case": "noVal en_US,en_GB en:AB/AB,en_US:",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-140.json",
+   "case": "noVal en_US,en_GB en:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-141.json",
+   "case": "noVal en_US,en_GB en_US:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-142.json",
+   "case": "noVal en_US,en_GB de_DE:AB/AB",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-143.json",
+   "case": "noVal en_US,en_GB de_DE:",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-144.json",
+   "case": "max en_US,en_GB en_US:AB,en_GB:AB 1",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-145.json",
+   "case": "max en_US,en_GB en_US:AB,en_GB:CD 1",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-146.json",
+   "case": "max en_US,en_GB en_US:AB/AB,en_GB:AB 1",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-147.json",
+   "case": "max en_US,en_GB en_US:AB/AB,en_GB:AB/AB 1",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-148.json",
+   "case": "max en_US,en_GB en_US:AB/AB,en_GB:CD/CD 1",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-149.json",
+   "case": "min en_US,en_GB en_US:AB,en_GB:AB 1",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-150.json",
+   "case": "min en_US,en_GB en_US:AB,en_GB:CD 1",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_SHORT",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-151.json",
+   "case": "min en_US,en_GB en_US:AB/AB,en_GB:AB 1",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-152.json",
+   "case": "min en_US,en_GB en_US:AB/AB,en_GB:AB/AB 1",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-153.json",
+   "case": "min en_US,en_GB en_US:AB/AB,en_GB:CD/CD 1",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_SHORT",
+    "MVK_VALUE_TOO_SHORT"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-154.json",
+   "case": "dup en_US,en_GB en_US:AB,en_GB:AB 1",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-155.json",
+   "case": "dup en_US,en_GB en_US:AB,en_GB:CD 1",
+   "valid": true,
+   "codes": [],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-156.json",
+   "case": "dup en_US,en_GB en_US:AB/AB,en_GB:AB 1",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-157.json",
+   "case": "dup en_US,en_GB en_US:AB/AB,en_GB:AB/AB 1",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-158.json",
+   "case": "dup en_US,en_GB en_US:AB/AB,en_GB:CD/CD 1",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-159.json",
+   "case": "noVal en_US,en_GB en_US:AB,en_GB:AB 1",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-160.json",
+   "case": "noVal en_US,en_GB en_US:AB,en_GB:CD 1",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-161.json",
+   "case": "noVal en_US,en_GB en_US:AB/AB,en_GB:AB 1",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-162.json",
+   "case": "noVal en_US,en_GB en_US:AB/AB,en_GB:AB/AB 1",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-163.json",
+   "case": "noVal en_US,en_GB en_US:AB/AB,en_GB:CD/CD 1",
+   "valid": false,
+   "codes": [
+    "MVK_NO_VAL_AND_HINT_LISTS",
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-164.json",
+   "case": "max en_US,en_GB en_US:AB/AB,en_GB:AB/AB 2",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUE_TOO_LONG",
+    "MVK_VALUE_TOO_LONG"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  },
+  {
+   "model": "case-165.json",
+   "case": "dup en_US,en_GB en_US:AB/AB,en_GB:AB/AB 2",
+   "valid": false,
+   "codes": [
+    "MVK_VALUES_DUPLICATE",
+    "MVK_VALUES_DUPLICATE"
+   ],
+   "verification": "KERNEL_CONFIRMED"
+  }
+ ]
+}

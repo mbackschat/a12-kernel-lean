@@ -384,23 +384,39 @@ private def minExceedsMax : MemberReading → MemberReading → Bool
 
 /-! ## String -/
 
-/-- The notifications of a hint list's values. Only an entry for a declared locale is judged. A value
-holding a supplementary scalar is one notification for the field and is exempt from the three value
-laws; the rest are judged per entry and per distinct value, against the bounds that are in range
-(`h-twin` to `h-xlocale`, `h-unit` to `h-unit-mixed`). -/
+/-- The values a declared locale reads from a hint list: its own entry's when that holds a value, otherwise
+those of the entry for its language alone when that holds one. A locale key is its parsed form, so its
+language is the part before the first separator; a sibling region and an intermediate country key are
+never read (`hint-selection-2026-12-18` cases 2, 5 to 7 and 60 to 61). -/
+def selectedHintValues (entries : List HintListEntry) (declared : String) : Option (List String) :=
+  let filled (locale : String) :=
+    ((entries.find? (·.locale == locale)).map (·.values)).filter (!·.isEmpty)
+  let language := (declared.splitOn "_").headD declared
+  filled declared <|> if language == declared then none else filled language
+
+/-- The value lists the declared locales select, one per locale that selects one, so a list two locales
+fall back to appears twice. -/
+def selectedHintLists (context : FieldTypeContext) (entries : List HintListEntry) : List (List String) :=
+  context.declaredLocales.filterMap (selectedHintValues entries)
+
+/-- The notifications of a hint list's values, judged over the lists the declared locales select. A value
+holding a supplementary scalar is one notification for the field and is exempt from the three value laws
+(`h-unit` to `h-unit-mixed`). Each remaining value outside an in-range bound draws its class once for the
+field however many selected lists hold it, and a value repeated within one selected list draws the
+duplicate class once, the same value once in each of two lists drawing none (`h-twin` to `h-xlocale`,
+`hint-selection-2026-12-18` cases 15 and 144 to 165). That a fallen-back list's supplementary scalar
+draws the repertoire notification is a choice no row separates. -/
 private def hintValueNotifications (context : FieldTypeContext) (minLength maxLength : MemberReading)
     (entries : List HintListEntry) : List FieldTypeNotification :=
-  let judged := entries.filter fun entry => context.declaredLocales.contains entry.locale
-  raiseIf (judged.any fun entry => entry.values.any hasSupplementaryScalar) .supplementaryCharacter ++
-    judged.flatMap fun entry =>
-      let values := entry.values.filter fun value => !hasSupplementaryScalar value
-      let parameters (value : String) := [entry.locale, value]
-      (values.eraseDups.filter fun value => maxLength.value?.any (· < (value.length : Int))).map
-          (.declared .valueTooLong <| parameters ·) ++
-        (values.eraseDups.filter fun value => minLength.value?.any ((value.length : Int) < ·)).map
-          (.declared .valueTooShort <| parameters ·) ++
-        (values.eraseDups.filter fun value => 1 < values.count value).map
-          (.declared .valuesDuplicate <| parameters ·)
+  let selected := selectedHintLists context entries
+  let judged := selected.map (·.filter fun value => !hasSupplementaryScalar value)
+  let values := judged.flatten.eraseDups
+  raiseIf (selected.any (·.any hasSupplementaryScalar)) .supplementaryCharacter ++
+    (values.filter fun value => maxLength.value?.any (· < (value.length : Int))).map
+      (.declared .valueTooLong [·]) ++
+    (values.filter fun value => minLength.value?.any ((value.length : Int) < ·)).map
+      (.declared .valueTooShort [·]) ++
+    (values.filter fun value => judged.any (1 < ·.count value)).map (.declared .valuesDuplicate [·])
 
 /-- A locale listed twice in a hint list is a model the Kernel cannot build (`h-twoentries`). The
 locale is compared whether or not the model declares it, which no row separates. -/
@@ -423,7 +439,9 @@ private def stringNotifications (compilePattern : StringPatternCompiler) (contex
       .stringNoValueNoLineBreak ++
     raiseIf (declaration.noValueValidation && (hasPattern || minLength.value?.isSome))
       .stringParamsInconsistent ++
-    raiseIf (declaration.noValueValidation && !declaration.hintList.isEmpty) .noValueAndHintLists ++
+    -- Only a selected list holding a value meets the flag (`hint-selection-2026-12-18` cases 108 to 116).
+    raiseIf (declaration.noValueValidation && !(selectedHintLists context declaration.hintList).isEmpty)
+      .noValueAndHintLists ++
     raiseIf (declaration.lineBreaksPermitted && maxLength == .admitted 1) .lineBreakAndMaxLengthOne ++
     raiseIf (minExceedsMax minLength maxLength) .minLengthBiggerMaxLength ++
     raiseIf patternRefused .patternInvalid ++

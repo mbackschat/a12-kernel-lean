@@ -227,6 +227,7 @@ import A12Kernel.Reference.Dm.FieldMessageTextLocks
 import A12Kernel.Reference.Dm.MemberBindingLocks
 import A12Kernel.Reference.Dm.LocalizedTextBindingLocks
 import A12Kernel.Reference.Dm.HeaderLocaleLocks
+import A12Kernel.Reference.Dm.HintSelectionLocks
 import A12Kernel.Reference.Dm.ModelFrameLocks
 import A12Kernel.Reference.Dm.ReaderBindingLocks
 import A12Kernel.Reference.Dm.ConverterSentenceLocks
