@@ -376,62 +376,62 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-12-01-03"></a>
 ### SPEC-2026-12-01-03 — A repeated group ends its loop at an iteration matching no text, even below its minimum
 
-- `status`: handed-off
+- `status`: accepted
 - `canonical`: [spec/06](../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)'s anchor and lookahead paragraph.
 - `delta`: a group repeated with a minimum of two or more whose body can match no text, through `^`, `$` or a lookahead, follows Java's loop on the Kernel's declared-pattern carrier, where spec/06 stated it from JDK 21 alone: an iteration matching no text ends the loop even below its minimum, so `(?:^|a){2}`, `(?:^a?){2}` and `(?:a|(?=b)|b){3}` refuse `a`, `a` and `ab`, which free repetition of the body takes.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [group loop checkpoint](sources/fc8b-pattern-probes.md#src-fc8b-pattern-loops).
 - `acceptance`: a12-dmkits' interpreter agrees with every cell of the capture's `PLoop`, or records per cell why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
+- `reviewed a12-dmkits revision`: `53a6563de0c6b81b2f59e3ef56c550df1da675ba`.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`; accepted 2026-12-18: its JVM interpreter agrees with every `PLoop` cell, by a12-dmkits' run at that clean revision with Kernel 31.3.1, reported in `a12-dmkits-20261218T163012Z-0kvc` and not rerun here. Its JavaScript interpreter keeps native `RegExp`; at `da123896f98ac5f7b260c13712fcb87e9c81363c` its interpreter guide's portable-patterns section records the differing forms as outside its guaranteed subset: it differs on 14 `PLoop` cells, where native JavaScript continues a repeated group after an empty iteration below its minimum.
 
 <a id="spec-2026-12-01-02"></a>
 ### SPEC-2026-12-01-02 — A quantified anchor or lookahead holds as it holds once, and a brace quantifier with no item quantifies the empty string
 
-- `status`: handed-off
+- `status`: accepted
 - `canonical`: [spec/06](../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)'s anchor and lookahead paragraph.
 - `delta`: a quantifier over `^`, `$`, `(?=…)` or `(?!…)`, named unmeasured until now, is measured on the Kernel's declared-pattern carrier: with a minimum of one or more the item holds as it holds once, with a zero minimum it constrains nothing, over the measured forms the checkpoint lists; a brace quantifier with no item before it, at the start or after `|`, `(`, a flag switch or another quantifier, quantifies the empty string, so `a{2}{3}` takes `aa` and not six `a`; a model declaring `a{2}*` and three `{` forms opening no valid quantifier draws four `MVK_PATTERN_INVALID`.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [quantified zero-width checkpoint](sources/fc8b-pattern-probes.md#src-fc8b-pattern-quantified).
 - `acceptance`: a12-dmkits' interpreter agrees with every cell of the capture's `PQuant` and refuses each `PQuantRefused` pattern, or records per cell why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
+- `reviewed a12-dmkits revision`: `53a6563de0c6b81b2f59e3ef56c550df1da675ba`.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`; accepted 2026-12-18: its JVM interpreter agrees with every `PQuant` cell and refuses each `PQuantRefused` pattern, as the Kernel-backed model check does, by a12-dmkits' run at that clean revision with Kernel 31.3.1, reported in `a12-dmkits-20261218T163012Z-0kvc` and not rerun here. Its JavaScript interpreter also agrees on every `PQuant` cell and refuses each refused spelling at binding.
 
 <a id="spec-2026-12-01-01"></a>
 ### SPEC-2026-12-01-01 — A pattern's backreferences keep Java's meaning, stale captures where Java keeps them included
 
-- `status`: handed-off
+- `status`: accepted
 - `canonical`: [spec/06](../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)'s backreference paragraph and its qualified reluctance sentence.
 - `delta`: `\n` is measured on the Kernel's declared-pattern carrier, where spec/06 named backreferences only as a portability separator: Java's further-digit rule, failure on a group that captured nothing, ASCII-only caseless comparison by the flag at the reference, and a capture made inside a fixed-length repeated group or a successful positive lookahead surviving the backtracking that abandons it; which compiled forms keep such a capture, and that reluctance and alternative order then decide the verdict, are stated from JDK 21 and unmeasured on the Kernel.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [backreference checkpoint](sources/fc8b-pattern-probes.md#src-fc8b-pattern-backreferences).
 - `acceptance`: a12-dmkits' interpreter agrees with every cell of the capture's `PBackref` and `PBackrefStale`, or records per cell why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
+- `reviewed a12-dmkits revision`: `53a6563de0c6b81b2f59e3ef56c550df1da675ba`.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`; accepted 2026-12-18: its JVM interpreter agrees with every `PBackref` and `PBackrefStale` cell, by a12-dmkits' run at that clean revision with Kernel 31.3.1, reported in `a12-dmkits-20261218T163012Z-0kvc` and not rerun here. Its JavaScript interpreter keeps native `RegExp`; at `da123896f98ac5f7b260c13712fcb87e9c81363c` its interpreter guide's portable-patterns section records the differing forms as outside its guaranteed subset: it differs on four `PBackref` cells, a case-insensitive backreference, and two `PBackrefStale` cells, a capture Java keeps after backtracking.
 
 <a id="spec-2026-11-30-02"></a>
 ### SPEC-2026-11-30-02 — A pattern's anchors and lookahead keep Java's meaning anywhere in it
 
-- `status`: handed-off
+- `status`: accepted
 - `canonical`: [spec/06](../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)'s anchor and lookahead paragraph.
 - `delta`: `^` and `$` inside a pattern, with and without `m` and `d`, and positive, negative and nested lookahead are measured on the Kernel's declared-pattern carrier, where spec/06 stated only the inert outer anchors; `$` holds before a final terminator and a final CR LF pair, and no anchor holds between a CR and its LF without `d`; a group repeated at least twice that holds one follows Java's loop, stated from JDK 21 and unmeasured on the Kernel.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [assertion checkpoint](sources/fc8b-pattern-probes.md#src-fc8b-pattern-assertions).
 - `acceptance`: a12-dmkits' interpreter agrees with every cell of the capture's `PAssert`, or records per cell why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
+- `reviewed a12-dmkits revision`: `53a6563de0c6b81b2f59e3ef56c550df1da675ba`.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`; accepted 2026-12-18: its JVM interpreter agrees with every `PAssert` cell, by a12-dmkits' run at that clean revision with Kernel 31.3.1, reported in `a12-dmkits-20261218T163012Z-0kvc` and not rerun here. Its JavaScript interpreter also agrees on every `PAssert` cell.
 
 <a id="spec-2026-11-30-01"></a>
 ### SPEC-2026-11-30-01 — A pattern's inline flags keep Java's meaning and scope, and a declared pattern holding a raw CR or LF is refused
 
-- `status`: handed-off
+- `status`: accepted
 - `canonical`: [spec/06](../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)'s inline-flag paragraph and its admission bullet on raw line breaks.
 - `delta`: the default-flag classes now yield to an inline flag in the source; `i`, `s`, `d`, `m` and `x` are measured on the Kernel's declared-pattern carrier, including comments ending before NEL, LS or PS, which stay literals; a raw CR or LF in a declared pattern is a codeless model-check refusal, formerly stated nowhere.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [flag checkpoint](sources/fc8b-pattern-probes.md#src-fc8b-pattern-flags).
 - `acceptance`: a12-dmkits' interpreter agrees with every cell of the capture's `PFlags`, or records per cell why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
+- `reviewed a12-dmkits revision`: `53a6563de0c6b81b2f59e3ef56c550df1da675ba`.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`; accepted 2026-12-18: its JVM interpreter agrees with every `PFlags` cell, and the Kernel-backed model check refuses a raw CR or LF and admits the escaped ones, by a12-dmkits' run at that clean revision with Kernel 31.3.1, reported in `a12-dmkits-20261218T163012Z-0kvc` and not rerun here. Its JavaScript interpreter also agrees on every `PFlags` cell.
 
 <a id="spec-2026-11-27-01"></a>
 ### SPEC-2026-11-27-01 — A rule iterating a repeatable root runs at its content, or at the root's declared slots when it reads a second root
