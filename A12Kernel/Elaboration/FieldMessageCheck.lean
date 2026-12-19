@@ -129,7 +129,7 @@ def localeKeyLanguage (locale : String) : String := (locale.splitOn "_").headD l
 
 /-- The text the model check reads for one declared locale: the entry for that locale, otherwise the entry
 for its language alone, an empty text for the locale masking the language's; never a sibling region or an
-intermediate country, so `en_US_POSIX` reads `en` but not `en_US`. Read in `../a12-kernel/` at checkout
+intermediate country, so "en_US_POSIX" reads "en" but not "en_US". Read in `../a12-kernel/` at checkout
 `44e051d564cb32ed1d96585552217804d4450302` (`FieldTypeMappingUtils.getErrorMessage`, the lookup the hint
 lists share) and measured by a12-dmkits `u3x3` rows 2, 3, 11, 12, 23 and 25 of the regional and variant
 families on kernel 31.3.1

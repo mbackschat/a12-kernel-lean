@@ -184,7 +184,7 @@ example :
    breaking pattern; an edge break, an `U+2028`, an overwritten entry and an undeclared locale draw the named
    class at most, and a supplementary scalar the repertoire notification instead (`6lk2` rows `message-A\nB`,
    `text-1`, `text-4`, `text-6`, `text-9`, `first`, `last`, controls L.1, L.2 and L.4); the reader keys
-   `en-US` as `en_US` before the last entry wins, so one spelling stands for both here. -/
+   "en-US" as "en_US" before the last entry wins, so one spelling stands for both here. -/
 example :
     let message (entries : List (String × String)) := entries.map fun (locale, text) => { locale, text }
     labels (string { pattern := some "QZ", messages := message [("en_US", "A\nB")] }) =
