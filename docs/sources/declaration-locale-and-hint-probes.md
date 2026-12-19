@@ -189,7 +189,8 @@ Source checkpoints for how a field's or an Enumeration's declaration is judged a
 - `flag`: `MVK_STRING_TYPE_PARAMS_INCONSISTENT` counts a kept pattern only (rows `noVal-8` to `noVal-10`), and the blank patterns reach the edge-space generation failure of [message copy](#src-message-copy) (rows `noVal-1`, `noVal-2`).
 - `mechanism`: the type's message and hint lookups take the locale's own entry, else its language's (read in `../a12-kernel/` at checkout `44e051d564cb32ed1d96585552217804d4450302`, `FieldTypeMappingUtils.getErrorMessage` and `getHintList`); that notifications merge by their rendered parameters is inferred from the rows, unverified in source.
 - `local`: the [pairing conformance](../../A12Kernel/Conformance/FieldMessageCheck.lean), [field conformance](../../A12Kernel/Conformance/FieldTypeDeclarationNotification.lean) and [`DeclarationShapeLocks`](../../A12Kernel/Reference/Dm/DeclarationShapeLocks.lean) assert the rows above. The renderer's own text lookup, which no row here reaches, keeps the exact-locale reading.
-- `limits`: one Enumeration and one String shape; a parameter merged across two languages is not measured.
+- `languages`: one invalid parameter in `en_US` and `de_DE` is reported twice, and in `en_US` and `en_GB` once, on both types under either condition language (a12-dmkits' 16 models attached to `a12-dmkits-20261219T022403Z-flfe`, each SHA-256 matched and replayed here on the same checkout, Lean agreeing on all 16).
+- `limits`: one Enumeration and one String shape.
 
 <a id="src-locale-hash"></a>
 #### On kernel 31.3.1 a locale spelling holding `#` leaves no model wherever the `#` stands, adopted from a12-dmkits and replayed 2026-12-18
