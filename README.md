@@ -71,7 +71,7 @@ The project considers ten consumer tasks: **Execute, Translate, Transform, Compi
 This is an active formal-semantics project, not a complete A12 interpreter or a qualified production release.
 
 <!-- github-publish-stats:start -->
-**Verified at publication:** **3,027 trusted theorem roots**, **126,006 audited declarations**, and **966 trusted modules** in the mechanized theory.
+**Verified at publication:** **3,027 trusted theorem roots**, **126,068 audited declarations**, and **966 trusted modules** in the mechanized theory.
 <!-- github-publish-stats:end -->
 
 - The conformance checklist closed on 2026-10-25 and the first three consumer probes by 2026-10-30. Since then the [model-analysis contract](docs/MODEL-ANALYSIS-CONTRACT.md) has driven a12-dmkits' SMT model analyzer: its whole-model coverage goal was met on 2026-12-08, its computation-table coverage programme closed on 2026-12-09, and partial-validation coverage is paused. No programme is active; [PLAN](docs/PLAN.md) records the state and how to resume.
