@@ -138,4 +138,45 @@ example :
       ["MVK_ERROR_MESSAGE_FOR_LANGUAGE_MISSING", "MVK_ERROR_MESSAGE_AND_NO_PATTERN"] := by
   native_decide
 
+/- The pairing and locale classes ask the model check's copy of each text: a Java-blank text is not copied,
+   U+001C and U+2003 included; one the trim empties, such as U+0001, is copied empty, which a kept pattern
+   meets as `MVK_LANGUAGE_MISSING` beside its pairing class; and one left drawing the field's line-break or
+   repertoire notification decides neither pairing class, while U+2028 and U+2029 are kept (a12-dmkits
+   `9dnt` rows 0.2, 0.7, 0.9 to 0.12, 1.2, 1.7, 1.9, 1.14 to 1.16 and 2.6, this project's controls M.1, M.2,
+   M.5, M.6, M.8 and M.10, kernel 31.3.1). -/
+example :
+    let three := ["en_US", "de_DE", "fr_FR"]
+    check ["en_US"] .stringPattern [("en_US", "\u0001")] =
+      ["INVALID_CHARACTERS", "MVK_LANGUAGE_MISSING", "MVK_ERROR_MESSAGE_AND_PATTERN_INVALID"] ∧
+    check ["en_US"] .stringPattern [("en_US", "\u001c")] =
+      ["INVALID_CHARACTERS", "MVK_ERROR_MESSAGE_AND_PATTERN_INVALID"] ∧
+    check ["en_US"] .stringPattern [("en_US", " \u2003")] = ["MVK_ERROR_MESSAGE_AND_PATTERN_INVALID"] ∧
+    check ["en_US"] .stringPattern [("en_US", "\u0001A")] = ["INVALID_CHARACTERS"] ∧
+    check ["en_US"] .stringPattern [("en_US", "A\u2029B")] = ["INVALID_LINEBREAK"] ∧
+    check ["en_US"] .stringNoPattern [("en_US", "\u0001")] = ["INVALID_CHARACTERS"] ∧
+    check ["en_US"] .stringNoPattern [("en_US", " \u2003")] = [] ∧
+    check ["en_US"] .stringNoPattern [("en_US", "A\nB")] = ["INVALID_LINEBREAK"] ∧
+    check ["en_US"] .stringNoPattern [("en_US", "😀")] = [] ∧
+    check ["en_US"] .stringNoPattern [("en_US", "A\r")] =
+      ["INVALID_LINEBREAK", "MVK_ERROR_MESSAGE_AND_NO_PATTERN"] ∧
+    check ["en_US"] .stringNoPattern [("en_US", "A\u2029B")] =
+      ["INVALID_LINEBREAK", "MVK_ERROR_MESSAGE_AND_NO_PATTERN"] ∧
+    check ["en_US"] .stringNoPattern [("en_US", "\u0001A")] =
+      ["INVALID_CHARACTERS", "MVK_ERROR_MESSAGE_AND_NO_PATTERN"] ∧
+    check ["en_US"] .stringPatternRefused [] = [] ∧
+    check ["en_US"] .stringPatternRefused [("en_US", " \t")] = ["INVALID_CHARACTERS"] ∧
+    check three .stringPattern [("en_US", "\u0001"), ("de_DE", "\u0002")] =
+      ["INVALID_CHARACTERS", "INVALID_CHARACTERS", "MVK_ERROR_MESSAGE_FOR_LANGUAGE_MISSING",
+        "MVK_LANGUAGE_MISSING", "MVK_ERROR_MESSAGE_AND_PATTERN_INVALID"] ∧
+    check three .stringPattern [("en_US", "\u0001"), ("de_DE", "Valid")] =
+      ["INVALID_CHARACTERS", "MVK_ERROR_MESSAGE_FOR_LANGUAGE_MISSING", "MVK_LANGUAGE_MISSING"] ∧
+    check three .stringPattern [("en_US", "\u0002"), ("de_DE", "Valid"), ("fr_FR", "Other")] =
+      ["INVALID_CHARACTERS", "MVK_LANGUAGE_MISSING"] ∧
+    check three .stringPattern [("en_US", "\u0001"), ("de_DE", "A\nB")] =
+      ["INVALID_CHARACTERS", "INVALID_LINEBREAK", "MVK_ERROR_MESSAGE_FOR_LANGUAGE_MISSING", "MVK_LANGUAGE_MISSING"] ∧
+    check three .stringPattern [("en_US", " \u2003")] = ["MVK_ERROR_MESSAGE_AND_PATTERN_INVALID"] ∧
+    check three .stringNoPattern [("en_US", "A\nB"), ("de_DE", "Valid"), ("fr_FR", "Other")] =
+      ["INVALID_LINEBREAK", "MVK_ERROR_MESSAGE_AND_NO_PATTERN"] := by
+  native_decide
+
 end A12Kernel.Conformance.FieldMessageCheck

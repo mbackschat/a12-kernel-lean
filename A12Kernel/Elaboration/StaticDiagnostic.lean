@@ -471,6 +471,9 @@ inductive KernelStaticDiagnostic where
   | errorMessageAndNoPattern
   /-- A field or rule message that answers one declared locale and leaves another unanswered. -/
   | errorMessageForLanguageMissing
+  /-- A String's message beside a kept pattern whose text the model check's copy trims away, leaving its
+  locale with no text; see [`CopiedText`](FieldMessageCheck.lean). -/
+  | languageMissing
   /-- A field message text carrying a lone UTF-16 surrogate, which the encoding gate refuses before any character gate; see [`FieldMessageCheck`](FieldMessageCheck.lean). -/
   | wrongEncoding
   /-- A rule or computation message leaving every declared locale without a nonblank text. -/
@@ -720,6 +723,7 @@ def kernelCode : KernelStaticDiagnostic → String
   | .errorMessageAndPatternInvalid => "MVK_ERROR_MESSAGE_AND_PATTERN_INVALID"
   | .errorMessageAndNoPattern => "MVK_ERROR_MESSAGE_AND_NO_PATTERN"
   | .errorMessageForLanguageMissing => "MVK_ERROR_MESSAGE_FOR_LANGUAGE_MISSING"
+  | .languageMissing => "MVK_LANGUAGE_MISSING"
   | .wrongEncoding => "WRONG_ENCODING"
   | .errorMessageMissing => "MVK_ERROR_MESSAGE_MISSING"
   | .missingMessageCategory => "NO_CATEGORY"
@@ -810,7 +814,7 @@ def all : List KernelStaticDiagnostic :=
     .messageInvalidRootGroup, .messageInvalidEntity, .messageFieldNameNotUnique,
     .ruleGroupImmediatelyBelowRoot,
     .invalidMessageParameter, .errorMessageAndPatternInvalid, .errorMessageAndNoPattern,
-    .errorMessageForLanguageMissing, .wrongEncoding, .errorMessageMissing,
+    .errorMessageForLanguageMissing, .languageMissing, .wrongEncoding, .errorMessageMissing,
     .missingMessageCategory,
     .lexerStandardError, .incompleteInput, .expectedTokenNotFound, .unexpectedToken]
 

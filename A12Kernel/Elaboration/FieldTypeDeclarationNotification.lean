@@ -361,21 +361,25 @@ private def refusals (readings : List MemberReading) : List FieldTypeNotificatio
   readings.filterMap fun reading => reading.refusal?.map (.declared · [])
 
 /-- A field's own message classes, none when its messages are not reached. A text asked for a declared
-locale is also a repertoire carrier: a lone surrogate or a supplementary scalar the invalid-character
-class does not already name is the field's one codeless notification (`we-s`, `we-e`, `we-emoji`,
-[spec/01 §1.1](../../spec/01-data-model.md#the-models-own-texts-meet-the-default-charset)), while an
-authored `U+10FFFF` draws the invalid-character class alone (`we-authored`) and an annotation's does
-draw it (`ux-annot-max`). That the exemption covers every supplementary scalar Java's `\p{C}` matches
-is this account's extension of the one measured. A String message with no pattern is assumed to share
-the carrier with the pattern message; no row measures it. -/
+locale is also a carrier of the field's codeless notifications, raised once for the field: a lone surrogate
+or a supplementary scalar the invalid-character class does not already name draws the repertoire one
+(`we-s`, `we-e`, `we-emoji`, [spec/01 §1.1](../../spec/01-data-model.md#the-models-own-texts-meet-the-default-charset)),
+while an authored `U+10FFFF` draws the invalid-character class alone (`we-authored`) and an annotation's
+does draw it (`ux-annot-max`); and a CR or LF left inside it by the trim draws the line-break one beside
+the named class, on a String's and an Enumeration's message alike, whatever `lineBreaksPermitted` says
+(a12-dmkits `6lk2` rows `message-A\nB`, `text-4` and `last`, this project's controls L.0 to L.6 and E.2 on
+kernel 31.3.1: [checkpoint](../../docs/sources/declaration-locale-and-hint-probes.md#src-message-line-break)).
+An overwritten entry and an undeclared locale's message are not asked for and draw neither. That the
+repertoire exemption covers every supplementary scalar Java's `\p{C}` matches is this account's extension
+of the one measured. -/
 private def messageNotifications (context : FieldTypeContext) (carrier : FieldMessageCarrier)
     (entries : List FieldMessageEntry) : List FieldTypeNotification :=
+  let asked := if context.messagesReached then
+    context.declaredLocales.filterMap (FieldMessageEntry.askedFor? entries) else []
   (fieldMessageDiagnostics context.messageTokens context.declaredLocales carrier entries
       context.messagesReached).map .message ++
-    raiseIf (context.messagesReached &&
-      (context.declaredLocales.filterMap (FieldMessageEntry.askedFor? entries)).any fun text =>
-        text.toList.any fun character => character == loneSurrogateStandIn ||
-          (!isBmpScalar character && !isJavaOtherCategory character)) .supplementaryCharacter
+    raiseIf (asked.any messageRepertoire) .supplementaryCharacter ++
+    raiseIf (asked.any textBreaks) .lineBreak
 
 /-- Whether both bounds are in range and the minimum exceeds the maximum. -/
 private def minExceedsMax : MemberReading → MemberReading → Bool
@@ -383,18 +387,6 @@ private def minExceedsMax : MemberReading → MemberReading → Bool
   | _, _ => false
 
 /-! ## String -/
-
-private def hasLineBreak (text : String) : Bool :=
-  text.toList.any fun character => character == '\n' || character == '\r'
-
-/-- Java's `Character.isWhitespace`: the space, line and paragraph separators but the three no-break spaces
-U+00A0, U+2007 and U+202F, and U+0009 to U+000D and U+001C to U+001F. The hint-text grids measure U+1680,
-U+2000, U+2003, U+2028, U+2029 and U+3000 as blank and the three no-break spaces as not (a12-dmkits'
-`hint-text-2026-12-18` whitespace grid); the other members follow the JDK's definition, unmeasured. -/
-private def isJavaWhitespace (character : Char) : Bool :=
-  let c := character.toNat
-  (0x09 ≤ c && c ≤ 0x0D) || (0x1C ≤ c && c ≤ 0x20) || c == 0x1680 || (0x2000 ≤ c && c ≤ 0x2006) ||
-    (0x2008 ≤ c && c ≤ 0x200A) || c == 0x2028 || c == 0x2029 || c == 0x205F || c == 0x3000
 
 /-- The values a declared locale reads from a hint list: its own entry's when one holds a value, otherwise
 those of the entry for its language alone when one holds a value. An empty entry is set aside first, so it
@@ -436,23 +428,12 @@ private def hintValueNotifications (context : FieldTypeContext) (minLength maxLe
       (.declared .valueTooShort [·]) ++
     (values.filter fun value => judged.any (1 < ·.count value)).map (.declared .valuesDuplicate [·])
 
-/-- Whether a text of a String body draws the field's line-break notification: a CR or LF left inside it by
-Java's `trim`, a comment's closing LF in a pattern included; a text holding a supplementary
-scalar draws the repertoire notification instead, and NEL, LS and PS are no break here
-(`hint-text-2026-12-18` whitespace and cross grids). -/
-private def textBreaks (text : String) : Bool :=
-  !hasSupplementaryScalar text && hasLineBreak (javaTrim text)
-
-/-- Whether the field draws its one codeless line-break notification: from its pattern, a selected hint token,
-or a reached message text a declared locale asks for, whatever `lineBreaksPermitted` says and once however
-many of them break, the named message class still raised beside it (a12-dmkits `6lk2` rows `message-A\nB`,
-`text-4` and `last`, and this project's controls L.0 to L.5 on kernel 31.3.1:
-[checkpoint](../../docs/sources/declaration-locale-and-hint-probes.md#src-message-line-break)). An overwritten
-entry and an undeclared locale's message are not asked for and draw none. -/
+/-- Whether the pattern or a selected hint token draws the field's one codeless line-break notification,
+whatever `lineBreaksPermitted` says; a reached message draws it in `messageNotifications`, and the field
+reports it once however many texts break. -/
 private def hintOrPatternBreaks (context : FieldTypeContext) (declaration : StringTypeDeclaration) : Bool :=
-  declaration.pattern.any textBreaks || (selectedHintLists context declaration.hintList).any (·.any textBreaks) ||
-    (context.messagesReached &&
-      (context.declaredLocales.filterMap (FieldMessageEntry.askedFor? declaration.messages)).any textBreaks)
+  declaration.pattern.any textBreaks || (selectedHintLists context declaration.hintList).any (·.any textBreaks)
+
 
 /-- A locale listed twice in a hint list with values both times is a model the Kernel cannot build
 (`h-twoentries`, `hint-empty-2026-12-18` cases 20 to 23); an empty entry is set aside first, so an empty
@@ -475,7 +456,14 @@ private def stringNotifications (compilePattern : StringPatternCompiler) (contex
   let patternRefused := !patternRepertoire && !declaration.pattern.any textBreaks &&
     declaration.pattern.any fun pattern =>
       !pattern.isEmpty && classifyStringPattern compilePattern pattern != .admitted
-  let carrier := if hasPattern then FieldMessageCarrier.stringPattern else .stringNoPattern
+  -- The pairing classes ask the pattern's copy: a blank or trimmed-away pattern is none, and a pattern
+  -- drawing the line-break or repertoire notification decides neither class (a12-dmkits `9dnt` rows 2.0,
+  -- 2.6 and 4.1, this project's controls M.11 and M.15).
+  let carrier := match declaration.pattern.map (CopiedText.of fun pattern =>
+      textBreaks pattern || hasSupplementaryScalar pattern) with
+    | some .kept => FieldMessageCarrier.stringPattern
+    | some .refused => .stringPatternRefused
+    | _ => .stringNoPattern
   refusals [minLength, maxLength] ++
     raiseIf (declaration.noValueValidation && !declaration.lineBreaksPermitted)
       .stringNoValueNoLineBreak ++
@@ -718,15 +706,22 @@ private def enumerationNotifications (context : FieldTypeContext)
 
 /-! ## The judgement of one field -/
 
+/-- The notifications with every repeat but a message class's removed: the message owner reports one class
+per failing declared locale, which the parameters do not tell apart (a12-dmkits `9dnt` rows `local/0.14`
+and `local/1.14`, this project's control E.1 on an Enumeration, kernel 31.3.1). -/
+private def eraseRepeatsBesideMessages (raised : List FieldTypeNotification) : List FieldTypeNotification :=
+  raised.foldl (init := []) fun kept notification =>
+    if notification matches .message _ || !kept.contains notification then kept ++ [notification] else kept
+
 /-- The notifications the field's type declaration raises, or the unbuilt-model outcome. The pattern
 admission needs the host's Java compilation, so the compiler is a parameter; `builtinStringPatternCompiler`
 refuses Java-valid sources outside its fragment, which this law would then report as invalid
-patterns. Identical notifications collapse to one. -/
+patterns. A repeated notification collapses to one, but a message class repeated per locale. -/
 @[no_expose] def FieldTypeDeclaration.judge (compilePattern : StringPatternCompiler) (context : FieldTypeContext) :
     FieldTypeDeclaration → FieldTypeJudgement
   | .string declaration =>
       if hintListLocaleRepeated declaration.hintList then .modelNotBuilt
-      else .notifications (stringNotifications compilePattern context declaration).eraseDups
+      else .notifications (eraseRepeatsBesideMessages (stringNotifications compilePattern context declaration))
   | .number declaration => .notifications (numberNotifications declaration).eraseDups
   | .custom declaration => .notifications (customNotifications declaration).eraseDups
   -- A Java-blank format fails the Date constructor the three kinds share, and an empty or absent fragment
@@ -746,7 +741,7 @@ patterns. Identical notifications collapse to one. -/
   | .enumeration declaration =>
       if declaration.values.isEmpty || categoryNamesCollide declaration.categories ||
           declaration.values.any (·.emptyTokenTextless) then .modelNotBuilt
-      else .notifications (enumerationNotifications context declaration).eraseDups
+      else .notifications (eraseRepeatsBesideMessages (enumerationNotifications context declaration))
   | .other => .notifications []
 
 end A12Kernel

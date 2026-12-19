@@ -1,7 +1,10 @@
 module
 
+public import A12Kernel.Elaboration.JavaOtherCategory
 public import A12Kernel.Elaboration.StringPatternMessage
 public import A12Kernel.Elaboration.ValidationMessageDiagnostic
+public import A12Kernel.Semantics.LegalCharset
+public import A12Kernel.Semantics.String
 
 @[expose] public section
 
@@ -21,13 +24,15 @@ The model check reads them as one field, not one text at a time
   text fails reports its own class, in declared order (kernel 30.8.1 reported the first only);
 - a required field's own text meets no gate, and a field whose messages the declaration walk withholds
   is never reached;
-- a String's pattern and its message require each other, and a message counts only as non-blank
-  text for a declared locale: with none, a pattern draws `MVK_ERROR_MESSAGE_AND_PATTERN_INVALID`, and
-  with one, a String with no pattern draws `MVK_ERROR_MESSAGE_AND_NO_PATTERN`, beside whatever gate
-  its characters fail
-  ([`kf318`](../../../a12-rulekit/docs/KERNEL-FINDINGS.md#kf318));
-- a String message answering one declared locale and not another, a blank text counting as
-  unanswered, draws `MVK_ERROR_MESSAGE_FOR_LANGUAGE_MISSING` on either arm;
+- the pairing and locale classes are asked of the copy the model check makes of the declaration, not
+  of the texts as written ([`CopiedText`](#A12Kernel.CopiedText)): a String's pattern and its message
+  require each other, so a kept pattern with no kept message draws `MVK_ERROR_MESSAGE_AND_PATTERN_INVALID`,
+  a kept message with no kept pattern `MVK_ERROR_MESSAGE_AND_NO_PATTERN`, beside whatever gate its
+  characters fail ([`kf318`](../../../a12-rulekit/docs/KERNEL-FINDINGS.md#kf318)), and a refused text on
+  the other side withholds the class; a copied message whose text trims away beside a kept pattern
+  draws `MVK_LANGUAGE_MISSING`; and copying one declared locale's message but not another's draws
+  `MVK_ERROR_MESSAGE_FOR_LANGUAGE_MISSING` on either arm (a12-dmkits `9dnt`, kernel 31.3.1:
+  [checkpoint](../../docs/sources/declaration-locale-and-hint-probes.md#src-message-copy));
 - a text carrying a lone surrogate meets the encoding gate after the line break: `WRONG_ENCODING` stands
   in place of the character or parameter class that text would otherwise draw (rows `we-s`, `we-e`,
   [spec/11](../../spec/11-messages-and-custom.md)). A JSON file cannot carry a lone surrogate through a
@@ -35,14 +40,72 @@ The model check reads them as one field, not one text at a time
   the shared gates read that scalar.
 
 Each text's gates are [`StringPatternMessage`](StringPatternMessage.lean)'s; this module owns only
-which texts are asked, the pairing classes and the locale class.
+which texts are asked, the pairing classes and the locale classes.
 -/
 
 namespace A12Kernel
 
-/-- Which declaration a field message belongs to. -/
+/-- Java's `Character.isWhitespace`: the space, line and paragraph separators but the three no-break spaces
+U+00A0, U+2007 and U+202F, and U+0009 to U+000D and U+001C to U+001F. The hint-text grids measure U+1680,
+U+2000, U+2003, U+2028, U+2029 and U+3000 as blank and the three no-break spaces as not (a12-dmkits'
+`hint-text-2026-12-18` whitespace grid); the other members follow the JDK's definition, unmeasured. -/
+def isJavaWhitespace (character : Char) : Bool :=
+  let c := character.toNat
+  (0x09 ≤ c && c ≤ 0x0D) || (0x1C ≤ c && c ≤ 0x20) || c == 0x1680 || (0x2000 ≤ c && c ≤ 0x2006) ||
+    (0x2008 ≤ c && c ≤ 0x200A) || c == 0x2028 || c == 0x2029 || c == 0x205F || c == 0x3000
+
+/-- Whether a text holds a CR or LF. -/
+def hasLineBreak (text : String) : Bool :=
+  text.toList.any fun character => character == '\n' || character == '\r'
+
+/-- Whether a text of a field declaration draws the field's line-break notification: a CR or LF left inside
+it by Java's `trim`, a comment's closing LF in a pattern included; a text holding a supplementary
+scalar draws the repertoire notification instead, and NEL, LS and PS are no break here
+(`hint-text-2026-12-18` whitespace and cross grids). -/
+def textBreaks (text : String) : Bool :=
+  !hasSupplementaryScalar text && hasLineBreak (javaTrim text)
+
+/-- Whether a field message text draws the field's repertoire notification: a lone surrogate, or a
+supplementary scalar the invalid-character class does not already name (`we-s`, `we-e`, `we-emoji`). -/
+def messageRepertoire (text : String) : Bool :=
+  text.toList.any fun character => character == loneSurrogateStandIn ||
+    (!isBmpScalar character && !isJavaOtherCategory character)
+
+/-- What becomes of one declaration text when the model check copies the declaration into the document
+its declaration rules read: a Java-blank text is not copied, nor the locale of a message it would carry;
+every other text is copied as Java's `trim` leaves it, so one holding only characters at or below U+0020
+beside a control character, such as U+0001, is copied empty; and a copied text that draws the field's
+line-break or repertoire notification is refused there, so no rule asking whether it is present is
+decided. The copy step is read in `../a12-kernel/` at checkout `44e051d564cb32ed1d96585552217804d4450302`
+(`DataCollectorUtils.addValue` and `addErrorMessageIntern`); the outcomes are a12-dmkits `9dnt` and this
+project's controls on kernel 31.3.1
+([checkpoint](../../docs/sources/declaration-locale-and-hint-probes.md#src-message-copy)). That a lone
+surrogate is refused like a supplementary scalar is this account's extension, unmeasured. -/
+inductive CopiedText where
+  | skipped
+  | emptied
+  | refused
+  | kept
+  deriving Repr, DecidableEq
+
+/-- Classify one text, `refuses` naming the texts its carrier's copy refuses. -/
+def CopiedText.of (refuses : String → Bool) (text : String) : CopiedText :=
+  if text.all isJavaWhitespace then .skipped
+  else if (javaTrim text).isEmpty then .emptied
+  else if refuses text then .refused
+  else .kept
+
+/-- A field message text's copy: refused exactly when it draws the field's line-break or repertoire
+notification. -/
+def CopiedText.ofMessage (text : String) : CopiedText :=
+  .of (fun text => textBreaks text || messageRepertoire text) text
+
+/-- Which declaration a field message belongs to. A String's arm is its pattern's copy
+([`CopiedText`](#A12Kernel.CopiedText)): kept, refused, or neither. -/
 inductive FieldMessageCarrier where
   | stringPattern
+  /-- A String whose pattern the copy refuses, so neither pairing class is decided. -/
+  | stringPatternRefused
   | stringNoPattern
   | enumerationInvalidValue
   | required
@@ -67,15 +130,11 @@ private def fieldMessageTextDiagnostic? (tokens : StringPatternMessageTokens) (t
   | .ok _ | .error .emptyTemplate => none
   | .error error => error.namedStringPatternDiagnostic?
 
-/-- Blank as the rows measure it, on spaces and a tab; the other whitespace characters Lean counts
-are unmeasured. -/
-private def blankFieldMessage (text : String) : Bool := text.all Char.isWhitespace
-
 /-- Every class one field's messages draw, in the order text, locale, pairing: one text class for each
-declared locale whose text fails, in declared order. `reached` is false for
-a field whose messages the declaration walk withholds. The presence and locale rules are measured on a String alone;
-an Enumeration's or a required field's message meets neither here, which no row measures, and no
-row orders a text class against the locale class. -/
+declared locale whose text fails, in declared order. `reached` is false for a field whose messages the
+declaration walk withholds. The pairing and locale rules are measured on a String alone; an
+Enumeration's or a required field's message meets neither here, which no row measures, and no row orders
+a text class against a locale class. -/
 @[no_expose] def fieldMessageDiagnostics (tokens : StringPatternMessageTokens)
     (declaredLocales : List String) (carrier : FieldMessageCarrier)
     (entries : List FieldMessageEntry) (reached : Bool := true) : List KernelStaticDiagnostic :=
@@ -83,14 +142,18 @@ row orders a text class against the locale class. -/
   else
     let asked := declaredLocales.filterMap (FieldMessageEntry.askedFor? entries)
     let textClasses := asked.filterMap (fieldMessageTextDiagnostic? tokens)
-    let answered := declaredLocales.filter fun locale =>
-      (FieldMessageEntry.askedFor? entries locale).any (!blankFieldMessage ·)
-    let isString := carrier == .stringPattern || carrier == .stringNoPattern
-    let languageMissing := isString && !answered.isEmpty && answered.length < declaredLocales.length
+    let copies := asked.map CopiedText.ofMessage
+    let copiedLocales := (copies.filter (· != .skipped)).length
+    let isString := carrier == .stringPattern || carrier == .stringPatternRefused || carrier == .stringNoPattern
+    let forLanguageMissing := isString && 0 < copiedLocales && copiedLocales < declaredLocales.length
+    -- Whether a message is kept: yes beside a kept text, undecided beside only refused ones.
+    let messageKept : Option Bool :=
+      if copies.contains .kept then some true else if copies.contains .refused then none else some false
     let pairing := match carrier with
-      | .stringPattern => if answered.isEmpty then [.errorMessageAndPatternInvalid] else []
-      | .stringNoPattern => if answered.isEmpty then [] else [.errorMessageAndNoPattern]
+      | .stringPattern => if messageKept == some false then [.errorMessageAndPatternInvalid] else []
+      | .stringNoPattern => if messageKept == some true then [.errorMessageAndNoPattern] else []
       | _ => []
-    textClasses ++ (if languageMissing then [.errorMessageForLanguageMissing] else []) ++ pairing
+    textClasses ++ (if forLanguageMissing then [.errorMessageForLanguageMissing] else []) ++
+      (if carrier == .stringPattern && copies.contains .emptied then [.languageMissing] else []) ++ pairing
 
 end A12Kernel

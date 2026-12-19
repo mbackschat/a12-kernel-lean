@@ -205,6 +205,39 @@ example :
       ["INVALID_LINEBREAK", "codeless:supplementary-character"] := by
   native_decide
 
+/- Law 2, the pairing classes ask the pattern's copy: a pattern of one space or of U+0001 is none, so a
+   message beside it draws `MVK_ERROR_MESSAGE_AND_NO_PATTERN`, one of U+2003 is none beside no message, and
+   one drawing the line-break notification decides neither class; a String's or an Enumeration's message
+   repeats its text class for each declared locale, and an Enumeration's message breaking inside also draws
+   the line-break notification (a12-dmkits `9dnt` rows 0.12, 2.0, 2.6, 4.1, 4.6, 4.13 and `local/1.14`, this
+   project's controls M.11, M.15, E.1 and E.2, kernel 31.3.1). -/
+example :
+    let three := ["en_US", "de_DE", "fr_FR"]
+    let message (entries : List (String × String)) := entries.map fun (locale, text) => { locale, text }
+    let enum (texts : List String) := enumeration [("A", three.map (·, "A")), ("B", three.map (·, "B"))]
+      { messages := message (three.zip texts) }
+    labels (string { pattern := some " ", messages := message [("en_US", "ok")] }) =
+      ["MVK_ERROR_MESSAGE_AND_NO_PATTERN"] ∧
+    labels (string { pattern := some "\u0001", messages := message [("en_US", "ok")] }) =
+      ["MVK_ERROR_MESSAGE_AND_NO_PATTERN"] ∧
+    labels (string { pattern := some " ", messages := message [("en_US", " \t")] }) = ["INVALID_CHARACTERS"] ∧
+    labels (string { pattern := some " ", messages := message [("en_US", "\u00a0")] }) =
+      ["MVK_ERROR_MESSAGE_AND_NO_PATTERN"] ∧
+    labels (string { pattern := some "\u2003" }) = [] ∧
+    labels (string { pattern := some "Q\nZ" }) = ["codeless:line-break"] ∧
+    labels (string { pattern := some "Q\nZ", messages := message [("en_US", " \t")] }) =
+      ["INVALID_CHARACTERS", "codeless:line-break"] ∧
+    labels (string { messages := message [("en_US", "😀")] }) = ["codeless:supplementary-character"] ∧
+    labels (string { pattern := some "QZ", messages := message [("en_US", "\u0001"), ("de_DE", "\u0002")] })
+        (locales := three) =
+      ["INVALID_CHARACTERS", "INVALID_CHARACTERS", "MVK_ERROR_MESSAGE_AND_PATTERN_INVALID",
+        "MVK_ERROR_MESSAGE_FOR_LANGUAGE_MISSING", "MVK_LANGUAGE_MISSING"] ∧
+    labels (enum ["a\tb", "c\td", "e\tf"]) (locales := three) =
+      ["INVALID_CHARACTERS", "INVALID_CHARACTERS", "INVALID_CHARACTERS"] ∧
+    labels (enum ["a\nb", "c\nd", "ok"]) (locales := three) =
+      ["INVALID_LINEBREAK", "INVALID_LINEBREAK", "codeless:line-break"] := by
+  native_decide
+
 /- Law 2, a pattern its text check already refuses is not judged as a pattern: an interior break draws
    the line-break notification alone, whether line breaks are permitted or not, while a break the trim
    removes leaves the pattern judged; a break in a hint instead leaves both (`xm5a` rows 16 to 27,

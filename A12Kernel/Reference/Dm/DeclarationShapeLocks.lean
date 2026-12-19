@@ -751,4 +751,19 @@ example :
     (parseModelJson s!"\{\"baseYear\":{digits 1001}}").isOk = false := by
   native_decide
 
+
+/-- Code generation refuses a String field's pattern beginning or ending with a space once the check reports
+nothing, so the model is unbuilt; a class the check reports stands instead, and an interior space or U+2003
+is generated (a12-dmkits `9dnt` rows 4.0, 4.1 and 4.7, this project's controls M.13, M.15, G.1 and G.2,
+kernel 31.3.1). -/
+example :
+    let string (pattern : String) (message : Option String) := labelsOf (typedBody "StringType" (Json.mkObj
+      ([("pattern", Json.str pattern)] ++ message.toList.map fun text =>
+        ("errorMessage", Json.arr #[Json.mkObj [("locale", "en_US"), ("text", Json.str text)]]))))
+    string " " none = [modelNotBuiltLabel] ∧ string " " (some " \u2003") = [modelNotBuiltLabel] ∧
+    string " QZ" (some "ok") = [modelNotBuiltLabel] ∧ string "QZ " (some "ok") = [modelNotBuiltLabel] ∧
+    string " " (some "ok") = ["MVK_ERROR_MESSAGE_AND_NO_PATTERN"] ∧
+    string "Q Z" (some "ok") = [] ∧ string "\u2003" none = [] := by
+  native_decide
+
 end A12Kernel.Dm.DeclarationShapeLocks

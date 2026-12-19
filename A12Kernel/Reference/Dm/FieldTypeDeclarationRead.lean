@@ -171,8 +171,8 @@ private structure ElementReport where
   orderingGate : Bool := false
   /-- A field's error text failed a check the entity walk itself runs. -/
   walkRefused : Bool := false
-  /-- A rule's or computation's message leaves the model unbuilt, once nothing else was reported
-  (`undeclaredLocaleBuildFailure`). -/
+  /-- A rule's or computation's message (`undeclaredLocaleBuildFailure`) or a String field's pattern
+  (`patternEdgeSpace`) leaves the model unbuilt, once nothing else was reported. -/
   buildFailure : Bool := false
 
 /-- The classes the Kernel's entity walk draws at a field's error text beside its path and count
@@ -306,6 +306,16 @@ private def rowKeyReports (environment : WalkEnvironment) (path : List String) (
       (fun (at_, refusal) => { path := at_, labels := [refusal.label], orderingGate := refusal.isOrderingGate }) ++
     if memberSentence.isEmpty then [] else [{ path, labels := memberSentence }])
 
+/-- Whether code generation refuses a String field's pattern: one beginning or ending with U+0020, a blank
+one included, while an interior space or another whitespace character is generated (read in `../a12-kernel/`
+at checkout `44e051d564cb32ed1d96585552217804d4450302`, `CodeGenStringTypeImpl.analysePattern`; a12-dmkits
+`9dnt` rows 4.0 and 4.7, this project's controls M.13, M.15, G.1 and G.2 on kernel 31.3.1:
+[checkpoint](../../../docs/sources/declaration-locale-and-hint-probes.md#src-message-copy)). -/
+private def patternEdgeSpace : FieldTypeDeclaration → Bool
+  | .string declaration => declaration.pattern.any fun pattern =>
+      pattern.startsWith " " || pattern.endsWith " "
+  | _ => false
+
 /-- Judge each element in document order below the groups above it. -/
 private partial def judgeElement (environment : WalkEnvironment) (above : PathAbove)
     (parent : List String) (element : Json) : Except String (List ElementReport) := do
@@ -346,7 +356,8 @@ private partial def judgeElement (environment : WalkEnvironment) (above : PathAb
       | .notifications raised =>
           let labels := named ++ raised.map (·.label) ++ repertoireIf annotated
           let walkRefused := raised.any fun notification => walkTextLabels.contains notification.label
-          pure [{ path, labels := collapseRepertoire labels, walkRefused }]
+          pure [{ path, labels := collapseRepertoire labels, walkRefused := walkRefused
+                  buildFailure := patternEdgeSpace declaration }]
   | "Rule" | "Computation" =>
       let declaration : ExecutableDeclaration :=
         { group := parent, name, kind := ← (if kind == "Rule" then pure (.rule (ruleCode body))
@@ -409,8 +420,9 @@ this check would report as invalid patterns. -/
   else
     let reported := converted.sentences.map (fun (sentence, path) => (sentence.label, "/" ++ "/".intercalate path)) ++
       reports.flatMap fun report => report.labels.map fun label => (label, "/" ++ "/".intercalate report.path)
-    -- Code generation runs only on a model the check passed, so a message it refuses leaves the model unbuilt
-    -- only beside no reported class (a12-dmkits `ErrorTextLocaleScopeLawsTest` at `1124b523f`, KF659).
+    -- Code generation runs only on a model the check passed, so a message or pattern it refuses leaves the
+    -- model unbuilt only beside no reported class (a12-dmkits `ErrorTextLocaleScopeLawsTest` at `1124b523f`,
+    -- KF659; `9dnt` row 4.1 against 4.0).
     pure (if reported.isEmpty && reports.any (·.buildFailure) then [(modelNotBuiltLabel, "")] else reported)
 
 /-! ## Locks on the member coercions this reader depends on -/
