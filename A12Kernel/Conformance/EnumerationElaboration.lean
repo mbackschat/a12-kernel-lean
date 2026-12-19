@@ -192,4 +192,17 @@ example :
     EnumerationDeclarationNotification.repeatedTokenless.kernelCode? = none := by
   native_decide
 
+/-- **Repeats past seven in one bucket of 64 follow the tree bucket.** Ten or twelve values sharing a bucket, each
+written twice, report their repeats root first, then each later value after its tree parent (a12-dmkits `cbmz`
+rows `duplicates/10` and `duplicates/12`, kernel 31.3.1). -/
+example :
+    let colliding := ["x8", "x120", "x142", "x164", "x186", "x241", "x263", "x285", "x340", "x362", "x384", "x461"]
+    let repeats (count : Nat) := (EnumerationDeclaration.repeatedEntryNotifications
+      ((colliding.take count ++ colliding.take count).map some)).filterMap fun
+        | .repeatedValue value => some value
+        | _ => none
+    repeats 10 = ["x263", "x362", "x340", "x285", "x241", "x186", "x164", "x142", "x120", "x8"] ∧
+    repeats 12 = ["x263", "x362", "x384", "x461", "x340", "x285", "x241", "x186", "x164", "x142", "x120", "x8"] := by
+  native_decide
+
 end A12Kernel.Conformance.EnumerationElaboration

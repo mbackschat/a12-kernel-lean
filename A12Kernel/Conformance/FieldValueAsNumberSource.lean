@@ -81,4 +81,25 @@ example :
     diagnostic (storedSource ("P" :: upTo 11) [1]) = internal := by
   native_decide
 
+/- Values sharing `null`'s bucket in a table of 64 form a tree bucket past eight, whose root leads the order
+(a12-dmkits `cbmz` rows `o10-0`, `o11-0`, `o32-4` and `o49-4`, kernel 31.3.1): a hole before nine `x` values
+fails first, one more `x` value moves `x142` ahead of it, and thirty or forty-seven numeric values between `x8`
+and a final hole decide between the two failures by where the tree's root lands. -/
+private def colliding : List String := ["x8", "x120", "x142", "x164", "x186", "x241", "x263", "x285", "x340"]
+
+private def collidingNumbers : List String :=
+  ["22", "44", "66", "88", "709", "808", "907", "929", "1080", "2070", "2092", "2191", "2290", "3060", "3082",
+    "3181", "3280", "4051", "4073", "4095", "4150", "4172", "4194", "4271", "4293", "4370", "4392", "4491",
+    "4590", "5041", "5063", "5085", "5140", "5162", "5184", "5261", "5283", "5360", "5382", "5481", "5580",
+    "6010", "6032", "6054", "6076", "6098", "6131"]
+
+example :
+    let internal := some (some "MVK_INTERNAL_ERROR")
+    let noConvert := some (some "MVK_NO_CONVERT_IN_NUMBER")
+    diagnostic (storedSource colliding [0]) = internal ∧
+    diagnostic (storedSource (colliding ++ ["x362"]) [0]) = noConvert ∧
+    diagnostic (storedSource ("x8" :: collidingNumbers.take 30) [31]) = noConvert ∧
+    diagnostic (storedSource ("x8" :: collidingNumbers) [48]) = internal := by
+  native_decide
+
 end A12Kernel.Conformance.FieldValueAsNumberSource
