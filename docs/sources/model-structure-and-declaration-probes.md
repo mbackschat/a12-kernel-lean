@@ -517,6 +517,17 @@ Source checkpoints for how a **model** and a **rule's own declarations** are sha
 - `limits`: one entry locale; which providers the Kernel requests, the letter's adapter callbacks, is its reading and not replayed here.
 - `bytes`: not retained; the letter's `original-models.json` under the manifest above.
 
+<a id="src-definition-binding"></a>
+#### On kernel 31.3.1 two sources' type definitions meet as bound declarations, the entry's side read differently, and a mounted model's repeated definition leaves no model, adopted from a12-dmkits and replayed 2026-12-19
+
+- `source`: a12-dmkits' letter `a12-dmkits-20261219T040016Z-lkeb`, revision `6d60b897429c456bdb9bd4f0741a8bfd52c266ec` (dirty build), addressed to this project's spec at `b7b923efd7e1180984023b0eed0fedd33caf33c1`; its bundle's manifest SHA-256 `95c6f47bcc256e6c4301a1932296a6a1047876454578ff1f50c28ed4046a9b36`, verified here.
+- `producer`: the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route) at `40a7f11561549fbe8a3e83f1631d35fe0aefa129`, clean before and after; `dmtool model check -m ENTRY -w DIR --engine=kernel`, dmtool `0.16.0`, Kernel `31.3.1` built and runtime, on all 53 workspaces, each source written as the letter's bytes after its SHA-256 matched.
+- `models`: an entry `dispatch` meeting a definition `RouteCode` twice: through two imported libraries, its own definition beside an import or a mount, or one library or mounted model holding both (`owner`); the pairs differing in one member (`binding`, `scalars`), an empty hint list (`copy`, `both`), a `null` or omitted DateRange separator with and without `format` `yyyy` (`separator`), used at `/Route/Dock` with a missing pattern message or a repeated hint (`use`), and an unused imported definition with no, an empty or a `null` body (`source`).
+- `results`: all 53 agree with the letter's outcome class: 16 admitted, 26 invalid with no notification, the class this route shows for the expansion's refusal, nine with one notification, `MVK_VALUES_DUPLICATE`, `MVK_ERROR_MESSAGE_AND_PATTERN_INVALID` or the codeless build failure, and two unreadable. The refusal's own message, which the letter reports naming the id, is not shown on this route.
+- `mechanism`: the letter's source reading, not separately established here: the expansion compares bound declarations when it adds a provider's definitions (`ExpansionUtils.checkCanAddNewTypeDefAndReportError` from `DocumentModelExpandService`), while the entry's definitions reach it through the model's copy, which omits an empty hint list (`LocalizedHintListSerializer`) and drops a `null` separator, restoring the default.
+- `local`: none; the expansion is the host's ([spec/01](../../spec/01-data-model.md#model-expansion)) and the theory reads one model, where a repeated definition id already leaves no model.
+- `limits`: one entry locale and one id; three sources meeting one id are unmeasured.
+
 <a id="src-header-locale-codes"></a>
 #### A header locale code is read by the entry parser, an empty language and two codes naming one locale fail the build, two distinct locales with one JDK language tag draw `MVK_SUPP_LANGUAGES_DUPLICATE`, and no well-formed language tag is demanded, measured by `model check` 2026-10-29
 
