@@ -40,26 +40,26 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-12-16-01"></a>
 ### SPEC-2026-12-16-01 — Under a partial call a rule iterating any level is gated at repetition 1 of every error-path level it does not iterate, a keyed level included, measured on kernel 31.3.1
 
-- `status`: handed-off
+- `status`: accepted
 - `canonical`: [spec/10 §5.2](../spec/10-validation-and-polarity.md#52-which-rules-run-and-where) item 4, with the implementation note and checklist line that restate it.
 - `delta`: Corrects "levels below the bound ones are ignored", which holds only for a rule that iterates nothing. A rule with at least one iterated level needs the compressed error-field selector to hold a wildcard or `1` at each level only a star, a key or a group operand reaches; the row a key selects never enters the gate.
 - `basis`: Kernel 31.3.1, the [unread-level checkpoint](sources/fc10b-partial-probes.md#src-partial-unread-error-levels).
 - `acceptance`: a12-dmkits' interpreter agrees with the checkpoint's 259 rows, full and partial messages with their pointers.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
+- `reviewed a12-dmkits revision`: `84edae52f15445acb1468af5eb2c63d45a7aeabf`.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`; accepted 2026-12-19: its interpreter agrees with all 259 rows, full and partial, after its correction `4dc630dfa4812ca16e8cd62ba2d1a438af795554` for 18 full and 75 partial calls, by a12-dmkits' run at that clean revision with dmtool 0.16.0 and Kernel 31.3.1, compared with the dynamic Kernel and replayed against the archived observations of both strategies, reported in `a12-dmkits-20261219T204003Z-rthb` and not rerun here; the 40 requests, models and artifacts its scorecard names match this repository's retained bytes.
 
 <a id="spec-2026-12-15-01"></a>
 ### SPEC-2026-12-15-01 — Under a partial call nested repetition changes no extent predicate: every level an operand reopens is asked at once, below the rule's bound row, measured on kernel 31.3.1
 
-- `status`: handed-off
+- `status`: accepted
 - `canonical`: [spec/10 §5.4](../spec/10-validation-and-polarity.md#54-the-extent-of-a-multi-cell-operand)'s nested-levels paragraph, [§5.6](../spec/10-validation-and-polarity.md#56-group-presence-and-group-counts)'s group-count measurement scope, and the measured scopes of §5.2 items 2 and 3 and §5.3's `CurrentRepetition` paragraph.
 - `delta`: States, measured, that `NumberOfFilledFields` and `Sum` over two reopened levels decide only under one pattern wildcarding both, and with the outer level bound in the outer rows whose inner level is wildcarded; that concrete rows fold into a group count's own level only, so a count over both levels stays UNKNOWN under every inner row named concretely while a count bound to the outer row, and a count of the outer group, decide; and widens the measured scope of `CurrentRepetition` and of the skipped filtered rule to nested levels, and of the skipped group-target rule to repeatable groups.
 - `basis`: Kernel 31.3.1, the [nested rows checkpoint](sources/fc10b-partial-probes.md#src-fc10b-nested-rows).
 - `acceptance`: a12-dmkits' interpreter agrees with the checkpoint's 1,006 rows, full and partial messages with their pointers, generated findings included.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled. The FC10b `nested rows` request that first carried it was withdrawn the same day; the message asks for no [deferred](DEFERRED.md) partial-validation work.
+- `reviewed a12-dmkits revision`: `84edae52f15445acb1468af5eb2c63d45a7aeabf`.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`; accepted 2026-12-19: its interpreter agrees with all 1,006 rows, full and partial, generated findings included, unchanged by the correction, by a12-dmkits' run at that clean revision with dmtool 0.16.0 and Kernel 31.3.1, compared with the dynamic Kernel and replayed against the archived observations of both strategies, reported in `a12-dmkits-20261219T204003Z-rthb` and not rerun here; the 40 requests, models and artifacts its scorecard names match this repository's retained bytes. The FC10b `nested rows` request that first carried it was withdrawn the same day; the message asks for no [deferred](DEFERRED.md) partial-validation work.
 
 <a id="spec-2026-12-12-03"></a>
 ### SPEC-2026-12-12-03 — Under a partial call a computation copying a defaulted empty index key draws no generated finding, and a lone row's defaulted key stays unavailable under a field wildcard, measured on kernel 31.3.1
@@ -472,14 +472,14 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-11-25-11"></a>
 ### SPEC-2026-11-25-11 — A partial call judges an index default over the rows it touches, and a keyed no-match under wildcards decides
 
-- `status`: handed-off
+- `status`: accepted
 - `canonical`: [spec/10 §5.3](../spec/10-validation-and-polarity.md#53-reading-a-cell-under-a-relevant-set)'s default-staging paragraph, [spec/10 §5.5](../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row)'s scalar keyed read and [spec/03 B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique)'s partial-call paragraph.
 - `delta`: a partial call judges a repeatable nomination's lone-row `sValue` default over the rows its patterns touch, per parent, a nested group's field touching its row, so one key named alone in a group of two or three empty rows is silently unavailable and draws no requirement, while beside a field of another row it draws one; a non-repeatable nomination's `sValue` leaves its empty key silently unavailable where the requirement would fire over covered content, and empty elsewhere; no partial call stages a default value, and a repeatable key's unavailability still creates no error full validation lacks; a scalar keyed read selecting no row decides under index and target wildcards alone, formerly unmeasured.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [partial keyed checkpoint](sources/fc10b-partial-probes.md#src-fc10b-partial-keyed) and its touched-row follow-up.
 - `acceptance`: a12-dmkits' interpreter agrees with the partial channel of the capture's `DRoot`, `DRootMand`, `DRep`, `DNest`, `DRepGate`, `DRepRows`, `DNestRep`, `DRootNF`, `DRepNF`, `DRep3` and `DNestS` rows and with `KMiss` row `kq`, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`, unreconciled.
+- `reviewed a12-dmkits revision`: `84edae52f15445acb1468af5eb2c63d45a7aeabf`.
+- `disposition`: handed off on 2026-12-16 in `a12-kernel-lean-20261216T000541Z-o40l`; accepted 2026-12-19: its interpreter agrees with the partial channel of all eleven `D` requests and `KMiss` row `kq`, unchanged by the correction, by a12-dmkits' run at that clean revision with dmtool 0.16.0 and Kernel 31.3.1, compared with the dynamic Kernel and replayed against the archived observations of both strategies, reported in `a12-dmkits-20261219T204003Z-rthb` and not rerun here; the 40 requests, models and artifacts its scorecard names match this repository's retained bytes.
 
 <a id="spec-2026-11-25-10"></a>
 ### SPEC-2026-11-25-10 — A joined-row proof: filtered aggregates, five operands, a nested repeatable group and the gate's order
