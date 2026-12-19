@@ -5,6 +5,7 @@ public import A12Kernel.Elaboration.Enumeration
 public import A12Kernel.Elaboration.ErrorTargetDeclaration
 public import A12Kernel.Reference.Dm.MemberBinding
 public import A12Kernel.Reference.Dm.ModelFrame
+public import A12Kernel.Reference.Dm.LocalizedTextBinding
 
 @[expose] public section
 
@@ -124,14 +125,17 @@ def fieldTypeIntegerMembers : String → List (String × Bool)
   | "StringType" | "CustomFieldType" => [("minLength", false), ("maxLength", false)]
   | _ => []
 
-/-- A hint entry's locale and values, which the Kernel reads without a default. A `null` entry reads and then
-fails the build on kernel 31.3.1 (`hint-text-2026-12-18` cases 285 to 287); that outcome has no unbuilt-model
-carrier in this reader, so it is refused by name as outside the represented profile. -/
+/-- A hint entry's locale and values, which the Kernel reads without a default, and its locale's spelling,
+which it parses as it reads every String body, an unused type definition's included (a12-dmkits `mfz2`
+`type-local-false` rows, kernel 31.3.1). A `null` entry reads and then fails the build on kernel 31.3.1
+(`hint-text-2026-12-18` cases 285 to 287); that outcome has no unbuilt-model carrier in this reader, so it is
+refused by name as outside the represented profile. -/
 private def bindHintList (body : Json) : Except String Unit :=
   match body.getObjVal? "hintList" with
   | .ok (.arr entries) => entries.forM fun entry => do
       if entry matches .null then throw "hint list outside the represented profile: a null entry"
       for key in ["locale", "values"] do requireMember entry key
+      if let .ok (.str locale) := entry.getObjVal? "locale" then discard <| modelLocaleKey locale
   | _ => pure ()
 
 /-- The twelve field types the Kernel reads, by their exact discriminator. -/

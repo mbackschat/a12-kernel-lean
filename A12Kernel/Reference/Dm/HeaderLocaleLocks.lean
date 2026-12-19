@@ -215,4 +215,23 @@ example : [include_str "../../../evidence/kernel-31.3.1/captures/fc13-hint-local
     [none, none, none, none, some ["MVK_VALUE_TOO_LONG"], some []] := by
   native_decide
 
+/-- A model declaring an unused local String type whose one hint entry has `locale` and `values`. -/
+private def unusedHintDefinition (locale : String) (values : List Json) : Json :=
+  let content := (declaring []).getObjValD "content"
+  (declaring []).setObjVal! "content" <| content.setObjVal! "typeDefinitions" <| Json.arr #[Json.mkObj [
+    ("id", "DockCode"), ("name", "DockCode"), ("fieldType", Json.mkObj [("type", "StringType"),
+      ("StringType", Json.mkObj [("hintList", Json.arr #[Json.mkObj [
+        ("locale", Json.str locale), ("values", Json.arr values.toArray)]])])])]]
+
+/-- An unused local type definition's hint locale is read as a used one's: "en_us" leaves no model and a
+spelling outside the represented profile is refused by name, retained values or none, while "en_US" builds
+(a12-dmkits `mfz2` `type-local-false` rows; on kernel 31.3.1 a JDK-tagged spelling fails only with values,
+the profile refusing it either way). -/
+example : [("en_US", ["AB"]), ("en_US", []), ("en_us", ["AB"]), ("en_us", []), ("ÉÉ", ["AB"]),
+      ("ja_JP_JP", ["AB"]), ("ja_JP_JP", []), ("th_TH_TH", ["AB"])].map
+      (fun (locale, values) => verdict (unusedHintDefinition locale (values.map Json.str))) =
+    [some .builds, some .builds, some .unreadable, some .unreadable, some .outsideProfile,
+      some .outsideProfile, some .outsideProfile, some .outsideProfile] := by
+  native_decide
+
 end A12Kernel.Dm.HeaderLocaleLocks

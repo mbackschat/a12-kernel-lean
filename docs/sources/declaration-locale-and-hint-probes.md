@@ -132,6 +132,17 @@ Source checkpoints for how a field's or an Enumeration's declaration is judged a
 - `limits`: one field and one declared locale; NEL, LS and PS measured inside a token only.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/hint-text-2026-12-18/), labels only, [manifest](../../evidence/kernel-31.3.1/captures/hint-text-2026-12-18/MANIFEST.sha256) SHA-256 `bd2e7fb79eb343cd5aa5d530b662d30cc2e2e5c05831ac45e65fe601a5c46c88`.
 
+<a id="src-hint-copy"></a>
+#### On kernel 31.3.1 a hint locale is parsed in every model read, an unused type definition's included, and a JDK-tagged one with values fails only in the entry model's own text, adopted from a12-dmkits and replayed 2026-12-19
+
+- `source`: a12-dmkits' letter `a12-dmkits-20261219T003041Z-mfz2`, revision `6d60b897429c456bdb9bd4f0741a8bfd52c266ec` (dirty build), which ran this project's declaration reader at `1cf648d764738e160c5615deadf7d42dff838a8d`; its bundle's manifest SHA-256 `ea0ee622e0269fc694b74146c546dcd48db683994bbb74d6899afe7568f122b4`, verified here.
+- `producer`: the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route) at `40a7f11561549fbe8a3e83f1631d35fe0aefa129`, clean before and after; `dmtool model check --engine=kernel`, dmtool `0.16.0`, Kernel `31.3.1` built and runtime, on all 109 single models after each SHA-256 matched, and on all 72 provider pairs, each written as a workspace of the entry and its provider named by header id; validity, codes and summaries, and each pair's outcome class, matched the letter's, compared in memory.
+- `models`: a String field `Name` beside a local type definition `DockCode` whose one hint entry has the locale `en_US`, `en_us`, `ÉÉ`, `en-US-é`, `ja_JP_JP`, `ja-JP-JP`, `th_TH_TH`, `ja_JP_jp` or `no_NO_NY` and the values `["AB"]`, `[]` or `[null]`, with and without a field `Dock` using it, and the same entry on an ordinary field; header, label and empty-entry controls; and provider pairs placing the entry on a mounted model's field, an unreached provider, an imported type library's type used or not, that library's root field, and an entry field under a mount point.
+- `unused`: an unused definition's entry draws what a used one's does: `en_us` and `ÉÉ` fail the reading, a JDK-tagged spelling with a value or `null` fails the build, and the empty list builds.
+- `copy`: a JDK-tagged entry holding a value fails the build on the entry model's field, its local definitions and its field under a mount point, and builds on the mounted model's field, the library's type used or not and the library's root field; `en_us` fails the reading on every carrier a read model writes and is inert in an unreached provider.
+- `local`: Lean bound the hint locale only when a field used the definition, so before the change it built the 12 unused-definition models the Kernel refuses; the element binding now parses every String body's hint locale, and [`HeaderLocaleLocks`](../../A12Kernel/Reference/Dm/HeaderLocaleLocks.lean) agrees across the three readers. The 28 models Lean refuses as outside the represented profile, `null` values, non-ASCII and JDK-tagged locales, are the profile's known limits; the provider pairs carry no Lean verdict, as expansion is the host's step.
+- `limits`: one entry per list; the expansion carriers measured once each.
+
 <a id="src-pattern-priority"></a>
 #### On kernel 31.3.1 a pattern with an interior line break draws the line-break notification alone, adopted from a12-dmkits and replayed 2026-12-18
 
