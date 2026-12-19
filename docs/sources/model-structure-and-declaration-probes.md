@@ -612,6 +612,14 @@ Source checkpoints for how a **model** and a **rule's own declarations** are sha
 - `local`: [`JavaHashMapOrder`](../../A12Kernel/Elaboration/JavaHashMapOrder.lean) models the tree bucket; locks in [`FieldValueAsNumberSource`](../../A12Kernel/Conformance/FieldValueAsNumberSource.lean) and [`EnumerationElaboration`](../../A12Kernel/Conformance/EnumerationElaboration.lean) replay rows `o10-0`, `o11-0`, `o32-4`, `o49-4`, `duplicates/10` and `duplicates/12`.
 - `limits`: in Lean, all 100 rows agree except `s2/1/category/direct`, where the reader leaves out the field its category class refuses ([SG8](../gaps/strings-and-messages.md#gap-sg8)).
 
+<a id="src-enumeration-category-gaps"></a>
+#### On kernel 31.3.1 a rule still reads a category with a missing position, adopted from a12-dmkits and replayed 2026-12-19
+
+- `source`: a12-dmkits' letter `a12-dmkits-20261219T160313Z-wd6i`, revision `03191d7a425bb9107d46793db897a20c7cf372dc`, manifest SHA-256 `e9cec51b90d879c690080b69a64f3492df3ec0b5af79cc033f64ae807f473f8a`, verified here: 240 rows, twelve category spellings under four uses at five placements.
+- `replayed`: on the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route) at `40a7f11561549fbe8a3e83f1631d35fe0aefa129`, clean before and after, dmtool 0.16.0 with kernel 31.3.1: the 96 direct and imported rows agree with the letter's codes in order.
+- `behavior`: beside the missing-category class, Number conversion fails with the internal error on a `null` position and with the conversion class on a blank or other text, a comparison with a literal outside the category is refused and an assignment into a field lacking a category value is uncovered.
+- `limits`: in Lean, 48 of the 96 single-model rows fail because the reader leaves out the refused field ([SG8](../gaps/strings-and-messages.md#gap-sg8)).
+
 <a id="src-header-locale-codes"></a>
 #### A header locale code is read by the entry parser, an empty language and two codes naming one locale fail the build, two distinct locales with one JDK language tag draw `MVK_SUPP_LANGUAGES_DUPLICATE`, and no well-formed language tag is demanded, measured by `model check` 2026-10-29
 
