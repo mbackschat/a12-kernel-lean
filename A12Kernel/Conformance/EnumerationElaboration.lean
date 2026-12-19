@@ -182,11 +182,12 @@ example :
   native_decide
 
 /-- No entry carries a token: the class is raised once however many entries there are, after the pairing's
-surplus notification, and a single hole already raises it. -/
+surplus notification and before the repeated absent token (a12-dmkits `p7ng`, kernel 31.3.1), and a single hole
+already raises it. -/
 example :
     (withTokenless [] [0]).notifications .defaultBmp = [.internalValuesMissing] ∧
     (withTokenless [] [0, 1] [category "Band" ["STANDARD"]]).notifications .defaultBmp =
-      [.missingInternalValue "Band" "STANDARD", .repeatedTokenless, .internalValuesMissing] ∧
+      [.missingInternalValue "Band" "STANDARD", .internalValuesMissing, .repeatedTokenless] ∧
     EnumerationDeclarationNotification.internalValuesMissing.kernelCode? = some "MVK_INTERNAL_VALUES_MISSING" ∧
     EnumerationDeclarationNotification.repeatedTokenless.kernelCode? = none := by
   native_decide

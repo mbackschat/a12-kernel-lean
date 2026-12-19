@@ -13,7 +13,7 @@ public import A12Kernel.Semantics.LegalCharset
 
 The Kernel checks an ordinary Enumeration declaration by collecting notifications, not by stopping at the first refusal, so the multiplicity of each class is observable. `EnumerationDeclaration.validate` answers with its first refusal; this module is the collection the Kernel reports, measured against kernel 30.8.1 over a retained capture (`evidence/kernel-30.8.1/captures/enumeration-declaration-findings-2026-10-13/`).
 
-`EnumerationDeclaration.notifications` concatenates eight blocks in this order, then keeps only the first occurrence of each notification:
+`EnumerationDeclaration.notifications` concatenates eight blocks in this order, then keeps only the first occurrence of each notification. A field interleaves the label and text classes of its own owner between them ([`FieldTypeDeclarationNotification`](FieldTypeDeclarationNotification.lean)), and reports block 8 only for its own field type:
 
 1. A rejected character of a stored token, one notification per rejected UTF-16 code unit, in declaration order. Only a restricted model charset produces this block; the default charset admits any BMP text.
 2. One codeless supplementary-plane notification for the whole field when a stored token or a display text holds a supplementary-plane scalar, whatever the charset.
@@ -21,10 +21,10 @@ The Kernel checks an ordinary Enumeration declaration by collecting notification
 4. Category arity, paired with the value entries by position: every named category's shortfall notifications (a stored value whose position holds no token, past the end of the list or an empty, blank or `null` token), then every named category's surplus notifications (a filled token at a position no stored value holds, past the last entry or at an entry that declares no token, where a blank one is no token and is admitted; peer KF660, `CheckerCategoryTokenAgreementTest`). A value holding a supplementary scalar draws no shortfall notification, though its position still counts toward the arity. An entry that declares no token keeps its position, so the values after it still pair by position (kernel 31.1.1, a12-dmkits `CheckerReaderBindingAgreementTest` at 1124b523f, KF655), and it is named by no shortfall notification, there being no value to name; whether one at a position with no category token is judged is unmeasured.
 5. One category-value duplicate per duplicated stored value and named category, value-major. The retained rows observe class codes only, so value-major versus category-major is a choice the evidence does not separate.
 6. One internal-values duplicate per duplicated stored value.
-7. One codeless repeated-value notification per duplicated stored value, and one more when two or more entries declare no token: the absent token repeats as a stored token does, while blocks 5 and 6 read trimmed tokens and never reach it (a12-dmkits `CheckerReaderBindingAgreementTest` at 1124b523f: two token-less entries draw this class and neither duplicate class).
-8. One `MVK_INTERNAL_VALUES_MISSING` when entries exist and none declares a token. Its position among the blocks after block 4 is unmeasured: only its place after the surplus half of block 4 is observed (a12-dmkits `EnumCategoryWireShapeLawsTest` at 1124b523f), the other rows comparing class sets.
+7. One `MVK_INTERNAL_VALUES_MISSING` when entries exist and none declares a token. It follows the surplus half of block 4 (a12-dmkits `EnumCategoryWireShapeLawsTest` at 1124b523f) and precedes block 8 (a12-dmkits `p7ng` and this project's controls on kernel 31.3.1); it never meets blocks 5 and 6, which need a stored token.
+8. One codeless repeated-value notification per duplicated stored value, and one more when two or more entries declare no token: the absent token repeats as a stored token does, while blocks 5 and 6 read trimmed tokens and never reach it (a12-dmkits `CheckerReaderBindingAgreementTest` at 1124b523f: two token-less entries draw this class and neither duplicate class).
 
-Blocks 4 to 6 read values and tokens after Java's `trim`, so `BASIC` beside `BASIC ` is a duplicate and `HI` beside `HI ` one surplus notification, while block 7 compares them as written and the restricted scan of block 1 judges every written unit ([October 21 letter](../../docs/sources/inbound-handbacks.md#src-inbound-2026-10-21), §2.4). The supplementary carriers of block 2 include category tokens and the default value (§2.3). Blocks 5 and 6 skip a duplicated value holding a supplementary scalar; block 7 does not. Collapsing identical notifications is what makes a repeated unclassified value, a repeated surplus token or a repeated rejected character count once. Rows that mix surplus and shortfall categories in either order, including three-category alternations, place every shortfall before every surplus, which neither a category-by-category nor a reverse-category walk gives. The order of categories inside one half is not observable through class codes and stays a choice.
+Blocks 4 to 6 read values and tokens after Java's `trim`, so `BASIC` beside `BASIC ` is a duplicate and `HI` beside `HI ` one surplus notification, while block 8 compares them as written and the restricted scan of block 1 judges every written unit ([October 21 letter](../../docs/sources/inbound-handbacks.md#src-inbound-2026-10-21), §2.4). The supplementary carriers of block 2 include category tokens and the default value (§2.3). Blocks 5 and 6 skip a duplicated value holding a supplementary scalar; block 8 does not. Collapsing identical notifications is what makes a repeated unclassified value, a repeated surplus token or a repeated rejected character count once. Rows that mix surplus and shortfall categories in either order, including three-category alternations, place every shortfall before every surplus, which neither a category-by-category nor a reverse-category walk gives. The order of categories inside one half is not observable through class codes and stays a choice.
 
 A declaration with no value entry at all yields no notifications because the Kernel never builds such a model; the validator's refusal stays the answer there. So does a declaration whose categories collide on one name, the empty name and an absent one reading as the one key `null`: the readers leave no model there, before any notification is drawn.
 
@@ -228,22 +228,25 @@ def internalDuplicateNotifications (declaration : EnumerationDeclaration) :
   (declaration.duplicatedTrimmedTokens.filter fun value => !hasSupplementaryScalar value).map
     .internalValuesDuplicate
 
-/-- Block 7, one per repeated value, the absent token included, in the iteration order of the map the
-Kernel fills with one call per occurrence after the first, as written (a12-dmkits
+/-- One repeated-value notification per entry repeating an earlier one, `none` the absent token, in the iteration
+order of the map the Kernel fills with one call per occurrence after the first, as written (a12-dmkits
 `CheckerBasicSentenceOrderAgreementTest` at `c7afca597`: four Enumeration rows, a shared bucket and a resize on a third
 occurrence among them). Where the absent token falls among the stored values is the map's, unmeasured. -/
-def repeatedValueNotifications (declaration : EnumerationDeclaration) :
-    List EnumerationDeclarationNotification :=
-  -- The map receives no call when no value repeats; the guard states that through the two repeat counts the
-  -- valid-declaration law already holds.
-  if declaration.duplicatedStoredTokens.isEmpty && declaration.tokenlessPositions.length < 2 then [] else
-  let entries := declaration.valueEntries
+def repeatedEntryNotifications (entries : List (Option String)) : List EnumerationDeclarationNotification :=
   let later := (entries.zipIdx.filter fun (entry, index) => (entries.take index).contains entry).map (·.1)
   (JavaHashMap.iterationOrder later).map fun
     | some value => .repeatedValue value
     | none => .repeatedTokenless
 
-/-- Block 8. -/
+/-- Block 8 over the stored tokens and their holes. -/
+def repeatedValueNotifications (declaration : EnumerationDeclaration) :
+    List EnumerationDeclarationNotification :=
+  -- The map receives no call when no value repeats; the guard states that through the two repeat counts the
+  -- valid-declaration law already holds.
+  if declaration.duplicatedStoredTokens.isEmpty && declaration.tokenlessPositions.length < 2 then [] else
+  repeatedEntryNotifications declaration.valueEntries
+
+/-- Block 7. -/
 def valuesMissingNotifications (declaration : EnumerationDeclaration) :
     List EnumerationDeclarationNotification :=
   if declaration.storedTokens.isEmpty && !declaration.tokenlessPositions.isEmpty then [.internalValuesMissing]
@@ -261,8 +264,8 @@ def notifications (charset : LegalCharset) (declaration : EnumerationDeclaration
       declaration.surplusNotifications ++
       declaration.categoryDuplicateNotifications ++
       declaration.internalDuplicateNotifications ++
-      declaration.repeatedValueNotifications ++
-      declaration.valuesMissingNotifications).eraseDups
+      declaration.valuesMissingNotifications ++
+      declaration.repeatedValueNotifications).eraseDups
 
 end EnumerationDeclaration
 

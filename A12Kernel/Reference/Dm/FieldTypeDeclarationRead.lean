@@ -367,12 +367,13 @@ private partial def judgeElement (environment : WalkEnvironment) (above : PathAb
       let ownPathReported := judgement.pathClass && !above.pathClass
       if ownPathReported then
         return [{ path, labels := collapseRepertoire (named ++ repertoireIf annotated) }]
+      let ownType := (body.getObjVal? "fieldType" >>= (·.getObjValAs? String "type")).toOption != some "TypeDefType"
       let declaration ← readDeclaration (← resolveTypeDefinition environment.definitions body)
       if !(declarationMessages declaration).isEmpty &&
           displayNameUnrepresented environment.context.declaredLocales then
         throw s!"field {name} carries messages under a three-letter language beside another language, outside the represented profile"
       match declaration.judge environment.compilePattern
-          { environment.context with messagesReached := reachable } with
+          { environment.context with messagesReached := reachable, ownType } with
       | .modelNotBuilt => pure [{ path, unbuilt := true }]
       | .notifications raised =>
           let labels := named ++ raised.map (·.label) ++ repertoireIf annotated

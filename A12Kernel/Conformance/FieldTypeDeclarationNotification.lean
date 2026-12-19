@@ -692,4 +692,48 @@ example :
     labels (enumeration [("A", [])]) = [] ∧ labels .other = [] := by
   native_decide
 
+/-- The labels in the order the field reports them, on the field's own type or through a type definition. -/
+private def ordered (values : List (Option String × List (String × String)))
+    (categories : List EnumerationCategoryDeclaration := []) (ownType := true) : List String :=
+  let declaration : FieldTypeDeclaration := .enumeration { categories, values := values.map fun (token, labels) =>
+    { token, labels := labels.map fun (locale, text) => { locale, text } } }
+  match declaration.judge javaCompiler { declaredLocales := ["en_US"], messageTokens := english, ownType } with
+  | .modelNotBuilt => [modelNotBuiltLabel]
+  | .notifications raised => raised.map (·.label)
+
+/- Law 9, an Enumeration's notifications in kernel 31.3.1's order. A Java-blank token is no token in every
+   coded class, a no-break space is one, the repeated-value class compares the written tokens on the field's
+   own type only, a token-less entry counts for no count class, and two labelled entries of one value draw a
+   second duplicate class first (a12-dmkits `p7ng` §1 and this project's controls, kernel 31.3.1). -/
+example :
+    let a (label : String) := (some "A", [("en_US", label)])
+    let dup := "MVK_INTERNAL_VALUES_DUPLICATE"
+    let missing := "MVK_INTERNAL_VALUES_MISSING"
+    let repeated := "codeless:repeated-value"
+    ordered [(some "A", []), (some "A", [])] = [dup, repeated] ∧
+    ordered [(some "A", []), (some "A", [])] (ownType := false) = [dup] ∧
+    ordered [(none, []), (none, [])] = [missing, repeated] ∧
+    ordered [(none, []), (some "", [])] (ownType := false) = [missing] ∧
+    ordered [(some " ", [])] = [missing] ∧ ordered [(some "\u00A0", [])] = [] ∧
+    ordered [(some " ", []), (some "  ", []), (some "\t", [])] = [missing] ∧
+    ordered [(some "\u2003", []), (some "\u2003", [])] = [missing, repeated] ∧
+    ordered [(some "A", []), (some " ", [])] = [] ∧
+    ordered [a "Alpha", a "Beta"] = [dup, dup, repeated] ∧
+    ordered [a "Alpha", a "Beta"] (ownType := false) = [dup, dup] ∧
+    ordered [a "Alpha", (some "A", [])] = ["MVK_COUNT_OF_VALUES_INVALID", dup, repeated] ∧
+    ordered [a "Alpha", a "Alpha"] = [dup, "MVK_DISPLAY_VALUES_DUPLICATE", dup, repeated] ∧
+    ordered [a "Alpha", a "Beta", (some "B", [])] = ["MVK_COUNT_OF_VALUES_INVALID", dup, dup, repeated] ∧
+    ordered [(none, [("en_US", "North")]), (none, [("en_US", "South")])] =
+      ["MVK_INTERNAL_VALUE_MISSING", "MVK_INTERNAL_VALUES_AND_DISPLAY_VALUES", missing, repeated] ∧
+    ordered [(none, []), a "Alpha"] = [] ∧ ordered [(some " ", []), a "Alpha"] = [] ∧
+    ordered [(some " ", [("en_US", "Blank")]), a "Alpha"] =
+      ["MVK_INTERNAL_VALUE_MISSING", "MVK_INTERNAL_VALUES_AND_DISPLAY_VALUES"] ∧
+    ordered [(some "A\tB", []), (some "A\tB", [])] = ["MVK_INTERNAL_VALUE_INVALID", dup, repeated] ∧
+    ordered [(some "A", [("fr_FR", "Alpha")]), (some "A", [("fr_FR", "Beta")])] =
+      ["MVK_INTERNAL_VALUES_AND_DISPLAY_VALUES", dup, dup, repeated] ∧
+    ordered [(some " ", [])] [{ name := "Band", tokens := ["x"] }] = ["MVK_MISSING_INTERNAL_VALUE", missing] ∧
+    ordered [a "Alpha", a "Beta"] [{ name := "Band", tokens := ["x", "y"] }] =
+      [dup, "MVK_CATEGORY_VALUE_DUPLICATE", dup, repeated] := by
+  native_decide
+
 end A12Kernel.Conformance.FieldTypeDeclarationNotification

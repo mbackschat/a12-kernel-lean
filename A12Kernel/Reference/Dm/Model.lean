@@ -353,6 +353,11 @@ private def readFieldTypeParts (id : FieldId) (groupPath : GroupPath) (name : St
   | "ConfirmType" => pure { base with policy := { kind := .confirm } }
   | "EnumerationType" =>
       let enumeration ← readEnumerationDeclaration body
+      -- The declaration check reads a nonempty Java-blank token as no token (a12-dmkits `p7ng`, kernel
+      -- 31.3.1), while whether the runtime stores it is unmeasured, so a field declaring one is not mapped.
+      if (← enumerationValueEntries body).any fun value =>
+          value.token.any fun token => !token.isEmpty && ExecutableDeclaration.blank token then
+        throw "a Java-blank Enumeration token is outside the represented profile"
       let _ ← enumeration.validate.mapError (fun error => s!"EnumerationType {repr error}")
       pure { base with
         policy := { kind := .enumeration }
