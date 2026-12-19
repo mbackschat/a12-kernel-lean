@@ -216,4 +216,21 @@ example :
     (dateTimeConstant? "04.10.1582T23:00:00").isSome := by
   native_decide
 
+/-- A `null` at a field type's format, fragment format, custom name, precision, definition id or value token
+leaves no model to read, on the field and on a type definition no field uses, while omitting the member
+reads; an empty `datePrecision` is unreadable too (a12-dmkits `afmh` §1, replayed on kernel 31.3.1). -/
+example :
+    let reads (typeName body : String) := (readModel (model "" body typeName)).isOk
+    let readsUnused (typeName body : String) := (readModel (model "" "{}" "StringType"
+      (definitions := s!"[\{\"id\":\"D\",\"name\":\"D\",\"fieldType\":\{\"type\":\"{typeName}\",\"{typeName}\":{body}}}]"))).isOk
+    ([("DateType", "format"), ("TimeType", "format"), ("DateTimeType", "format"), ("DateRangeType", "format"),
+        ("DateFragmentType", "formatOfFragment"), ("CustomFieldType", "name"), ("DateType", "datePrecision"),
+        ("TypeDefType", "typeDefinitionId")].all fun (typeName, key) =>
+      !reads typeName s!"\{\"{key}\":null}" && !readsUnused typeName s!"\{\"{key}\":null}") &&
+    !readsUnused "EnumerationType" "{\"values\":[{\"value\":null}]}" &&
+    !readsUnused "DateType" "{\"datePrecision\":\"\"}" &&
+    reads "DateType" "{}" && readsUnused "DateType" "{\"format\":\"\"}" &&
+    readsUnused "EnumerationType" "{\"values\":[{}]}" := by
+  native_decide
+
 end A12Kernel.Dm.MemberBindingLocks

@@ -739,14 +739,17 @@ patterns. A repeated notification collapses to one, but a message class repeated
       else .notifications (eraseRepeatsBesideMessages (stringNotifications compilePattern context declaration))
   | .number declaration => .notifications (numberNotifications declaration).eraseDups
   | .custom declaration => .notifications (customNotifications declaration).eraseDups
-  -- A Java-blank format fails the Date constructor the three kinds share, and an empty or absent fragment
-  -- format fails the build too: kernel 31.1.1's model copy drops an empty member, and the fragment's format
-  -- is required (the retained 31.1.1 row `tb-frag-nobody`, a bodiless fragment; peer KF494's body without
-  -- the member). A blank but nonempty fragment format is unmeasured (2026-10-21 §2.12).
+  -- An empty format is the kind's default and a Java-blank nonempty one fails the Date constructor the three
+  -- kinds share, on a field and through a type definition (this project's controls on kernel 31.3.1,
+  -- 2026-12-19, beside a12-dmkits `afmh` §1; 31.1.1's October 21 letter §2.12 had refused the empty one too).
+  -- An empty or absent fragment format fails the build: the fragment's format is required (the retained
+  -- 31.1.1 row `tb-frag-nobody`; peer KF494's body without the member, and `afmh` on kernel 31.3.1).
   | .date declaration =>
+      let declaration := { declaration with format := declaration.format.filter (!·.isEmpty) }
       if declaration.format.any ExecutableDeclaration.blank then .modelNotBuilt
       else .notifications (dateNotifications declaration).eraseDups
   | .temporal declaration =>
+      let declaration := { declaration with format := declaration.format.filter (!·.isEmpty) }
       if declaration.format.any ExecutableDeclaration.blank then .modelNotBuilt
       else .notifications (temporalNotifications declaration).eraseDups
   | .dateFragment declaration =>

@@ -247,11 +247,13 @@ example :
     range (some "yyyy-MM-dd") (some "🛒") = ["codeless:supplementary-character"] := by
   native_decide
 
-/- A Java-blank format fails the Date constructor the three kinds share, an empty fragment format the
-   build too; a no-break space is an invalid format. -/
+/- A Java-blank nonempty format fails the Date constructor the three kinds share, an empty one being the
+   default, and an empty fragment format fails the build; a no-break space is an invalid format (this
+   project's controls on kernel 31.3.1, 2026-12-19). -/
 example :
     ["DateType", "TimeType", "DateTimeType"].all (fun kind =>
-      ["", " ", "\t", "\n", "\u2003"].all (fun format => typed kind [("format", Json.str format)] == unbuilt) &&
+      typed kind [("format", Json.str "")] == [] &&
+      [" ", "\t", "\n", "\u2003"].all (fun format => typed kind [("format", Json.str format)] == unbuilt) &&
       typed kind [("format", "\u00A0")] == ["codeless:date-format-invalid"]) ∧
     typed "DateFragmentType" [("formatOfFragment", "")] = unbuilt := by
   native_decide

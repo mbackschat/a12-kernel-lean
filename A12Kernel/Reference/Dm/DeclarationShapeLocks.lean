@@ -600,12 +600,13 @@ example :
 private def temporal (kind member : String) (format : Option String) : List String :=
   labelsOf (typedBody kind (Json.mkObj (format.toList.map fun text => (member, Json.str text))))
 
-/-- A Date, Time or DateTime without a format takes its kind's default, while a fragment's format is required,
+/-- A Date, Time or DateTime without a format, or with an empty one, takes its kind's default and a blank one
+leaves no model (this project's controls on kernel 31.3.1, 2026-12-19), while a fragment's format is required,
 so an absent one leaves no model as an empty one does (the retained kernel 31.1.1 row `tb-frag-nobody`). -/
 example :
     (["DateType", "TimeType", "DateTimeType"].all fun kind =>
-      temporal kind "format" none == [] &&
-      ["", " ", "\t", "\u2003"].all fun format => temporal kind "format" (some format) == [modelNotBuiltLabel]) ∧
+      temporal kind "format" none == [] && temporal kind "format" (some "") == [] &&
+      [" ", "\t", "\u2003"].all fun format => temporal kind "format" (some format) == [modelNotBuiltLabel]) ∧
     temporal "DateFragmentType" "formatOfFragment" (some "") = [modelNotBuiltLabel] ∧
     temporal "DateFragmentType" "formatOfFragment" none = [modelNotBuiltLabel] := by
   native_decide

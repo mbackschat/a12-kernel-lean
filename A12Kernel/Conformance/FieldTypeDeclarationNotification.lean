@@ -631,8 +631,9 @@ example :
    DateTime and DateFragment alike, and any other format draws one codeless notification per field; a
    Time field is admitted `yyyy-MM-dd` and refused `HH:mm`, and an absent format is the kind's default
    (tb-date-ok, tb-date-badfmt, tb-time-badfmt, tb-time-datefmt, tb-dt-badfmt, tb-frag-ok,
-   tb-frag-badfmt). An empty format fails the build instead (October 21 letter §2.12), and so does an
-   absent fragment format, which has no default (kernel 31.1.1, tb-frag-nobody). -/
+   tb-frag-badfmt). An empty Date, Time or DateTime format is the default too, while a blank one fails the
+   build (this project's controls on kernel 31.3.1, 2026-12-19), and an empty or absent fragment format fails
+   it, having no default (kernel 31.1.1, tb-frag-nobody; a12-dmkits `afmh` on kernel 31.3.1). -/
 example :
     ["yyyy-MM-dd", "dd.MM.yyyy", "yyyyMMdd", "yyyy", "yyyy-MM", "yyyyMM", "MM", "MM-dd", "MMdd",
         "ddMM", "HH:mm:ss", "yyyy-MM-dd'T'HH:mm:ss", "dd.MM."].all (fun format =>
@@ -644,8 +645,10 @@ example :
         labels (temporal (some format)) == ["codeless:date-format-invalid"] &&
         labels (fragment (some format)) == ["codeless:date-format-invalid"]) = true ∧
     labels (date {}) = [] ∧ labels (temporal none) = [] ∧ labels (fragment none) = [modelNotBuiltLabel] ∧
-    labels (date { format := some "" }) = [modelNotBuiltLabel] ∧
-    labels (temporal (some "")) = [modelNotBuiltLabel] ∧ labels (fragment (some "")) = [modelNotBuiltLabel] := by
+    labels (date { format := some "" }) = [] ∧ labels (temporal (some "")) = [] ∧
+    labels (date { format := some " " }) = [modelNotBuiltLabel] ∧ labels (temporal (some "\t")) = [modelNotBuiltLabel] ∧
+    labels (date { format := some "\u00A0" }) = ["codeless:date-format-invalid"] ∧
+    labels (fragment (some "")) = [modelNotBuiltLabel] := by
   native_decide
 
 /- A refused format binds nothing, as a refused member does: the partial-precision law that reads the

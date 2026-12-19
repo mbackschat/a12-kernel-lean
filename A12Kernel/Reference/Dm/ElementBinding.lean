@@ -154,8 +154,26 @@ private def requireFieldType (field : Json) : Except String Json := do
     throw s!"field type {typeName} is no type the Kernel reads"
   pure fieldType
 
+/-- The members of a field type body that may be omitted but not written `null`: an explicit `null` leaves
+the model unreadable on a field and on a type definition, used or not, while an omitted one keeps the kind's
+default or draws the field's own notification (a12-dmkits `afmh` §1, 200 rows over these positions and
+the categories' names, replayed on kernel 31.3.1). -/
+private def fieldTypeNonNullMembers : String → List String
+  | "DateType" => ["format", "datePrecision"]
+  | "TimeType" | "DateTimeType" | "DateRangeType" => ["format"]
+  | "DateFragmentType" => ["formatOfFragment"]
+  | "CustomFieldType" => ["name"]
+  | "TypeDefType" => ["typeDefinitionId"]
+  | _ => []
+
+private def refuseNull (body : Json) (key : String) : Except String Unit :=
+  match body.getObjVal? key with
+  | .ok .null => throw s!"model member {key} is null"
+  | _ => pure ()
+
 /-- Bind a `fieldType` object: its `type` names the one body that is read, and a body that is absent is
-the empty body, which binds nothing. -/
+the empty body, which binds nothing. A Date's `datePrecision` binds as one of its four constants, so an empty
+text leaves no model to read (`afmh` §1); an Enumeration value's `value` may be absent but not `null`. -/
 @[no_expose] def bindFieldType (fieldType : Json) : Except String Unit := do
   let some typeName := (fieldType.getObjValAs? String "type").toOption | pure ()
   if typeName == "UnspecifiedType" then throw "UnspecifiedType is no field type the Kernel reads"
@@ -163,8 +181,16 @@ the empty body, which binds nothing. -/
   for key in fieldTypeBooleanMembers typeName do discard <| booleanMember? body key
   for (key, primitive) in fieldTypeIntegerMembers typeName do
     discard <| if primitive then primitiveIntMember? body key else intMember? body key
+  for key in fieldTypeNonNullMembers typeName do refuseNull body key
+  if typeName == "DateType" then
+    if let .ok (.str precision) := body.getObjVal? "datePrecision" then
+      unless ["FULL", "DAY_OPTIONAL", "MONTH_OPTIONAL", "YEAR_OPTIONAL"].contains precision do
+        throw s!"datePrecision {precision} names no precision"
   if typeName == "StringType" then bindHintList body
-  if typeName == "EnumerationType" then discard <| boundCategories body
+  if typeName == "EnumerationType" then
+    if let .ok (.arr entries) := body.getObjVal? "values" then
+      for entry in entries do refuseNull entry "value"
+    discard <| boundCategories body
 
 /-- A rule's severity: absent, or exactly one of the three names. -/
 private def bindSeverity (rule : Json) : Except String Unit :=
