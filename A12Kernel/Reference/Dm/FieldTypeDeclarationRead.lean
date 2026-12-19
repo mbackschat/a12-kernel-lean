@@ -148,7 +148,7 @@ private def readDeclaration (fieldJson : Json) : Except String FieldTypeDeclarat
                       maxLength := ← intMember? body "maxLength" })
   | "DateType" =>
       let format ← optionalString body "format"
-      let partialMode ← partialMode? (← optionalString body "datePrecision")
+      let partialMode ← partialMode? (← datePrecisionName? body)
       bindInertYearCheck body
       pure (.date { format, partialMode })
   | "TimeType" | "DateTimeType" => pure (.temporal { format := ← optionalString body "format" })

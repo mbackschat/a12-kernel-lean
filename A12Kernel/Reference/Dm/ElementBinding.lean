@@ -154,12 +154,13 @@ private def requireFieldType (field : Json) : Except String Json := do
     throw s!"field type {typeName} is no type the Kernel reads"
   pure fieldType
 
-/-- The members of a field type body that may be omitted but not written `null`: an explicit `null` leaves
+/-- The members of a field type body that may be omitted but not written `null`, a Date's `datePrecision`
+binding by its own law (`datePrecisionName?`): an explicit `null` leaves
 the model unreadable on a field and on a type definition, used or not, while an omitted one keeps the kind's
 default or draws the field's own notification (a12-dmkits `afmh` §1, 200 rows over these positions and
 the categories' names, replayed on kernel 31.3.1). -/
 private def fieldTypeNonNullMembers : String → List String
-  | "DateType" => ["format", "datePrecision"]
+  | "DateType" => ["format"]
   | "TimeType" | "DateTimeType" | "DateRangeType" => ["format"]
   | "DateFragmentType" => ["formatOfFragment"]
   | "CustomFieldType" => ["name"]
@@ -171,9 +172,35 @@ private def refuseNull (body : Json) (key : String) : Except String Unit :=
   | .ok .null => throw s!"model member {key} is null"
   | _ => pure ()
 
+/-- The constant a Date's `datePrecision` binds, `none` when the member is absent. A text binds after Java's
+`trim` as a constant's exact name or as the decimal index of one, and an integer token binds as that index,
+while `"01"`, `"full"`, `4`, `1.0`, `true`, `null` and the empty text leave no model to read (a12-dmkits
+`5097` §2 and `afmh` §1, replayed on kernel 31.3.1, measured with spaces as the padding). That index 1 to 3
+names DAY, MONTH and YEAR in that order is the Kernel's declaration order, read in `../a12-kernel/` at
+checkout `44e051d564cb32ed1d96585552217804d4450302` (`IDateType.DatePrecision`); the rows measure only
+that 0 is the full date and 1 to 3 partial ones. -/
+def datePrecisionName? (body : Json) : Except String (Option String) := do
+  let names := ["FULL", "DAY_OPTIONAL", "MONTH_OPTIONAL", "YEAR_OPTIONAL"]
+  let byIndex (index : Nat) : Except String (Option String) :=
+    match names[index]? with
+    | some name => pure (some name)
+    | none => throw s!"datePrecision {index} names no precision"
+  match body.getObjVal? "datePrecision" with
+  | .error _ => pure none
+  | .ok (.str text) =>
+      let trimmed := javaTrim text
+      if names.contains trimmed then pure (some trimmed)
+      else if !trimmed.isEmpty && trimmed.all Char.isDigit && (trimmed == "0" || !trimmed.startsWith "0") then
+        byIndex trimmed.toNat!
+      else throw s!"datePrecision {text} names no precision"
+  | .ok (.num number) =>
+      if number.exponent == 0 && 0 ≤ number.mantissa then byIndex number.mantissa.toNat
+      else throw s!"datePrecision {number} names no precision"
+  | .ok other => throw s!"datePrecision {other.compress} names no precision"
+
 /-- Bind a `fieldType` object: its `type` names the one body that is read, and a body that is absent is
-the empty body, which binds nothing. A Date's `datePrecision` binds as one of its four constants, so an empty
-text leaves no model to read (`afmh` §1); an Enumeration value's `value` may be absent but not `null`. -/
+the empty body, which binds nothing. A Date's `datePrecision` binds as `datePrecisionName?` reads it; an
+Enumeration value's `value` may be absent but not `null`. -/
 @[no_expose] def bindFieldType (fieldType : Json) : Except String Unit := do
   let some typeName := (fieldType.getObjValAs? String "type").toOption | pure ()
   if typeName == "UnspecifiedType" then throw "UnspecifiedType is no field type the Kernel reads"
@@ -182,10 +209,7 @@ text leaves no model to read (`afmh` §1); an Enumeration value's `value` may be
   for (key, primitive) in fieldTypeIntegerMembers typeName do
     discard <| if primitive then primitiveIntMember? body key else intMember? body key
   for key in fieldTypeNonNullMembers typeName do refuseNull body key
-  if typeName == "DateType" then
-    if let .ok (.str precision) := body.getObjVal? "datePrecision" then
-      unless ["FULL", "DAY_OPTIONAL", "MONTH_OPTIONAL", "YEAR_OPTIONAL"].contains precision do
-        throw s!"datePrecision {precision} names no precision"
+  if typeName == "DateType" then discard <| datePrecisionName? body
   if typeName == "StringType" then bindHintList body
   if typeName == "EnumerationType" then
     if let .ok (.arr entries) := body.getObjVal? "values" then

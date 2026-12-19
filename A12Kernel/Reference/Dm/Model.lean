@@ -384,7 +384,7 @@ private def readFieldTypeParts (id : FieldId) (groupPath : GroupPath) (name : St
       -- Only a Date declares a precision, and a Time or DateTime no pre-1900 check: the reader reads past a
       -- member the type body does not declare (spec/01 §1.1; kernel 31.1.1 rows `pp-*` of the declaration
       -- capture and `Y1850` of the derived-row capture, whose check stays inert).
-      let partialSource := if typeName == "DateType" then str? body "datePrecision" else none
+      let partialSource ← if typeName == "DateType" then datePrecisionName? body else pure none
       if typeName != "TimeType" && typeName != "DateTimeType" then bindInertYearCheck body
       pure { base with
         policy := { kind := .temporal kind (TemporalComponents.ofFormat format) }

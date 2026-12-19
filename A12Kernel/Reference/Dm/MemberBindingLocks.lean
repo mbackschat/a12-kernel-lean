@@ -233,4 +233,20 @@ example :
     readsUnused "EnumerationType" "{\"values\":[{}]}" := by
   native_decide
 
+/-- A Date's precision binds as a constant's name or index after Java's `trim`, the integer token as the
+index, while a padded index, another case, an index past the last, a fraction and a Boolean leave no model,
+on the field and on an unused definition alike (a12-dmkits `5097` §2, replayed on kernel 31.3.1). -/
+example :
+    let partial? (written : String) := (field? (model "" s!"\{\"datePrecision\":{written}}" "DateType")).map
+      fun field => field.temporalTargetPolicy.map (·.partialMode)
+    let readsUnused (written : String) := (readModel (model "" "{}" "StringType"
+      (definitions := s!"[\{\"id\":\"D\",\"name\":\"D\",\"fieldType\":\{\"type\":\"DateType\",\"DateType\":\{\"datePrecision\":{written}}}}]"))).isOk
+    partial? "\"FULL\"" = some (some .full) ∧ partial? "0" = some (some .full) ∧
+    partial? "1" = some (some .dayOptional) ∧ partial? "\" 1 \"" = some (some .dayOptional) ∧
+    partial? "\" DAY_OPTIONAL \"" = some (some .dayOptional) ∧ partial? "\"3\"" = some (some .yearOptional) ∧
+    (["4", "\"01\"", "\"full\"", "1.0", "true"].all fun written =>
+      (partial? written).isNone && !readsUnused written) = true ∧
+    readsUnused "2" = true := by
+  native_decide
+
 end A12Kernel.Dm.MemberBindingLocks
