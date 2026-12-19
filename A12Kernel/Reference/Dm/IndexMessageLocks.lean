@@ -2,6 +2,8 @@ module
 
 public import A12Kernel.Reference.Dm.Validate
 public meta import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Reference.Dm.ParallelValidation
+public meta import A12Kernel.Reference.Dm.ParallelValidation
 public import A12Kernel.Elaboration.ValidationMessageDiagnostic
 public meta import A12Kernel.Elaboration.ValidationMessageDiagnostic
 public import A12Kernel.Elaboration.ValidationMessageRendering
@@ -432,5 +434,88 @@ example : nestedGroupRendered .english false [(5, 2), (10, 2)] none =
       some (.inl (.reference (.binding (.missingBinding 5)))) ∧
     nestedGroupRendered .english true [(5, 2), (10, 2)] (some (nestedReferences false)) =
       some (.inr "?") := by native_decide
+
+/-! ## The star gate above a fixed child
+
+A fixture after a12-dmkits' `dispatch` model (letter `a12-dmkits-20261218T234839Z-n34g`): `Ordered` and
+`Received` repeat with the index `Sku`, `Detail` is an unrepeated child of `Received`, and the rule in `Shop`
+targets `Ordered/Qty`. `P` names `Received`, `C` names `Detail`. -/
+
+private def rowModel : FlatModel := {
+  fields := [
+    { id := 1, name := "Sku", groupPath := ["Shop", "Ordered"], repeatableScope := [10],
+      policy := { kind := .string } },
+    { id := 2, name := "Qty", groupPath := ["Shop", "Ordered"], repeatableScope := [10],
+      policy := { kind := .number { scale := 0, signed := true } } },
+    { id := 3, name := "Sku", groupPath := ["Shop", "Received"], repeatableScope := [20],
+      policy := { kind := .string } },
+    { id := 4, name := "Note", groupPath := ["Shop", "Received"], repeatableScope := [20],
+      policy := { kind := .string } },
+    { id := 5, name := "Qty", groupPath := ["Shop", "Received"], repeatableScope := [20],
+      policy := { kind := .number { scale := 0, signed := true } } },
+    { id := 6, name := "Price", groupPath := ["Shop", "Received", "Detail"], repeatableScope := [20],
+      policy := { kind := .number { scale := 0, signed := true } } },
+    { id := 7, name := "Info", groupPath := ["Shop", "Received", "Detail"], repeatableScope := [20],
+      policy := { kind := .string } }]
+  repeatableGroups := [
+    { level := 10, path := ["Shop", "Ordered"], repeatability := some 3, indexField := some 1 },
+    { level := 20, path := ["Shop", "Received"], repeatability := some 3, indexField := some 3 }] }
+
+private def rowDm : DmModel := {
+  flat := rowModel, rules := [], computations := [], conditionLanguage := "en_US", refusals := [] }
+
+/-- A parameter's class from a rule in `group` targeting `target`, its condition led by `lead`. -/
+private def rowAuthoring (condition parameter : String) (group : List String := ["Shop"])
+    (target := "../Ordered/Qty") (lead := "FieldFilled(Ordered/Qty) And ") :
+    Option (Option KernelStaticDiagnostic) := do
+  let checked ← (checkValidationRule rowDm .english {
+    group, name := "CheckRows", errorCode := "CHECK", severity := "ERROR"
+    errorEntityRelPath := target, condition := lead ++ condition }).toOption
+  let messageCondition : ValidationMessageCondition rowModel := match checked with
+    | .ordinary checked => .rule checked
+    | .parallel checked => .parallel checked group
+  match elaborateValidationMessageTemplate rowModel profile messageCondition ("$" ++ parameter ++ "$") with
+  | .ok _ => pure none
+  | .error error => some <$> error.namedRuleDiagnostic?
+
+private def starredPrice := "AtLeastOneFieldFilled(Received*/Detail/Price)"
+private def keyedInfo := "FieldFilled(Received/Detail/Info For \"R\")"
+
+
+
+/-- Membership comes first, then the star gate, which asks for a read inside the named group binding the
+nearest repeated level at or above it, so a star on `Received` refuses `Detail` (S.1, S.6); a key selection
+discharges it once another read makes the group a member (S.3, S.7); the joined-row proof still binds `P`
+alone (S.5). -/
+example :
+    rowAuthoring starredPrice "#/Shop/Received" = some (some .iterParamWithStarReference) ∧
+    rowAuthoring starredPrice "#/Shop/Received/Detail" = some (some .iterParamWithStarReference) ∧
+    rowAuthoring keyedInfo "#/Shop/Received" = some (some .invalidGroupInParameter) ∧
+    rowAuthoring keyedInfo "#/Shop/Received/Detail" = some none ∧
+    rowAuthoring (starredPrice ++ " And " ++ keyedInfo) "#/Shop/Received" = some none ∧
+    rowAuthoring (starredPrice ++ " And " ++ keyedInfo) "#/Shop/Received/Detail" = some none ∧
+    rowAuthoring (starredPrice ++ " And FieldFilled(Received/Note For \"R\")") "#/Shop/Received" = some none ∧
+    rowAuthoring (starredPrice ++ " And FieldFilled(Received/Note For \"R\")") "#/Shop/Received/Detail" =
+      some (some .iterParamWithStarReference) ∧
+    rowAuthoring ("AtLeastOneFieldFilled(Received*/Qty) And " ++ keyedInfo) "#/Shop/Received" = some none ∧
+    rowAuthoring ("AtLeastOneFieldFilled(Received*/Qty) And " ++ keyedInfo) "#/Shop/Received/Detail" =
+      some none ∧
+    rowAuthoring (keyedInfo ++ " And [Received/Detail/Price] > 0") "#/Shop/Received" =
+      some (some .invalidUseOfIterationParam) ∧
+    rowAuthoring (keyedInfo ++ " And [Received/Detail/Price] > 0") "#/Shop/Received/Detail" = some none := by
+  native_decide
+
+/-- On a keyed group's own rule the ancestor arm is closed while the condition selects a row by key, and an
+unkeyed read of the group reopens it (A.3, A.4). -/
+example :
+    rowAuthoring "FieldFilled(Qty For \"K\")" "#/Shop/Ordered" ["Shop", "Ordered"] "../Qty" "" =
+      some (some .invalidGroupInParameter) ∧
+    rowAuthoring "FieldFilled(Qty For \"K\")" "#RuleGroup" ["Shop", "Ordered"] "../Qty" "" =
+      some (some .invalidGroupInParameter) ∧
+    rowAuthoring "FieldFilled(Qty For \"K\") And FieldFilled(Qty)" "#/Shop/Ordered" ["Shop", "Ordered"]
+      "../Qty" "" = some none ∧
+    rowAuthoring "FieldFilled(Qty For \"K\") And FieldFilled(Qty)" "#RuleGroup" ["Shop", "Ordered"]
+      "../Qty" "" = some none := by
+  native_decide
 
 end A12Kernel.Dm.IndexMessageLocks

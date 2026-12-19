@@ -179,8 +179,8 @@ field or a group inside it, at any depth, though only a field of a nonrepeatable
 A comparison, a literal one included, a negative presence, a starred operand and every other quantifier prove
 nothing ([KF675 rows](../../docs/sources/inbound-handbacks.md#src-inbound-2026-11-05c) and the
 [residual rows](../../docs/sources/message-parameter-rendering-probes.md#src-joined-row-proof-residuals)). A
-starred, keyed or filtered operand keeps its call an ordinary leaf, which proves nothing; the keyed and filtered
-readings are unmeasured. -/
+starred, keyed or filtered operand keeps its call an ordinary leaf, which proves nothing; the keyed reading is
+measured for a keyed presence inside the group (a12-dmkits `n34g` row S.5), the filtered one is unmeasured. -/
 def ParallelFieldLeaf.provesJoinedRow (pair : CheckedParallelFieldPair model) (group : GroupPath)
     (leaf : ParallelFieldLeaf model) : Bool :=
   let inside := fun operand => group.isPrefixOf (pair.declaration operand).groupPath

@@ -163,7 +163,7 @@ These links open the detailed source owners directly. Search their `src-` anchor
 - [Messages and pointers](sources/message-and-pointer-probes.md)
 - [Message-cache population](sources/message-cache-probes.md)
 - [Message-reference carriers](sources/message-reference-carrier-probes.md), including [filtered distinct counts and repeatable group presence](sources/message-reference-carrier-probes.md#src-message-reference-carriers)
-- [Message-parameter rendering and keyed membership](sources/message-parameter-rendering-probes.md)
+- [Message-parameter rendering and keyed membership](sources/message-parameter-rendering-probes.md), including a12-dmkits' inbound [row-parameter star gate](sources/message-parameter-rendering-probes.md#src-row-parameter-star-above-fixed-child) at `6d60b897429c456bdb9bd4f0741a8bfd52c266ec`, replayed on the measurement route
 - [Inbound handbacks and historical Git stubs](sources/inbound-handbacks.md), including [2026-10-09 reconciliation and additional observations](sources/inbound-handbacks.md#inbound-2026-10-09-reconciliation)
 - [Test data generator handbacks](sources/inbound-test-data-generator.md), those reviewed through 2026-11-20 in [the earlier shard](sources/inbound-generator-early.md) and those from 2026-11-21 through record `2026-11-29d` in [the November shard](sources/inbound-generator-november.md):
   - [2026-11-11a retained Number reads](sources/inbound-generator-early.md#src-inbound-2026-11-11a): a12-dmkits `79a7171c873d8ed44767dac8411de2dd7960336e`, KF686 and KF687. Retained Number text keeps its length, is read by amount and, on positive integer text, counts every digit toward the two digit caps, adopted in spec/04 §4.8.

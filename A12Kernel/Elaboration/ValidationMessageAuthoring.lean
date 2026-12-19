@@ -216,7 +216,12 @@ private def knownMessageReference (parameter : String) : Option Bool →
   | none => throw (.groupReferenceMetadataRequired parameter)
 
 /-- Group availability, wildcard mode, and positive keyed presence are distinct gates
-(FullChecks_ErrorTextParameterParser.checkLevelParam). -/
+(FullChecks_ErrorTextParameterParser.checkLevelParam). The wildcard gate looks for a read inside the group
+that writes no star down to the group, so an unrepeated group asks its nearest repeated ancestor's level:
+a star on that ancestor refuses it as one on its own level would (a12-dmkits `n34g` rows S.1 and S.6). For
+a repeated group its own level suffices, as the Kernel refuses a read starring an outer level but not the
+innermost one with `MVK_NO_WILDCARD`
+([checkpoint](../../docs/sources/message-parameter-rendering-probes.md#src-row-parameter-star-above-fixed-child)). -/
 private def checkMessageGroupMode (condition : ValidationMessageCondition model)
     (parameter : String) (group : GroupPath) (key : Option CheckedSemanticIndexKey) :
     Except ValidationMessageTemplateError Unit := do
@@ -225,7 +230,13 @@ private def checkMessageGroupMode (condition : ValidationMessageCondition model)
       if key.isSome then throw (.invalidGroupParameter parameter)
   | .rule _ | .parallel _ _ =>
       match model.repeatableGroupAtPath? group with
-      | none => if key.isSome then throw (.invalidGroupParameter parameter)
+      | none =>
+          if key.isSome then throw (.invalidGroupParameter parameter)
+          if let some enclosing := (model.groupsAbove group).getLast? then
+            match condition.nonWildcardGroupReferenced? group enclosing.level with
+            | some true => pure ()
+            | some false => throw (.groupReferenceMode parameter .iterParamWithStarReference)
+            | none => throw (.groupReferenceMetadataRequired parameter)
       | some declaration =>
           match key with
           | some key =>
