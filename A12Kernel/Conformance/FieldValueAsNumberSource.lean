@@ -53,4 +53,32 @@ example :
     diagnostic (enumSource [".5"]) (.category "Numeric") = some none := by
   native_decide
 
+private def storedSource (tokens : List String) (holes : List Nat := []) : FlatFieldDecl :=
+  { id := 2, groupPath := ["Root"], name := "Code"
+    policy := { kind := .enumeration }
+    enumeration := some { storedTokens := tokens, tokenlessPositions := holes } }
+
+private def upTo (count : Nat) : List String := (List.range count).map (toString <| · + 1)
+
+/- The stored check stops at the first failing value in the set's order, a token-less entry failing inside it
+(a12-dmkits `0bim` rows `list/omit/1/num`, `numeric/s0-1`, `numeric/s0-2`, `numeric/s1-1`, `numeric/s1-2`,
+`numeric/s2-2`, `numeric/s3-1`, `numeric/s18-0`, `numeric/s9-0`, `numeric/r80-10` and `numeric/r80-11`,
+kernel 31.3.1). `null` and `P` share bucket 0, the first added leading, while `A` falls in bucket 1; thirteen
+entries take the table past its threshold and move `P` to bucket 16, behind `null`. Arabic-Indic digits parse. -/
+example :
+    let internal := some (some "MVK_INTERNAL_ERROR")
+    let noConvert := some (some "MVK_NO_CONVERT_IN_NUMBER")
+    diagnostic (storedSource ["1"] [1]) = internal ∧
+    diagnostic (storedSource ["A", "1"] [0]) = internal ∧
+    diagnostic (storedSource ["A", "1"] [1]) = internal ∧
+    diagnostic (storedSource ["P", "1"] [0]) = internal ∧
+    diagnostic (storedSource ["P", "1"] [1]) = noConvert ∧
+    diagnostic (storedSource [" ", "1"] [1]) = noConvert ∧
+    diagnostic (storedSource ["-2", "1"] [0]) = internal ∧
+    diagnostic (storedSource ["١", "1"]) = none ∧
+    diagnostic (storedSource ["+", "1"]) = noConvert ∧
+    diagnostic (storedSource ("P" :: upTo 10) [1]) = noConvert ∧
+    diagnostic (storedSource ("P" :: upTo 11) [1]) = internal := by
+  native_decide
+
 end A12Kernel.Conformance.FieldValueAsNumberSource

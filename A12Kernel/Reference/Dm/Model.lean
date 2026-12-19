@@ -235,9 +235,16 @@ private def fieldEnumerationNotifications (charset : LegalCharset) (fieldJson : 
     List EnumerationDeclarationNotification :=
   match (enumerationBody? fieldJson).map fun body => (readEnumerationDeclaration body, enumerationValueEntries body) with
   | some (.ok declaration, .ok values) =>
-      -- The character scan reads the written tokens, a nonempty Java-blank one included (a12-dmkits `071o`).
-      (EnumerationDeclaration.invalidCharacterNotificationsOf charset (values.filterMap (·.writtenToken?)) ++
-        declaration.notifications .defaultBmp).eraseDups
+      -- The character scan and the repeated-value block read the written tokens, a nonempty Java-blank one
+      -- included, and the repertoire block every entry's texts, as the declaration walk does (a12-dmkits
+      -- `071o`; `0bim` rows `numeric/s2-2` and `sign/sign-text-and-blank`).
+      let written := values.map (·.writtenToken?)
+      (EnumerationDeclaration.invalidCharacterNotificationsOf charset (written.filterMap id) ++
+        enumerationSupplementaryNotifications values declaration ++
+        (declaration.notifications .defaultBmp).filter (fun
+          | .supplementaryCharacter | .repeatedValue _ | .repeatedTokenless => false
+          | _ => true) ++
+        EnumerationDeclaration.repeatedEntryNotifications written).eraseDups
   | _ => []
 
 /-- Whether code generation refuses an entry of an `EnumerationType` body (`generationRefuses`); an

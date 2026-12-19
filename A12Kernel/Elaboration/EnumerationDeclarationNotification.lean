@@ -240,6 +240,10 @@ order of the map the Kernel fills with one call per occurrence after the first, 
 `CheckerBasicSentenceOrderAgreementTest` at `c7afca597`: four Enumeration rows, a shared bucket and a resize on a third
 occurrence among them). Where the absent token falls among the stored values is the map's, unmeasured. -/
 def repeatedEntryNotifications (entries : List (Option String)) : List EnumerationDeclarationNotification :=
+  -- Collecting the later occurrences compares each entry with all before it; the hashed duplicate test skips
+  -- that scan for a declaration without repeats, which is what the scaling guard's `domain` model grows
+  -- (2026-12-19: 3.7x per doubling once the model reader called this on every field).
+  if (duplicated (entries.filterMap id)).isEmpty && entries.count none < 2 then [] else
   let later := (entries.zipIdx.filter fun (entry, index) => (entries.take index).contains entry).map (·.1)
   (JavaHashMap.iterationOrder later).map fun
     | some value => .repeatedValue value

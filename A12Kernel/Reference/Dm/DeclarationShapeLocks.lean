@@ -369,6 +369,15 @@ example :
         cls [countOfValues]) = true := by
   native_decide
 
+/-- A token-less entry whose text holds a supplementary character draws the repertoire notification, so code
+generation never runs and the model reader refuses the field rather than leaving no model (a12-dmkits `0bim`
+row `sign/sign-text-and-blank`, kernel 31.3.1). -/
+example :
+    let signed := entriesModel [entryText none [("en_US", "😀")], entryText (some "PLUS")]
+    ((walkOf signed).map (·.map (·.1)) == some ["codeless:supplementary-character"] &&
+      (builtOf signed).any (!·.refusals.isEmpty)) = true := by
+  native_decide
+
 private def labelRows : List (String × Json × List String × Option Bool) :=
   let labelled (token : String) (labels : List (String × String)) := entryText (some token) labels
   let plus := entryText (some "PLUS")

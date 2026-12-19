@@ -10,6 +10,7 @@ public import A12Kernel.Semantics.DateDifference
 public import A12Kernel.Semantics.DateTimeDifference
 public import A12Kernel.Semantics.String
 public import A12Kernel.Semantics.NumericConversion
+public import A12Kernel.Elaboration.EnumerationDeclarationNotification
 
 @[expose] public section
 
@@ -22,6 +23,8 @@ namespace A12Kernel
 
 inductive FieldValueAsNumberSourceError where
   | notConvertible
+  /-- The check met an Enumeration entry with no token before any unparsable value. -/
+  | tokenlessEntry
   | unsupportedSource
   | enumeration (error : EnumerationOperandError)
   | incoherentEnumeration
@@ -31,7 +34,21 @@ inductive FieldValueAsNumberSourceError where
 def FieldValueAsNumberSourceError.diagnostic? :
     FieldValueAsNumberSourceError → Option KernelStaticDiagnostic
   | .notConvertible => some .noConvertInNumber
+  | .tokenlessEntry => some .internalError
   | _ => none
+
+/-- The stored-value check of an Enumeration's conversion, which walks the entries' values once each in a Java
+`HashSet`'s order and stops at the first that fails: an entry with no token fails inside the check, which the
+Kernel reports as `MVK_INTERNAL_ERROR`, and a value the decimal profile or the digit budget refuses draws
+`MVK_NO_CONVERT_IN_NUMBER` (`FieldUtils.getDistinctEnumValues` and `CheckEntityUtils.checkParsableToNumber`
+read in `../a12-kernel/` at `44e051d564cb32ed1d96585552217804d4450302`; a12-dmkits `0bim` rows `list/*/1/num`
+and `numeric/*`, kernel 31.3.1). -/
+def storedConversionFailure? (entries : List (Option String)) : Option FieldValueAsNumberSourceError :=
+  (JavaHashMap.setIterationOrder entries).findSome? fun
+    | none => some .tokenlessEntry
+    | some token => match parseJavaDecimalToken? token with
+      | some parsed => if parsed.digitCount ≤ maxFieldValueAsNumberDigits then none else some .notConvertible
+      | none => some .notConvertible
 
 /-- Admit one exact bounded value-validating String or ordinary closed Enumeration/category source after field/path resolution. -/
 def FlatFieldDecl.resolveFieldValueAsNumberSource
@@ -56,6 +73,8 @@ def FlatFieldDecl.resolveFieldValueAsNumberSource
       match elaborateEnumeration source with
       | .error _ => .error .incoherentEnumeration
       | .ok checked =>
+          if let (.stored, some failure) := (projectionRef, storedConversionFailure? source.valueEntries) then
+            .error failure else
           match checkEnumerationProjection checked projectionRef with
           | .error error => .error (.enumeration error)
           | .ok projection =>

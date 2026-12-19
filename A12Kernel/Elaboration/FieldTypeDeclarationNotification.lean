@@ -682,29 +682,44 @@ private def labelTexts (value : EnumerationValueDeclaration) (locale : String) :
 `CheckerDeclarationAdmissionAgreementTest` at 1124b523f; kernel 30.8.1 counted a declared locale's label only). -/
 private def carriesLabel (value : EnumerationValueDeclaration) : Bool := !value.labels.isEmpty
 
-/-- Whether the value draws the display class for a declared locale: a labelled value with a token lacks a
-non-blank text for it, or one with no token has one. The second arm follows the peer's reading of the Kernel's
-law ("the reverse", KF655); the measured rows give every token-less entry a declared-locale text, so a
-token-less entry labelled only in an undeclared locale is not separated. -/
-private def displayClassFor (locale : String) (value : EnumerationValueDeclaration) : Bool :=
-  let texts := labelTexts value locale
-  match value.storedToken? with
-  | some _ => carriesLabel value && (texts.isEmpty || texts.any ExecutableDeclaration.blank)
-  | none => texts.any (!ExecutableDeclaration.blank ·)
-
 /-- Whether a label text counts as written: an empty or Java-blank text is none, for the missing-token and
 display-duplicate classes and the count (a12-dmkits `071o`, kernel 31.3.1). -/
 private def filledText (text : String) : Bool := !ExecutableDeclaration.blank text
 
-/-- The count class for one declared locale: some entry carries a label object, an empty text included, and
-more entries storing a BMP token carry no label at all than entries storing none carry a filled text in that
-locale (a12-dmkits `071o` §1, `counts/*`, `labels/combined-sign`, and `p7ng`, kernel 31.3.1). The rule is
-fitted to the measured rows, one label locale and its absence in a second declared one; the Kernel's own
-formulation is not read. -/
+/-- A filled text the coded classes read, one holding no supplementary scalar, which draws the repertoire
+notification instead (a12-dmkits `0bim` row `sign/sign-text-and-blank`, kernel 31.3.1). -/
+private def codedText (text : String) : Bool := filledText text && !hasSupplementaryScalar text
+
+/-- Whether the value draws the display class for a declared locale: a labelled value with a BMP token lacks a
+non-blank text for it, or one with no token has a coded one. The second arm follows the peer's reading of the
+Kernel's law ("the reverse", KF655); a token-less entry labelled only in an undeclared locale draws nothing
+(a12-dmkits `071o` row `build/omit-other-open`), and a supplementary token or text draws the repertoire
+notification instead (`0bim` rows `sign/sign-empty-label` and `sign/sign-text-and-blank`). -/
+private def displayClassFor (locale : String) (value : EnumerationValueDeclaration) : Bool :=
+  let texts := labelTexts value locale
+  match value.storedToken? with
+  | some token => !hasSupplementaryScalar token && carriesLabel value &&
+      (texts.isEmpty || texts.any ExecutableDeclaration.blank)
+  | none => texts.any codedText
+
+/-- The count class for one declared locale: some entry carries a label object, an empty text included, no
+stored token holds a supplementary scalar, and more entries storing a token carry no label at all than entries
+storing none carry a filled text in that locale (a12-dmkits `071o` §1, `counts/*`, and `p7ng`; `0bim` §3,
+`sign/*`, where a supplementary token withholds the class beside an unlabelled BMP value while one in a text or a
+category does not; kernel 31.3.1). The rule is fitted to the measured rows, one label locale and its absence in
+a second declared one; the Kernel's own formulation is not read. -/
 private def countInvalidFor (values : List EnumerationValueDeclaration) (locale : String) : Bool :=
-  values.any carriesLabel &&
-    (values.filter fun value => value.storedToken?.any (!hasSupplementaryScalar ·) && !carriesLabel value).length >
+  values.any carriesLabel && !(values.any fun value => value.storedToken?.any hasSupplementaryScalar) &&
+    (values.filter fun value => value.storedToken?.isSome && !carriesLabel value).length >
       (values.filter fun value => value.storedToken?.isNone && (labelTexts value locale).any filledText).length
+
+/-- Block 2 over the entries as written. The stored declaration keeps no text of a token-less entry, whose
+supplementary text still draws the block (a12-dmkits `0bim` row `sign/sign-text-and-blank`, kernel 31.3.1). -/
+@[no_expose] def enumerationSupplementaryNotifications (values : List EnumerationValueDeclaration)
+    (declaration : EnumerationDeclaration) : List EnumerationDeclarationNotification :=
+  if declaration.containsSupplementaryScalar || values.any (·.labels.any (hasSupplementaryScalar ·.text)) then
+    [.supplementaryCharacter]
+  else []
 
 /-- The count class per declared locale (`countInvalidFor`), which the model reader refuses as it refuses the
 label classes below. -/
@@ -727,7 +742,7 @@ declaration walk does (spec/01 §1.3). -/
   let labelledTokens := (values.filter carriesLabel).filterMap fun value =>
     value.storedToken?.filter (!hasSupplementaryScalar ·) |>.map javaTrim
   raiseIf (values.any fun value => value.storedToken?.isNone &&
-      locales.any fun locale => (labelTexts value locale).any filledText) .internalValueMissing ++
+      locales.any fun locale => (labelTexts value locale).any codedText) .internalValueMissing ++
     raiseIf (values.any fun value => locales.any (displayClassFor · value)) .internalValuesAndDisplayValues ++
     ((labelledTokens.eraseDups.filter fun token => 1 < labelledTokens.count token).map
       (.declared .labelledValuesDuplicate [·])) ++
@@ -771,7 +786,7 @@ private def enumerationNotifications (context : FieldTypeContext)
   -- the line-break, default and message classes are unmeasured.
   let blocks := fun (raised : List EnumerationDeclarationNotification) => raised.map .enumerationBlock
   blocks (EnumerationDeclaration.invalidCharacterNotificationsOf context.charset
-      (values.filterMap (·.writtenToken?)) ++ blockOwner.supplementaryNotifications ++
+      (values.filterMap (·.writtenToken?)) ++ enumerationSupplementaryNotifications values blockOwner ++
       blockOwner.categoryNameNotifications) ++
     ((coded tokens).filter hasSeparator).map (.declared .internalValueInvalid [·]) ++
     ((coded countedTexts).filter hasSeparator).map (.declared .displayValueInvalid [·]) ++

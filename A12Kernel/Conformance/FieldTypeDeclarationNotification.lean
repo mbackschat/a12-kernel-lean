@@ -743,9 +743,11 @@ example :
 /- Law 10, the count, the missing-token class and the order around the category separator (a12-dmkits `071o`
    rows `counts/om-text-N-plain`, `counts/om-empty-1-plain`, `counts/two-languages-repeat`,
    `labels/combined-sign`, `build/omit-other-open`, `build/space-none-restricted`,
-   `build/omit-none-restricted` and `build/order-count-then-value`, kernel 31.3.1). A token-less entry with a
-   filled text offsets one unlabelled value per locale, an empty text offsets none, a value holding a
-   supplementary character counts for neither side, only a declared locale's text draws the missing-token
+   `build/omit-none-restricted` and `build/order-count-then-value`; `0bim` rows `sign/sign-extra`,
+   `sign/sign-text` and `sign/sign-text-and-blank`, kernel 31.3.1). A token-less entry with a filled text
+   offsets one unlabelled value per locale, an empty text offsets none, a stored value holding a supplementary
+   character withholds the count while a text holding one does not, and such a text draws no missing-token or
+   display class; only a declared locale's text draws the missing-token
    class, a text duplicated in two locales is one notification, and under a restricted charset a blank token is
    scanned while an absent one leaves no model. -/
 example :
@@ -762,6 +764,9 @@ example :
     ordered [north, plain "B", plain "C"] = [count, tokenMissing, display] ∧
     ordered [(none, [("en_US", "")]), plain "B"] = [count] ∧
     ordered [(some "A", [("en_US", "Alpha")]), plain "😀"] = ["codeless:supplementary-character"] ∧
+    ordered [(some "A", [("en_US", "X")]), plain "😀", plain "B"] = ["codeless:supplementary-character"] ∧
+    ordered [(some "B", [("en_US", "😀")]), plain "A"] = ["codeless:supplementary-character", count] ∧
+    ordered [(none, [("en_US", "😀")]), plain "A"] = ["codeless:supplementary-character"] ∧
     ordered [(none, [("de_DE", "West")]), (some "A", [("en_US", "X")])] = [] ∧
     ordered [(some "A", [("en_US", "X"), ("de_DE", "X")]), (some "B", [("en_US", "X"), ("de_DE", "X")])]
       (locales := ["en_US", "de_DE"]) = ["MVK_DISPLAY_VALUES_DUPLICATE"] ∧
