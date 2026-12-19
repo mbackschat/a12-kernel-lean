@@ -80,9 +80,8 @@ namespace A12Kernel
 inductive ConsistencyFieldType where
   | number (minFractionalDigits maxFractionalDigits : Int) (minValue maxValue : Option Rat)
   | string (noValueValidation lineBreaksPermitted : Bool)
-  /-- An Enumeration as the check reads it: its category names as bound, whether it declares a value, and
-  whether an empty token carries an empty label text. -/
-  | enumeration (categoryNames : List String) (hasValues : Bool) (emptyTokenTextless : Bool)
+  /-- An Enumeration as the check reads it: its category names as bound and whether it declares a value. -/
+  | enumeration (categoryNames : List String) (hasValues : Bool)
   /-- A reference to a declared type definition, unresolved. -/
   | typeDefinition (id : String)
   | other (typeName : String)
@@ -286,8 +285,6 @@ inductive ModelBuildFailure where
   | enumerationCategoryNameDuplicated
   /-- A field whose Enumeration, resolved through its type definition, declares no value. -/
   | enumerationValuesMissing
-  /-- A field whose Enumeration holds an empty token carrying an empty label text (KF321, kernel 31.1.1). -/
-  | enumerationEmptyTokenTextless
   /-- A group's index or sort spelling that leaves no model. -/
   | nomination (failure : NominationFailure)
   /-- Two type definitions carry one id, the empty id included. -/
@@ -340,17 +337,16 @@ def asField? : ConsistencyElement → Option ConsistencyField
 
 /-- The declaration defect that stops the Kernel building the model: an Enumeration declaring two categories
 of one name, judged on the declared type, so a type definition's own categories are outside it, or no value at
-all or an empty token carrying an empty label text, judged on the type the field resolves to as the declaration
-walk judges it. -/
+all, judged on the type the field resolves to as the declaration walk judges it. A labelled entry with no
+token fails only code generation, after the check (spec/01 §1.3). -/
 def conversionFailure? : ConsistencyElement → Option ModelBuildFailure
   | .field f =>
       let repeatedCategoryName := match f.declared with
-        | .enumeration categoryNames _ _ => decide (categoryNames.eraseDups.length < categoryNames.length)
+        | .enumeration categoryNames _ => decide (categoryNames.eraseDups.length < categoryNames.length)
         | _ => false
       if repeatedCategoryName then some .enumerationCategoryNameDuplicated
       else match f.effective with
-        | some (.enumeration _ false _) => some .enumerationValuesMissing
-        | some (.enumeration _ _ true) => some .enumerationEmptyTokenTextless
+        | some (.enumeration _ false) => some .enumerationValuesMissing
         | _ => none
   | _ => none
 

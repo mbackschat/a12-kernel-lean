@@ -2,6 +2,8 @@ module
 
 public import A12Kernel.Elaboration.FieldTypeDeclarationNotification
 public meta import A12Kernel.Elaboration.FieldTypeDeclarationNotification
+public import A12Kernel.Elaboration.LegalCharset
+public meta import A12Kernel.Elaboration.LegalCharset
 
 @[expose] public section
 
@@ -694,10 +696,12 @@ example :
 
 /-- The labels in the order the field reports them, on the field's own type or through a type definition. -/
 private def ordered (values : List (Option String × List (String × String)))
-    (categories : List EnumerationCategoryDeclaration := []) (ownType := true) : List String :=
+    (categories : List EnumerationCategoryDeclaration := []) (ownType := true)
+    (locales : List String := ["en_US"]) (charset : LegalCharset := .defaultBmp) : List String :=
   let declaration : FieldTypeDeclaration := .enumeration { categories, values := values.map fun (token, labels) =>
     { token, labels := labels.map fun (locale, text) => { locale, text } } }
-  match declaration.judge javaCompiler { declaredLocales := ["en_US"], messageTokens := english, ownType } with
+  match declaration.judge javaCompiler
+      { declaredLocales := locales, messageTokens := english, ownType, charset } with
   | .modelNotBuilt => [modelNotBuiltLabel]
   | .notifications raised => raised.map (·.label)
 
@@ -734,6 +738,40 @@ example :
     ordered [(some " ", [])] [{ name := "Band", tokens := ["x"] }] = ["MVK_MISSING_INTERNAL_VALUE", missing] ∧
     ordered [a "Alpha", a "Beta"] [{ name := "Band", tokens := ["x", "y"] }] =
       [dup, "MVK_CATEGORY_VALUE_DUPLICATE", dup, repeated] := by
+  native_decide
+
+/- Law 10, the count, the missing-token class and the order around the category separator (a12-dmkits `071o`
+   rows `counts/om-text-N-plain`, `counts/om-empty-1-plain`, `counts/two-languages-repeat`,
+   `labels/combined-sign`, `build/omit-other-open`, `build/space-none-restricted`,
+   `build/omit-none-restricted` and `build/order-count-then-value`, kernel 31.3.1). A token-less entry with a
+   filled text offsets one unlabelled value per locale, an empty text offsets none, a value holding a
+   supplementary character counts for neither side, only a declared locale's text draws the missing-token
+   class, a text duplicated in two locales is one notification, and under a restricted charset a blank token is
+   scanned while an absent one leaves no model. -/
+example :
+    let north := (none, [("en_US", "North")])
+    let plain (token : String) := (some token, ([] : List (String × String)))
+    let count := "MVK_COUNT_OF_VALUES_INVALID"
+    let tokenMissing := "MVK_INTERNAL_VALUE_MISSING"
+    let display := "MVK_INTERNAL_VALUES_AND_DISPLAY_VALUES"
+    let dup := "MVK_INTERNAL_VALUES_DUPLICATE"
+    let az := (admitSupportedCharacters (fun _ => []) ["A-Z"]).toOption.getD .defaultBmp
+    ordered [north] = [tokenMissing, display, "MVK_INTERNAL_VALUES_MISSING"] ∧
+    ordered [north, plain "B"] = [tokenMissing, display] ∧
+    ordered [north, plain "B"] (locales := ["en_US", "de_DE"]) = [count, tokenMissing, display] ∧
+    ordered [north, plain "B", plain "C"] = [count, tokenMissing, display] ∧
+    ordered [(none, [("en_US", "")]), plain "B"] = [count] ∧
+    ordered [(some "A", [("en_US", "Alpha")]), plain "😀"] = ["codeless:supplementary-character"] ∧
+    ordered [(none, [("de_DE", "West")]), (some "A", [("en_US", "X")])] = [] ∧
+    ordered [(some "A", [("en_US", "X"), ("de_DE", "X")]), (some "B", [("en_US", "X"), ("de_DE", "X")])]
+      (locales := ["en_US", "de_DE"]) = ["MVK_DISPLAY_VALUES_DUPLICATE"] ∧
+    ordered [plain " ", plain "A"] (charset := az) = ["MVK_ENUM_VALUE_WITH_INVALID_CHARACTER"] ∧
+    ordered [(none, []), plain "A"] (charset := az) = [modelNotBuiltLabel] ∧
+    ordered [(none, [("en_US", "West")]), plain "A", (some "z|k", [("en_US", "X")]), (some "z|k", [("en_US", "X")])]
+        [{ name := "Lane", tokens := ["N|X", "Q"] }] =
+      ["MVK_INTERNAL_VALUE_INVALID", "MVK_CATEGORY_VALUE_INVALID", tokenMissing, display, dup,
+        "MVK_DISPLAY_VALUES_DUPLICATE", "MVK_MISSING_CATEGORY_VALUE", "MVK_MISSING_INTERNAL_VALUE",
+        "MVK_CATEGORY_VALUE_DUPLICATE", dup, "codeless:repeated-value"] := by
   native_decide
 
 end A12Kernel.Conformance.FieldTypeDeclarationNotification

@@ -33,7 +33,7 @@ class and the field messages there, and a field carrying a path class of its own
 The result is a list of `(label, element path)` pairs, headed by the converter's sentences, which the
 Kernel states for each declaration it drops and which make that declaration's own defects, and the rules
 beneath a dropped group, draw nothing. A model the Kernel cannot build, by a conversion that builds no
-validation model, a repeated hint-list locale, an Enumeration declaring no values or an empty token with an empty label text, a repeated
+validation model, a repeated hint-list locale, an Enumeration declaring no values, a repeated
 type-definition id, a declared locale with no language or declared twice, a row-key nomination whose spelling
 leaves no model (`NominationFailure`, a sort name written empty included), or a frame shape that costs only the check (`FrameCheckFailure`), yields the one unbuilt-model
 label and no path. The report is a multiset, so the walk order is not an observation.
@@ -189,8 +189,8 @@ private structure ElementReport where
   orderingGate : Bool := false
   /-- A field's error text failed a check the entity walk itself runs. -/
   walkRefused : Bool := false
-  /-- A rule's or computation's message (`undeclaredLocaleBuildFailure`) or a String field's pattern
-  (`patternEdgeSpace`) leaves the model unbuilt, once nothing else was reported. -/
+  /-- A rule's or computation's message (`undeclaredLocaleBuildFailure`) or a field's declaration
+  (`generationRefuses`) leaves the model unbuilt, once nothing else was reported. -/
   buildFailure : Bool := false
 
 /-- The classes the Kernel's entity walk draws at a field's error text beside its path and count
@@ -203,10 +203,13 @@ private def walkTextLabels : List String :=
   [KernelStaticDiagnostic.wrongEncoding, .invalidMessageLinebreak, .invalidMessageCharacters,
     .wrongNumberOfDollars, .invalidMessageParameter].map (·.kernelCode)
 
-/-- The element's one repertoire notification stands for all its texts, so the labels collapse to one. -/
+/-- The element's one repertoire notification stands for all its texts, so the labels collapse to the first,
+which keeps its place: an Enumeration's stands before its separator and duplicate classes (a12-dmkits `071o`
+rows `labels/supplementary-display` and `labels/combined-sign`, kernel 31.3.1). -/
 private def collapseRepertoire (labels : List String) : List String :=
   let repertoire := ElementNameKind.supplementaryCharacter.label
-  labels.filter (· != repertoire) ++ (if labels.contains repertoire then [repertoire] else [])
+  labels.foldl (init := []) fun kept label =>
+    if label == repertoire && kept.contains repertoire then kept else kept ++ [label]
 
 private def hasSupplementaryText (json : Json) (keys : List String) : Bool :=
   keys.any fun key => hasSupplementaryScalar ((json.getObjValAs? String key).toOption.getD "")
@@ -334,6 +337,12 @@ private def patternEdgeSpace : FieldTypeDeclaration → Bool
       pattern.startsWith " " || pattern.endsWith " "
   | _ => false
 
+/-- Whether code generation refuses the declaration: a String pattern with an edge space, or an Enumeration
+entry `EnumerationValueDeclaration.generationRefuses` names. -/
+private def generationRefuses (locales : List String) : FieldTypeDeclaration → Bool
+  | .enumeration declaration => declaration.values.any (·.generationRefuses locales)
+  | declaration => patternEdgeSpace declaration
+
 /-- Judge each element in document order below the groups above it. -/
 private partial def judgeElement (environment : WalkEnvironment) (above : PathAbove)
     (parent : List String) (element : Json) : Except String (List ElementReport) := do
@@ -379,7 +388,7 @@ private partial def judgeElement (environment : WalkEnvironment) (above : PathAb
           let labels := named ++ raised.map (·.label) ++ repertoireIf annotated
           let walkRefused := raised.any fun notification => walkTextLabels.contains notification.label
           pure [{ path, labels := collapseRepertoire labels, walkRefused := walkRefused
-                  buildFailure := patternEdgeSpace declaration }]
+                  buildFailure := generationRefuses environment.context.declaredLocales declaration }]
   | "Rule" | "Computation" =>
       let declaration : ExecutableDeclaration :=
         { group := parent, name, kind := ← (if kind == "Rule" then pure (.rule (ruleCode body))

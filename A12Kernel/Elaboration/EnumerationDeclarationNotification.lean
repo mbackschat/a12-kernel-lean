@@ -112,14 +112,21 @@ def duplicatedStoredTokens (declaration : EnumerationDeclaration) : List String 
 def duplicatedTrimmedTokens (declaration : EnumerationDeclaration) : List String :=
   duplicated (declaration.storedTokens.map javaTrim)
 
-/-- Block 1. A restricted scan reports every rejected unit of every stored token, duplicates included. -/
-def invalidCharacterNotifications (charset : LegalCharset) (declaration : EnumerationDeclaration) :
+/-- Block 1 over the given tokens: a restricted scan reports every rejected unit of every token, duplicates
+included. The declaration check scans the tokens as written, a nonempty Java-blank one included, which the
+other blocks read as no token (a12-dmkits `071o` rows `build/space-none-restricted` and
+`build/nbsp-none-restricted`, kernel 31.3.1). -/
+def invalidCharacterNotificationsOf (charset : LegalCharset) (tokens : List String) :
     List EnumerationDeclarationNotification :=
   match charset with
   | .defaultBmp => []
   | .restricted ranges atoms =>
-      declaration.storedTokens.flatMap fun value =>
-        (restrictedRejectedUnits ranges atoms value).map (.invalidCharacter value)
+      tokens.flatMap fun value => (restrictedRejectedUnits ranges atoms value).map (.invalidCharacter value)
+
+/-- Block 1 over the declaration's stored tokens. -/
+def invalidCharacterNotifications (charset : LegalCharset) (declaration : EnumerationDeclaration) :
+    List EnumerationDeclarationNotification :=
+  invalidCharacterNotificationsOf charset declaration.storedTokens
 
 /-- Block 2. -/
 def supplementaryNotifications (declaration : EnumerationDeclaration) :

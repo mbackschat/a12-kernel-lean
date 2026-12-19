@@ -339,9 +339,9 @@ private def tokenlessRows : List (String × Json × List String × Option Bool) 
 example : entryFailures tokenlessRows = [] := by native_decide
 
 /-- An empty token is admitted unlabelled and reads as a missing token once its enumeration is labelled; with
-its own empty text the model is not built (a12-dmkits `EnumValueAndLabelLawsTest` at `65bf78eab`, KF321, kernel
-31.1.1). Two empty tokens repeat the absent token as two token-less entries do, Lean's own account, unmeasured
-([SG8](../../../docs/gaps/strings-and-messages.md#gap-sg8)). -/
+its own empty text the basic check passes and code generation leaves no model (a12-dmkits
+`EnumValueAndLabelLawsTest` at `65bf78eab`, KF321, kernel 31.1.1; `071o` row `build/empty-empty-open`, kernel
+31.3.1). Two empty tokens repeat the absent token as two token-less entries do (a12-dmkits `p7ng`). -/
 example :
     entryFailures [("two empty tokens, unlabelled",
       entriesModel [entryText (some ""), entryText (some ""), entryText (some "PLUS")], [repeatedValue], some false),
@@ -349,8 +349,24 @@ example :
       entriesModel [entryText (some "") [("en_US", "None")], entryText (some "PLUS") [("en_US", "Plus")]],
       [valueMissing, displayValues], some false)] = [] ∧
     (verdictOf (entriesModel [entryText (some ""), entryText (some "PLUS")]) == admitted &&
-      verdictOf (entriesModel [entryText (some "") [("en_US", "")], entryText (some "PLUS") [("en_US", "Plus")]]) ==
-        .noModel) = true := by
+      (let generationRefused := entriesModel [entryText (some "") [("en_US", "")], entryText (some "PLUS") [("en_US", "Plus")]]
+       walkOf generationRefused == none && consistencyOf generationRefused == some [] &&
+         (builtOf generationRefused).isNone)) = true := by
+  native_decide
+
+/-- Code generation leaves no model when an entry with no written token carries a label, or a blank token lacks
+a declared locale's label, but only beside no class: the check admits a space token with an empty declared
+text, which the evaluation reader, refusing an empty display text, leaves unmapped, and a count class stands
+instead of the failure (a12-dmkits `071o` rows `build/omit-empty-open`,
+`build/space-other-open`, `build/space-empty-open` and `build/omit-empty-count`, kernel 31.3.1). -/
+example :
+    let plus := entryText (some "PLUS") [("en_US", "Plus")]
+    (walkOf (entriesModel [entryText none [("en_US", "")], plus]) == none &&
+      walkOf (entriesModel [entryText (some " ") [("de_DE", "West")], plus]) == none &&
+      (builtOf (entriesModel [entryText (some " ") [("de_DE", "West")], plus])).isNone &&
+      walkOf (entriesModel [entryText (some " ") [("en_US", "")], plus]) == some [] &&
+      verdictOf (entriesModel [entryText none [("en_US", "")], plus, entryText (some "BASIC")]) ==
+        cls [countOfValues]) = true := by
   native_decide
 
 private def labelRows : List (String × Json × List String × Option Bool) :=

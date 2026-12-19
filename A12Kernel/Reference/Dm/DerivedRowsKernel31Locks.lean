@@ -102,4 +102,11 @@ example :
       some (["C"], [0]) := by
   native_decide
 
+/-- The runtime stores a nonempty Java-blank token as written, where the declaration check reads it as no token
+(a12-dmkits `071o` §3, kernel 31.3.1, which measured one blank token per field): a tab is a stored value. -/
+example :
+    ((read r#"{"type":"EnumerationType","EnumerationType":{"values":[{"value":"A"},{"value":"\t"},{"value":"C"}]}}"#).toOption.bind
+      (·.enumeration)).map (·.storedTokens) = some ["A", "\t", "C"] := by
+  native_decide
+
 end A12Kernel.Dm.DerivedRowsKernel31Locks

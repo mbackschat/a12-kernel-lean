@@ -195,7 +195,9 @@ def enumerationValueEntry (entry : Json) : Except String EnumerationValueDeclara
 /-- The ordinary Enumeration declaration of a DM `EnumerationType` body. It decides whether the body is
 readable for the field's declaration, its notification pass and the declaration-generation reader, which
 reads the members this declaration does not keep only from a body this parse admits. -/
-def readEnumerationDeclaration (body : Json) : Except String EnumerationDeclaration := do
+def readEnumerationDeclaration (body : Json)
+    (token : EnumerationValueDeclaration → Option String := (·.storedToken?)) :
+    Except String EnumerationDeclaration := do
   let defaultStoredToken ← match (body.getObjVal? "sValue").toOption with
     | none | some .null => pure none
     | some (.str value) => pure (if value.isEmpty then none else some value)
@@ -213,10 +215,9 @@ def readEnumerationDeclaration (body : Json) : Except String EnumerationDeclarat
   -- Kernel 31.1.1's model copy reads a declared `""` as no token, so it is no condition literal, while a
   -- stored `""` stays the empty cell (a12-dmkits KF566 as corrected at `fe4d26e14`, KF658; the retained
   -- 31.1.1 `empty-enumeration-token` rows). It keeps no place in the stored domain, only its entry's
-  -- position; beside categories, whose tokens are positional, its account is unmeasured.
-  if values.any (·.token == some "") && !categories.isEmpty then
-    throw "an empty Enumeration token beside categories is outside the represented profile"
-  pure (EnumerationDeclaration.ofValues values categories defaultStoredToken)
+  -- position, which the declaration check pairs with categories as it pairs an absent token's (a12-dmkits
+  -- `071o` rows `build/empty-empty-category` and `build/empty-empty-surplus`, kernel 31.3.1).
+  pure (EnumerationDeclaration.ofValues values categories defaultStoredToken token)
 
 /-- A field's `EnumerationType` body when its type is an Enumeration, an absent body read as empty. -/
 private def enumerationBody? (fieldJson : Json) : Option Json := do
@@ -224,28 +225,32 @@ private def enumerationBody? (fieldJson : Json) : Option Json := do
   guard ((fieldType.getObjValAs? String "type").toOption == some "EnumerationType")
   pure ((fieldType.getObjVal? "EnumerationType").toOption.getD (Json.mkObj []))
 
-/-- The notifications the Kernel raises for a field's ordinary Enumeration declaration, empty for any other field type and for a body this reader cannot parse (`readFieldType` reports that failure). -/
-private def fieldEnumerationNotifications (charset : LegalCharset) (fieldJson : Json) :
-    List EnumerationDeclarationNotification :=
-  match (enumerationBody? fieldJson).map readEnumerationDeclaration with
-  | some (.ok declaration) => declaration.notifications charset
-  | _ => []
-
 /-- An `EnumerationType` body's value entries with their tokens and labels, an absent or `null` `values` read
 as none and any other non-list refused. -/
 def enumerationValueEntries (body : Json) : Except String (List EnumerationValueDeclaration) := do
   (← frameMembers body "values").mapM enumerationValueEntry
 
-/-- Whether an `EnumerationType` body's empty token carries a label with an empty text, which leaves no model;
-an unreadable `values` is left to the reader that refuses it. -/
-def enumerationEmptyTokenTextless (body : Json) : Bool :=
-  ((enumerationValueEntries body).toOption.getD []).any (·.emptyTokenTextless)
+/-- The notifications the Kernel raises for a field's ordinary Enumeration declaration, empty for any other field type and for a body this reader cannot parse (`readFieldType` reports that failure). -/
+private def fieldEnumerationNotifications (charset : LegalCharset) (fieldJson : Json) :
+    List EnumerationDeclarationNotification :=
+  match (enumerationBody? fieldJson).map fun body => (readEnumerationDeclaration body, enumerationValueEntries body) with
+  | some (.ok declaration, .ok values) =>
+      -- The character scan reads the written tokens, a nonempty Java-blank one included (a12-dmkits `071o`).
+      (EnumerationDeclaration.invalidCharacterNotificationsOf charset (values.filterMap (·.writtenToken?)) ++
+        declaration.notifications .defaultBmp).eraseDups
+  | _ => []
+
+/-- Whether code generation refuses an entry of an `EnumerationType` body (`generationRefuses`); an
+unreadable `values` is left to the reader that refuses it. -/
+def enumerationGenerationRefuses (declaredLocales : List String) (body : Json) : Bool :=
+  ((enumerationValueEntries body).toOption.getD []).any (·.generationRefuses declaredLocales)
 
 /-- Kernel 31.1.1's label classes over a field's Enumeration and the model's declared locales, empty for any
 other field type and for a body this reader cannot parse (`readFieldType` reports that failure). -/
 private def enumerationLabelClasses (declaredLocales : List String) (fieldJson : Json) : List String :=
   let values := ((enumerationBody? fieldJson).bind (enumerationValueEntries · |>.toOption)).getD []
-  ((enumerationLabelNotifications declaredLocales values).map (·.label)).eraseDups
+  ((enumerationCountNotifications declaredLocales values ++ enumerationLabelNotifications declaredLocales values).map
+    (·.label)).eraseDups
 
 /-- The field with every Enumeration label of an undeclared locale removed: kernel 31.1.1 judges labels by the
 declared locales only beyond the label classes above, so the locale-blind declaration checks read the declared
@@ -272,15 +277,18 @@ private def declaredLocaleLabels (declaredLocales : List String) (fieldJson : Js
 /-- The defect of a field's Enumeration that leaves no model, read on the field after its type definition is
 resolved as the declaration walk reads it: no value to enumerate, or two categories keyed by one name (kernel
 31.1.1, a12-dmkits `EnumDeclarationShapeLawsTest` and `CheckerEmptyMemberAgreementTest` at `1124b523f`), or an
-empty token carrying an empty label text (KF321, a12-dmkits `EnumValueAndLabelLawsTest` at `65bf78eab`). -/
-private def enumerationBuildFailure? (fieldJson : Json) : Except String (Option String) := do
+entry with no written token under a restricted charset, on which the check's character scan fails (a12-dmkits
+`071o`, kernel 31.3.1). -/
+private def enumerationBuildFailure? (charset : LegalCharset) (fieldJson : Json) :
+    Except String (Option String) := do
   let some body := enumerationBody? fieldJson | pure none
   if enumerationDeclaresNoValues body then
     return some "an Enumeration declaring no values leaves no model"
   if categoryNamesCollide (← boundCategories body) then
     return some "an Enumeration whose categories share a name leaves no model"
-  if enumerationEmptyTokenTextless body then
-    return some "an Enumeration whose empty token carries an empty label text leaves no model"
+  let entries := (enumerationValueEntries body).toOption.getD []
+  if !(charset matches .defaultBmp) && entries.any (·.writtenToken?.isNone) then
+    return some "an Enumeration entry with no token under a restricted charset leaves no model"
   pure none
 
 /-- The declaration of one field from its DM field type, before its check memo is rebuilt. -/
@@ -352,12 +360,12 @@ private def readFieldTypeParts (id : FieldId) (groupPath : GroupPath) (name : St
   | "BooleanType" => pure { base with policy := { kind := .boolean } }
   | "ConfirmType" => pure { base with policy := { kind := .confirm } }
   | "EnumerationType" =>
-      let enumeration ← readEnumerationDeclaration body
-      -- The declaration check reads a nonempty Java-blank token as no token (a12-dmkits `p7ng`, kernel
-      -- 31.3.1), while whether the runtime stores it is unmeasured, so a field declaring one is not mapped.
-      if (← enumerationValueEntries body).any fun value =>
-          value.token.any fun token => !token.isEmpty && ExecutableDeclaration.blank token then
-        throw "a Java-blank Enumeration token is outside the represented profile"
+      -- The runtime stores every written token, a tab or an em space included, which the declaration
+      -- check reads as no token (a12-dmkits `071o` §3, kernel 31.3.1).
+      let enumeration ← readEnumerationDeclaration body (·.writtenToken?)
+      -- How the runtime reads categories beside an empty token is unmeasured.
+      if (← enumerationValueEntries body).any (·.token == some "") && !enumeration.categories.isEmpty then
+        throw "an empty Enumeration token beside categories is outside the represented profile"
       let _ ← enumeration.validate.mapError (fun error => s!"EnumerationType {repr error}")
       pure { base with
         policy := { kind := .enumeration }
@@ -557,16 +565,20 @@ private partial def readElement (path : GroupPath) (scope : List RepeatableLevel
         | .error reason => do
             modify fun state => { state with refusals := state.refusals.push (path ++ [name], reason) }
             return
-      let failure ← StateT.lift (enumerationBuildFailure? body)
+      let failure ← StateT.lift (enumerationBuildFailure? state.legalCharset body)
       if let some reason := failure then throw reason
       let id := state.fields.size
       let labelClasses := enumerationLabelClasses state.declaredLocales body
+      -- Code generation refuses an entry once the check reported nothing; a class the field draws is
+      -- refused as such first (a12-dmkits `071o`, kernel 31.3.1; KF321).
+      let generationRefuses := (enumerationBody? body).any (enumerationGenerationRefuses state.declaredLocales)
       let body := declaredLocaleLabels state.declaredLocales body
       let notifications := fieldEnumerationNotifications state.legalCharset body
       if !labelClasses.isEmpty then
         let refusal := (path ++ [name], s!"EnumerationType notifications {String.intercalate ", " labelClasses}")
         modify fun state => { state with refusals := state.refusals.push refusal }
       else if notifications.isEmpty then
+        if generationRefuses then throw "code generation refuses an Enumeration entry, which leaves no model"
         match readFieldType id path name scope body with
         | .ok declaration => modify fun state => { state with fields := state.fields.push declaration }
         | .error reason => modify fun state => { state with refusals := state.refusals.push (path ++ [name], reason) }

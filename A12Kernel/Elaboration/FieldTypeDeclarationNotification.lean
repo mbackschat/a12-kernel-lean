@@ -19,7 +19,7 @@ The input is a small read-model of the field's body after type-definition resolu
 
 **A member out of range binds nothing.** Each range-checked member is read as unbounded, admitted or refused. A refused member draws its own codeless range notification and every law that reads the member is silent (`r-silence`, `ml-unknown`, `mm-c-oor`, `h-oor`), so a defect that is already named is never named a second time under another class.
 
-**A model with a field the Kernel cannot build has no other notification.** Two hint-list entries holding values for one locale, declared or not, an Enumeration declaring no values (an absent or empty `values`), an Enumeration whose categories share a name (`categoryNamesCollide`) and an Enumeration whose empty token carries an empty label text (`emptyTokenTextless`) each give `FieldTypeJudgement.modelNotBuilt`, which replaces every notification of every field.
+**A model with a field the Kernel cannot build has no other notification.** Two hint-list entries holding values for one locale, declared or not, an Enumeration declaring no values (an absent or empty `values`), an Enumeration whose categories share a name (`categoryNamesCollide`) and, under a restricted charset, an Enumeration entry with no written token each give `FieldTypeJudgement.modelNotBuilt`, which replaces every notification of every field.
 
 **Kernel 31.1.1 changes two Enumeration laws** (a12-dmkits `CheckerDeclarationAdmissionAgreementTest` and `CheckerReaderBindingAgreementTest` at 1124b523f, KF655). A label in any locale, declared or not, makes a value carry labels, where 30.8.1 counted a declared locale's label only, so the retained capture's `ec-undecl`, `ed-undecl` and `ed-tab-undecl` rows predate the law. A value entry with no `value` member is a value with no token, which the count, display and missing-token classes still judge as a value; the stored-token classes read the entries that declare one.
 
@@ -227,19 +227,29 @@ the absent token on a field's own type, kernel 31.3.1). -/
 def EnumerationValueDeclaration.writtenToken? (value : EnumerationValueDeclaration) : Option String :=
   value.token.filter (!·.isEmpty)
 
-/-- Whether the entry's empty token carries an empty label text, which leaves no model (the same row). -/
-def EnumerationValueDeclaration.emptyTokenTextless (value : EnumerationValueDeclaration) : Bool :=
-  value.token == some "" && value.labels.any (·.text.isEmpty)
+/-- Whether the Kernel's code generation fails on the entry, which leaves no model once the check reported
+nothing else: it carries a label yet stores no written token, being absent or empty, or has no label for a
+declared locale (a12-dmkits `071o` rows `build/*-open` and `build/space-other-open`, the retained 31.1.1
+empty-token row; a declaration class anywhere in the model withholds it). A token-bearing entry lacking a
+declared locale's label draws `MVK_INTERNAL_VALUES_AND_DISPLAY_VALUES` instead, so only a Java-blank token
+reaches the second arm. -/
+def EnumerationValueDeclaration.generationRefuses (locales : List String) (value : EnumerationValueDeclaration) :
+    Bool :=
+  !value.labels.isEmpty && (value.writtenToken?.isNone ||
+    locales.any fun locale => !value.labels.any (·.locale == locale))
 
 /-- The executable declaration of an Enumeration's value entries: each entry storing no token keeps its position
-as a hole, and each label attaches to its entry's stored token. -/
+as a hole, and each label attaches to its entry's stored token. The declaration check reads the tokens with
+`storedToken?`; the runtime stores the written ones (`writtenToken?`), a tab or an em space a stored value
+like any other (a12-dmkits `071o` §3, kernel 31.3.1 runtime). -/
 def EnumerationDeclaration.ofValues (values : List EnumerationValueDeclaration)
-    (categories : List EnumerationCategoryDeclaration) (defaultStoredToken : Option String) :
+    (categories : List EnumerationCategoryDeclaration) (defaultStoredToken : Option String)
+    (token : EnumerationValueDeclaration → Option String := (·.storedToken?)) :
     EnumerationDeclaration :=
-  let tokens := values.map (·.storedToken?)
+  let tokens := values.map token
   { storedTokens := tokens.filterMap id
     tokenlessPositions := EnumerationDeclaration.tokenlessPositionsOf tokens
-    displayFacts := values.flatMap fun value => (value.storedToken?.map fun stored =>
+    displayFacts := values.flatMap fun value => ((token value).map fun stored =>
       value.labels.map fun label => { stored, locale := label.locale, display := label.text }).getD []
     categories, defaultStoredToken }
 
@@ -682,32 +692,49 @@ private def displayClassFor (locale : String) (value : EnumerationValueDeclarati
   | some _ => carriesLabel value && (texts.isEmpty || texts.any ExecutableDeclaration.blank)
   | none => texts.any (!ExecutableDeclaration.blank ·)
 
-/-- The label classes over an Enumeration's value entries for the model's declared locales, in the order kernel
-31.3.1 reports them: the count class per declared locale when some entry storing a token carries a label in any
-locale and another carries none, an entry storing no token counting for neither; the missing-token class; the
-display class; one labelled duplicate per stored value, after Java's `trim`, that two labelled entries repeat,
-whatever their locales; and each declared locale's duplicate texts (kernel 31.1.1 for the classes, a12-dmkits
-`p7ng` and this project's controls on 31.3.1 for the order, the token-less entries and the labelled duplicate,
-whose labels are measured in one locale; one labelled beside an unlabelled occurrence draws none, and three
-occurrences of which two are labelled are unmeasured). The model reader refuses a field with any of them, so it
-answers as the declaration walk does (spec/01 §1.3). -/
+/-- Whether a label text counts as written: an empty or Java-blank text is none, for the missing-token and
+display-duplicate classes and the count (a12-dmkits `071o`, kernel 31.3.1). -/
+private def filledText (text : String) : Bool := !ExecutableDeclaration.blank text
+
+/-- The count class for one declared locale: some entry carries a label object, an empty text included, and
+more entries storing a BMP token carry no label at all than entries storing none carry a filled text in that
+locale (a12-dmkits `071o` §1, `counts/*`, `labels/combined-sign`, and `p7ng`, kernel 31.3.1). The rule is
+fitted to the measured rows, one label locale and its absence in a second declared one; the Kernel's own
+formulation is not read. -/
+private def countInvalidFor (values : List EnumerationValueDeclaration) (locale : String) : Bool :=
+  values.any carriesLabel &&
+    (values.filter fun value => value.storedToken?.any (!hasSupplementaryScalar ·) && !carriesLabel value).length >
+      (values.filter fun value => value.storedToken?.isNone && (labelTexts value locale).any filledText).length
+
+/-- The count class per declared locale (`countInvalidFor`), which the model reader refuses as it refuses the
+label classes below. -/
+@[no_expose] def enumerationCountNotifications (locales : List String) (values : List EnumerationValueDeclaration) :
+    List FieldTypeNotification :=
+  (locales.filter (countInvalidFor values)).map fun locale => .declared .countOfValuesInvalid [locale]
+
+/-- The label classes after the category separator, in kernel 31.3.1's order: the missing-token class for an
+entry storing no token beside a filled text in a declared locale; the display class; one labelled duplicate per
+stored value, after Java's `trim`, that two or more labelled entries repeat, whatever their locales and texts;
+and each text duplicated in a declared locale, once whatever the locales, since the notification names the
+text alone (kernel 31.1.1 for the classes; a12-dmkits `p7ng`, `071o`
+and this project's controls on 31.3.1 for the order, the blank texts and the labelled duplicate, which three
+entries with two labelled draw once). The model reader refuses a field with any of them, so it answers as the
+declaration walk does (spec/01 §1.3). -/
 @[no_expose] def enumerationLabelNotifications (locales : List String) (values : List EnumerationValueDeclaration) :
     List FieldTypeNotification :=
-  let coded := fun (texts : List String) => (texts.filter (!hasSupplementaryScalar ·)).map javaTrim
-  let stored := values.filter (·.storedToken?.isSome)
-  let labelledTokens := (stored.filter carriesLabel).filterMap fun value =>
+  let coded := fun (texts : List String) =>
+    ((texts.filter filledText).filter (!hasSupplementaryScalar ·)).map javaTrim
+  let labelledTokens := (values.filter carriesLabel).filterMap fun value =>
     value.storedToken?.filter (!hasSupplementaryScalar ·) |>.map javaTrim
-  (if stored.any carriesLabel && stored.any (!carriesLabel ·) then
-      locales.map fun locale => .declared .countOfValuesInvalid [locale]
-    else []) ++
-    raiseIf (values.any fun value => value.storedToken?.isNone && carriesLabel value) .internalValueMissing ++
+  raiseIf (values.any fun value => value.storedToken?.isNone &&
+      locales.any fun locale => (labelTexts value locale).any filledText) .internalValueMissing ++
     raiseIf (values.any fun value => locales.any (displayClassFor · value)) .internalValuesAndDisplayValues ++
     ((labelledTokens.eraseDups.filter fun token => 1 < labelledTokens.count token).map
       (.declared .labelledValuesDuplicate [·])) ++
-    locales.flatMap fun locale =>
+    ((locales.flatMap fun locale =>
       let perValue := values.flatMap fun value => (coded (labelTexts value locale)).eraseDups
-      (perValue.eraseDups.filter fun text => 1 < perValue.count text).map
-        (.declared .displayValuesDuplicate [locale, ·])
+      perValue.eraseDups.filter fun text => 1 < perValue.count text).eraseDups.map
+        (.declared .displayValuesDuplicate [·]))
 
 /-- The text classes read each text after Java's `trim`, and none names a text holding a supplementary
 scalar, which draws the repertoire notification instead ([October 21 letter](../../docs/sources/inbound-handbacks.md#src-inbound-2026-10-21),
@@ -736,20 +763,23 @@ private def enumerationNotifications (context : FieldTypeContext)
   let unmatchedSValue := (copiedTexts declaration.sValue.toList).filter fun sValue =>
     !hasSupplementaryScalar sValue && !(javaTrim sValue).isEmpty &&
       !(tokens.map javaTrim).contains (javaTrim sValue)
-  -- Kernel 31.3.1 reports a separator class before both duplicate classes, the label classes before the
-  -- missing-values class and that class before the repeated-value one, which a12-dmkits reads as the model
-  -- serializer's refusal (KF494) and so places last here (a12-dmkits `p7ng` and this project's controls). The places of the
-  -- category, separator and label groups relative to one another, and of the line-break, default and message
-  -- classes, are unmeasured.
+  -- Kernel 31.3.1's order (a12-dmkits `071o` rows `labels/combined-*`, `build/order-all-measured` and
+  -- `labels/unassigned`, `p7ng` and this project's controls): the character and repertoire blocks, the value
+  -- and display separators, the count, the category separator, the label classes, the category token
+  -- classes, the duplicate blocks, the values-missing block, and last the repeated-value notification, which
+  -- a12-dmkits reads as the model serializer's refusal (KF494). The places of the category-name block and of
+  -- the line-break, default and message classes are unmeasured.
   let blocks := fun (raised : List EnumerationDeclarationNotification) => raised.map .enumerationBlock
-  blocks (blockOwner.invalidCharacterNotifications context.charset ++ blockOwner.supplementaryNotifications ++
-      blockOwner.categoryNameNotifications ++ blockOwner.shortfallNotifications ++
-      blockOwner.surplusNotifications) ++
+  blocks (EnumerationDeclaration.invalidCharacterNotificationsOf context.charset
+      (values.filterMap (·.writtenToken?)) ++ blockOwner.supplementaryNotifications ++
+      blockOwner.categoryNameNotifications) ++
     ((coded tokens).filter hasSeparator).map (.declared .internalValueInvalid [·]) ++
     ((coded countedTexts).filter hasSeparator).map (.declared .displayValueInvalid [·]) ++
+    enumerationCountNotifications locales values ++
     ((coded categoryTokens).filter hasSeparator).map (.declared .categoryValueInvalid [·]) ++
     enumerationLabelNotifications locales values ++
-    blocks (blockOwner.categoryDuplicateNotifications ++ blockOwner.internalDuplicateNotifications ++
+    blocks (blockOwner.shortfallNotifications ++ blockOwner.surplusNotifications ++
+      blockOwner.categoryDuplicateNotifications ++ blockOwner.internalDuplicateNotifications ++
       blockOwner.valuesMissingNotifications) ++
     raiseIf ((copiedTexts (tokens ++ countedTexts ++ categoryTokens)).any (hasLineBreak ∘ javaTrim) ||
       unmatchedSValue.any (hasLineBreak ∘ javaTrim)) .lineBreak ++
@@ -796,8 +826,11 @@ patterns. A repeated notification collapses to one, but a message class repeated
       else .notifications (dateFragmentNotifications declaration).eraseDups
   | .dateRange declaration => .notifications (dateRangeNotifications declaration).eraseDups
   | .enumeration declaration =>
-      if declaration.values.isEmpty || categoryNamesCollide declaration.categories ||
-          declaration.values.any (·.emptyTokenTextless) then .modelNotBuilt
+      -- Under a restricted charset the check's character scan fails on an entry with no written token,
+      -- which leaves no model whatever else is reported (a12-dmkits `071o` rows `build/omit-none-restricted`
+      -- and `build/full-order`, kernel 31.3.1).
+      let scanFails := !(context.charset matches .defaultBmp) && declaration.values.any (·.writtenToken?.isNone)
+      if declaration.values.isEmpty || categoryNamesCollide declaration.categories || scanFails then .modelNotBuilt
       else .notifications (eraseRepeatsBesideMessages (enumerationNotifications context declaration))
   | .other => .notifications []
 
