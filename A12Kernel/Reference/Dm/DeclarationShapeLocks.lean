@@ -830,4 +830,36 @@ example :
       readerKeepsTier (laneModel "null" none) == some false := by
   native_decide
 
+/-! ## Two Enumeration fields -/
+
+/-- The walk's classes and paths over two Enumeration fields `Name` and `Other` sharing `body`, under
+`charset` when given. -/
+private def twoFieldWalk (body : String) (charset : List String := []) : Option (List (String × String)) :=
+  let json := ({ elements := [fieldIn "/Policy/Name" "Name" (typed "EnumerationType" body),
+    fieldIn "/Policy/Other" "Other" (typed "EnumerationType" body)] } : Carrier).json
+  let legal := if charset.isEmpty then .defaultBmp
+    else (admitSupportedCharacters (fun _ => []) charset).toOption.getD .defaultBmp
+  (fieldTypeDeclarationNotifications json compile legal).toOption
+
+/-- Each Enumeration declaration class finishes for both fields before the next begins, the fields in
+declaration order within a class, and the labelled and the plain duplicate, sharing one code, keep their
+own places (a12-dmkits `eseb` rows `order/plain-omitted-then-plain-omitted/double` and
+`order/combined-name-then-combined-name/double`, kernel 31.3.1). -/
+example :
+    let both := fun (labels : List String) =>
+      labels.flatMap fun label => [(label, "/Policy/Name"), (label, "/Policy/Other")]
+    twoFieldWalk "{\"values\":[{\"label\":[{\"locale\":\"en_US\",\"text\":\"Missing\"}]}]}" ==
+        some (both ["MVK_INTERNAL_VALUE_MISSING", "MVK_INTERNAL_VALUES_AND_DISPLAY_VALUES",
+          "MVK_INTERNAL_VALUES_MISSING"]) &&
+      twoFieldWalk ("{\"values\":[{\"value\":\"x|y\",\"label\":[{\"locale\":\"en_US\",\"text\":\"A|B\"}]}," ++
+          "{\"value\":\"x|y\",\"label\":[{\"locale\":\"en_US\",\"text\":\"A|B\"}]},{\"value\":\"B\"}]," ++
+          "\"categories\":[{\"name\":\"Lane\",\"values\":[\"N|X\",\"S\"]}]}") ["A-Z"] ==
+        some ((["/Policy/Name", "/Policy/Other"].flatMap fun path =>
+            List.replicate 3 ("MVK_ENUM_VALUE_WITH_INVALID_CHARACTER", path)) ++
+          both ["MVK_INTERNAL_VALUE_INVALID", "MVK_DISPLAY_VALUE_INVALID", "MVK_COUNT_OF_VALUES_INVALID",
+            "MVK_CATEGORY_VALUE_INVALID", "MVK_INTERNAL_VALUES_DUPLICATE", "MVK_DISPLAY_VALUES_DUPLICATE",
+            "MVK_MISSING_CATEGORY_VALUE", "MVK_CATEGORY_VALUE_DUPLICATE", "MVK_INTERNAL_VALUES_DUPLICATE",
+            "codeless:repeated-value"]) := by
+  native_decide
+
 end A12Kernel.Dm.DeclarationShapeLocks

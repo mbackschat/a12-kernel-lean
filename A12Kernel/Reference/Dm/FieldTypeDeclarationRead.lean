@@ -192,6 +192,10 @@ private structure ElementReport where
   /-- A rule's or computation's message (`undeclaredLocaleBuildFailure`) or a field's declaration
   (`generationRefuses`) leaves the model unbuilt, once nothing else was reported. -/
   buildFailure : Bool := false
+  /-- An Enumeration field's declaration labels, each with its `FieldTypeNotification.enumerationClass`, held
+  out of `labels` because the Kernel reports them class by class across fields; they belong at `rankedAt`. -/
+  ranked : List (Nat × String) := []
+  rankedAt : Nat := 0
 
 /-- The classes the Kernel's entity walk draws at a field's error text beside its path and count
 classes: the encoding, line-break, control-character, dollar and parameter checks
@@ -385,10 +389,20 @@ private partial def judgeElement (environment : WalkEnvironment) (above : PathAb
           { environment.context with messagesReached := reachable, ownType } with
       | .modelNotBuilt => pure [{ path, unbuilt := true }]
       | .notifications raised =>
-          let labels := named ++ raised.map (·.label) ++ repertoireIf annotated
           let walkRefused := raised.any fun notification => walkTextLabels.contains notification.label
-          pure [{ path, labels := collapseRepertoire labels, walkRefused := walkRefused
-                  buildFailure := generationRefuses environment.context.declaredLocales declaration }]
+          let buildFailure := generationRefuses environment.context.declaredLocales declaration
+          if declaration matches .enumeration _ then
+            -- The same labels `collapseRepertoire` keeps below, with the declaration's split out.
+            let named := collapseRepertoire named
+            let repertoire := ElementNameKind.supplementaryCharacter.label
+            let raised := if named.contains repertoire then raised.filter (·.label != repertoire) else raised
+            let annotated := annotated && !(named ++ raised.map (·.label)).contains repertoire
+            pure [{ path, labels := named ++ repertoireIf annotated, walkRefused, buildFailure
+                    ranked := raised.map fun notification => (notification.enumerationClass, notification.label)
+                    rankedAt := named.length }]
+          else
+            let labels := named ++ raised.map (·.label) ++ repertoireIf annotated
+            pure [{ path, labels := collapseRepertoire labels, walkRefused, buildFailure }]
   | "Rule" | "Computation" =>
       let declaration : ExecutableDeclaration :=
         { group := parent, name, kind := ← (if kind == "Rule" then pure (.rule (ruleCode body))
@@ -449,8 +463,17 @@ this check would report as invalid patterns. -/
   else if let some reason := reports.findSome? (·.refusal) then
     throw reason
   else
-    let reported := converted.sentences.map (fun (sentence, path) => (sentence.label, "/" ++ "/".intercalate path)) ++
-      reports.flatMap fun report => report.labels.map fun label => (label, "/" ++ "/".intercalate report.path)
+    let pathText := fun (path : List String) => "/" ++ "/".intercalate path
+    -- Every Enumeration field's declaration classes, class by class and the fields in declaration order within
+    -- a class, stand where the first such field's stood. Where other elements' classes fall among them is
+    -- unmeasured.
+    let ranked := reports.flatMap fun report => report.ranked.map fun (rank, label) => (rank, label, pathText report.path)
+    let merged := (ranked.mergeSort fun a b => a.1 ≤ b.1).map fun (_, label, path) => (label, path)
+    let first := reports.findIdx? (!·.ranked.isEmpty)
+    let reported := converted.sentences.map (fun (sentence, path) => (sentence.label, pathText path)) ++
+      reports.zipIdx.flatMap fun (report, index) =>
+        let own := report.labels.map (·, pathText report.path)
+        if first == some index then own.take report.rankedAt ++ merged ++ own.drop report.rankedAt else own
     -- Code generation runs only on a model the check passed, so a message or pattern it refuses leaves the
     -- model unbuilt only beside no reported class (a12-dmkits `ErrorTextLocaleScopeLawsTest` at `1124b523f`,
     -- KF659; `9dnt` row 4.1 against 4.0).

@@ -803,6 +803,34 @@ private def enumerationNotifications (context : FieldTypeContext)
     (if context.ownType then blocks (EnumerationDeclaration.repeatedEntryNotifications
       (values.map (·.writtenToken?))) else [])
 
+/-- The place of a notification's class in `enumerationNotifications`' order, which across Enumeration fields
+is the Kernel's order too: each class finishes for every field before the next (a12-dmkits `071o` and `eseb`
+two-field rows, kernel 31.3.1). The places of the category-name, line-break, default and message classes are
+unmeasured there as within one field. Each field's own list rises through these places, so a stable sort by
+them leaves one field's order as it was, which the single-field locks would catch if this table drifted. -/
+def FieldTypeNotification.enumerationClass : FieldTypeNotification → Nat
+  | .enumerationBlock (.invalidCharacter _ _) => 0
+  | .enumerationBlock .supplementaryCharacter => 1
+  | .enumerationBlock .categoryNameMissing => 2
+  | .declared .internalValueInvalid _ => 3
+  | .declared .displayValueInvalid _ => 4
+  | .declared .countOfValuesInvalid _ => 5
+  | .declared .categoryValueInvalid _ => 6
+  | .declared .internalValueMissing _ => 7
+  | .declared .internalValuesAndDisplayValues _ => 8
+  | .declared .labelledValuesDuplicate _ => 9
+  | .declared .displayValuesDuplicate _ => 10
+  | .enumerationBlock (.missingCategoryValue _ _) => 11
+  | .enumerationBlock (.missingInternalValue _ _) => 12
+  | .enumerationBlock (.categoryValueDuplicate _ _) => 13
+  | .enumerationBlock (.internalValuesDuplicate _) => 14
+  | .enumerationBlock .internalValuesMissing => 15
+  | .declared .lineBreak _ => 16
+  | .declared .sValueInvalid _ => 17
+  -- An Enumeration declaration raises no other declared class.
+  | .declared _ _ | .message _ => 18
+  | .enumerationBlock (.repeatedValue _) | .enumerationBlock .repeatedTokenless => 19
+
 /-! ## The judgement of one field -/
 
 /-- The notifications with every repeat but a message class's removed: the message owner reports one class
