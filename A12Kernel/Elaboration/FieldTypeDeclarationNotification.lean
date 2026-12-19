@@ -780,7 +780,7 @@ patterns. A repeated notification collapses to one, but a message class repeated
   | .custom declaration => .notifications (customNotifications declaration).eraseDups
   -- An empty format is the kind's default and a Java-blank nonempty one fails the Date constructor the three
   -- kinds share, on a field and through a type definition (this project's controls on kernel 31.3.1,
-  -- 2026-12-19, beside a12-dmkits `afmh` §1; 31.1.1's October 21 letter §2.12 had refused the empty one too).
+  -- 2026-12-19, beside a12-dmkits `afmh` §1).
   -- An empty or absent fragment format fails the build: the fragment's format is required (the retained
   -- 31.1.1 row `tb-frag-nobody`; peer KF494's body without the member, and `afmh` on kernel 31.3.1).
   | .date declaration =>
