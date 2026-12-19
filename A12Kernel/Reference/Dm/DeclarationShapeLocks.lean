@@ -10,6 +10,8 @@ public import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
 public meta import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
 public import A12Kernel.Reference.Dm.LoneSurrogate
 public meta import A12Kernel.Reference.Dm.LoneSurrogate
+public import A12Kernel.Reference.Dm.ModelVerdictFixture
+public meta import A12Kernel.Reference.Dm.ModelVerdictFixture
 public import A12Kernel.Reference.Dm.ModelConsistencyRead
 public meta import A12Kernel.Reference.Dm.ModelConsistencyRead
 
@@ -303,9 +305,11 @@ private def drawnClasses (json : Json) : Option (List String) :=
   | some walk, some consistency => some (((walk ++ consistency).map (·.1)).mergeSort (· ≤ ·))
   | _, _ => none
 
-/-- Whether the model reader keeps the `Tier` field, none when it reads no model. -/
+/-- Whether the model reader admits the `Tier` field for evaluation, none when it reads no model. A field its
+declaration classes refuse stays only for the rules' checks, marked, and is not admitted. -/
 private def readerKeepsTier (json : Json) : Option Bool :=
-  (builtOf json).map fun model => model.flat.fields.any (·.name == "Tier")
+  (builtOf json).map fun model => model.flat.fields.any fun field =>
+    field.name == "Tier" && !field.enumeration.any (·.consistencyFindings)
 
 private def entryFailures (rows : List (String × Json × List String × Option Bool)) :
     List (String × Option (List String) × Option Bool) :=
@@ -792,6 +796,38 @@ example :
     labelsOf (typedBody "StringType" (Json.mkObj [("pattern", "  "), ("noValueValidation", Json.bool true),
       ("lineBreaksPermitted", Json.bool true)])) = [modelNotBuiltLabel] ∧
     string "Q Z" (some "ok") = [] ∧ string "\u2003" none = [] := by
+  native_decide
+
+/-! ## A refused field under the rules' checks -/
+
+/-- `Tier` over `A` and `B` with a `Lane` category whose first value is `first`, an Enumeration `Echo` over `1` and
+`2`, and either a rule with `condition` or, with none, a computation copying `Tier -> Lane` into `Echo`. -/
+private def laneModel (first : String) (condition : Option String) : Json :=
+  let tier := typed "EnumerationType"
+    s!"\{\"values\":[\{\"value\":\"A\"},\{\"value\":\"B\"}],\"categories\":[\{\"name\":\"Lane\",\"values\":[{first},\"1\"]}]}"
+  let echo := typed "EnumerationType" "{\"values\":[{\"value\":\"1\"},{\"value\":\"2\"}]}"
+  let check := match condition with
+    | some text => named "Rule" "/Policy/Check" "Check" [("errorEntityRelPath", "../Tier"), ("errorCode", "BAD"),
+        ("errorCondition", .str text), ("severity", "ERROR")]
+    | none => named "Computation" "/Policy/Move" "Move" [("computedFieldRelPath", "../Echo"),
+        ("computationAlternatives", Json.arr #[Json.mkObj [("operation", "[Tier -> Lane]")]])]
+  ({ elements := [fieldIn "/Policy/Tier" "Tier" tier, fieldIn "/Policy/Echo" "Echo" echo, check] } : Carrier).json
+
+/-- A field its declaration classes refuse stays in the model for the rules' checks, which read its declared
+values: a `null` category position fails Number conversion as an internal error and an empty one as a
+conversion, a literal outside the category is refused, and a copy into a field lacking a category value is
+uncovered, while the field is never admitted for evaluation (a12-dmkits `wd6i` rows `t3/2/num/direct`,
+`t4/2/num/direct`, `t3/2/eq/direct` and `t3/2/assign/direct`, kernel 31.3.1). -/
+example :
+    (modelVerdict (laneModel "null" (some "FieldValueAsNumber(Tier -> Lane) == 1"))).statics ==
+        ["refused ParallelAdmission MVK_INTERNAL_ERROR"] &&
+      (modelVerdict (laneModel "\"\"" (some "FieldValueAsNumber(Tier -> Lane) == 1"))).statics ==
+        ["refused ParallelAdmission MVK_NO_CONVERT_IN_NUMBER"] &&
+      (modelVerdict (laneModel "null" (some "[Tier -> Lane] == \"2\""))).statics ==
+        ["refused ParallelAdmission MVK_INVALID_STRING_CONSTANT_FOR_ENUM_COMPARISON"] &&
+      (modelVerdict (laneModel "null" none)).statics ==
+        ["refused EnumerationComputation MVK_ERROR_INVALID_ENUM_CALCULATION"] &&
+      readerKeepsTier (laneModel "null" none) == some false := by
   native_decide
 
 end A12Kernel.Dm.DeclarationShapeLocks

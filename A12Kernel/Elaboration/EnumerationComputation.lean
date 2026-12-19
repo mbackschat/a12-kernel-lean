@@ -3,6 +3,7 @@ module
 public import A12Kernel.Elaboration.Flat.Context
 public import A12Kernel.Elaboration.ComputationNormalForm
 public import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+public import A12Kernel.Elaboration.EnumerationDeclarationNotification
 public import A12Kernel.Elaboration.ExactTokenComputationResult
 public import A12Kernel.Semantics.FirstFilledValue
 
@@ -43,6 +44,14 @@ def compatibleWithTarget (source target : CheckedEnumerationProjection) : Bool :
   (!source.selectsTokenless || target.selectsTokenless) &&
     source.selectedTokens.all fun token =>
       target.declaration.literalAllowed target.projection token
+
+/-- Whether the target holds every declared source value, `none` the `null` member, as `compatibleWithTarget`
+asks of a checked source; it judges a source declaration the consistency check reports, which has no checked
+projection (a12-dmkits `wd6i` rows `t*/2/assign/*`, kernel 31.3.1). -/
+def admitsDeclared (target : CheckedEnumerationProjection) (values : List (Option String)) : Bool :=
+  values.all fun
+    | none => target.selectsTokenless
+    | some token => target.declaration.literalAllowed target.projection token
 
 end CheckedEnumerationProjection
 
@@ -236,8 +245,14 @@ def elaborateEnumerationComputation
           pure (.literal token)
       | .field surface =>
           -- The copied field is a bracketed read, whose gates answer ahead of the operand's own.
-          discard <| (model.resolveProjectedFieldValueRead declaringGroup surface.reference
+          let sourceField ← (model.resolveProjectedFieldValueRead declaringGroup surface.reference
             surface.projectionRef).mapError (.source ∘ .resolve)
+          -- A source declaration the consistency check reports has no checked projection, yet its declared
+          -- values still meet the target's domain.
+          if let some values := (sourceField.enumeration.filter (·.consistencyFindings)).bind
+              (·.declaredValues? surface.projectionRef) then
+            if !target.projection.admitsDeclared values then
+              throw (.sourceOutsideTargetDomain sourceField.path target.path)
           let (path, _, operand) ←
             elaborateEnumerationFieldOperand model declaringGroup surface
               |>.mapError .source

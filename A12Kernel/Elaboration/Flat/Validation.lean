@@ -154,6 +154,7 @@ private def enumerationDeclarationError? :
       match declaration.policy.kind, declaration.enumeration with
       | .enumeration, none => some (.enumerationDeclarationRequired declaration.path)
       | .enumeration, some source =>
+          if source.consistencyFindings then enumerationDeclarationError? rest else
           match source.validate with
           | .error error => some (.invalidEnumerationDeclaration declaration.path error)
           | .ok () => enumerationDeclarationError? rest

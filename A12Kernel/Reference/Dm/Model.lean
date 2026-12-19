@@ -210,8 +210,10 @@ def readEnumerationDeclaration (body : Json)
   -- A blank token past the entries is no token (peer KF660), so it never counts toward the arity the
   -- declaration is validated for; one inside the entries is the notification's to report.
   let categories := (← boundCategories body).map fun category =>
-    { category with tokens := category.tokens.take entries.length ++
-        (category.tokens.drop entries.length).filter fun token => !ExecutableDeclaration.blank token }
+    { category with
+      tokens := category.tokens.take entries.length ++
+        (category.tokens.drop entries.length).filter fun token => !ExecutableDeclaration.blank token
+      absentPositions := category.absentPositions.filter (· < entries.length) }
   -- Kernel 31.1.1's model copy reads a declared `""` as no token, so it is no condition literal, while a
   -- stored `""` stays the empty cell (a12-dmkits KF566 as corrected at `fe4d26e14`, KF658; the retained
   -- 31.1.1 `empty-enumeration-token` rows). It keeps no place in the stored domain, only its entry's
@@ -298,9 +300,11 @@ private def enumerationBuildFailure? (charset : LegalCharset) (fieldJson : Json)
     return some "an Enumeration entry with no token under a restricted charset leaves no model"
   pure none
 
-/-- The declaration of one field from its DM field type, before its check memo is rebuilt. -/
+/-- The declaration of one field from its DM field type, before its check memo is rebuilt. With `findings`, the
+model's consistency check reports the field's Enumeration declaration, which is then kept unvalidated for the
+rules' checks (`EnumerationDeclaration.consistencyFindings`). -/
 private def readFieldTypeParts (id : FieldId) (groupPath : GroupPath) (name : String)
-    (scope : List RepeatableLevel) (fieldJson : Json) : Except String FlatFieldDecl := do
+    (scope : List RepeatableLevel) (fieldJson : Json) (findings : Bool := false) : Except String FlatFieldDecl := do
   let fieldType ← fieldJson.getObjVal? "fieldType"
   let typeName ← fieldType.getObjValAs? String "type"
   let body := (fieldType.getObjVal? typeName).toOption.getD (Json.mkObj [])
@@ -370,13 +374,15 @@ private def readFieldTypeParts (id : FieldId) (groupPath : GroupPath) (name : St
       -- The runtime stores every written token, a tab or an em space included, which the declaration
       -- check reads as no token (a12-dmkits `071o` §3, kernel 31.3.1).
       let enumeration ← readEnumerationDeclaration body (·.writtenToken?)
-      -- How the runtime reads categories beside an empty token is unmeasured.
-      if (← enumerationValueEntries body).any (·.token == some "") && !enumeration.categories.isEmpty then
+      -- How the runtime reads categories beside an empty token is unmeasured; a declaration kept only for the
+      -- rules' checks never reaches the runtime.
+      if !findings && (← enumerationValueEntries body).any (·.token == some "") && !enumeration.categories.isEmpty then
         throw "an empty Enumeration token beside categories is outside the represented profile"
-      let _ ← enumeration.validate.mapError (fun error => s!"EnumerationType {repr error}")
+      if !findings then
+        let _ ← enumeration.validate.mapError (fun error => s!"EnumerationType {repr error}")
       pure { base with
         policy := { kind := .enumeration }
-        enumeration := some enumeration }
+        enumeration := some { enumeration with consistencyFindings := findings } }
   | "DateType" | "TimeType" | "DateTimeType" | "DateFragmentType" =>
       -- A body that is missing is the empty body, as on every type (kernel 31.1.1); one that is present
       -- and no object stays refused.
@@ -441,8 +447,8 @@ private def readFieldTypeParts (id : FieldId) (groupPath : GroupPath) (name : St
 /-- The declaration of one field from its DM field type. It is finished by structure updates, so its check
 memo is rebuilt from its final parts here, once per model (`FlatFieldDecl.withFreshCheck`). -/
 @[no_expose] def readFieldType (id : FieldId) (groupPath : GroupPath) (name : String)
-    (scope : List RepeatableLevel) (fieldJson : Json) : Except String FlatFieldDecl :=
-  (readFieldTypeParts id groupPath name scope fieldJson).map (·.withFreshCheck)
+    (scope : List RepeatableLevel) (fieldJson : Json) (findings : Bool := false) : Except String FlatFieldDecl :=
+  (readFieldTypeParts id groupPath name scope fieldJson findings).map (·.withFreshCheck)
 
 private structure ReadState where
   fields : Array FlatFieldDecl := #[]
@@ -581,9 +587,15 @@ private partial def readElement (path : GroupPath) (scope : List RepeatableLevel
       let generationRefuses := (enumerationBody? body).any (enumerationGenerationRefuses state.declaredLocales)
       let body := declaredLocaleLabels state.declaredLocales body
       let notifications := fieldEnumerationNotifications state.legalCharset body
+      -- A field its declaration classes refuse stays in the model for the rules' checks, which kernel 31.3.1
+      -- runs against the declared values beside those classes; its refusal keeps the model from evaluation.
+      let keepForChecks : StateT ReadState (Except String) Unit := do
+        if let .ok declaration := readFieldType id path name scope body (findings := true) then
+          modify fun state => { state with fields := state.fields.push declaration }
       if !labelClasses.isEmpty then
         let refusal := (path ++ [name], s!"EnumerationType notifications {String.intercalate ", " labelClasses}")
         modify fun state => { state with refusals := state.refusals.push refusal }
+        keepForChecks
       else if notifications.isEmpty then
         if generationRefuses then throw "code generation refuses an Enumeration entry, which leaves no model"
         match readFieldType id path name scope body with
@@ -595,6 +607,7 @@ private partial def readElement (path : GroupPath) (scope : List RepeatableLevel
           refusals := state.refusals.push
             (path ++ [name], s!"EnumerationType notifications {String.intercalate ", " codes}")
           enumerationNotifications := state.enumerationNotifications.push (path ++ [name], notifications) }
+        keepForChecks
   | "Rule" =>
       let code := ruleCode body
       let messages ← StateT.lift (localizedTextMember body "errorMessage")

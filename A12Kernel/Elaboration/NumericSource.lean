@@ -23,7 +23,8 @@ namespace A12Kernel
 
 inductive FieldValueAsNumberSourceError where
   | notConvertible
-  /-- The check met an Enumeration entry with no token before any unparsable value. -/
+  /-- The check met a `null` value, an entry with no token or a category position written as `null`, before any
+  unparsable value. -/
   | tokenlessEntry
   | unsupportedSource
   | enumeration (error : EnumerationOperandError)
@@ -37,13 +38,15 @@ def FieldValueAsNumberSourceError.diagnostic? :
   | .tokenlessEntry => some .internalError
   | _ => none
 
-/-- The stored-value check of an Enumeration's conversion, which walks the entries' values once each in a Java
-`HashSet`'s order and stops at the first that fails: an entry with no token fails inside the check, which the
-Kernel reports as `MVK_INTERNAL_ERROR`, and a value the decimal profile or the digit budget refuses draws
-`MVK_NO_CONVERT_IN_NUMBER` (`FieldUtils.getDistinctEnumValues` and `CheckEntityUtils.checkParsableToNumber`
-read in `../a12-kernel/` at `44e051d564cb32ed1d96585552217804d4450302`; a12-dmkits `0bim` rows `list/*/1/num`
-and `numeric/*`, kernel 31.3.1). -/
-def storedConversionFailure? (entries : List (Option String)) : Option FieldValueAsNumberSourceError :=
+/-- The check of an Enumeration's conversion, which walks the selected values, the stored ones or one category's,
+once each in a Java `HashSet`'s order and stops at the first that fails: a `null` value, an entry with no token
+or a category position written as `null`, fails inside the check, which the Kernel reports as
+`MVK_INTERNAL_ERROR`, and a value the decimal profile or the digit budget refuses draws `MVK_NO_CONVERT_IN_NUMBER`
+(`FieldUtils.getDistinctEnumValues`, `FieldUtils.getCategoryValues` and `CheckEntityUtils.checkParsableToNumber`
+read in `../a12-kernel/` at `44e051d564cb32ed1d96585552217804d4450302`; a12-dmkits `0bim` rows `list/*/1/num` and
+`numeric/*`, `wd6i` rows `t*/2/num/*`, kernel 31.3.1). It reads the declared values, so it runs on a declaration
+the consistency check reports too. -/
+def declaredConversionFailure? (entries : List (Option String)) : Option FieldValueAsNumberSourceError :=
   (JavaHashMap.setIterationOrder entries).findSome? fun
     | none => some .tokenlessEntry
     | some token => match parseJavaDecimalToken? token with
@@ -70,11 +73,11 @@ def FlatFieldDecl.resolveFieldValueAsNumberSource
       | none, _, _ => .error .unsupportedSource
       | some _, _, _ => .error .notConvertible
   | none, .enumeration, some source, _ =>
+      if let some failure := (source.declaredValues? projectionRef).bind declaredConversionFailure? then
+        .error failure else
       match elaborateEnumeration source with
       | .error _ => .error .incoherentEnumeration
       | .ok checked =>
-          if let (.stored, some failure) := (projectionRef, storedConversionFailure? source.valueEntries) then
-            .error failure else
           match checkEnumerationProjection checked projectionRef with
           | .error error => .error (.enumeration error)
           | .ok projection =>

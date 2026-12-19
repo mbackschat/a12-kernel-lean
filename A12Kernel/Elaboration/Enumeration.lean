@@ -24,7 +24,18 @@ structure EnumerationDisplayFact where
 structure EnumerationCategoryDeclaration where
   name : String
   tokens : List String
+  /-- The positions written as `null`, whose `tokens` entry is empty. The declaration check reports them as it
+  reports an empty or blank value, but a rule's checks read them as the `null` member of the category's values,
+  which fails Number conversion as an internal error where an empty text fails it as a conversion (a12-dmkits
+  `wd6i` rows `t3`, `t4`, `t8` and `t9`, kernel 31.3.1). -/
+  absentPositions : List Nat := []
   deriving Repr, DecidableEq
+
+/-- The category's values as a rule's checks read them, `none` at a position written as `null`. -/
+def EnumerationCategoryDeclaration.declaredValues (category : EnumerationCategoryDeclaration) :
+    List (Option String) :=
+  category.tokens.zipIdx.map fun (token, position) =>
+    if category.absentPositions.contains position then none else some token
 
 /-- The normalized ordinary closed declaration. -/
 structure EnumerationDeclaration where
@@ -41,6 +52,11 @@ structure EnumerationDeclaration where
   /-- The optional model-owned default text used by eligible index-default staging, as written: a padded
   or blank one is admitted by its trim yet staged untrimmed, so it need not be a stored token (peer KF574). -/
   defaultStoredToken : Option String := none
+  /-- The model's consistency check reports this declaration. Kernel 31.3.1 still builds the model and checks
+  its rules against the declared values, so the model admits the declaration without `validate`, for those
+  checks only: the DM reader also records the field as refused, which keeps every runtime entry point from
+  evaluating the model (a12-dmkits `eseb` rows `cardinality/*`, `wd6i`). -/
+  consistencyFindings : Bool := false
   deriving Repr, DecidableEq
 
 inductive EnumerationDeclarationError where

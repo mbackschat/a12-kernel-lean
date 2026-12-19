@@ -71,13 +71,15 @@ private def recorded (row : Row) : Option (List EnumerationDeclarationNotificati
   (readModel (source row)).toOption.map fun dm => dm.enumerationNotifications.flatMap (·.2)
 
 /-- The retained observation for one row: the ordered classes, and the field's fate. A model with no
-class keeps `Tier` and records nothing; any class refuses exactly `Tier` and records its path. -/
+class keeps `Tier` and records nothing; any class refuses exactly `Tier` and records its path, `Tier` staying
+only for the rules' checks, never admitted for evaluation. -/
 private def matchesObservation (row : Row) : Bool :=
   match readModel (source row) with
   | .error _ => false
   | .ok dm =>
       let classes := (dm.enumerationNotifications.flatMap (·.2)).map (·.observedLabel)
-      let keepsTier := dm.flat.fields.any (·.name == "Tier")
+      let keepsTier := dm.flat.fields.any fun field =>
+        field.name == "Tier" && !field.enumeration.any (·.consistencyFindings)
       classes == row.expected &&
         (if row.expected.isEmpty then
           keepsTier && dm.refusals.isEmpty && dm.enumerationNotifications.isEmpty

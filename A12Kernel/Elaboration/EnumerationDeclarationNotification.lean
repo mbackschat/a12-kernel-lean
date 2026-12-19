@@ -3,6 +3,7 @@ module
 public import A12Kernel.Elaboration.DeclarationAdmission
 public import A12Kernel.FieldBuckets
 public import A12Kernel.Elaboration.Enumeration
+public import A12Kernel.Semantics.CheckedEnumeration
 public import A12Kernel.Elaboration.JavaHashMapOrder
 public import A12Kernel.Elaboration.StaticDiagnostic
 public import A12Kernel.Semantics.LegalCharset
@@ -144,6 +145,16 @@ def valueEntries (declaration : EnumerationDeclaration) : List (Option String) :
   (List.range (declaration.storedTokens.length + declaration.tokenlessPositions.length)).map fun position =>
     if declaration.tokenlessPositions.contains position then none
     else declaration.storedTokens[position - (declaration.tokenlessPositions.filter (· < position)).length]?
+
+/-- The values a rule's checks read through `projection` without validating the declaration: the entries' values,
+`none` for one with no token, or the named category's, `none` at a position written as `null`; `none` for an
+unknown category. Kernel 31.3.1 reads these on a declaration its consistency check reports too (a12-dmkits
+`wd6i`). -/
+def declaredValues? (declaration : EnumerationDeclaration) :
+    EnumerationProjectionRef → Option (List (Option String))
+  | .stored => some declaration.valueEntries
+  | .category name => (declaration.categories.find? fun category : EnumerationCategoryDeclaration =>
+      category.name == name).map EnumerationCategoryDeclaration.declaredValues
 
 /-- `valueEntries` reading the stored tokens from an array: a list read at each position made reading a
 declaration grow with its stored tokens squared (scaling guard `domain`, 2026-12-01). -/

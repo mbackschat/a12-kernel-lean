@@ -81,6 +81,28 @@ example :
     diagnostic (storedSource ("P" :: upTo 11) [1]) = internal := by
   native_decide
 
+/-- `Name` over `A` and `B` with a `Lane` category of `tokens`, `null` at `absent`, a declaration the consistency
+check reports. -/
+private def laneSource (tokens : List String) (absent : List Nat) : FlatFieldDecl :=
+  { id := 3, groupPath := ["Root"], name := "Name"
+    policy := { kind := .enumeration }
+    enumeration := some {
+      storedTokens := ["A", "B"], consistencyFindings := true
+      categories := [{ name := "Lane", tokens, absentPositions := absent }] } }
+
+/- A category conversion walks the category's declared values in the same set order, a declaration the
+consistency check reports included: a `null` position fails as an internal error and an empty one as a
+conversion, and `P` and `null`, sharing bucket 0, fail by which comes first (a12-dmkits `wd6i` rows
+`t3/2/num/direct`, `t4/2/num/direct`, `t8/2/num/direct` and `t9/2/num/direct`, kernel 31.3.1). -/
+example :
+    let internal := some (some "MVK_INTERNAL_ERROR")
+    let noConvert := some (some "MVK_NO_CONVERT_IN_NUMBER")
+    diagnostic (laneSource ["", "1"] [0]) (.category "Lane") = internal ∧
+    diagnostic (laneSource ["", "1"] []) (.category "Lane") = noConvert ∧
+    diagnostic (laneSource ["P", ""] [1]) (.category "Lane") = noConvert ∧
+    diagnostic (laneSource ["", "P"] [0]) (.category "Lane") = internal := by
+  native_decide
+
 /- Values sharing `null`'s bucket in a table of 64 form a tree bucket past eight, whose root leads the order
 (a12-dmkits `cbmz` rows `o10-0`, `o11-0`, `o32-4` and `o49-4`, kernel 31.3.1): a hole before nine `x` values
 fails first, one more `x` value moves `x142` ahead of it, and thirty or forty-seven numeric values between `x8`

@@ -99,14 +99,14 @@ def boundCategories (body : Json) : Except String (List EnumerationCategoryDecla
   entries.mapM fun entry => do
     let .obj _ := entry | throw s!"category {entry.compress} is no object"
     let name := (← frameText entry "name" (nonNull := true)).getD ""
-    let tokens ← match ← frameList entry "values" with
-      | none => pure []
-      | some tokens => tokens.toList.mapM fun
-          | .null => pure ""
-          | token => do
-              let some text ← scalarText? token | throw s!"category token {token.compress} is no string"
-              pure text
-    pure { name, tokens }
+    let values := ((← frameList entry "values").map (·.toList)).getD []
+    let tokens ← values.mapM fun
+      | .null => pure ""
+      | token => do
+          let some text ← scalarText? token | throw s!"category token {token.compress} is no string"
+          pure text
+    let absentPositions := (values.zipIdx.filter fun (value, _) => value matches .null).map (·.2)
+    pure { name, tokens, absentPositions }
 
 /-- Whether an `EnumerationType` body declares no value: `values` absent or an empty list. A `null` list reads
 as absent, as the other list members of the model do, which no measurement settles. -/
