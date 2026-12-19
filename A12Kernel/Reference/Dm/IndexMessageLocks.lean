@@ -61,6 +61,9 @@ private def authored (source : String) : Option Bool := do
 
 example : authored "$index(Key).value$" = some true := by native_decide
 
+/- A quoted index name resolves as the bare one (a12-dmkits `eseb` rows `cardinality/*/index`, kernel 31.3.1). -/
+example : authored "$index('Key').value$" = some true := by native_decide
+
 private def keyedCondition := "[/Form/Rows/Amount] > 0 And [Rows/Amount For \"a\"] > 0"
 
 example : metadata keyedCondition = some (true, true) ∧

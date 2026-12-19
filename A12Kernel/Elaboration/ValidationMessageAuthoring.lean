@@ -658,10 +658,11 @@ private def checkMessageName (model : FlatModel)
             pure (.baseYear offset (base + offset) (by rw [hDeclared, Int.add_sub_cancel]))
     | some (.indexField entity suffix) =>
         -- The service compares the authored entity spelling with a short name, rather than
-        -- resolving it as a field path (FullChecks_ErrorTextParameterParser.checkIndexFieldRef).
+        -- resolving it as a field path (FullChecks_ErrorTextParameterParser.checkIndexFieldRef). A quoted
+        -- name is compared without its quotes: `$index('Key').value$` resolves the index field `Key`
+        -- (a12-dmkits `eseb` rows `cardinality/*/index`, kernel 31.3.1, replayed here; peer KF561).
         let name := match entity with
-          | .path { base := .relative 0, groups := [], turningPoint := none, field } =>
-              if field.quoted then "'" ++ field.text ++ "'" else field.text
+          | .path { base := .relative 0, groups := [], turningPoint := none, field } => field.text
           | _ => ""
         match checkMessageIndex condition name suffix with
         | .ok access => pure (.indexField access)
