@@ -245,4 +245,23 @@ example : ["en_US", "en_us"].map (fun locale =>
     [some .builds, some .unreadable] := by
   native_decide
 
+/-- A field message under a three-letter language beside another language is refused as outside the represented
+profile, the Kernel merging its complaints by the languages' display names (a12-dmkits `yojg` §1), while two
+two-letter languages, two regions of one, or the same declaration without a message are read. -/
+example :
+    let field (messages : List (String × String)) := Json.mkObj [("type", "Field"), ("id", "/P/D"), ("name", "D"),
+      ("Field", Json.mkObj [("fieldType", Json.mkObj [("type", "StringType"), ("StringType", Json.mkObj [
+        ("pattern", "QZ"), ("errorMessage", Json.arr (messages.map fun (locale, text) =>
+          Json.mkObj [("locale", Json.str locale), ("text", Json.str text)]).toArray)])])])]
+    let read (codes : List String) (messages : List (String × String)) :=
+      fieldTypeDeclarationNotifications (declaring codes [field messages]) fun _ => .compiled fun _ => true
+    let refused (result : Except String (List (String × String))) := match result with
+      | .error message => failed message == .outsideProfile
+      | .ok _ => false
+    (refused (read ["eng"] [("en_US", "A\tB"), ("eng", "C\tD")]) &&
+      refused (read ["deu"] [("en_US", "Use capitals.")]) &&
+      (read ["eng"] []).isOk && (read ["de_DE"] [("en_US", "A\tB"), ("de_DE", "C\tD")]).isOk &&
+      (read ["en_GB"] [("en_US", "A\tB"), ("en_GB", "C\tD")]).isOk) = true := by
+  native_decide
+
 end A12Kernel.Dm.HeaderLocaleLocks

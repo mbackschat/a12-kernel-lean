@@ -360,6 +360,12 @@ private def raiseIf (condition : Bool) (kind : FieldTypeNotificationKind)
 private def refusals (readings : List MemberReading) : List FieldTypeNotification :=
   readings.filterMap fun reading => reading.refusal?.map (.declared · [])
 
+/-- The texts the metamodel's collector copies: every text but a Java-blank one, which it skips before any
+character check (`DataCollectorUtils.addValue`, read in `../a12-kernel/` at checkout
+`44e051d564cb32ed1d96585552217804d4450302`; [message copy](../../docs/sources/declaration-locale-and-hint-probes.md#src-message-copy)). -/
+private def copiedTexts (texts : List String) : List String :=
+  texts.filter fun text => !text.all isJavaWhitespace
+
 /-- A field's own message classes, none when its messages are not reached. A text asked for a declared
 locale is also a carrier of the field's codeless notifications, raised once for the field: a lone surrogate
 or a supplementary scalar the invalid-character class does not already name draws the repertoire one
@@ -376,10 +382,13 @@ private def messageNotifications (context : FieldTypeContext) (carrier : FieldMe
     (entries : List FieldMessageEntry) : List FieldTypeNotification :=
   let asked := if context.messagesReached then
     context.declaredLocales.filterMap (FieldMessageEntry.checkedFor? entries) else []
+  -- The metamodel copy skips a Java-blank text, so its characters draw no metamodel class; its own text
+  -- check still runs (a12-dmkits `yojg` row `inline/message-1-0`, kernel 31.3.1).
+  let copied := copiedTexts asked
   (fieldMessageDiagnostics context.messageTokens context.declaredLocales carrier entries
       context.messagesReached).map .message ++
-    raiseIf (asked.any messageRepertoire) .supplementaryCharacter ++
-    raiseIf (asked.any textBreaks) .lineBreak
+    raiseIf (copied.any messageRepertoire) .supplementaryCharacter ++
+    raiseIf (copied.any textBreaks) .lineBreak
 
 /-- Whether both bounds are in range and the minimum exceeds the maximum. -/
 private def minExceedsMax : MemberReading → MemberReading → Bool
@@ -685,7 +694,8 @@ private def enumerationNotifications (context : FieldTypeContext)
     (declaration : EnumerationTypeDeclaration) : List FieldTypeNotification :=
   let locales := context.declaredLocales
   let values := declaration.values
-  let coded := fun (texts : List String) => (texts.filter (!hasSupplementaryScalar ·)).map javaTrim
+  let coded := fun (texts : List String) =>
+    ((copiedTexts texts).filter (!hasSupplementaryScalar ·)).map javaTrim
   let tokens := values.filterMap (·.storedToken?)
   let countedTexts := values.flatMap fun value =>
     (value.labels.filter fun label => locales.contains label.locale).map (·.text)
@@ -693,15 +703,18 @@ private def enumerationNotifications (context : FieldTypeContext)
   let blockOwner := EnumerationDeclaration.ofValues values declaration.categories declaration.sValue
   -- Both sides are compared after Java's `trim` (inbound 2026-10-18, `checkConsistency` rows). A trimmed
   -- default still holding a CR or LF draws the codeless line-break class instead of `MVK_S_VALUE_INVALID`,
-  -- while `A\n` and `\n` trim clean and pass (untypeable-default checkpoint, kernel 31.3.1, 2026-12-04).
-  let unmatchedSValue := declaration.sValue.filter fun sValue => !hasSupplementaryScalar sValue &&
-    !(javaTrim sValue).isEmpty && !(tokens.map javaTrim).contains (javaTrim sValue)
+  -- while `A\n` and `\n` trim clean and pass (untypeable-default checkpoint, kernel 31.3.1, 2026-12-04). A
+  -- Java-blank text, `U+2003` around a break or a tab included, is not copied and draws nothing
+  -- (a12-dmkits `yojg` rows `inline/value-1-0` to `inline/special-5-0`, kernel 31.3.1).
+  let unmatchedSValue := (copiedTexts declaration.sValue.toList).filter fun sValue =>
+    !hasSupplementaryScalar sValue && !(javaTrim sValue).isEmpty &&
+      !(tokens.map javaTrim).contains (javaTrim sValue)
   (blockOwner.notifications context.charset).map .enumerationBlock ++
     enumerationLabelNotifications locales values ++
     ((coded tokens).filter hasSeparator).map (.declared .internalValueInvalid [·]) ++
     ((coded countedTexts).filter hasSeparator).map (.declared .displayValueInvalid [·]) ++
     ((coded categoryTokens).filter hasSeparator).map (.declared .categoryValueInvalid [·]) ++
-    raiseIf ((tokens ++ countedTexts ++ categoryTokens).any (hasLineBreak ∘ javaTrim) ||
+    raiseIf ((copiedTexts (tokens ++ countedTexts ++ categoryTokens)).any (hasLineBreak ∘ javaTrim) ||
       unmatchedSValue.any (hasLineBreak ∘ javaTrim)) .lineBreak ++
     raiseIf (unmatchedSValue.any fun sValue => !hasLineBreak (javaTrim sValue)) .sValueInvalid ++
     messageNotifications context .enumerationInvalidValue declaration.messages

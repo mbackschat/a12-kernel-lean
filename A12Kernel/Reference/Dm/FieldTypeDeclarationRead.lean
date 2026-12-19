@@ -58,6 +58,24 @@ private def optionalString (json : Json) (key : String) : Except String (Option 
   | .ok (.str value) => pure (some value)
   | .ok other => throw s!"{key} {other.compress}"
 
+/-- Whether two declared locales may report a failing field message once between them for a reason this
+account does not carry. The Kernel names each failing locale by its language's display name in the
+condition language (`FieldErrortextChecker.prependProblemMessageIfNecessary`, read in `../a12-kernel/` at
+checkout `44e051d564cb32ed1d96585552217804d4450302`), and two equal complaints merge, so `en` and `eng`
+report once while `de` and `deu` report twice (a12-dmkits `yojg` §1, kernel 31.3.1). The check keys the
+merge by the language code instead: on JDK 21.0.13, under both admitted condition languages, no two
+two-letter codes the parser keeps share a display name, while pairs with a three-letter code do,
+depending on the JDK's tables. A three-letter language beside another language is therefore outside the
+represented profile. -/
+private def displayNameUnrepresented (declared : List String) : Bool :=
+  declared.any fun locale => (localeKeyLanguage locale).length == 3 &&
+    declared.any (localeKeyLanguage · != localeKeyLanguage locale)
+
+private def declarationMessages : FieldTypeDeclaration → List FieldMessageEntry
+  | .string declaration => declaration.messages
+  | .enumeration declaration => declaration.messages
+  | _ => []
+
 private def readMessages (json : Json) : Except String (List FieldMessageEntry) := do
   pure ((← localizedTextMember json "errorMessage").map fun (locale, text) => { locale, text })
 
@@ -350,6 +368,9 @@ private partial def judgeElement (environment : WalkEnvironment) (above : PathAb
       if ownPathReported then
         return [{ path, labels := collapseRepertoire (named ++ repertoireIf annotated) }]
       let declaration ← readDeclaration (← resolveTypeDefinition environment.definitions body)
+      if !(declarationMessages declaration).isEmpty &&
+          displayNameUnrepresented environment.context.declaredLocales then
+        throw s!"field {name} carries messages under a three-letter language beside another language, outside the represented profile"
       match declaration.judge environment.compilePattern
           { environment.context with messagesReached := reachable } with
       | .modelNotBuilt => pure [{ path, unbuilt := true }]

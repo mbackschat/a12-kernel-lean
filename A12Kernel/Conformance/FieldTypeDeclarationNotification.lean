@@ -238,6 +238,25 @@ example :
       ["INVALID_LINEBREAK", "INVALID_LINEBREAK", "codeless:line-break"] := by
   native_decide
 
+/- Law 2, a Java-blank Enumeration text is not copied into the metamodel, so its characters draw nothing there:
+   a value, label, category token or default made of U+2003 around a break or a tab, or a default of U+2003
+   alone, while U+00A0, no Java whitespace, keeps the break's class, and a blank message keeps its own text
+   class (a12-dmkits `yojg` rows `inline/value-1-0` to `inline/special-5-0` and `inline/message-1-0`, kernel
+   31.3.1). -/
+example :
+    let tokens := [("A", []), ("B", [])]
+    labels (enumeration [("A", []), ("\u2003\n\u2003", [])]) = [] ∧
+    labels (enumeration [("A", []), ("\u2003\t\u2003", [])]) = [] ∧
+    labels (enumeration [("A", []), ("\u00A0\n\u00A0", [])]) = ["codeless:line-break"] ∧
+    labels (enumeration tokens { sValue := some "\u2003\n\u2003" }) = [] ∧
+    labels (enumeration tokens { sValue := some "\u2003\t\u2003" }) = [] ∧
+    labels (enumeration tokens { sValue := some "\u2003" }) = [] ∧
+    labels (enumeration [("A", [("en_US", "Alpha")]), ("B", [("en_US", "\u2003\t\u2003")])]) =
+      labels (enumeration [("A", [("en_US", "Alpha")]), ("B", [("en_US", "\u2003")])]) ∧
+    labels (enumeration tokens { messages := [{ locale := "en_US", text := "\u2003\n\u2003" }] }) =
+      ["INVALID_LINEBREAK"] := by
+  native_decide
+
 /- Law 2, `noValueValidation` meets the pattern's copy: a pattern of U+2003 or one space is none, one
    breaking inside decides nothing, and one whose break the trim removes is kept; an Enumeration's message
    falls back to its language's entry too (a12-dmkits `u3x3` rows `noVal-1`, `noVal-8` to `noVal-10` and
