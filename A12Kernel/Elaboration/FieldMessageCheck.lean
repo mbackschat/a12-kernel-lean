@@ -18,10 +18,12 @@ The model check reads them as one field, not one text at a time
 [inbound](../../docs/sources/inbound-handbacks.md#inbound-2026-09-27a-field-message-render)):
 
 - the locales are asked **in the order the model declares them**, whatever order the entries are
-  written in, and a locale the model does not declare is never asked;
+  written in, each reading its own entry or else its language's (`FieldMessageEntry.checkedFor?`), and
+  an entry no declared locale reads is never asked;
 - of two entries for one locale the **later** is asked;
 - the texts meet the pattern message's lexical and parameter gates, and **every** declared locale whose
-  text fails reports its own class, in declared order (kernel 30.8.1 reported the first only);
+  text fails reports its own class, in declared order (kernel 30.8.1 reported the first only), once per
+  language, class and parameter;
 - a required field's own text meets no gate, and a field whose messages the declaration walk withholds
   is never reached;
 - the pairing and locale classes are asked of the copy the model check makes of the declaration, not
@@ -122,16 +124,41 @@ def FieldMessageEntry.askedFor? (entries : List FieldMessageEntry) (locale : Str
     Option String :=
   (entries.filter (·.locale == locale)).getLast?.map (·.text)
 
-/-- A text's named class under the pattern message's gates. An empty text draws none here: whether
-a message is there at all is the presence rule's question below. -/
-private def fieldMessageTextDiagnostic? (tokens : StringPatternMessageTokens) (text : String) :
-    Option KernelStaticDiagnostic :=
+/-- The language of a locale key, the part before its first separator. -/
+def localeKeyLanguage (locale : String) : String := (locale.splitOn "_").headD locale
+
+/-- The text the model check reads for one declared locale: the entry for that locale, otherwise the entry
+for its language alone, an empty text for the locale masking the language's; never a sibling region or an
+intermediate country, so `en_US_POSIX` reads `en` but not `en_US`. Read in `../a12-kernel/` at checkout
+`44e051d564cb32ed1d96585552217804d4450302` (`FieldTypeMappingUtils.getErrorMessage`, the lookup the hint
+lists share) and measured by a12-dmkits `u3x3` rows 2, 3, 11, 12, 23 and 25 of the regional and variant
+families on kernel 31.3.1
+([checkpoint](../../docs/sources/declaration-locale-and-hint-probes.md#src-message-fallback)). Whether
+rendering reads the same entry is unmeasured, so the renderer keeps `askedFor?`. -/
+def FieldMessageEntry.checkedFor? (entries : List FieldMessageEntry) (locale : String) : Option String :=
+  FieldMessageEntry.askedFor? entries locale <|>
+    if localeKeyLanguage locale == locale then none
+    else FieldMessageEntry.askedFor? entries (localeKeyLanguage locale)
+
+/-- The parameter a refused text names in its notification: an invalid parameter's name, which separates
+two otherwise equal notifications, and nothing for the other classes, whose character the notification
+does not name (a12-dmkits `u3x3` regional rows 16, 17 and 24). -/
+private def failureParameter? : ValidationMessageTemplateError → Option String
+  | .invalidParameter parameter => some parameter
+  | .unsupportedCharacterWithError _ cause => failureParameter? cause
+  | _ => none
+
+/-- A text's named class under the pattern message's gates, with the parameter its notification names. An
+empty text draws none here: whether a message is there at all is the presence rule's question below. -/
+private def fieldMessageTextFailure? (tokens : StringPatternMessageTokens) (text : String) :
+    Option (KernelStaticDiagnostic × Option String) :=
   match elaborateStringPatternMessageTemplate tokens text with
   | .ok _ | .error .emptyTemplate => none
-  | .error error => error.namedStringPatternDiagnostic?
+  | .error error => error.namedStringPatternDiagnostic?.map (·, failureParameter? error)
 
 /-- Every class one field's messages draw, in the order text, locale, pairing: one text class for each
-declared locale whose text fails, in declared order. `reached` is false for a field whose messages the
+declared locale whose text fails, in declared order, two locales of one language reporting a class and
+parameter once (a12-dmkits `u3x3` regional rows 14 and 17 to 24 against bilingual row 22). `reached` is false for a field whose messages the
 declaration walk withholds. The pairing and locale rules are measured on a String alone; an
 Enumeration's or a required field's message meets neither here, which no row measures, and no row orders
 a text class against a locale class. -/
@@ -140,8 +167,12 @@ a text class against a locale class. -/
     (entries : List FieldMessageEntry) (reached : Bool := true) : List KernelStaticDiagnostic :=
   if !reached || carrier == .required then []
   else
-    let asked := declaredLocales.filterMap (FieldMessageEntry.askedFor? entries)
-    let textClasses := asked.filterMap (fieldMessageTextDiagnostic? tokens)
+    let asked := declaredLocales.filterMap (FieldMessageEntry.checkedFor? entries)
+    let failures := declaredLocales.filterMap fun locale => (FieldMessageEntry.checkedFor? entries locale).bind
+      fun text => (fieldMessageTextFailure? tokens text).map fun (diagnostic, parameter) =>
+        ((localeKeyLanguage locale, diagnostic, parameter), diagnostic)
+    let textClasses := (failures.foldl (init := []) fun kept failure =>
+      if kept.any (·.1 == failure.1) then kept else kept ++ [failure]).map (·.2)
     let copies := asked.map CopiedText.ofMessage
     let copiedLocales := (copies.filter (· != .skipped)).length
     let isString := carrier == .stringPattern || carrier == .stringPatternRefused || carrier == .stringNoPattern

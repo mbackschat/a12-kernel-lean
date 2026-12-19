@@ -375,7 +375,7 @@ of the one measured. -/
 private def messageNotifications (context : FieldTypeContext) (carrier : FieldMessageCarrier)
     (entries : List FieldMessageEntry) : List FieldTypeNotification :=
   let asked := if context.messagesReached then
-    context.declaredLocales.filterMap (FieldMessageEntry.askedFor? entries) else []
+    context.declaredLocales.filterMap (FieldMessageEntry.checkedFor? entries) else []
   (fieldMessageDiagnostics context.messageTokens context.declaredLocales carrier entries
       context.messagesReached).map .message ++
     raiseIf (asked.any messageRepertoire) .supplementaryCharacter ++
@@ -397,7 +397,7 @@ the part before the first separator; a sibling region and an intermediate countr
 def selectedHintValues (entries : List HintListEntry) (declared : String) : Option (List String) :=
   let filled (locale : String) :=
     (entries.find? fun entry => entry.locale == locale && !entry.values.isEmpty).map (·.values)
-  let language := (declared.splitOn "_").headD declared
+  let language := localeKeyLanguage declared
   filled declared <|> if language == declared then none else filled language
 
 /-- The value lists the declared locales select, one per locale that selects one, so a list two locales
@@ -447,7 +447,6 @@ private def stringNotifications (compilePattern : StringPatternCompiler) (contex
     (declaration : StringTypeDeclaration) : List FieldTypeNotification :=
   let minLength := MemberReading.length true declaration.minLength
   let maxLength := MemberReading.length true declaration.maxLength
-  let hasPattern := declaration.pattern.any fun pattern => !pattern.isEmpty
   -- A source its text check refuses is not judged as a pattern: a supplementary scalar draws the repertoire
   -- notification, `U+10FFFF` included, which a message exempts (`PAdm` of the FC8 admission capture), and
   -- a break left by the trim the line-break notification (a12-dmkits `xm5a` rows 16 to 19, 30 to 33 and
@@ -459,15 +458,18 @@ private def stringNotifications (compilePattern : StringPatternCompiler) (contex
   -- The pairing classes ask the pattern's copy: a blank or trimmed-away pattern is none, and a pattern
   -- drawing the line-break or repertoire notification decides neither class (a12-dmkits `9dnt` rows 2.0,
   -- 2.6 and 4.1, this project's controls M.11 and M.15).
-  let carrier := match declaration.pattern.map (CopiedText.of fun pattern =>
-      textBreaks pattern || hasSupplementaryScalar pattern) with
+  let patternCopy := declaration.pattern.map (CopiedText.of fun pattern =>
+      textBreaks pattern || hasSupplementaryScalar pattern)
+  let carrier := match patternCopy with
     | some .kept => FieldMessageCarrier.stringPattern
     | some .refused => .stringPatternRefused
     | _ => .stringNoPattern
   refusals [minLength, maxLength] ++
     raiseIf (declaration.noValueValidation && !declaration.lineBreaksPermitted)
       .stringNoValueNoLineBreak ++
-    raiseIf (declaration.noValueValidation && (hasPattern || minLength.value?.isSome))
+    -- The flag meets the pattern's copy as the pairing classes do: a blank or trimmed-away pattern is none,
+    -- and a refused one decides nothing (a12-dmkits `u3x3` rows `noVal-8` to `noVal-10`).
+    raiseIf (declaration.noValueValidation && (patternCopy == some .kept || minLength.value?.isSome))
       .stringParamsInconsistent ++
     -- Only a selected list holding a value meets the flag (`hint-selection-2026-12-18` cases 108 to 116).
     raiseIf (declaration.noValueValidation && !(selectedHintLists context declaration.hintList).isEmpty)

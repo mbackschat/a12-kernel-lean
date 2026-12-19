@@ -754,8 +754,8 @@ example :
 
 /-- Code generation refuses a String field's pattern beginning or ending with a space once the check reports
 nothing, so the model is unbuilt; a class the check reports stands instead, and an interior space or U+2003
-is generated (a12-dmkits `9dnt` rows 4.0, 4.1 and 4.7, this project's controls M.13, M.15, G.1 and G.2,
-kernel 31.3.1). -/
+is generated (a12-dmkits `9dnt` rows 4.0, 4.1 and 4.7 and `u3x3` row `noVal-2`, this project's controls M.13,
+M.15, G.1 and G.2, kernel 31.3.1). -/
 example :
     let string (pattern : String) (message : Option String) := labelsOf (typedBody "StringType" (Json.mkObj
       ([("pattern", Json.str pattern)] ++ message.toList.map fun text =>
@@ -763,6 +763,8 @@ example :
     string " " none = [modelNotBuiltLabel] ∧ string " " (some " \u2003") = [modelNotBuiltLabel] ∧
     string " QZ" (some "ok") = [modelNotBuiltLabel] ∧ string "QZ " (some "ok") = [modelNotBuiltLabel] ∧
     string " " (some "ok") = ["MVK_ERROR_MESSAGE_AND_NO_PATTERN"] ∧
+    labelsOf (typedBody "StringType" (Json.mkObj [("pattern", "  "), ("noValueValidation", Json.bool true),
+      ("lineBreaksPermitted", Json.bool true)])) = [modelNotBuiltLabel] ∧
     string "Q Z" (some "ok") = [] ∧ string "\u2003" none = [] := by
   native_decide
 

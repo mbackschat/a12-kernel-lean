@@ -238,6 +238,20 @@ example :
       ["INVALID_LINEBREAK", "INVALID_LINEBREAK", "codeless:line-break"] := by
   native_decide
 
+/- Law 2, `noValueValidation` meets the pattern's copy: a pattern of U+2003 or one space is none, one
+   breaking inside decides nothing, and one whose break the trim removes is kept; an Enumeration's message
+   falls back to its language's entry too (a12-dmkits `u3x3` rows `noVal-1`, `noVal-8` to `noVal-10` and
+   `enum-3`, kernel 31.3.1). -/
+example :
+    let flagged (pattern : String) :=
+      labels (string { pattern := some pattern, noValueValidation := true, lineBreaksPermitted := true })
+    flagged "\u2003" = [] ∧ flagged " " = [] ∧ flagged "Q\nA" = ["codeless:line-break"] ∧
+    flagged "Q\n" = ["MVK_ERROR_MESSAGE_AND_PATTERN_INVALID", "MVK_STRING_TYPE_PARAMS_INCONSISTENT"] ∧
+    labels (enumeration [("EAST", [("en_US", "East")]), ("WEST", [("en_US", "West")])]
+        { messages := [{ locale := "en", text := "A\nB" }] }) =
+      ["INVALID_LINEBREAK", "codeless:line-break"] := by
+  native_decide
+
 /- Law 2, a pattern its text check already refuses is not judged as a pattern: an interior break draws
    the line-break notification alone, whether line breaks are permitted or not, while a break the trim
    removes leaves the pattern judged; a break in a hint instead leaves both (`xm5a` rows 16 to 27,

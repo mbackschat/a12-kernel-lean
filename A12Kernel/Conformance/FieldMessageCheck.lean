@@ -179,4 +179,28 @@ example :
       ["INVALID_LINEBREAK", "MVK_ERROR_MESSAGE_AND_NO_PATTERN"] := by
   native_decide
 
+/- A declared locale with no entry of its own reads its language's, an empty text of its own masking it, and
+   never a sibling region or an intermediate country; two locales of one language report a class and
+   parameter once, while two languages, or two parameter names, report it twice (a12-dmkits `u3x3` rows 2,
+   11, 14, 16, 17, 22, 24 and 25 of the inline, regional, bilingual and variant families, and variant row 1,
+   kernel 31.3.1). -/
+example :
+    let regional := ["en_US", "en_GB"]
+    check ["en_US"] .stringPattern [("en", "Valid")] = [] ∧
+    check regional .stringPattern [("en", "Valid")] = [] ∧
+    check both .stringPattern [("en", "Valid")] = ["MVK_ERROR_MESSAGE_FOR_LANGUAGE_MISSING"] ∧
+    check ["en_US"] .stringPattern [("en", "A\nB"), ("en_US", "")] = ["MVK_ERROR_MESSAGE_AND_PATTERN_INVALID"] ∧
+    check regional .stringPattern [("en", "A\nB"), ("en_US", "")] =
+      ["INVALID_LINEBREAK", "MVK_ERROR_MESSAGE_FOR_LANGUAGE_MISSING"] ∧
+    check ["en_US_POSIX"] .stringPattern [("en", "Base"), ("en_US", "A\nB")] = [] ∧
+    check ["en_US_POSIX"] .stringPattern [("en_US", "Valid")] = ["MVK_ERROR_MESSAGE_AND_PATTERN_INVALID"] ∧
+    check regional .stringPattern [("en_US", "A\nB"), ("en_GB", "C\nD")] = ["INVALID_LINEBREAK"] ∧
+    check regional .stringPattern [("en_US", "$Rate$"), ("en_GB", "$Cost$")] =
+      ["INVALID_PARAMETER", "INVALID_PARAMETER"] ∧
+    check regional .stringPattern [("en_US", "$Rate$"), ("en_GB", "$Rate$")] = ["INVALID_PARAMETER"] ∧
+    check regional .stringPattern [("en_US", "A\u0001B"), ("en_GB", "A\u0002B")] = ["INVALID_CHARACTERS"] ∧
+    check both .stringPattern [("en_US", "A\nB"), ("de_DE", "A\nB")] =
+      ["INVALID_LINEBREAK", "INVALID_LINEBREAK"] := by
+  native_decide
+
 end A12Kernel.Conformance.FieldMessageCheck
