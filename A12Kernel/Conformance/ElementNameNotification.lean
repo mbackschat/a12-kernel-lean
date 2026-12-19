@@ -268,7 +268,8 @@ private def message (locale text : String) : FieldMessageEntry := { locale, text
 /- A String pattern message and an Enumeration invalid-value message are repertoire carriers: a
    supplementary scalar of a declared locale's text is one codeless notification on the field, beside
    the encoding class for a lone surrogate and alone for an ordinary supplementary scalar; a locale
-   the model does not declare is not asked (we-s, we-e, spec/01 §1.1). -/
+   the model does not declare is not asked (we-s, we-e, spec/01 §1.1). An interior line break also draws
+   the field's codeless line-break notification (`6lk2` control L.6, kernel 31.3.1). -/
 example :
     fieldLabels (.string { pattern := some "[A-Z]+", messages := [message "en_US" ("bad " ++ lone)] }) =
       ["WRONG_ENCODING", "codeless:supplementary-character"] ∧
@@ -278,7 +279,7 @@ example :
       ["INVALID_LINEBREAK", "codeless:supplementary-character"] ∧
     fieldLabels (.string { pattern := some "[A-Z]+", messages := [message "en_US" "a\tb",
       message "de_DE" "a\nb"] }) (locales := ["en_US", "de_DE"]) =
-      ["INVALID_CHARACTERS", "INVALID_LINEBREAK"] ∧
+      ["INVALID_CHARACTERS", "INVALID_LINEBREAK", "codeless:line-break"] ∧
     fieldLabels (.string { pattern := some "[A-Z]+", messages := [message "en_US" "bad 😀"] }) =
       ["codeless:supplementary-character"] ∧
     fieldLabels (.string { pattern := some "[A-Z]+", messages := [message "en_US" "bad",

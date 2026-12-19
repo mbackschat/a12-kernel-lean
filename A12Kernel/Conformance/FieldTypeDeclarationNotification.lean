@@ -179,6 +179,32 @@ example :
       ["MVK_ERROR_MESSAGE_AND_NO_PATTERN"] := by
   native_decide
 
+/- Law 2, a reached message text a declared locale asks for draws the codeless line-break notification beside
+   its named class when a break stays inside it after the trim, permitted line breaks or not, once with a
+   breaking pattern; an edge break, an `U+2028`, an overwritten entry and an undeclared locale draw the named
+   class at most, and a supplementary scalar the repertoire notification instead (`6lk2` rows `message-A\nB`,
+   `text-1`, `text-4`, `text-6`, `text-9`, `first`, `last`, controls L.1, L.2 and L.4); the reader keys
+   `en-US` as `en_US` before the last entry wins, so one spelling stands for both here. -/
+example :
+    let message (entries : List (String × String)) := entries.map fun (locale, text) => { locale, text }
+    labels (string { pattern := some "QZ", messages := message [("en_US", "A\nB")] }) =
+      ["INVALID_LINEBREAK", "codeless:line-break"] ∧
+    labels (string { pattern := some "QZ", messages := message [("en_US", "X\r\nY")] }) =
+      ["INVALID_LINEBREAK", "codeless:line-break"] ∧
+    labels (string { pattern := some "QZ", lineBreaksPermitted := true, messages := message [("en_US", "A\nB")] }) =
+      ["INVALID_LINEBREAK", "codeless:line-break"] ∧
+    labels (string { pattern := some "Q\nZ", messages := message [("en_US", "A\nB")] }) =
+      ["INVALID_LINEBREAK", "codeless:line-break"] ∧
+    labels (string { pattern := some "QZ", messages := message [("en_US", "Valid"), ("en_US", "A\nB")] }) =
+      ["INVALID_LINEBREAK", "codeless:line-break"] ∧
+    labels (string { pattern := some "QZ", messages := message [("en_US", "A\nB"), ("en_US", "Valid")] }) = [] ∧
+    labels (string { pattern := some "QZ", messages := message [("en_US", "A\n")] }) = ["INVALID_LINEBREAK"] ∧
+    labels (string { pattern := some "QZ", messages := message [("en_US", "A\u2028B"), ("de_DE", "A\nB")] }) =
+      ["INVALID_LINEBREAK"] ∧
+    labels (string { pattern := some "QZ", messages := message [("en_US", "X\n😀Y")] }) =
+      ["INVALID_LINEBREAK", "codeless:supplementary-character"] := by
+  native_decide
+
 /- Law 2, a pattern its text check already refuses is not judged as a pattern: an interior break draws
    the line-break notification alone, whether line breaks are permitted or not, while a break the trim
    removes leaves the pattern judged; a break in a hint instead leaves both (`xm5a` rows 16 to 27,

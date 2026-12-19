@@ -234,4 +234,15 @@ example : [("en_US", ["AB"]), ("en_US", []), ("en_us", ["AB"]), ("en_us", []), (
       some .outsideProfile, some .outsideProfile, some .outsideProfile] := by
   native_decide
 
+/-- An unused local type definition's pattern message is bound as a used one's: "en_us" leaves no model while
+"en_US" builds (a12-dmkits `6lk2` row `unused/message-locale`, kernel 31.3.1). -/
+example : ["en_US", "en_us"].map (fun locale =>
+      let content := (declaring []).getObjValD "content"
+      verdict <| (declaring []).setObjVal! "content" <| content.setObjVal! "typeDefinitions" <| Json.arr #[Json.mkObj [
+        ("id", "DockCode"), ("name", "DockCode"), ("fieldType", Json.mkObj [("type", "StringType"),
+          ("StringType", Json.mkObj [("pattern", "QZ"), ("errorMessage", Json.arr #[Json.mkObj [
+            ("locale", Json.str locale), ("text", "Use capitals.")]])])])]]) =
+    [some .builds, some .unreadable] := by
+  native_decide
+
 end A12Kernel.Dm.HeaderLocaleLocks

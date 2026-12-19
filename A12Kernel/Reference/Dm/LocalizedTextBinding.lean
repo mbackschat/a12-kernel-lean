@@ -74,9 +74,21 @@ private def bindMembers (json : Json) (keys : List String) : Except String Unit 
 private def member (json : Json) (key : String) : Json :=
   (json.getObjVal? key).toOption.getD .null
 
+/-- Bind the localized-text members of a `fieldType` object: the message of the String or Enumeration body its
+type names and each Enumeration value's label. -/
+private def bindFieldTypeTexts (fieldType : Json) : Except String Unit :=
+  match (fieldType.getObjValAs? String "type").toOption with
+  | some "StringType" => bindMembers (member fieldType "StringType") ["errorMessage"]
+  | some "EnumerationType" => do
+      let enumeration := member fieldType "EnumerationType"
+      bindMembers enumeration ["errorMessage"]
+      for value in (enumeration.getObjValAs? (Array Json) "values").toOption.getD #[] do
+        bindMembers value ["label"]
+  | _ => pure ()
+
 /-- Bind every localized-text member of an element and of the elements below it: the descriptions on every
-element, a field's label, helper text and requiredness message, the message of the String or Enumeration
-body its type names and each Enumeration value's label, a group's label, and a rule's message. -/
+element, a field's label, helper text and requiredness message, its `fieldType`'s texts, a group's label, and
+a rule's message. -/
 private partial def bindElement (element : Json) : Except String Unit := do
   bindMembers element ["externalDescription", "internalDescription"]
   match (element.getObjValAs? String "type").toOption with
@@ -84,15 +96,7 @@ private partial def bindElement (element : Json) : Except String Unit := do
       let body := member element "Field"
       bindMembers body ["label", "helperText"]
       bindMembers (member body "requirednessConfig") ["errorMessage"]
-      let fieldType := member body "fieldType"
-      match (fieldType.getObjValAs? String "type").toOption with
-      | some "StringType" => bindMembers (member fieldType "StringType") ["errorMessage"]
-      | some "EnumerationType" =>
-          let enumeration := member fieldType "EnumerationType"
-          bindMembers enumeration ["errorMessage"]
-          for value in (enumeration.getObjValAs? (Array Json) "values").toOption.getD #[] do
-            bindMembers value ["label"]
-      | _ => pure ()
+      bindFieldTypeTexts (member body "fieldType")
   | some "Group" =>
       let body := member element "Group"
       bindMembers body ["label"]
@@ -124,10 +128,13 @@ private partial def labelLocales (element : Json) : List String :=
   (roots.toList.flatMap labelLocales).find? ParsedLocale.jdkTaggedKeys.contains
 
 /-- Bind every localized-text member of a model's `content` the Kernel's reader binds, failing on the
-first that cannot bind: each element's under every root group, and each type definition's description. -/
+first that cannot bind: each element's under every root group, and each type definition's description and
+`fieldType` texts, whether or not a field uses the definition, as the Kernel's reader binds every localized
+text it meets (a12-dmkits `6lk2` row `unused/message-locale`, kernel 31.3.1). -/
 @[no_expose] def bindLocalizedTextMembers (content : Json) : Except String Unit := do
   for definition in (content.getObjValAs? (Array Json) "typeDefinitions").toOption.getD #[] do
     bindMembers definition ["internalDescription"]
+    bindFieldTypeTexts (member definition "fieldType")
   let roots := ((member content "modelRoot").getObjValAs? (Array Json) "rootGroups").toOption.getD #[]
   roots.forM bindElement
 

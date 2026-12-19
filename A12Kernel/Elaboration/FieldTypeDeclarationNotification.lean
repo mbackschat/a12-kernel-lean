@@ -436,15 +436,23 @@ private def hintValueNotifications (context : FieldTypeContext) (minLength maxLe
       (.declared .valueTooShort [·]) ++
     (values.filter fun value => judged.any (1 < ·.count value)).map (.declared .valuesDuplicate [·])
 
-/-- Whether a selected hint token or the pattern draws the field's line-break notification: a CR or LF left
-inside it by Java's `trim`, a comment's closing LF in a pattern included; a text holding a supplementary
+/-- Whether a text of a String body draws the field's line-break notification: a CR or LF left inside it by
+Java's `trim`, a comment's closing LF in a pattern included; a text holding a supplementary
 scalar draws the repertoire notification instead, and NEL, LS and PS are no break here
 (`hint-text-2026-12-18` whitespace and cross grids). -/
 private def textBreaks (text : String) : Bool :=
   !hasSupplementaryScalar text && hasLineBreak (javaTrim text)
 
+/-- Whether the field draws its one codeless line-break notification: from its pattern, a selected hint token,
+or a reached message text a declared locale asks for, whatever `lineBreaksPermitted` says and once however
+many of them break, the named message class still raised beside it (a12-dmkits `6lk2` rows `message-A\nB`,
+`text-4` and `last`, and this project's controls L.0 to L.5 on kernel 31.3.1:
+[checkpoint](../../docs/sources/declaration-locale-and-hint-probes.md#src-message-line-break)). An overwritten
+entry and an undeclared locale's message are not asked for and draw none. -/
 private def hintOrPatternBreaks (context : FieldTypeContext) (declaration : StringTypeDeclaration) : Bool :=
-  declaration.pattern.any textBreaks || (selectedHintLists context declaration.hintList).any (·.any textBreaks)
+  declaration.pattern.any textBreaks || (selectedHintLists context declaration.hintList).any (·.any textBreaks) ||
+    (context.messagesReached &&
+      (context.declaredLocales.filterMap (FieldMessageEntry.askedFor? declaration.messages)).any textBreaks)
 
 /-- A locale listed twice in a hint list with values both times is a model the Kernel cannot build
 (`h-twoentries`, `hint-empty-2026-12-18` cases 20 to 23); an empty entry is set aside first, so an empty
