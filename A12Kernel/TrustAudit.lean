@@ -1772,6 +1772,7 @@ run_cmd do
 #print axioms A12Kernel.addressedTokenResult_actionsOwned
 #print axioms A12Kernel.addressedTokenResults_haveNoTargetErrors
 #print axioms A12Kernel.enumerationCompatibility_coversSelectedDomain
+#print axioms A12Kernel.enumerationCompatibility_iff
 #print axioms A12Kernel.checkedEnumerationComputation_source_allowed
 #print axioms A12Kernel.checkedEnumerationComputationTarget_field_exact
 #print axioms A12Kernel.checkedEnumerationComputation_excludes_target_reference

@@ -15,13 +15,25 @@ theorem checkedEnumerationComputationTarget_field_exact
     target.field = target.targetOperand.field.id := by
   rfl
 
-/-- Compatibility certifies the whole selected source domain, not merely the runtime token that happened to be read. Display labels are no part of it on kernel 31.1.1, so this containment is the whole gate. -/
+/-- Compatibility certifies the whole selected source domain, not merely the runtime token that happened to be
+read, the token-less member included. Display labels are no part of it on kernel 31.1.1, so this containment is
+the whole gate. -/
+theorem enumerationCompatibility_iff
+    (source target : CheckedEnumerationProjection) :
+    source.compatibleWithTarget target = true ↔
+      (source.selectsTokenless = true → target.selectsTokenless = true) ∧
+        source.selectedTokens.all (fun token =>
+          target.declaration.literalAllowed target.projection token) = true := by
+  unfold CheckedEnumerationProjection.compatibleWithTarget
+  cases source.selectsTokenless <;> cases target.selectsTokenless <;> simp
+
+/-- Every selected source token belongs to the target domain under compatibility. -/
 theorem enumerationCompatibility_coversSelectedDomain
     (source target : CheckedEnumerationProjection)
     (compatible : source.compatibleWithTarget target = true) :
     source.selectedTokens.all (fun token =>
       target.declaration.literalAllowed target.projection token) = true :=
-  compatible
+  ((enumerationCompatibility_iff source target).1 compatible).2
 
 /-- A checked operation exposes the exact source-to-target compatibility certificate established before runtime. -/
 theorem checkedEnumerationComputation_source_allowed

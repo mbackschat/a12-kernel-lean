@@ -47,7 +47,12 @@ private def MessageIndexBinding.repeats (binding : MessageIndexBinding) : Bool :
 private def MessageIndexBinding.fieldType (binding : MessageIndexBinding) : IndexFieldType :=
   match binding.declaration.enumeration with
   | none => .other
-  | some enumeration => .enumeration enumeration.storedTokens.length enumeration.defaultStoredToken.isSome
+  -- The gate counts the declared positions, an entry with no token included (`getXMLValues().size()` in
+  -- `FullChecks_ErrorTextParameterParser.checkNonRepIndexFieldType`, read in `../a12-kernel/` at
+  -- `44e051d564cb32ed1d96585552217804d4450302`; a12-dmkits `eseb` rows `cardinality/extra/*` and
+  -- `cardinality/omit/*`, kernel 31.3.1).
+  | some enumeration => .enumeration (enumeration.storedTokens.length + enumeration.tokenlessPositions.length)
+      enumeration.defaultStoredToken.isSome
 
 private def MessageIndexBinding.suffixDeclaration (binding : MessageIndexBinding)
     (suffix : MessageFieldSuffix) : ReferencedDeclaration :=

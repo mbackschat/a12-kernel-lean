@@ -30,10 +30,19 @@ inductive CheckedEnumerationComputationSource (model : FlatModel) where
 
 namespace CheckedEnumerationProjection
 
-/-- Every possible projected source token must belong to the target domain. Display labels play no part on kernel 31.1.1 (a12-dmkits `EnumComputationSourceLawsTest` at `1124b523f`). -/
+/-- Whether the projection selects an entry declaring no token: the stored projection of a declaration
+holding one, which the Kernel's value list carries as a `null` member. -/
+def selectsTokenless (checked : CheckedEnumerationProjection) : Bool :=
+  checked.projection matches .stored && !checked.declaration.declaration.tokenlessPositions.isEmpty
+
+/-- Every possible projected source token must belong to the target domain, an entry with no token counting as
+a member the target must select too. Display labels play no part on kernel 31.1.1 (a12-dmkits
+`EnumComputationSourceLawsTest` at `1124b523f`); the token-less member is a12-dmkits `eseb` rows `use/source/*`
+and `use/target/*`, kernel 31.3.1. -/
 def compatibleWithTarget (source target : CheckedEnumerationProjection) : Bool :=
-  source.selectedTokens.all fun token =>
-    target.declaration.literalAllowed target.projection token
+  (!source.selectsTokenless || target.selectsTokenless) &&
+    source.selectedTokens.all fun token =>
+      target.declaration.literalAllowed target.projection token
 
 end CheckedEnumerationProjection
 

@@ -518,4 +518,37 @@ example :
       "../Qty" "" = some none := by
   native_decide
 
+/-- A non-repeatable group indexed by an Enumeration `Key` declaring `enumeration`. -/
+private def nonRepeatable (enumeration : EnumerationDeclaration) : DmModel := {
+  flat := {
+    fields := [
+      { id := 1, name := "Key", groupPath := ["Form", "Rows"], repeatableScope := [10],
+        policy := { kind := .enumeration }, enumeration := some enumeration },
+      { id := 2, name := "Note", groupPath := ["Form", "Rows"], repeatableScope := [10],
+        policy := { kind := .string } }]
+    repeatableGroups := [
+      { level := 10, path := ["Form", "Rows"], repeatability := some 1, indexField := some 1 }] }
+  rules := [], computations := [], conditionLanguage := "en_US", refusals := [] }
+
+private def nonRepeatableCheck (enumeration : EnumerationDeclaration) : Option (Option IndexMessageAuthoringError) := do
+  let dm := nonRepeatable enumeration
+  let checked ← (checkRule dm .english {
+    group := ["Form"], name := "Message", errorCode := "INDEX", severity := "ERROR"
+    errorEntityRelPath := "../Rows/Note"
+    condition := "[/Form/Rows/Key] == \"A\" And [/Form/Rows/Note] == \"x\"" }).toOption
+  pure (match checkMessageIndex (.rule checked) "Key" .value with
+    | .ok _ => none
+    | .error error => some error)
+
+/- The non-repeatable gate counts the declared positions, an entry with no token among them: `A` beside a
+   token-less entry refuses even with its S-value set, as one value without an S-value does, while one value
+   with it is admitted (a12-dmkits `eseb` rows `cardinality/extra/A/index`, `cardinality/A/absent/index` and
+   `cardinality/A/A/index`, kernel 31.3.1; `FullChecks_ErrorTextParameterParser.checkNonRepIndexFieldType`). -/
+example :
+    nonRepeatableCheck { storedTokens := ["A"], defaultStoredToken := some "A" } = some none ∧
+      nonRepeatableCheck { storedTokens := ["A"], tokenlessPositions := [1], defaultStoredToken := some "A" } =
+        some (some (.diagnostic .indexFieldNonRepeatableEnum)) ∧
+      nonRepeatableCheck { storedTokens := ["A"] } = some (some (.diagnostic .indexFieldNonRepeatableEnum)) := by
+  native_decide
+
 end A12Kernel.Dm.IndexMessageLocks

@@ -188,4 +188,25 @@ example :
       some (.stringSource plainString.path target.path) := by
   native_decide
 
+private def holed := enumField 10 "Holed" { storedTokens := ["A"], tokenlessPositions := [1] }
+private def holedTarget := enumField 11 "HoledTarget" { storedTokens := ["A", "B"], tokenlessPositions := [2] }
+private def plainTarget := enumField 12 "PlainTarget" { storedTokens := ["A", "B"] }
+
+private def holedModel : FlatModel := { fields := [holed, holedTarget, plainTarget] }
+
+private def holedError (targetField : FlatFieldDecl) (source : String) : Option EnumerationComputationElabError :=
+  match elaborateEnumerationComputation holedModel ["Form"] targetField.id (.field (.direct (bare source))) with
+  | .ok _ => none
+  | .error error => some error
+
+/- An entry with no token is a member of the source's domain that the target must declare too, so `A` and a
+   token-less entry leave a target of `A` and `B` and fit one holding its own token-less entry, while the
+   reverse direction fits (a12-dmkits `eseb` rows `use/source/omit/*`, `use/source/omit/empty` and
+   `use/target/omit/A`, kernel 31.3.1). -/
+example :
+    holedError plainTarget "Holed" = some (.sourceOutsideTargetDomain holed.path plainTarget.path) ∧
+      holedError holedTarget "Holed" = none ∧
+      holedError holedTarget "PlainTarget" = none := by
+  native_decide
+
 end A12Kernel.Conformance.EnumerationComputation
