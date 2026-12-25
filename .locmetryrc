@@ -107,6 +107,7 @@ match = [
   "A12Kernel/Cell.lean",
   "A12Kernel/Document.lean",
   "A12Kernel/FieldBuckets.lean",
+  "A12Kernel/SharedMap.lean",
   "A12Kernel/Basic.lean",
 ]
 kind = ["source"]
