@@ -181,10 +181,11 @@ model again and compared its code and error field with every other rule's (2026-
   let keyed := (validationRules model language).map fun rule => (rule, (rule.errorCode, errorFieldPath rule))
   let slots := keyed.length + 1
   let byKey := slotted slots (fun (_, key) => (hash key).toNat) keyed
-  keyed.map fun (rule, key) =>
+  let attempts := keyed.map fun (rule, key) =>
     let shared := ((byKey.getD ((hash key).toNat % slots) []).filter (·.2 == key)).length > 1
-    (rule, if shared then .error { construct := "ErrorCode", detail := s!"{rule.errorCode} is shared" }
-      else checkValidationRule model language rule world)
+    if shared then .settled (.error { construct := "ErrorCode", detail := s!"{rule.errorCode} is shared" })
+    else validationRuleAttempt model language world rule
+  (keyed.map (·.1)).zip (finishAttempts model.flat attempts)
 
 /-- Run one checked rule for one partial-validation call over a caller-supplied relevant set. Each plan
 applies its own call-local partial preliminary, so it reads the checked document, not full validation's. -/

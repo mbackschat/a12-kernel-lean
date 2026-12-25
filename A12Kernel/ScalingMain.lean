@@ -24,7 +24,8 @@ under one rule whose error placement resolves an index key per firing, and `colu
 rows under one parent, each reading a key through their column, `keyedRowsModel` grows the rows a Number, a String, an
 Enumeration and a Date computation read a key from and the rows two computations copy a joined row into, `starModel` grows the parents a rule reads
 the rows below through a star, `nestedModel` grows the outer rows and the inner rows each declares under
-a rule over the inner rows, and `domainModel` grows one Enumeration's stored tokens under a fixed number of rows. A ratio is judged only when the larger time is long enough to measure, so a fast phase cannot fail
+a rule over the inner rows, `joinedModel` grows the parallel rules over one pair of keyed groups with the
+model's fields, and `domainModel` grows one Enumeration's stored tokens under a fixed number of rows. A ratio is judged only when the larger time is long enough to measure, so a fast phase cannot fail
 on timer noise. Ratios, not absolute times, are judged, so the verdict does not depend on the machine. -/
 
 namespace A12Kernel.Scaling
@@ -397,6 +398,21 @@ def domainRun (values : Nat) : Bool := Option.isSome do
   acceptance.full (Json.mkObj [("P", Json.mkObj [("R", Json.arr
     ((List.range domainRows).map fun _ => Json.mkObj [("E", Json.str s!"V{values - 1}")]).toArray)])])
 
+/-- The fields beside the joined groups per rule of `joinedModel`, enough for copying them per rule to outweigh
+the rest of a rule's check at the guard's sizes. -/
+def joinedFieldsPerRule : Nat := 32
+
+/-- The `joined` phase's model, as model JSON text: `size` parallel rules over one pair of keyed groups, each
+comparing the pair's Dates, a leaf only the pair's instance view fixes, beside a number of root fields growing
+with the rules. Each rule built that view for itself, copying every field of the model. -/
+def joinedModel (size : Nat) : String :=
+  modelOf (keyed "L" :: keyed "Q" ::
+    (List.range (joinedFieldsPerRule * size)).map (fun i => field "/P" s!"A{i}") ++
+    (List.range size).map fun i => rule "/P" s!"j{i}" "L/V" "FieldFilled(L/V) And [Q/D] > [L/D]")
+
+/-- Check every rule of a model, as `prepareAcceptance` does for a reader. -/
+def checksRules (dm : DmModel) : Bool := ((prepareAcceptance fixedWorld dm).bind (·.rules)).isSome
+
 /-- One phase's time at each size, in milliseconds, the fastest of `repeats` runs. -/
 structure Sample where
   phase : String
@@ -435,9 +451,12 @@ def measure (size repeats : Nat) : IO (List (String × Float)) := do
   let star ← fastest repeats size fun size => pure (starRuns size)
   let nested ← fastest repeats size fun rows => pure (nestedRun rows)
   let domain ← fastest repeats (8 * size) fun values => pure (domainRun values)
+  let .ok joinedDm := (parseModelJson (joinedModel size)).bind (readModel ·)
+    | throw (IO.userError "the joined model does not read")
+  let joined ← fastest repeats joinedDm fun dm => pure (checksRules dm)
   pure [("read", read), ("plan", plan), ("check", check), ("compute", compute), ("validate", validate),
     ("selected", selected), ("column", column), ("rows", keyedRows), ("star", star), ("nested", nested),
-    ("domain", domain)]
+    ("domain", domain), ("joined", joined)]
 
 /-- The growth bound when the size doubles: linear is 2, quadratic 4. -/
 def ratioBound : Float := 2.5
@@ -469,9 +488,12 @@ def readsLongText : Bool :=
 /-- Run one phase once at `size`, for counting the instructions it retires (`/usr/bin/time -l` on macOS), which
 machine load does not change: under load the guard's wall-clock ratios failed even for linear reading
 (2026-11-16). A per-model phase reads the model first, so its count includes reading; a per-document phase
-also plans or checks first; `domain` reads only its own model, of `size` stored tokens. `none` names no phase. -/
+also plans or checks first; `domain` reads only its own model, of `size` stored tokens, and `joined` its own, which
+`joinedRead` reads without checking. `none` names no phase. -/
 def phaseOnce (phase : String) (size : Nat) : Option Bool :=
   if phase == "domain" then some (domainRun size) else
+  if phase == "joined" || phase == "joinedRead" then
+    some (((parseModelJson (joinedModel size)).bind (readModel ·)).toOption.any fun dm => phase == "joinedRead" || checksRules dm) else
   match (parseModelJson (modelText size)).bind (readModel ·) with
   | .error _ => some false
   | .ok dm => match phase with

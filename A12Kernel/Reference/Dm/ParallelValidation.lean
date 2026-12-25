@@ -7,6 +7,7 @@ public import A12Kernel.Elaboration.PartialParallelFieldRule
 public import A12Kernel.Elaboration.CheckedMessageCache
 public import A12Kernel.Elaboration.ParallelFieldReference
 public import A12Kernel.Elaboration.ParallelInstanceView
+public import A12Kernel.SharedMap
 
 @[expose] public section
 
@@ -282,15 +283,14 @@ where
     if !checked.isGroup || checked.isStarredGroup then refuse "SemanticIndex" "unstarred group operand"
     pure (.keyedGroupPresence operator checked)
 
-/-- A pair's instance view with its model check, built at most once per rule. -/
-private abbrev CheckedView := (view : FlatModel) × FlatModel.Validity view
+/-- A joined set's instance view with its model check. -/
+abbrev CheckedView := (view : FlatModel) × FlatModel.Validity view
 
-/-- The pair's instance view, built only when a leaf first lowers against it, its check read from the
+/-- The instance view of `joined`, built only when a leaf first lowers against it, its check read from the
 model's (`FlatModel.joinedCheck`): a rule's ordinary leaves each built and checked it, which made checking a
 model with such a rule per block grow with its size squared (scaling guard, 2026-11-16). -/
-private def pairView (model : FlatModel) [FlatModel.Validity model] (left right : FieldId) (partners : List GroupPath) : Thunk CheckedView :=
+def joinedRuleView (model : FlatModel) [FlatModel.Validity model] (joined : List GroupPath) : Thunk CheckedView :=
   Thunk.mk fun _ =>
-    let joined := pairInstanceGroupPaths model left right partners
     let check := model.joinedCheck joined
     ⟨model.parallelInstanceView joined, ⟨.pure check.1, check.2⟩⟩
 
@@ -387,21 +387,16 @@ private def pairGroupReferences (group : GroupPath) : ConditionTree PairSyntaxLe
   | .leaf _ => []
   | .and left right | .or left right => pairGroupReferences group left ++ pairGroupReferences group right
 
-private def bindPairConditionWith (model : FlatModel) [FlatModel.Validity model] (group : GroupPath)
+private def bindPairCondition (model : FlatModel) [FlatModel.Validity model] (group : GroupPath)
     (suppress : Bool) (left right : FieldId) (partners : List GroupPath) (checkedView : Thunk CheckedView) :
     ConditionTree PairSyntaxLeaf → Lowering (ParallelFieldCondition model)
   | .leaf leaf => (.leaf ·) <$> bindPairLeaf model group suppress left right partners checkedView leaf
   | .and a b => do
-      let a ← bindPairConditionWith model group suppress left right partners checkedView a
-      pure (.and a (← bindPairConditionWith model group suppress left right partners checkedView b))
+      let a ← bindPairCondition model group suppress left right partners checkedView a
+      pure (.and a (← bindPairCondition model group suppress left right partners checkedView b))
   | .or a b => do
-      let a ← bindPairConditionWith model group suppress left right partners checkedView a
-      pure (.or a (← bindPairConditionWith model group suppress left right partners checkedView b))
-
-private def bindPairCondition (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (suppress : Bool)
-    (left right : FieldId) (partners : List GroupPath) (condition : ConditionTree PairSyntaxLeaf) :
-    Lowering (ParallelFieldCondition model) :=
-  bindPairConditionWith model group suppress left right partners (pairView model left right partners) condition
+      let a ← bindPairCondition model group suppress left right partners checkedView a
+      pure (.or a (← bindPairCondition model group suppress left right partners checkedView b))
 
 /-- Resolve topology without inserting the anchors into the condition's authored references. -/
 private def pairAnchors (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (errorField : FieldId)
@@ -445,9 +440,12 @@ private def pairAnchors (model : FlatModel) [FlatModel.Validity model] (group : 
   let some right := candidate.indexField | refuse "ParallelRule" "missing group index"
   pure (errorField, right, partners)
 
-/-- Lower field/group conditions onto the checked parallel carrier. The declaring group resolves paths; the condition and error target determine the joined groups and outer dispatch. -/
-@[no_expose] def checkParallelRule (model : DmModel) [FlatModel.Validity model.flat] (language : Language) (rule : DmRule) :
-    Lowering (CheckedParallelFieldRule model.flat) := do
+/-- Lower field/group conditions onto the checked parallel carrier, up to the leaves only the joined instance
+fixes: the groups one instance joins, and the rest of the check against their view, so rules joining the same
+groups can share it. The declaring group resolves paths; the condition and error target determine the joined
+groups and outer dispatch. -/
+@[no_expose] def parallelRuleAttempt (model : DmModel) [FlatModel.Validity model.flat] (language : Language) (rule : DmRule) :
+    Lowering (List GroupPath × (Thunk CheckedView → Lowering (CheckedParallelFieldRule model.flat))) := do
   let text ← parseValidationText language rule.condition
   if !model.flat.hasGroupPath rule.group then refuse "ParallelRule" "unknown declaring group"
   let parsedCondition ← pairSyntax model.flat rule.group text.body
@@ -519,14 +517,21 @@ private def pairAnchors (model : FlatModel) [FlatModel.Validity model] (group : 
   if let some diagnostic := facts.refusal? then refuse "ParallelAdmission" diagnostic.kernelCode
   let (left, right, partners) ← anchors
   let some severity := severity? rule.severity | refuse "Severity" rule.severity
-  let condition ← bindPairCondition model.flat rule.group
-    (text.suppressed.contains "MVK_INVALID_COMPARE_DEC_PLACES") left right (partners.map (·.path)) parsedCondition
-  match checkParallelFieldRule model.flat left right errorField
-      condition rule.errorCode severity { parts := [] }
-      (text.suppressed.contains "MVK_INVALID_COMPARE_DEC_PLACES") errorGroup partners with
-  | .ok checked => pure checked
-  | .error (.static diagnostic) => refuse "ParallelErrorTarget" diagnostic.kernelCode
-  | .error error => elaborated "ParallelRule" (.error error : Except _ (CheckedParallelFieldRule model.flat))
+  pure (pairInstanceGroupPaths model.flat left right (partners.map (·.path)), fun view => do
+    let condition ← bindPairCondition model.flat rule.group
+      (text.suppressed.contains "MVK_INVALID_COMPARE_DEC_PLACES") left right (partners.map (·.path)) view parsedCondition
+    match checkParallelFieldRule model.flat left right errorField
+        condition rule.errorCode severity { parts := [] }
+        (text.suppressed.contains "MVK_INVALID_COMPARE_DEC_PLACES") errorGroup partners with
+    | .ok checked => pure checked
+    | .error (.static diagnostic) => refuse "ParallelErrorTarget" diagnostic.kernelCode
+    | .error error => elaborated "ParallelRule" (.error error : Except _ (CheckedParallelFieldRule model.flat)))
+
+/-- Check one parallel rule against its own instance view. -/
+@[no_expose] def checkParallelRule (model : DmModel) [FlatModel.Validity model.flat] (language : Language) (rule : DmRule) :
+    Lowering (CheckedParallelFieldRule model.flat) := do
+  let (joined, finish) ← parallelRuleAttempt model language rule
+  finish (joinedRuleView model.flat joined)
 
 /-- Preserve ordinary certificates while exposing parallel plans through a separate checked sum. -/
 inductive CheckedDmValidationRule (model : FlatModel) where
@@ -569,40 +574,82 @@ nothing (peer KF674). -/
       rule.errorEntityRelPath.isEmpty || (lexicalErrorPath rule.group rule.errorEntityRelPath).isSome ||
         refusal.kernelClass? == some KernelStaticDiagnostic.invalidEntity.kernelCode
 
-/-- The rule check of a read model. An absent error field is refused first, with the pair of classes the
-declaration gate reports, and its condition is never parsed: the Kernel checks the target before the grammar
-and withholds every class the condition would draw
+/-- The refusal of a rule neither carrier admits, from the ordinary carrier's and the parallel one's. -/
+private def settledRefusal (model : DmModel) [FlatModel.Validity model.flat] (language : Language) (rule : DmRule)
+    (refusal parallelRefusal : Refusal) : Refusal :=
+  -- A parallel gate speaks for the rule only with a class; the walk's own unsupported shapes
+  -- leave the ordinary account's refusal standing.
+  if parallelRefusal.construct == "ParallelErrorTarget" ||
+      (parallelRefusal.construct == "ParallelAdmission" && parallelRefusal.kernelClass?.isSome) then
+    parallelRefusal
+  -- A text that does not parse reports the first class a production completed before the
+  -- defect raised, as the Kernel checks each production as it completes (spec/12 §3.1).
+  else if refusal.construct == "Syntax" then
+    let bound := (errorEntityOf language model.flat rule >>= errorGroupOf model.flat).toOption.getD rule.group
+    { refusal with detail := (parseDefectClass? model.flat rule.group language rule.condition bound).getD refusal.detail }
+  -- A lowering refusal without a class takes the class the ordered reads raise first.
+  else if refusal.kernelClass?.isNone then
+    match orderedAdmissionClass? model language rule with
+    | some code => { refusal with detail := s!"{code} {refusal.detail}" }
+    | none => refusal
+  else refusal
+
+/-- One rule's check up to its joined instance view: the groups the rule joins, none for a rule that needs no
+view, and what remains once the view is there. -/
+structure ValidationRuleAttempt (model : FlatModel) where
+  joined : List GroupPath
+  finish : Thunk CheckedView → Lowering (CheckedDmValidationRule model)
+
+/-- A rule settled without a view. -/
+def ValidationRuleAttempt.settled (outcome : Lowering (CheckedDmValidationRule model)) : ValidationRuleAttempt model :=
+  ⟨[], fun _ => outcome⟩
+
+/-- The rule check of a read model, up to its joined view. An absent error field is refused first, with the pair
+of classes the declaration gate reports, and its condition is never parsed: the Kernel checks the target before
+the grammar and withholds every class the condition would draw
 ([checkpoint](../../../docs/sources/model-structure-and-declaration-probes.md#src-declaration-report-withholding-k14);
 kernel 31.1.1 rows of a12-dmkits `CheckerExecutableAsReferenceAgreementTest` and
 `CheckerConverterSentenceAgreementTest`). -/
-@[no_expose] def checkValidationRule (model : DmModel) [FlatModel.Validity model.flat] (language : Language) (rule : DmRule)
-    (world : World := { now := { epochMillis := 0 } }) : Lowering (CheckedDmValidationRule model.flat) :=
+@[no_expose] def validationRuleAttempt (model : DmModel) [FlatModel.Validity model.flat] (language : Language)
+    (world : World) (rule : DmRule) : ValidationRuleAttempt model.flat :=
   if errorTargetAbsent language model.flat rule then
-    .error { construct := "ErrorTarget"
-             detail := " ".intercalate ((targetClasses false .absent).map (·.kernelCode) ++ [rule.errorEntityRelPath]) }
+    .settled (.error { construct := "ErrorTarget"
+                       detail := " ".intercalate ((targetClasses false .absent).map (·.kernelCode) ++ [rule.errorEntityRelPath]) })
   else
   match checkRule model language rule world with
-  | .ok checked => .ok (.ordinary checked)
-  | .error refusal => match checkParallelRule model language rule with
-    | .ok checked => .ok (.parallel checked)
-    | .error parallelRefusal =>
-        -- A parallel gate speaks for the rule only with a class; the walk's own unsupported shapes
-        -- leave the ordinary account's refusal standing.
-        if parallelRefusal.construct == "ParallelErrorTarget" ||
-            (parallelRefusal.construct == "ParallelAdmission" && parallelRefusal.kernelClass?.isSome) then
-          .error parallelRefusal
-        -- A text that does not parse reports the first class a production completed before the
-        -- defect raised, as the Kernel checks each production as it completes (spec/12 §3.1).
-        else if refusal.construct == "Syntax" then
-          let bound := (errorEntityOf language model.flat rule >>= errorGroupOf model.flat).toOption.getD rule.group
-          let detail := (parseDefectClass? model.flat rule.group language rule.condition bound).getD refusal.detail
-          .error { refusal with detail }
-        -- A lowering refusal without a class takes the class the ordered reads raise first.
-        else if refusal.kernelClass?.isNone then
-          match orderedAdmissionClass? model language rule with
-          | some code => .error { refusal with detail := s!"{code} {refusal.detail}" }
-          | none => .error refusal
-        else .error refusal
+  | .ok checked => .settled (.ok (.ordinary checked))
+  | .error refusal => match parallelRuleAttempt model language rule with
+    | .ok (joined, finish) => ⟨joined, fun view => match finish view with
+        | .ok checked => .ok (.parallel checked)
+        | .error parallelRefusal => .error (settledRefusal model language rule refusal parallelRefusal)⟩
+    | .error parallelRefusal => .settled (.error (settledRefusal model language rule refusal parallelRefusal))
+
+/-- Each attempt's rule check, attempts joining the same groups sharing one instance view. The view copies the
+model's field list, so building one per rule made checking many rules over one pair of keyed groups grow with
+rules × fields (scaling guard phase `joined`, ×3.15 from 512 to 1024 rules, 2026-12-25). A model joining a
+different pair per rule still builds one view per pair. -/
+def finishAttempts (model : FlatModel) [FlatModel.Validity model] (attempts : List (ValidationRuleAttempt model)) :
+    List (Lowering (CheckedDmValidationRule model)) :=
+  mapSharing (fun joined => (hash joined).toNat) (·.joined) (joinedRuleView model) (fun view attempt => attempt.finish view) attempts
+
+/-- The rule check of a read model (`validationRuleAttempt`), against the rule's own instance view. A caller
+checking many rules uses `checkValidationRules`. -/
+@[no_expose] def checkValidationRule (model : DmModel) [FlatModel.Validity model.flat] (language : Language) (rule : DmRule)
+    (world : World := { now := { epochMillis := 0 } }) : Lowering (CheckedDmValidationRule model.flat) :=
+  let attempt := validationRuleAttempt model language world rule
+  attempt.finish (joinedRuleView model.flat attempt.joined)
+
+/-- `checkValidationRule` of every rule, in order. -/
+def checkValidationRules (model : DmModel) [FlatModel.Validity model.flat] (language : Language) (rules : List DmRule)
+    (world : World := { now := { epochMillis := 0 } }) : List (Lowering (CheckedDmValidationRule model.flat)) :=
+  finishAttempts model.flat (rules.map (validationRuleAttempt model language world))
+
+theorem checkValidationRules_eq (model : DmModel) [FlatModel.Validity model.flat] (language : Language)
+    (rules : List DmRule) (world : World) :
+    checkValidationRules model language rules world = rules.map (checkValidationRule model language · world) := by
+  unfold checkValidationRules finishAttempts mapSharing checkValidationRule
+  rw [List.map_map]
+  rfl
 
 /-- Execute a checked rule. Explicit cache context takes precedence; otherwise whole-population derivation supplies duplicate parallel error coordinates where its host profile settles them. Value reads are unchanged. A supplied cache remains caller-owned (spec/08 §4.3). Ordinary message-reference projection retains its separate API. -/
 def runValidationRule (world : World) (document : CheckedDocument model)

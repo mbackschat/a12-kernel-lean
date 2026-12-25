@@ -75,7 +75,7 @@ def prepareAcceptance (world : World) (dm : DmModel) (locale : String := "en_US"
   let prepared ← (prepareFlatStringContext standIn builtinStringPatternCompiler dm.flat).toOption
   let rules := do
     let generated ← dm.computations.mapM (·.generatedRule? language)
-    (dm.rules ++ generated).mapM fun rule => (checkValidationRule dm language rule world).toOption
+    (checkValidationRules dm language (dm.rules ++ generated) world).mapM (·.toOption)
   pure { world, locale, prepared, rules, registry }
 
 /-- Both acceptance relations of `doc` in full validation under a preparation made once. -/

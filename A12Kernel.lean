@@ -19,6 +19,7 @@ public import A12Kernel.Basic
 public import A12Kernel.Core
 public import A12Kernel.Cell
 public import A12Kernel.Document
+public import A12Kernel.SharedMap
 public import A12Kernel.Semantics.FullDate
 public import A12Kernel.Semantics.CivilDateCoordinate
 public import A12Kernel.Semantics.DateComparison

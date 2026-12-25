@@ -52,7 +52,7 @@ def prepareCodes (world : World) (dm : DmModel) (registry : CustomValidationRegi
   let rules := do
     let language ← Language.ofCode? dm.conditionLanguage
     let generated ← dm.computations.mapM (·.generatedRule? language)
-    (dm.rules ++ generated).mapM fun rule => (checkValidationRule dm language rule world).toOption
+    (checkValidationRules dm language (dm.rules ++ generated) world).mapM (·.toOption)
   pure { world, locale, prepared, rules, registry }
 
 /-- One document fully validated on the Lean document route; `none` where Lean refuses it. -/
